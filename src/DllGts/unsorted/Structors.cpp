@@ -1,4 +1,4 @@
-#include "DllGts/Structors.h"
+#include "Unk_StructorLayouts.h"
 
 //! DllGts:0x00001818 Unk_DllGts_vtable_00020140D2Ev
 Unk_DllGts_vtable_00020140::~Unk_DllGts_vtable_00020140() {}

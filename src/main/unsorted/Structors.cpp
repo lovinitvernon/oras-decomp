@@ -1,4 +1,4 @@
-#include "main/Structors.h"
+#include "Unk_StructorLayouts.h"
 
 //! code.bin:0x0010AE4C Unk_main_vtable_005DE8B0C2Ev
 Unk_main_vtable_005DE8B0::Unk_main_vtable_005DE8B0() {}

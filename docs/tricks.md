@@ -186,10 +186,10 @@ python -I scripts/report.py record
 
 The 40 smallest unmatched structors (16 bytes; 12 for one empty base) are
 `ldr r1, =vtable; str r1, [r0]` followed by `bx lr` or by a tail call. They are
-declared in one header per program (`include/<Program>/Structors.h`, with
-`main` for code.bin) and defined in `src/<Program>/unsorted/Structors.cpp`.
-Each class lists its vtable's slot count as virtual functions, with the
-destructor first.
+declared in one shared header for all programs, `include/Unk_StructorLayouts.h`,
+grouped by vtable layout, and defined in `src/<Program>/unsorted/Structors.cpp`
+(`main` for code.bin). Each class lists its vtable's slot count as virtual
+functions, with the destructor first.
 
 - **Empty constructor:** `X::X() {}` gives `store vtable; bx lr`.
 - **Empty destructor that keeps the vtable store:** armcc drops the store from
@@ -225,9 +225,27 @@ Not attempted, with reasons:
 - `code.bin:0x430154` (12 bytes, `str r1,[r0]; b`) is a boundary artifact, not
   a whole function.
 
-Classes share one header per program, and the member helper is shared across
-programs. Distinct vtables are distinct classes, so tables with the same slot
-count were not merged into one class.
+**Merged layouts.** Classes that share a vtable layout (slot count, whether
+slots 0-1 are destructors, whether the member follows) are declared once,
+through that layout's macro in `include/Unk_StructorLayouts.h`. This merges
+them across programs: for example, `UNK_LAYOUT_DTOR2_MEMBER` covers 21 classes
+in code.bin, DllGts, DllBattleMatch, DllBattleVideoPlayer, DllField and
+DllSangoStaffroll. Each use still declares its own named class, because the
+compiler's vtable store names `_ZTV<class>`, and match.py resolves that name
+to the class's own vtable address through `vtables.csv`. One class per vtable
+is therefore required. The merge changed no bytes: all 264 retained functions
+still match in both versions. Layouts with only one class are written out
+plainly in the same header.
+
+| Layout | Classes |
+|---|---|
+| destructor + member, 2 slots | 21 |
+| destructor + member, 5 slots | 2 |
+| destructor + member, 6 slots (base form / derived form) | 2 / 3 |
+| destructor, no member, 6 slots (bases) | 2 |
+| constructor, 2 slots | 4 |
+| constructor, 3 slots | 2 |
+| single-class layouts (destructor 9, 12, 13; constructor 5, 7 slots) | 5 |
 
 ## Verification result
 
@@ -251,8 +269,10 @@ python -I scripts/test_structor_symbols.py
 - Task: extend the vtable fallback to every CRO and code.bin; match the 40
   smallest constructors/destructors across all modules.
 - Result: 40 / 40 selected structors match honestly; 264 total in each version.
-- Files created: per-program `Structors.h` / `Structors.cpp` for code.bin and
-  nine CROs, `StructorBases.cpp`, `include/Unk_DestructibleMember.h`.
+- Files created: `include/Unk_StructorLayouts.h` (all 40 classes, grouped by
+  vtable layout; it replaces the first draft's per-program headers),
+  per-program `Structors.cpp` for code.bin and nine CROs, `StructorBases.cpp`,
+  `include/Unk_DestructibleMember.h`.
 - Files changed: `scripts/battle_vtables.py` (all programs, code.bin rules,
   safe names), `scripts/structor_symbols.py` (recursive headers,
   `local-destructor`, bare code.bin addresses) and its test, README, skipped
