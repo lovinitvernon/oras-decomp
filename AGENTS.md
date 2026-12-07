@@ -13,6 +13,9 @@ Setting up comes first (`CONTRIBUTING.md`): without the person's own copy of the
 
 - Run `tools/match.py` (`show`, `check`). Other tools rewrite files every contributor shares.
 - Read `include/`, `src/`, and `config/as-v1.4/` (`functions.csv`, `symbols.txt`).
+- Omega Ruby (`MATCH_VERSION=or-v1.4`, needs `orig/or-v1.4/`): `config/or-v1.4/map.csv` says
+  whether a function is `same`, `moved` or `differs`. Use `GAME_VERSION` only inside a
+  `differs` function, around what really differs (`CONTRIBUTING.md`).
 
 ## The loop
 

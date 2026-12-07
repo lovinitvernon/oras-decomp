@@ -8,6 +8,7 @@ own = ["game"]                   # the libraries to decompile (unknown ones are 
 
 [versions]                       # every version of the game, and the id GAME_VERSION gets (include/version.h)
 "as-v1.4" = 26
+"or-v1.4" = 27                   # Omega Ruby v1.4: orig/or-v1.4/, config/or-v1.4/map.csv (tools/versions.py)
 
 [compiler]                       # sweep of 10 small DllBattle/DllField functions (2026-12-07):
                                  # all 10 match with 4.1 b713-b1454 and these flags (tied: the 10 do not

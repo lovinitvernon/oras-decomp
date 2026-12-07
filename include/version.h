@@ -5,8 +5,9 @@
 // (tools/config.py, version_define): the game's own number for each version, the one its save
 // data and its Pokémon carry. The names are ours; the original's are not known.
 //
-// Only Alpha Sapphire v1.4 is a target for now. Omega Ruby (27) would be added as a second
-// version with its own config/<version>/map.csv (tools/versions.py).
+// Alpha Sapphire v1.4 is the main version (its addresses are the ones in sources); Omega Ruby
+// v1.4 is reached through config/or-v1.4/map.csv (tools/versions.py). Test GAME_VERSION only
+// in a function that map.csv marks "differs", and only for the part that really differs.
 
 #define VERSION_ALPHA_SAPPHIRE 26
 #define VERSION_OMEGA_RUBY 27

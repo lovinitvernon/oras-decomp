@@ -48,6 +48,33 @@ It holds addresses, modes and sizes only. `body` includes the literal pool and n
 (the Atlas's names are placeholders). A Ghidra pass (`tools/functable.py`, then
 `tools/classify.py`) replaces it with the tools' own table when one is set up.
 
+## Omega Ruby v1.4
+
+Omega Ruby is a second version (`or-v1.4`, `GAME_VERSION` 27), the way Solstice handles Ultra
+Moon. Alpha Sapphire stays the main version: sources and `//!` lines name Alpha Sapphire
+addresses. Put your own Omega Ruby with update v1.4 in `orig/or-v1.4/`, laid out exactly like
+`orig/as-v1.4/` (same file names and sizes).
+
+`config/or-v1.4/map.csv` maps every function of `functions.csv` to its Omega Ruby address:
+`same` (identical bytes at the same place), `moved` (equal but for branch distances and pool
+addresses) or `differs`. Rebuild it after the table changes:
+
+```sh
+python -I tools/versions.py or-v1.4
+```
+
+Check against Omega Ruby by setting `MATCH_VERSION` (PowerShell shown; the same for
+`progress.py`, whose report goes to `build/or-v1.4/`):
+
+```sh
+$env:MATCH_VERSION = "or-v1.4"; python -I tools/match.py check <file.cpp> <where> --sym <symbol>
+```
+
+The source is compiled with `-DGAME_VERSION=27` and compared with Omega Ruby's bytes, so a
+function counts for Omega Ruby only if it MATCHes there too. Use `#if GAME_VERSION ==
+VERSION_OMEGA_RUBY` (`include/version.h`) only in a `differs` function and only around what
+really differs; never in a `same` or `moved` one.
+
 ## The loop
 
 Before writing source, [open a claim](https://github.com/lovinitvernon/alpha-sapphire-decomp/issues/new?template=claim.yml)

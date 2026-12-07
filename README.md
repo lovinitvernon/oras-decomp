@@ -42,6 +42,8 @@ builds, and the flags that change only larger code, are still open (`project.tom
    [decompme/compilers](https://github.com/decompme/compilers) into `toolchain/armcc/`, so that
    `toolchain/armcc/4.1/b1049/bin/armcc.exe` exists.
 4. Python 3.10+ with `capstone` (`pip install capstone`). Windows for now.
+5. Optional: your own Omega Ruby v1.4 in `orig/or-v1.4/`, laid out the same way, to check
+   sources against it too (`MATCH_VERSION=or-v1.4`; see [CONTRIBUTING.md](CONTRIBUTING.md#omega-ruby-v14)).
 
 `orig/`, `toolchain/` and `build/` are ignored by git and must never be committed. The details
 are in [CONTRIBUTING.md](CONTRIBUTING.md).
