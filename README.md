@@ -1,5 +1,8 @@
 # Pokémon Alpha Sapphire: matching decompilation
 
+[![Progress](https://bytematch.dev/lovinitvernon/eonRS-decomp.svg?label=Code&measure=matched_code_percent)](https://bytematch.dev/lovinitvernon/eonRS-decomp)
+[![Functions](https://bytematch.dev/lovinitvernon/eonRS-decomp.svg?label=Functions&measure=matched_functions)](https://bytematch.dev/lovinitvernon/eonRS-decomp)
+
 C++ source that the game's own compiler turns into the game's bytes, function by function. A
 work in progress, set up after [Solstice](https://github.com/ShiromiyaG/Solstice) (Ultra Sun /
 Ultra Moon) and using the same tools.
@@ -45,9 +48,20 @@ python -I tools/match.py show 0x00100000           # the game's code
 python -I tools/match.py check <file.cpp> <where>  # RESULT: MATCH / DIFFER
 python -I tools/progress.py                        # everything in src/
 python -I tools/honest.py                          # no tricks in src/
+python -I scripts/report.py record                 # the ledger of matches the progress report counts
 ```
 
 [AGENTS.md](AGENTS.md) has the rules for writing sources.
+
+## Progress
+
+Progress is tracked on [ByteMatch](https://bytematch.dev/lovinitvernon/eonRS-decomp). The
+`Progress` workflow builds an objdiff `report.json` covering `code.bin` and every CRO module
+with `scripts/report.py`, from `functions.csv` and the ledger `config/as-v1.4/matched.csv`,
+without the game or the compiler. CI cannot check matches itself, so `scripts/report.py record`
+(run with the game and the compiler) writes the ledger from `tools/progress.py`'s MATCH results.
+A function whose source, headers, table entry or compiler changed since its last `record` is not
+counted until `record` runs again.
 
 ## Layout
 
@@ -55,8 +69,8 @@ python -I tools/honest.py                          # no tricks in src/
 | --- | --- |
 | `src/main/`, `src/<Module>/` | the sources, by program: the executable and each module, by namespace |
 | `include/` | the headers; `version.h` holds `GAME_VERSION`'s values |
-| `config/as-v1.4/` | `functions.csv` (every function: module, start, end, body, mode, kind, name, class, slot, method, library) |
-| `scripts/` | this project's own helpers: `atlas_functions.py`, `scan.py` (next candidates), `gen3.py` and `batches/` (check sources, keep MATCH; shared classes in `batches/classes.py`) |
+| `config/as-v1.4/` | `functions.csv` (every function: module, start, end, body, mode, kind, name, class, slot, method, library); `matched.csv` (the ledger of matches, written by `scripts/report.py record`) |
+| `scripts/` | this project's own helpers: `atlas_functions.py`, `scan.py` (next candidates), `gen3.py` and `batches/` (check sources, keep MATCH; shared classes in `batches/classes.py`), `report.py` (the ledger and the progress report) |
 | `docs/skipped.md` | functions given up on, with the reason |
 | `tools/` | [matching-decomp-tools](https://github.com/Graine25/matching-decomp-tools), a submodule |
 | `orig/`, `toolchain/`, `build/` | yours: the game, the compilers, what the tools write (ignored) |

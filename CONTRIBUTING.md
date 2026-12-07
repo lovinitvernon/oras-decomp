@@ -55,11 +55,17 @@ python -I tools/match.py show 0x00100000
 python -I tools/match.py check src/main/<namespace>/<File>.cpp 0x00100000 --sym <symbol>
 python -I tools/progress.py
 python -I tools/honest.py
+python -I scripts/report.py record
 ```
 
 An address is `0x00100000` in `code.bin`, or `DllBattle:0x180` in a module (the offset in its
 file). `check` answers `MATCH` (counts), `HACK` (equal bytes by a trick: does not count),
 `MATCH?` (a call or address could not be checked) or `DIFFER`.
+
+`scripts/report.py record` runs `tools/progress.py` and writes what it says MATCH to
+`config/as-v1.4/matched.csv`. Commit that file with your sources: CI has no game, so the
+progress report counts only the matches in it whose sources have not changed since. Never edit
+it by hand.
 
 ## Writing a source
 

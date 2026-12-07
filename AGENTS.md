@@ -54,7 +54,8 @@ go in `docs/skipped.md` with the reason, which scan.py then leaves out.
 
 The goal is the source the game was built from, not any text that happens to pass. Not
 accepted: code whose only reason is the compiler's output, special cases for one function,
-editing `tools/` or `config/`, other flags or compilers per function, or reporting a near match
+editing `tools/` or `config/` (but for `config/as-v1.4/matched.csv`, which only
+`scripts/report.py record` writes), other flags or compilers per function, or reporting a near match
 as `MATCH`.
 
 ## Forbidden

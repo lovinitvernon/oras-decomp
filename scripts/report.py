@@ -1,0 +1,289 @@
+"""An objdiff progress report (report.json) for ByteMatch, built without the game.
+
+  python -I scripts/report.py record          # yours: check src/, write the ledger (needs orig/, toolchain/)
+  python -I scripts/report.py [--out FILE]    # anyone, CI too: the report, from the table and the ledger
+
+CI has neither the game nor the compiler, so it cannot tell what matches. `record` runs
+tools/progress.py and writes every function it says MATCH (not HACK or MATCH?) to
+config/<version>/matched.csv, the ledger, each with a key: a hash of its source and every
+header that source includes, its entry in functions.csv, and the compiler and flags of
+project.toml. Commit the ledger with the sources it describes.
+
+The report covers every function of functions.csv (code.bin and each CRO module; import stubs
+left out, as tools/progress.py does), one unit per program: `main` for code.bin and
+`cro/<Module>` for a module, in the categories `main` and `modules`. A function counts as
+matched when the ledger lists it and its key is still the one recorded: a function whose
+source, headers, table entry or compiler changed since is not counted until `record` runs
+again, and is listed as a warning. Sizes are the table's (end - start, the literal pool
+included), as in tools/progress.py. Nothing here reads data, so data measures are objdiff's
+empty ones, and nothing is linked from source yet, so no unit is complete.
+
+The report goes to build/<version>/objdiff/report.json (objdiff's report format, version 2).
+"""
+import argparse
+import csv
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+REPORT_VERSION = 2
+# as tools/progress.py: //! <where> <symbol or part of it> [cc=...] [flags=...]
+LINE = re.compile(r"^[ \t]*(?://|/\*)![ \t]*(\S+)(?:[ \t]+(?!\w+=)(\S+))?((?:[ \t]+\w+=\S+)*)", re.M)
+INCLUDE = re.compile(r'^\s*#\s*include\s*"([^"]+)"', re.M)
+LEDGER_FIELDS = ("where", "symbol", "source", "key")
+
+
+def read_project():
+    try:
+        import tomllib
+    except ModuleNotFoundError:
+        sys.path.insert(0, str(ROOT / "tools"))
+        from config import read_toml
+        return read_toml(ROOT / "project.toml")
+    with open(ROOT / "project.toml", "rb") as f:
+        return tomllib.load(f)
+
+
+PROJECT = read_project()
+VERSION = PROJECT["project"]["main"]
+CONFIG = ROOT / "config" / VERSION
+TABLE = CONFIG / "functions.csv"
+LEDGER = CONFIG / "matched.csv"
+OUT = ROOT / "build" / VERSION / "objdiff" / "report.json"
+
+
+def parse_where(where):
+    """(module, start) of `0x00100000` (code.bin) or `DllBattle:0x180`."""
+    module, _, addr = where.rpartition(":")
+    return module or "code.bin", int(addr, 16)
+
+
+def read_table():
+    """{(module, start): row} of functions.csv, import stubs left out."""
+    table = {}
+    with open(TABLE, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["kind"] != "stub":
+                table[(r["module"], int(r["start"], 16))] = r
+    return table
+
+
+class Keys:
+    """the key of a function: what its MATCH depends on that is in the repository."""
+
+    def __init__(self, table):
+        c = PROJECT["compiler"]
+        self.compiler = f"{c['default']}|{c['flags']}"
+        self.table = table
+        self.headers = {}
+
+    def text(self, path):
+        # line ends as committed, whatever git did to them on checkout
+        return path.read_bytes().replace(b"\r\n", b"\n")
+
+    def file(self, path, stack=()):
+        """the hash of a file and of every header it includes."""
+        if path in self.headers:
+            return self.headers[path]
+        if path in stack or not path.exists():
+            return "-"
+        data = self.text(path)
+        h = hashlib.sha1(data)
+        for inc in INCLUDE.findall(data.decode("utf-8", errors="replace")):
+            for base in (path.parent, ROOT / "include"):
+                if (base / inc).exists():
+                    h.update(self.file((base / inc).resolve(), stack + (path,)).encode())
+                    break
+            else:
+                h.update(f"missing {inc}".encode())
+        self.headers[path] = h.hexdigest()
+        return self.headers[path]
+
+    def of(self, where, source):
+        path = (ROOT / source).resolve()
+        if not path.exists():
+            return None
+        entry = self.table.get(parse_where(where))
+        h = hashlib.sha1(self.file(path).encode())
+        h.update(self.compiler.encode())
+        h.update(repr(entry and (entry["module"], entry["start"], entry["end"], entry["mode"], entry["kind"])).encode())
+        return h.hexdigest()[:16]
+
+
+def markers():
+    """{(module, start): (where, symbol, source)} of every //! line in src/."""
+    found = {}
+    for path in sorted((ROOT / "src").rglob("*")):
+        if path.suffix not in (".c", ".cpp"):
+            continue
+        for where, sym, _ in LINE.findall(path.read_text(encoding="utf-8", errors="replace")):
+            try:
+                found.setdefault(parse_where(where), (where, sym, path.relative_to(ROOT).as_posix()))
+            except ValueError:
+                pass
+    return found
+
+
+def record(args):
+    """run tools/progress.py and write the ledger from what it says MATCH."""
+    done = subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "progress.py")], cwd=ROOT)
+    if done.returncode:
+        raise SystemExit(f"tools/progress.py failed ({done.returncode}); the ledger is unchanged")
+    checked = json.loads((ROOT / "build" / VERSION / "report.json").read_text(encoding="utf-8"))
+    table = read_table()
+    keys = Keys(table)
+    rows = {}
+    for r in checked:
+        if r["status"] != "match":
+            continue
+        place = parse_where(r["where"])
+        if place not in table:
+            print(f"warning: {r['where']} ({r['source']}) matches but is not in {TABLE.name}; left out")
+            continue
+        rows.setdefault(place, (r["where"], r["symbol"], r["source"], keys.of(r["where"], r["source"])))
+    with open(LEDGER, "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(LEDGER_FIELDS)
+        w.writerows(rows[p] for p in sorted(rows))
+    print(f"{LEDGER.relative_to(ROOT).as_posix()}: {len(rows)} functions")
+
+
+def measures(total_code, matched_code, total_functions, matched_functions, total_units=1):
+    """objdiff's Measures (calc_matched_percent: a percent of nothing is 100), u64 as strings."""
+    def pct(n, d):
+        return 100.0 if d == 0 else round(100.0 * n / d, 6)
+    return {
+        "fuzzy_match_percent": pct(matched_code, total_code),
+        "total_code": str(total_code),
+        "matched_code": str(matched_code),
+        "matched_code_percent": pct(matched_code, total_code),
+        "total_data": "0",
+        "matched_data": "0",
+        "matched_data_percent": 100.0,
+        "total_functions": total_functions,
+        "matched_functions": matched_functions,
+        "matched_functions_percent": pct(matched_functions, total_functions),
+        "complete_code": "0",
+        "complete_code_percent": pct(0, total_code),
+        "complete_data": "0",
+        "complete_data_percent": 100.0,
+        "total_units": total_units,
+        "complete_units": 0,
+    }
+
+
+def symbol(module, start, row):
+    if row["name"]:
+        return row["name"]
+    return f"sub_{start:08X}" if module == "code.bin" else f"f_{module}_{start:08X}"
+
+
+def generate(args):
+    table = read_table()
+    keys = Keys(table)
+    matched, warnings = set(), []
+    if LEDGER.exists():
+        with open(LEDGER, encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                place = parse_where(r["where"])
+                now = keys.of(r["where"], r["source"])
+                if place not in table:
+                    warnings.append(f"{r['where']}: in the ledger, not in {TABLE.name}")
+                elif now is None:
+                    warnings.append(f"{r['where']}: {r['source']} is gone")
+                elif now != r["key"]:
+                    warnings.append(f"{r['where']}: {r['source']} (or a header, the table or the compiler) changed since it was recorded")
+                else:
+                    matched.add(place)
+    else:
+        warnings.append(f"no {LEDGER.relative_to(ROOT).as_posix()}: nothing counts as matched")
+    unrecorded = [m for p, m in markers().items() if p not in matched and p in table]
+
+    modules = {}
+    for (module, start), row in table.items():
+        modules.setdefault(module, []).append((start, row))
+    order = ["code.bin"] + sorted(m for m in modules if m != "code.bin")
+    units, cats = [], {"main": [0, 0, 0, 0, 0], "modules": [0, 0, 0, 0, 0]}
+    for module_id, module in enumerate(order):
+        if module not in modules:
+            continue
+        funcs, total = [], [0, 0, 0, 0]
+        for start, row in sorted(modules[module]):
+            size = int(row["end"], 16) - start
+            done = (module, start) in matched
+            item = {"name": symbol(module, start, row), "size": str(size), "fuzzy_match_percent": 100.0 if done else 0.0,
+                    "address": str(start)}
+            if module == "code.bin":
+                item["metadata"] = {"virtual_address": str(start)}
+            funcs.append(item)
+            total[0] += size
+            total[1] += size if done else 0
+            total[2] += 1
+            total[3] += 1 if done else 0
+        main = module == "code.bin"
+        name, category, folder = ("main", "main", "src/main") if main else (f"cro/{module}", "modules", f"src/{module}")
+        meta = {"complete": False, "progress_categories": [category]}
+        if not main:
+            meta["module_name"] = module
+            meta["module_id"] = module_id
+        if any(p.suffix in (".c", ".cpp") for p in (ROOT / folder).rglob("*")):
+            meta["source_path"] = folder
+        units.append({
+            "name": name,
+            "measures": measures(*total),
+            "sections": [{"name": ".text", "size": str(total[0]),
+                          "fuzzy_match_percent": 100.0 if total[0] == 0 else round(100.0 * total[1] / total[0], 6)}],
+            "functions": funcs,
+            "metadata": meta,
+        })
+        c = cats[category]
+        for i in range(4):
+            c[i] += total[i]
+        c[4] += 1
+    all_ = [sum(c[i] for c in cats.values()) for i in range(5)]
+    report = {
+        "measures": measures(*all_),
+        "units": units,
+        "version": REPORT_VERSION,
+        "categories": [{"id": "main", "name": "code.bin", "measures": measures(*cats["main"])},
+                       {"id": "modules", "name": "CRO modules", "measures": measures(*cats["modules"])}],
+    }
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, separators=(",", ":")), encoding="utf-8")
+
+    ci = args.github
+    for w in warnings:
+        print(f"::warning::{w}" if ci else f"warning: {w}")
+    if unrecorded:
+        head = f"{len(unrecorded)} functions of src/ are not in the ledger as matched: run `python -I scripts/report.py record`"
+        print(f"::notice::{head}" if ci else head)
+        for where, sym, source in sorted(unrecorded)[:20]:
+            print(f"  {where} {sym} {source}")
+    m = report["measures"]
+    print(f"{out.relative_to(ROOT).as_posix() if out.is_relative_to(ROOT) else out}: "
+          f"{m['matched_functions']} of {m['total_functions']} functions, "
+          f"{m['matched_code']} of {m['total_code']} bytes of code ({m['matched_code_percent']:.4f}%), "
+          f"{len(units)} units")
+    return 1 if args.strict and (warnings or unrecorded) else 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("mode", nargs="?", choices=("generate", "record"), default="generate")
+    ap.add_argument("--out", default=str(OUT), help="where the report goes (generate)")
+    ap.add_argument("--strict", action="store_true", help="fail when the ledger is out of date (generate)")
+    ap.add_argument("--github", action="store_true", help="warnings as GitHub Actions annotations (generate)")
+    args = ap.parse_args()
+    if args.mode == "record":
+        record(args)
+        return 0
+    return generate(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

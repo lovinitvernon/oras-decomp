@@ -1,0 +1,36 @@
+# The progress report ByteMatch (https://bytematch.dev) reads: objdiff's report.json, as an
+# artifact named <version>_report. Built from config/<version>/functions.csv and the ledger
+# scripts/report.py record writes (config/<version>/matched.csv), so it needs neither the game
+# nor the compiler. ByteMatch records successful push runs on master; pull request runs feed its
+# PR comments (with its GitHub App installed).
+name: Progress
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: as-v1.4
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Generate progress report
+        run: python -I scripts/report.py --github --out build/${VERSION}/objdiff/report.json
+
+      - name: Upload progress report
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ env.VERSION }}_report
+          path: build/${{ env.VERSION }}/objdiff/report.json
+          if-no-files-found: error
