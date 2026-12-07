@@ -22,17 +22,32 @@ The compiler is armcc 4.1 (a build from b713 to b1454) with Solstice's flags: a 
 functions matches all of them with those builds and rules out 4.0 and 4.1/b561. Which of the 4.1
 builds, and the flags that change only larger code, are still open (`project.toml`).
 
+## Setup
+
+1. Clone with the tools: `git clone --recursive <this repository>` (or
+   `git submodule update --init`).
+2. **The game, in `orig/as-v1.4/`.** Dump it yourself, from a copy of Alpha Sapphire and its
+   v1.4 update that you own, on your own console; decrypt and extract it:
+   `orig/as-v1.4/exheader.bin`, `orig/as-v1.4/exefs/code.bin` (decompressed, 5,439,488 bytes)
+   and `orig/as-v1.4/romfs/*.cro` with `static.crs`.
+3. **The compiler, in `toolchain/`.** Unpack `armcc.zip` of
+   [decompme/compilers](https://github.com/decompme/compilers) into `toolchain/armcc/`, so that
+   `toolchain/armcc/4.1/b1049/bin/armcc.exe` exists.
+4. Python 3.10+ with `capstone` (`pip install capstone`). Windows for now.
+
+`orig/`, `toolchain/` and `build/` are ignored by git and must never be committed. The details
+are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Quick start
 
 ```sh
-git submodule update --init
 python -I tools/match.py show 0x00100000           # the game's code
 python -I tools/match.py check <file.cpp> <where>  # RESULT: MATCH / DIFFER
 python -I tools/progress.py                        # everything in src/
+python -I tools/honest.py                          # no tricks in src/
 ```
 
-Setup (the game's files, the compiler, Python) and the rules for sources are in
-[CONTRIBUTING.md](CONTRIBUTING.md); [AGENTS.md](AGENTS.md) has the rules for writing sources.
+[AGENTS.md](AGENTS.md) has the rules for writing sources.
 
 ## Layout
 
@@ -56,8 +71,9 @@ Setup (the game's files, the compiler, Python) and the rules for sources are in
 
 ## Legal
 
-No assets, no assembly, no bytes or tables of the game, no ROMs or keys. No leaked material of
-any kind is used or accepted. Not affiliated with Nintendo, Game Freak or The Pokémon Company.
+No assets, no assembly, no bytes or tables of the game, no ROMs or keys. You must bring your own
+legally dumped copy of the game; do not ask for, share or link game files here. No leaked
+material of any kind (source code, symbols, names or documents) is used or accepted. Not affiliated with Nintendo, Game Freak or The Pokémon Company.
 
 ## License
 
