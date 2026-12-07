@@ -86,7 +86,7 @@ version from its own ledger and does not infer OR matches from the AS ledger or 
 
 ## The loop
 
-Before writing source, [open a claim](https://github.com/lovinitvernon/alpha-sapphire-decomp/issues/new?template=claim.yml)
+Before writing source, [open a claim](https://github.com/lovinitvernon/oras-decomp/issues/new?template=claim.yml)
 for one module or half-open address range and check all open `[Claim]` issues for overlap.
 Wait for a maintainer's **Confirmed** comment; an issue alone is not a reservation.
 Update at least weekly, link your PR, then comment **Released** and close the issue when done

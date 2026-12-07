@@ -25,7 +25,7 @@ needed in CI. The existing ByteMatch workflow and objdiff report remain unchange
    data-only branch outside the rule. Do not weaken protection for master.
 
 The deployment URL appears in the workflow environment. For this repository, the normal
-project-site URL is <https://lovinitvernon.github.io/Alpha-sapphire-decomp/>.
+project-site URL is <https://lovinitvernon.github.io/oras-decomp/>.
 All site asset/navigation links are relative, so a custom Pages base path also works.
 No remote settings have been changed by adding these files.
 
@@ -45,7 +45,7 @@ From the repository root with the tools submodule initialized and Python 3.10+:
 
 ```sh
 python -I -m unittest discover -s scripts -p 'test_site.py' -v
-python -I scripts/site.py --repository lovinitvernon/alpha-sapphire-decomp
+python -I scripts/site.py --repository lovinitvernon/oras-decomp
 python -m http.server 8000 --directory build/site --bind 127.0.0.1
 ```
 

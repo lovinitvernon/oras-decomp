@@ -2,7 +2,7 @@
 # a subset of TOML: [sections], key = "string" | integer | ["list", "of", "strings"], # comments.
 
 [project]
-name = "as-decomp"
+name = "oras-decomp"
 main = "as-v1.4"                 # the version of the tables, of every //! address and sub_ name
 own = ["game"]                   # the libraries to decompile (unknown ones are always counted too)
 
