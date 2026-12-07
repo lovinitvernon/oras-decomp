@@ -11,12 +11,25 @@ Part of the **eonRS** project (RS = Ruby/Sapphire).
 
 ## Status
 
-| Version | Target | Functions matched |
+| Version | Target | Status |
 |---|---|---|
-| `as-v1.4` | Alpha Sapphire v1.4 | 205 / 74,085 |
+| `as-v1.4` | Alpha Sapphire v1.4 | in progress |
 | `or-v1.4` | Omega Ruby v1.4 | planned |
 
 Live progress: see the badge above or [ByteMatch](https://bytematch.dev/lovinitvernon/oras-decomp).
+
+## Toolchain
+
+| | |
+|---|---|
+| Compiler | ARM C/C++ Compiler (armcc) **4.1, build 1049** (default) |
+| Builds that match so far | 4.1 b713 to b1454 (all give identical code for the functions matched so far; exact build still open) |
+| Ruled out | armcc 4.0 (all builds), 4.1 b561, 5.04 |
+| Key flags | `--cpu=MPCore -O3 -Otime --apcs=/interwork`, VFP enabled (full set in `project.toml`) |
+| Language | C++ |
+| SDK | CTR SDK 7.1 (`CTR_SDK-7_1` string in `code.bin`) |
+
+The compiler comes from the `compilers` release of [decompme/compilers](https://github.com/decompme/compilers).
 
 ## How it works
 
