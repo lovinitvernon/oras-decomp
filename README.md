@@ -62,7 +62,7 @@ python -I scripts/report.py record                 # the ledger of matches the p
 
 ## Progress
 
-The **eonRS-decomp contributor site** adds [Progress, Join, and Standards](https://lovinitvernon.github.io/alpha-sapphire-decomp/),
+The **eonRS-decomp contributor site** adds [Progress, Join, and Standards](https://lovinitvernon.github.io/Alpha-sapphire-decomp/),
 with separate Alpha Sapphire and Omega Ruby progress, per-module functions/bytes, deployment
 trends, setup instructions and
 an [issue-based claims queue](https://github.com/lovinitvernon/alpha-sapphire-decomp/issues?q=is%3Aissue%20is%3Aopen%20%22%5BClaim%5D%22).

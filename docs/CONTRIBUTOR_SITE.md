@@ -25,7 +25,7 @@ needed in CI. The existing ByteMatch workflow and objdiff report remain unchange
    data-only branch outside the rule. Do not weaken protection for master.
 
 The deployment URL appears in the workflow environment. For this repository, the normal
-project-site URL is <https://lovinitvernon.github.io/alpha-sapphire-decomp/>.
+project-site URL is <https://lovinitvernon.github.io/Alpha-sapphire-decomp/>.
 All site asset/navigation links are relative, so a custom Pages base path also works.
 No remote settings have been changed by adding these files.
 
