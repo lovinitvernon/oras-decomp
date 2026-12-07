@@ -16,8 +16,13 @@ permissions:
 jobs:
   report:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # or-v1.4 joins once config/or-v1.4/functions.csv holds Omega Ruby's own addresses and
+        # scripts/report.py reads it (it reads the main version's table for now)
+        version: [as-v1.4]
     env:
-      VERSION: as-v1.4
+      VERSION: ${{ matrix.version }}
     steps:
       - uses: actions/checkout@v7
 
@@ -26,7 +31,7 @@ jobs:
           python-version: "3.12"
 
       - name: Generate progress report
-        run: python -I scripts/report.py --github --out build/${VERSION}/objdiff/report.json
+        run: python -I scripts/report.py --github --version ${VERSION} --out build/${VERSION}/objdiff/report.json
 
       - name: Upload progress report
         uses: actions/upload-artifact@v7
