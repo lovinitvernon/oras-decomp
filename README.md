@@ -33,7 +33,7 @@ The compiler comes from the `compilers` release of [decompme/compilers](https://
 
 ## How it works
 
-- **Compiler:** armcc 4.1 (builds b713 to b1454 match so far), `-O3 -Otime`, ARM mode. Confirmed by matching real functions, not assumed.
+- **Compiler:** armcc 4.1 (builds b713 to b1454 match so far), `-O3 -Otime`, ARM mode, `--no_rtti`. The no-RTTI setting preserves all 205 earlier matches and permits checked virtual constructors; it does not prove the exact original flag set.
 - **Code:** `code.bin` plus 145 CRO modules (`DllBattle`, `DllField`, ...).
 - **Matching:** a function counts only when `tools/match.py check` reports `MATCH`, and `tools/honest.py` finds no tricks.
 - **Names:** class and field names are placeholders (`Unk_...`, `m_...`) until their purpose is understood. Only offsets come from the game.
@@ -68,6 +68,8 @@ python -I tools/progress.py                                # overall progress
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Using an AI coding agent? Point it at [AGENTS.md](AGENTS.md) first.
 Functions that could not be matched yet, and why, are listed in [docs/skipped.md](docs/skipped.md).
+Working source-level techniques and the bounded constructor/destructor pass are recorded in
+[docs/tricks.md](docs/tricks.md).
 
 ## Legal
 

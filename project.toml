@@ -14,9 +14,11 @@ own = ["game"]                   # the libraries to decompile (unknown ones are 
                                  # all 10 match with 4.1 b713-b1454 and these flags (tied: the 10 do not
                                  # tell those builds apart); 4.0 builds and 4.1/b561 match at most 6.
                                  # -O3 -Otime, VFP and no /fpic are shown; --split_sections, --data_reorder,
-                                 # --exceptions, --no_allow_fpreg_for_nonfpdata are not yet constrained
+                                 # --exceptions, --no_allow_fpreg_for_nonfpdata are not yet constrained;
+                                 # --no_rtti preserves the 205 earlier matches and matches virtual
+                                 # constructors without generating standard RTTI
 default = "4.1/b1049"
-flags = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O3 -Otime --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_allow_fpreg_for_nonfpdata"
+flags = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O3 -Otime --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_allow_fpreg_for_nonfpdata --no_rtti"
 
 [libraries]                      # the first namespace of a name -> the library it is from
 nn = "sdk"

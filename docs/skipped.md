@@ -12,19 +12,19 @@ Reasons fall in two groups:
 - **not a function**: the Atlas entry is not one whole function (a fragment, a thunk, or an
   entry with a wrong size), so `tools/match.py check` cannot give MATCH for it as listed.
 
+The bounded harder-function pass, grouped experiments, and working techniques are in
+[tricks.md](tricks.md). Only exact, honest matches were removed below.
+
 | Function | Group | Reason |
 |---|---|---|
-| DllField:0x0000A094 | differs | Clears the words at +0x14 and +0x18 through `r2`, which means `r1` holds a live argument the function keeps. Unused or unnamed second and third parameters still compile to `r1` as the scratch register. |
+| DllField:0x0000A094 | differs | Clears the words at +0x14 and +0x18 through `r2`. Seven parameter/return-list trials still chose `r1` as scratch. A live argument is one hypothesis, not a proven signature; no guess was retained. |
 | DllField:0x00007E9C | differs | Sets the flag at +0x1C0 and the byte at +0x1C2 from the third argument. Both store orders in the source give the other instruction order. The register choice suggests code around it that is still unknown (for example an inlined caller). |
 | DllField:0x000E0D48 | differs | Calls `f_DllField_0006644C` on the object it is given, but the game keeps a full `push {r4, lr}` / `bl` / `pop` frame where armcc makes a tail call from every simple form we tried. Probably a return value converted or discarded in a way we have not found. |
 | DllField:0x000E97CC | not a function | A this-adjusting thunk (subtract 0x2C from `this`, then branch to the real overrider). armcc only emits it alongside the full overrider, a larger function we have not matched. |
 | DllField:0x00006578 | not a function (for now) | A destructor-like wrapper that calls a base destructor and returns through `pop`. It has to be written as a real `~Class()` with a base class, and match.py finds destructors by class name, which needs a real name for the class (and its base) first. |
 | DllBattle:0x00079B48 / 0x00079B70 | not a function | The Atlas entry at 0x79B48 is 48 bytes, but the function there ends at 0x79B70 with `bx lr`. 0x79B70 is the start of another function the Atlas does not list, so neither has a correct size in functions.csv. |
 | DllField:0x000B5390 | not a function | A fragment: it sets `r3` and branches into the middle of the next function (a shared tail), so it has no source form of its own. |
-| DllBattle:0x0005BA4C | differs | Fills a block with one byte value. The game inlines the fill (an `and`/`orr` pattern that repeats the byte into a word, then word stores); both `memset` and a plain loop compile to a call to `__ARM_common_memset4_8` instead. The same goes for DllBattle:0x0007611C, DllBattle:0x000D3B34 and DllBattle:0x000D3B18. |
-| DllBattle:0x0007611C | differs | An inline fill, as DllBattle:0x0005BA4C. |
-| DllBattle:0x000D3B34 | differs | An inline fill, as DllBattle:0x0005BA4C. |
-| DllBattle:0x000D3B18 | differs | An inline fill, as DllBattle:0x0005BA4C. |
+| DllBattle:0x000D3B18 | differs | The repeated-byte helper now reproduces the inline fill, but the halfword store precedes the second word store instead of following it. Six bounded permuter attempts gave no improvement; this group member remains unmatched. |
 | DllBattle:0x000D0EF0 | differs | A getter with a `mov r0, r0` (a NOP) in it. A plain getter, an inline accessor and a downcast all compile without it, and `__nop()` would only copy the bytes, so it is left for when we know where the NOP comes from. The same goes for DllBattle:0x000D10C4, 0x000D113C, 0x000D1498, 0x000D1F70 and 0x000A16A4. |
 | DllBattle:0x000D10C4 | differs | A `mov r0, r0` getter, as DllBattle:0x000D0EF0. |
 | DllBattle:0x000D113C | differs | A `mov r0, r0` getter, as DllBattle:0x000D0EF0. |
@@ -41,15 +41,14 @@ Reasons fall in two groups:
 | DllField:0x00038DFC | not a function (for now) | A conditional call (`bleq`) through an import veneer; calls through veneers only reach MATCH? until imports are linked. |
 | DllField:0x0003037C | not a function | Branches into the middle of other functions' bodies (shared tails). |
 | DllBattle:0x000132AC | differs | Sets the three scales at +0x40 to one value and marks the object changed (class Unk_DllBattle_00012EAC). armcc schedules the `mov r1, #1` before the last float store; the game stores first. Field-by-field, reversed and through a local `Vec3` all give our order. |
-| DllBattle:0x00086844 | differs | Compares the word at +0x274 with the first word of a key (`>`). Our forms load into `r0`/`r1` and set false before true; the game loads into `r2`/`r0` and sets true first. The same goes for DllBattle:0x00087DEC (`==`), 0x00087E04 (`<`) and 0x00088F38 (`!=`). Probably an inlined comparison operator of the key class. |
+| DllBattle:0x00086844 | differs | Compares the word at +0x274 with the first word of a key (`>`). Small key-class operators, mirrored operands, return-type alternatives and three permuter attempts still differed in registers/order. The linked cases are DllBattle:0x00087DEC (`==`), 0x00087E04 (`<`) and 0x00088F38 (`!=`); the operator hypothesis remains unproven. |
 | DllBattle:0x00087DEC | differs | As DllBattle:0x00086844 (`==`). |
 | DllBattle:0x00087E04 | differs | As DllBattle:0x00086844 (`<`). |
 | DllBattle:0x00088F38 | differs | As DllBattle:0x00086844 (`!=`). |
-| DllField:0x000129B8 | differs | Answers whether a call answers 0. The game sets `movne r0, #0` before `moveq r0, #1`; every form we tried gives the other order. The same pattern stops DllBattle:0x000485F0 and DllBattle:0x00002474, while DllBattle:0x00063DCC (the same source shape) matched, so the callee's return type is probably not what we assumed. |
+| DllField:0x000129B8 | differs | Answers whether a call answers 0. Six callee/wrapper return-type forms and two permuter attempts still differed in the `movne`/`moveq` order or removed the frame. The linked cases are DllBattle:0x000485F0 and DllBattle:0x00002474. The callee entry is incomplete and its exact return type remains unknown. |
 | DllBattle:0x000485F0 | differs | The `movne`/`moveq` order of DllField:0x000129B8. |
 | DllBattle:0x00002474 | differs | The `movne`/`moveq` order of DllField:0x000129B8 (after a virtual call). |
 | DllBattle:0x000456A8 | differs | Sets a word of a global to 0x680 when it is not already. The game loads the constant before the word. Also DllBattle:0x0003F064 and 0x0003C060, the same shape with other constants. |
-| DllBattle:0x00011FD4 | differs | Copies a constant pair and clears a third word with one `ldm`/`stm` of three registers; ours uses `ldrd`/`strd`. |
 | DllBattle:0x0004F594 | differs | Twice a value plus bit 0 of the flags, as a byte. The game uses conditional `lsl`/`add`; ours an `and`/`add`. |
 | DllBattle:0x0007F738 | differs | Packs two 6-bit values; the game builds the low part first. Every order we wrote gives the high part first. |
 | DllBattle:0x0004FD78 | differs | Packs a kind and an index into a word; the game uses a pool mask and `bic`. Bitfield and shift forms both differ. Also DllBattle:0x0004FDE8 (the same shape). |
@@ -73,3 +72,8 @@ Reasons fall in two groups:
 | DllBattle:0x0003C060 | differs | The shape of DllBattle:0x000456A8, with 0x1248, and answers true. |
 | DllBattle:0x0004FDE8 | differs | The shape of DllBattle:0x0004FD78. |
 | DllBattle:0x000132C4 | differs | Copies two vectors through VFP registers, as DllField:0x000397C8. |
+| DllBattle:0x00013B80 | differs | The real virtual complete destructor at 0x13BC4 matches, but its deleting counterpart uses a different initial register/load schedule. Out-of-line cleanup, an inline cleanup helper, and an ordinary operator delete call did not resolve it. |
+| DllBattle:0x0002DE58 | differs | The real virtual complete destructor at 0x2DEB8 matches; the deleting counterpart differs in its initial vtable/member-load schedule. Explicit null checks, an inline cleanup helper, and alternate allocator-pointer types did not resolve it. |
+| DllBattle:0x000D0CCC | differs | A virtual destructor with an imported base destructor and allocation at +0x180. Natural C++ gets the right size and call targets, but orders the initial member load and vtable write differently. No manual vtable store was used. |
+| DllBattle:0x000D0C8C | differs | The deleting counterpart of 0xD0CCC also differs in the initial schedule and a no-op before its final delete tail call. Its unmatched class declaration was not retained. |
+| DllBattle:0x00061554 | differs | Virtual constructor initializes +0x28, +0x30 and the pointers at +0x34/+0x38/+0x3C, then calls 0xD736C with a stack argument. Natural initializers and alternate helper return types keep the right size but save extra registers and schedule the stack argument/vtable differently. |
