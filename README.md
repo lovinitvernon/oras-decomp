@@ -1,11 +1,11 @@
 # Pokémon Alpha Sapphire: matching decompilation
 
-[![Progress](https://bytematch.dev/lovinitvernon/eonRS-decomp.svg?label=Code&measure=matched_code_percent)](https://bytematch.dev/lovinitvernon/eonRS-decomp)
-[![Functions](https://bytematch.dev/lovinitvernon/eonRS-decomp.svg?label=Functions&measure=matched_functions)](https://bytematch.dev/lovinitvernon/eonRS-decomp)
+[![Progress](https://bytematch.dev/lovinitvernon/Alpha-sapphire-decomp.svg?label=Code&measure=matched_code_percent)](https://bytematch.dev/lovinitvernon/Alpha-sapphire-decomp)
+[![Functions](https://bytematch.dev/lovinitvernon/Alpha-sapphire-decomp.svg?label=Functions&measure=matched_functions)](https://bytematch.dev/lovinitvernon/Alpha-sapphire-decomp)
 
-C++ source that the game's own compiler turns into the game's bytes, function by function. A
-work in progress, set up after [Solstice](https://github.com/ShiromiyaG/Solstice) (Ultra Sun /
-Ultra Moon) and using the same tools.
+C++ source that the game's own compiler turns into the game's bytes, function by function. This
+work in progress is part of eonRS and follows the layout and tools of
+[Solstice](https://github.com/ShiromiyaG/Solstice) (Ultra Sun / Ultra Moon).
 
 This repository holds source, addresses and names only. **No game file and no compiler is part
 of it**: you bring your own copy of the game, and the compiler. It is a decompilation, not a
@@ -13,8 +13,12 @@ port, and builds nothing playable.
 
 ## Target
 
-Alpha Sapphire, update **v1.4**: `code.bin` (5,439,488 bytes), its `exheader.bin`, 145 CRO
-modules and `static.crs`.
+**Alpha Sapphire (USA) with update v1.4**: `code.bin` (5,439,488 bytes), its `exheader.bin`,
+145 CRO modules and `static.crs`.
+
+The reference decrypted base ROM (`.3ds`, 2,147,483,648 bytes) has SHA-256
+`f349613532dbcc124b11373fc03ed7dbf2addb3c4ac7b15c8674a7628ebafab4`.
+This checksum is for the base image, not the v1.4 update or the extracted files.
 
 `config/as-v1.4/functions.csv` lists 74,085 functions: 26,246 in `code.bin`, 47,839 in the
 145 modules. It was made by `scripts/atlas_functions.py` from the eonRS Progress Atlas
@@ -27,10 +31,11 @@ builds, and the flags that change only larger code, are still open (`project.tom
 
 ## Setup
 
-1. Clone with the tools: `git clone --recursive <this repository>` (or
-   `git submodule update --init`).
-2. **The game, in `orig/as-v1.4/`.** Dump it yourself, from a copy of Alpha Sapphire and its
-   v1.4 update that you own, on your own console; decrypt and extract it:
+1. Clone with the tools:
+   `git clone --recursive https://github.com/lovinitvernon/Alpha-sapphire-decomp.git`
+   (or `git submodule update --init` in an existing clone).
+2. **The game, in `orig/as-v1.4/`.** On your own console, dump your USA copy of Alpha Sapphire
+   and its v1.4 update, then decrypt and extract:
    `orig/as-v1.4/exheader.bin`, `orig/as-v1.4/exefs/code.bin` (decompressed, 5,439,488 bytes)
    and `orig/as-v1.4/romfs/*.cro` with `static.crs`.
 3. **The compiler, in `toolchain/`.** Unpack `armcc.zip` of
@@ -55,8 +60,8 @@ python -I scripts/report.py record                 # the ledger of matches the p
 
 ## Progress
 
-Progress is tracked on [ByteMatch](https://bytematch.dev/lovinitvernon/eonRS-decomp). The
-`Progress` workflow builds an objdiff `report.json` covering `code.bin` and every CRO module
+Progress is tracked on [ByteMatch](https://bytematch.dev/lovinitvernon/Alpha-sapphire-decomp).
+The `Progress` workflow builds an objdiff `report.json` covering `code.bin` and every CRO module
 with `scripts/report.py`, from `functions.csv` and the ledger `config/as-v1.4/matched.csv`,
 without the game or the compiler. CI cannot check matches itself, so `scripts/report.py record`
 (run with the game and the compiler) writes the ledger from `tools/progress.py`'s MATCH results.
