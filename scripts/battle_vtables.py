@@ -1,14 +1,22 @@
-"""Generate bounded, unknown-class DllBattle metadata without RTTI.
+"""Generate bounded, unknown-class vtable metadata without RTTI, for code.bin and every CRO.
 
-  python -I scripts/battle_vtables.py
+  python -I scripts/battle_vtables.py [--module NAME ...]
 
-Only primary address points with a zero top offset, a local-data or null class
-header, at least two relocated code pointers, and a literal-backed store
-through an object pointer in a small function
-are included. These are structural candidates, not recovered class identities.
-Existing metadata from other modules is preserved. No game bytes are output.
+Only primary address points with a zero top offset, a data-segment or null class
+header, at least two code pointers, and a literal-backed store through an object
+pointer in a small function are included. In a CRO a pointer counts only when the
+loader relocates it; code.bin has no relocations, so there a pointer counts only
+when it is the start of a function in functions.csv. These are structural
+candidates, not recovered class identities: every class is named
+Unk_<Module>_vtable_<address> (Unk_main_vtable_<address> for code.bin) and has
+no bases; a program whose name tools/match.py would misread as an address in
+that form (one ending in t or f) gets Unk_<Module>Vtable_<address>. Without
+--module every program is regenerated; with it, only the
+named ones are replaced and other rows are kept. No game bytes are output.
 """
+import bisect
 import csv
+import re
 import sys
 from pathlib import Path
 
@@ -20,8 +28,9 @@ import cro
 import scan
 from capstone import arm as A
 
-MODULE = "DllBattle"
 LIMIT = 128
+MAX_SLOTS = 256
+ADDRESS_IN_NAME = re.compile(r"(?:sub|data|f|t)_(?:[A-Za-z]\w*?_)?([0-9A-Fa-f]{8})")
 
 
 def read_rows(name):
@@ -40,59 +49,130 @@ def write_rows(name, fields, rows):
         writer.writerows(rows)
 
 
-def discover():
-    image = cro.Cro(config.ORIG / "romfs" / f"{MODULE}.cro")
-    internal, imports = image.internal(), image.imports()
-    modules = cro.modules(config.ORIG / "romfs")
-    _, functions = read_rows("functions.csv")
-    starts = {int(row["start"], 16) for row in functions if row["module"] == MODULE}
-    loaded = config.Image(MODULE)
-    tables, references = {}, []
+def class_name(module, address):
+    tag = "main" if module == "code.bin" else module
+    name = f"Unk_{tag}_vtable_{address:08X}"
+    # tools/match.py reads `<sub|data|f|t>_[word_]<8 hex>` in a symbol as that address; a
+    # program named ...t or ...f would make its vtable and destructor symbols resolve there
+    if ADDRESS_IN_NAME.search(name):
+        name = f"Unk_{tag}Vtable_{address:08X}"
+    assert not ADDRESS_IN_NAME.search(name)
+    return name
 
-    def slots_at(address):
-        if address < 8:
-            return []
-        if (address - 8 in internal or address - 8 in imports
-                or image.u32(address - 8) != 0 or address - 4 in imports):
-            return []
+
+class Crom:
+    """a CRO: pointers are the loader's relocations."""
+
+    def __init__(self, module, modules):
+        self.module = module
+        self.image = modules[module]
+        self.internal, self.imports = self.image.internal(), self.image.imports()
+        self.modules = modules
+
+    def pool(self, at):
+        address = self.internal.get(at)
+        return address if address is not None and not self.image.in_code(address) else None
+
+    def header_ok(self, address):
+        image, internal, imports = self.image, self.internal, self.imports
+        if address < 8 or address - 8 in internal or address - 8 in imports:
+            return False
+        if image.u32(address - 8) != 0 or address - 4 in imports:
+            return False
         header = internal.get(address - 4)
         if header is not None:
-            if image.in_code(header):
-                return []
-        elif image.u32(address - 4) != 0:
-            return []
-        slots = []
-        for at in range(address, min(address + 1024, len(image.data)), 4):
-            target = internal.get(at)
-            if target is not None and image.in_code(target):
-                slots.append(f"{MODULE}:{target & ~1:08X}")
-                continue
-            imported = imports.get(at)
-            if imported is None:
-                break
-            source, symbol, addend = imported
-            if source is None:
-                resolved = [other for other in modules.values()
-                            if symbol in other.exports()
-                            and other.in_code(other.exports()[symbol] + addend)]
-                if len(resolved) != 1 or addend != 0:
-                    return []
-                slots.append(symbol)
-                continue
-            other = modules.get(source)
-            if other is None:
-                raise SystemExit(f"Cannot resolve imported module {source}")
-            target = other.tag(symbol)
-            if target is None or not other.in_code(target + addend):
-                return []
-            module = "code.bin" if other.path.suffix == ".crs" else other.path.stem
-            slots.append(f"{module}:{(target + addend) & ~1:08X}")
-        if len(slots) == 256:
-            return []
-        return slots if len(slots) >= 2 else []
+            return not image.in_code(header)
+        return image.u32(address - 4) == 0
 
-    for row in functions:
-        if row["module"] != MODULE or row["mode"] != "arm":
+    def slot(self, at):
+        """'stop', None (reject the table) or the slot's target."""
+        target = self.internal.get(at)
+        if target is not None:
+            return f"{self.module}:{target & ~1:08X}" if self.image.in_code(target) else "stop"
+        imported = self.imports.get(at)
+        if imported is None:
+            return "stop"
+        source, symbol, addend = imported
+        if source is None:
+            resolved = [other for other in self.modules.values()
+                        if symbol in other.exports()
+                        and other.in_code(other.exports()[symbol] + addend)]
+            return symbol if len(resolved) == 1 and addend == 0 else None
+        other = self.modules.get(source)
+        if other is None:
+            raise SystemExit(f"Cannot resolve imported module {source}")
+        target = other.tag(symbol)
+        if target is None or not other.in_code(target + addend):
+            return None
+        module = "code.bin" if other.path.suffix == ".crs" else other.path.stem
+        return f"{module}:{(target + addend) & ~1:08X}"
+
+    def end(self):
+        return len(self.image.data)
+
+
+class Exe:
+    """code.bin: no relocations; a pointer is a function start or a data address."""
+
+    def __init__(self, starts):
+        self.module = "code.bin"
+        self.image = config.Image("code.bin")
+        self.starts = starts
+        im = self.image
+        self.data = [(im.ro, im.ro + im.ro_size), (im.rw, im.rw + im.rw_size)]
+
+    def in_data(self, value):
+        return any(a <= value < b for a, b in self.data)
+
+    def word(self, at):
+        return self.image.word(at)
+
+    def pool(self, at):
+        value = self.word(at)
+        return value if self.in_data(value) and value % 4 == 0 else None
+
+    def header_ok(self, address):
+        if not self.in_data(address - 8):
+            return False
+        if self.word(address - 8) != 0:
+            return False
+        header = self.word(address - 4)
+        return header == 0 or self.in_data(header)
+
+    def slot(self, at):
+        value = self.word(at)
+        return f"code.bin:{value & ~1:08X}" if value & ~1 in self.starts and value else "stop"
+
+    def end(self):
+        im = self.image
+        return max(b for _, b in self.data)
+
+
+def table_at(program, address, cache):
+    if address in cache:
+        return cache[address]
+    slots = []
+    if program.header_ok(address):
+        for at in range(address, min(address + 4 * MAX_SLOTS + 4, program.end()), 4):
+            target = program.slot(at)
+            if target == "stop":
+                break
+            if target is None:
+                slots = []
+                break
+            slots.append(target)
+    if len(slots) < 2 or len(slots) > MAX_SLOTS:
+        slots = []
+    cache[address] = slots
+    return slots
+
+
+def discover(program, rows, starts):
+    """{address point: slots}, [(size, start, address point)] of one program."""
+    loaded = config.Image(program.module)
+    tables, cache, references = {}, {}, []
+    for row in rows:
+        if row["mode"] != "arm":
             continue
         start, end = int(row["start"], 16), int(row["end"], 16)
         if not 12 <= end - start <= LIMIT:
@@ -110,9 +190,8 @@ def discover():
                 value = registers.get(ops[1].reg)
             elif (instruction.id == A.ARM_INS_LDR and len(ops) == 2
                   and ops[1].type == A.ARM_OP_MEM and ops[1].mem.base == A.ARM_REG_PC):
-                pool = instruction.address + 8 + ops[1].mem.disp
-                address = internal.get(pool)
-                if address is not None and not image.in_code(address):
+                address = program.pool(instruction.address + 8 + ops[1].mem.disp)
+                if address is not None:
                     value = ("table", address)
             elif (instruction.id == A.ARM_INS_STR and len(ops) == 2
                   and ops[1].type == A.ARM_OP_MEM and ops[1].mem.disp == 0
@@ -120,7 +199,7 @@ def discover():
                   and registers.get(ops[1].mem.base) == ("object", 0)):
                 source = registers.get(ops[0].reg)
                 if source and source[0] == "table":
-                    slots = slots_at(source[1])
+                    slots = table_at(program, source[1], cache)
                     if slots:
                         tables[source[1]] = slots
                         found.add(source[1])
@@ -136,38 +215,67 @@ def discover():
                 registers[A.ARM_REG_R0] = ("object", 0)
         for table in sorted(found):
             references.append((end - start, start, table))
-    return tables, sorted(references)
+    return tables, references
 
 
 def main():
-    tables, references = discover()
+    wanted = None
+    args = sys.argv[1:]
+    if args:
+        if args[0] != "--module" or len(args) < 2:
+            raise SystemExit(__doc__.strip())
+        wanted = set(args[1:])
+    _, functions = read_rows("functions.csv")
+    by_module = {}
+    for row in functions:
+        by_module.setdefault(row["module"], []).append(row)
+    modules = cro.modules(config.ORIG / "romfs")
+    programs = ["code.bin"] + sorted(m for m in modules if m in by_module and m != "static")
+    if wanted is not None:
+        unknown = wanted - set(programs)
+        if unknown:
+            raise SystemExit(f"Unknown program(s): {', '.join(sorted(unknown))}")
+        programs = [p for p in programs if p in wanted]
     class_fields, classes = read_rows("classes.csv")
     table_fields, vtables = read_rows("vtables.csv")
     # Preserve recovered RTTI identities and fail rather than overwrite a conflict.
-    if any(row["module"] == MODULE
-           and row["class"] != f"Unk_DllBattle_vtable_{row['vtable']}"
-           for row in vtables):
-        raise SystemExit("Recovered DllBattle identities exist; refusing to overwrite them")
-    classes = [row for row in classes if row["module"] != MODULE]
-    vtables = [row for row in vtables if row["module"] != MODULE]
-    _, functions = read_rows("functions.csv")
-    names = {int(row["start"], 16): row.get("name", "")
-             for row in functions if row["module"] == MODULE}
-    for address, slots in sorted(tables.items()):
-        name = f"Unk_DllBattle_vtable_{address:08X}"
-        classes.append(dict(module=MODULE, typeinfo="", **{"class": name}, bases=""))
-        for index, target in enumerate(slots):
-            vtables.append(dict(module=MODULE, vtable=f"{address:08X}", top="0",
-                                **{"class": name}, slot=str(index), target=target,
-                                name=(names.get(int(target.split(":")[1], 16), "")
-                                      if target.startswith(MODULE + ":") else "")))
+    targets = set(programs)
+    for row in vtables:
+        address = int(row["vtable"], 16)
+        tag = "main" if row["module"] == "code.bin" else row["module"]
+        ours = {class_name(row["module"], address), f"Unk_{tag}_vtable_{address:08X}"}
+        if row["module"] in targets and row["class"] not in ours:
+            raise SystemExit(f"Recovered {row['module']} identities exist; refusing to overwrite them")
+    classes = [row for row in classes if row["module"] not in targets]
+    vtables = [row for row in vtables if row["module"] not in targets]
+    total_tables = total_slots = 0
+    references = []
+    for module in programs:
+        rows = by_module.get(module, [])
+        starts = {int(row["start"], 16) for row in rows}
+        program = Exe(starts) if module == "code.bin" else Crom(module, modules)
+        tables, refs = discover(program, rows, starts)
+        names = {int(row["start"], 16): row.get("name", "") for row in rows}
+        for address, slots in sorted(tables.items()):
+            name = class_name(module, address)
+            classes.append(dict(module=module, typeinfo="", **{"class": name}, bases=""))
+            for index, target in enumerate(slots):
+                vtables.append(dict(module=module, vtable=f"{address:08X}", top="0",
+                                    **{"class": name}, slot=str(index), target=target,
+                                    name=(names.get(int(target.split(":")[1], 16), "")
+                                          if target.startswith(module + ":") else "")))
+        total_tables += len(tables)
+        total_slots += sum(map(len, tables.values()))
+        references += [(size, module, start, table) for size, start, table in refs]
+        if tables:
+            print(f"{module}: {len(tables)} vtables, {len(refs)} small references", flush=True)
+    order = {m: i for i, m in enumerate(sorted({r["module"] for r in classes}))}
+    classes.sort(key=lambda r: (order[r["module"]], r["class"]))
+    vtables.sort(key=lambda r: (order[r["module"]], r["vtable"], int(r["slot"])))
     write_rows("classes.csv", class_fields, classes)
     write_rows("vtables.csv", table_fields, vtables)
-    print(f"{len(tables)} unknown class candidates, {len(tables)} primary vtables, "
-          f"{sum(map(len, tables.values()))} relocated slots")
-    for size, start, table in references[:20]:
-        print(f"{MODULE}:0x{start:08X} size={size} "
-              f"class=Unk_DllBattle_vtable_{table:08X} (unknown)")
+    print(f"{total_tables} unknown class candidates, {total_tables} primary vtables, "
+          f"{total_slots} relocated or function-start slots in {len(programs)} programs")
     print(f"{len(references)} small vtable-writing references; unknown header identities")
 
 

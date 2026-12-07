@@ -48,6 +48,21 @@ class ImportBindingsTest(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "not a relocated import veneer"):
             structor_symbols.bindings()
 
+    def test_local_destructor_must_be_slot_zero_of_its_class(self):
+        (self.config / "vtables.csv").write_text(
+            "module,vtable,top,class,slot,target,name\n"
+            "code.bin,005DC1FC,0,Unk_Base,0,code.bin:0032AF98,\n"
+            "code.bin,005DC1FC,0,Unk_Base,1,code.bin:0032AF88,\n",
+            encoding="utf-8")
+        header = self.headers / "Unk_Base.h"
+        header.write_text("// local-destructor Unk_Base code.bin:0x0032AF98\n", encoding="utf-8")
+        # a bare address: tools/match.py would read `code.bin:` as the hex digit c
+        self.assertEqual(structor_symbols.bindings(), {"_ZN8Unk_BaseD2Ev": "0x0032AF98"})
+        self.assertEqual(structor_symbols.LOCAL, {"_ZN8Unk_BaseD2Ev"})
+        header.write_text("// local-destructor Unk_Base code.bin:0x0032AF88\n", encoding="utf-8")
+        with self.assertRaisesRegex(SystemExit, "not slot 0"):
+            structor_symbols.bindings()
+
     def test_manual_bindings_survive_repeated_generation_and_conflicts(self):
         (self.headers / "Unk_Base.h").write_text(
             "// import-constructor Unk_Base DllBattle:0x00000220\n",

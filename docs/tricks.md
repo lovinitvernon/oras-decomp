@@ -152,12 +152,23 @@ python -I tools/ctors.py
 python -I scripts/structor_symbols.py
 ```
 
-The fallback scans complete ARM entries of at most 128 bytes, recognizes
-relocation-backed primary table address points and resolves their function
-slots, including imports. It produces **17 unknown class candidates, 17 primary
-vtables, and 408 relocated slots**. Class names are explicitly `Unk_`; RTTI
+The fallback scans complete ARM entries of at most 128 bytes in **every CRO and
+code.bin** (`--module NAME` limits it to some), recognizes primary table
+address points and resolves their function slots, including imports. In a CRO
+a table and its slots must be relocation-backed. code.bin has no relocations,
+so there a table must be loaded from a literal into ro/rw data, have a zero
+word at −8 and a zero-or-data word at −4, and every slot must be a function
+start in `functions.csv`. It produces **909 unknown class candidates and 909
+primary vtables with 7,086 slots in 145 programs** (478 tables in code.bin);
+DllBattle's 17 tables and 408 slots are unchanged. Class names are explicitly
+`Unk_<Module>_vtable_<address>` (`Unk_main_vtable_…` for code.bin); RTTI
 identities and inheritance are left blank, not invented. The constructor list
 is heuristic: being a virtual slot does not by itself prove a destructor.
+
+`tools/match.py` reads `<sub|data|f|t>_[word_]<8 hex>` anywhere in a symbol as
+that address, so for 17 programs whose name ends in `t` or `f` (DllContest,
+DllGift, DllReport, …) the generator writes `Unk_<Module>Vtable_<address>`;
+otherwise `_ZTV…` resolves to the table's own start, not its address point.
 
 The generated CSVs and symbol bindings contain names and addresses only,
 never raw game bytes, assembly or source bodies. Function sizes
@@ -171,14 +182,62 @@ python -I tools/honest.py src include
 python -I scripts/report.py record
 ```
 
+## 6. Empty structors across all programs
+
+The 40 smallest unmatched structors (16 bytes; 12 for one empty base) are
+`ldr r1, =vtable; str r1, [r0]` followed by `bx lr` or by a tail call. They are
+declared in one header per program (`include/<Program>/Structors.h`, with
+`main` for code.bin) and defined in `src/<Program>/unsorted/Structors.cpp`.
+Each class lists its vtable's slot count as virtual functions, with the
+destructor first.
+
+- **Empty constructor:** `X::X() {}` gives `store vtable; bx lr`.
+- **Empty destructor that keeps the vtable store:** armcc drops the store from
+  an empty destructor unless destroying the object can still observe it. A
+  member with a user-declared destructor
+  (`include/Unk_DestructibleMember.h`) keeps it. Empty bases, out-of-line
+  bases and calls to empty inline methods were rejected, because they either
+  drop the store or use a fake no-op. The game's own bare `bx lr` destructor
+  at `code.bin:0x1E838C` (slot 0 of `005D47C0`) shows such classes exist
+  without the member.
+- **Derived destructor with a tail call to its base:** the derived class
+  derives from the base and has the member. The base's destructor must be
+  defined in another translation unit
+  (`src/main/unsorted/StructorBases.cpp`); defined in the same file, armcc
+  inlines the empty body and ends with `bx lr` instead of `b Base::~Base`.
+- **Local base binding:** a base destructor that is slot 0 of its own vtable is
+  bound by `// local-destructor <Class> <Module:0xADDR>` in its header.
+  `scripts/structor_symbols.py` checks that address against `vtables.csv`
+  before it writes `_ZN<Class>D2Ev`; match.py maps the derived `D1` call to it.
+  code.bin bindings are written as a bare address, because match.py reads a
+  module tag as `\w+` and would parse `code.bin:` as the hex digit `c`.
+
+Not attempted, with reasons:
+
+- **Deleting destructors (`store; b operator delete`) outside DllBattle.**
+  `symbols.txt` holds one global address per name and match.py's branch check
+  ignores the binding's module. `_ZdlPv` can therefore be bound to only one
+  program's veneer, and that slot is already taken by DllBattle. Fixing this
+  needs a per-module binding in `tools/`, which is read-only here.
+- **26 ambiguous copies.** A `store; bx lr` labelled as a constructor sits next
+  to a non-slot `store; b delete` for the same vtable. This looks like a
+  duplicate destructor pair, and which identity is the right one is unclear.
+- `code.bin:0x430154` (12 bytes, `str r1,[r0]; b`) is a boundary artifact, not
+  a whole function.
+
+Classes share one header per program, and the member helper is shared across
+programs. Distinct vtables are distinct classes, so tables with the same slot
+count were not merged into one class.
+
 ## Verification result
 
-Both Alpha Sapphire and Omega Ruby recompiled **224 / 224 retained functions**
-as honest `MATCH`: all 205 earlier matches plus 19 new ones (824 additional
-bytes, 4,468 matched bytes total). Both version ledgers were generated with
-`scripts/report.py record`; no Omega Ruby result was inferred from Alpha
-Sapphire. The fallback CSVs and ABI bindings also reproduced byte-for-byte on
-a second generator run.
+Both Alpha Sapphire and Omega Ruby recompiled **264 / 264 retained functions**
+as honest `MATCH`: all 224 earlier matches plus 40 new structors (628
+additional bytes, 5,096 matched bytes total). Both version ledgers were
+generated with `scripts/report.py record` and `record --version or-v1.4`; the
+Omega Ruby run compiles against `orig/or-v1.4` through `config/or-v1.4/map.csv`.
+The fallback CSVs and ABI bindings reproduced byte-for-byte on a second
+generator run.
 
 Focused import-binding tests cover constructor/destructor ABI names,
 non-veneer rejection, and preservation of manual bindings:
@@ -187,7 +246,29 @@ non-veneer rejection, and preservation of manual bindings:
 python -I scripts/test_structor_symbols.py
 ```
 
-## Change report
+## Change report: all-program vtables and 40 structors
+
+- Task: extend the vtable fallback to every CRO and code.bin; match the 40
+  smallest constructors/destructors across all modules.
+- Result: 40 / 40 selected structors match honestly; 264 total in each version.
+- Files created: per-program `Structors.h` / `Structors.cpp` for code.bin and
+  nine CROs, `StructorBases.cpp`, `include/Unk_DestructibleMember.h`.
+- Files changed: `scripts/battle_vtables.py` (all programs, code.bin rules,
+  safe names), `scripts/structor_symbols.py` (recursive headers,
+  `local-destructor`, bare code.bin addresses) and its test, README, skipped
+  list, this document.
+- Generated files: `classes.csv`, `vtables.csv`, `ctors.csv`, `symbols.txt`,
+  and both versions' `matched.csv`.
+- Commands executed: fallback/ctors/symbol generators (twice, identical);
+  `progress.py --all` for AS and OR; `honest.py src include`; script unit tests
+  (13 pass); `report.py record` for both versions.
+- Warnings: deleting destructors outside DllBattle need a per-module symbol
+  binding in `tools/`; 26 duplicate-looking copies are left unassigned.
+- Known limitations: class identities, slot signatures and the member's real
+  type are unknown; the member is the smallest honest source shape that keeps
+  the store, not a recovered field.
+
+## Change report: skipped groups and DllBattle structors
 
 - Task: harder skipped patterns and 20 small DllBattle constructors/destructors.
 - Result: 19 new honest matches; 15 of the 20 selected structors matched.

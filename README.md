@@ -33,7 +33,7 @@ The compiler comes from the `compilers` release of [decompme/compilers](https://
 
 ## How it works
 
-- **Compiler:** armcc 4.1 (builds b713 to b1454 match so far), `-O3 -Otime`, ARM mode, `--no_rtti`. The no-RTTI setting preserves all 205 earlier matches and permits checked virtual constructors; it does not prove the exact original flag set.
+- **Compiler:** armcc 4.1 (builds b713 to b1454 match so far), `-O3 -Otime`, ARM mode, `--no_rtti`. The no-RTTI setting preserves all earlier matches (264 checked in both versions) and permits checked virtual constructors; it does not prove the exact original flag set.
 - **Code:** `code.bin` plus 145 CRO modules (`DllBattle`, `DllField`, ...).
 - **Matching:** a function counts only when `tools/match.py check` reports `MATCH`, and `tools/honest.py` finds no tricks.
 - **Names:** class and field names are placeholders (`Unk_...`, `m_...`) until their purpose is understood. Only offsets come from the game.

@@ -15,6 +15,13 @@ Reasons fall in two groups:
 The bounded harder-function pass, grouped experiments, and working techniques are in
 [tricks.md](tricks.md). Only exact, honest matches were removed below.
 
+Two whole families of small structors are left out on purpose and described in
+[tricks.md §6](tricks.md#6-empty-structors-across-all-programs), not listed here
+row by row: deleting destructors (`store vtable; b operator delete`) outside
+DllBattle, which need a per-module `_ZdlPv` binding that `tools/match.py` cannot
+express yet, and 26 constructor-labelled `store; bx lr` copies paired with a
+non-slot `store; b delete` for the same vtable, whose identity is ambiguous.
+
 | Function | Group | Reason |
 |---|---|---|
 | DllField:0x0000A094 | differs | Clears the words at +0x14 and +0x18 through `r2`. Seven parameter/return-list trials still chose `r1` as scratch. A live argument is one hypothesis, not a proven signature; no guess was retained. |
