@@ -1,0 +1,20 @@
+# each person's own: the game, the compilers, what the tools write
+orig/
+toolchain/
+build/
+
+# sources the tools write from each person's copy of the game (tools/refresh.py --derive):
+# only sources people wrote are kept here
+src/*/generated/
+
+# local settings and notes
+project.local.toml
+CLAUDE.local.md
+PLAN.md
+
+# experiments, and objexport.py's list for objdiff (made from build/)
+probes/
+objdiff.json
+
+__pycache__/
+*.o

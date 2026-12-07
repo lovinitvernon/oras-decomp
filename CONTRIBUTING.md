@@ -1,0 +1,79 @@
+# Contributing
+
+## Setup
+
+0. **The repository**, with the tools (a submodule in `tools/`):
+
+   ```sh
+   git clone --recursive <this repository>
+   # or, in a clone made without it: git submodule update --init
+   ```
+
+1. **The game.** Your own copy of Alpha Sapphire with update v1.4, decrypted and extracted, in
+   `orig/as-v1.4/`:
+
+   ```
+   orig/as-v1.4/exheader.bin
+   orig/as-v1.4/exefs/code.bin     the update's, decompressed (5,439,488 bytes)
+   orig/as-v1.4/romfs/*.cro        the 145 modules, and static.crs
+   ```
+
+   These are the update's program files (`code.bin` and `exheader.bin` from the update,
+   `romfs/` from the game with the update applied).
+
+2. **The compiler.** Unpack `armcc.zip` of the `compilers` release of
+   [decompme/compilers](https://github.com/decompme/compilers) into `toolchain/armcc/`, so that
+   `toolchain/armcc/4.1/b1049/bin/armcc.exe` exists. `MATCH_CC` or `--cc` names another build.
+
+   The build and flags in `project.toml` come from Solstice (Ultra Sun) and are not yet
+   verified for Alpha Sapphire. Confirm them with `tools/match.py sweep` (every build and flag
+   set against the game) before relying on them, and record what decided them.
+
+3. **Python 3.10+** with `capstone` (`pip install capstone`). Run every tool with `python -I`,
+   from the repository's root. Windows for now: the tools run `armcc.exe` directly.
+
+Nothing under `orig/`, `toolchain/` or `build/` is ever committed.
+
+## The function table
+
+`config/as-v1.4/functions.csv` comes from the eonRS Progress Atlas:
+
+```sh
+python -I scripts/atlas_functions.py <eonRS>/.cache/game-knowledge/atlas.sqlite3
+```
+
+It holds addresses, modes and sizes only. `body` includes the literal pool and names are empty
+(the Atlas's names are placeholders). A Ghidra pass (`tools/functable.py`, then
+`tools/classify.py`) replaces it with the tools' own table when one is set up.
+
+## The loop
+
+```sh
+python -I tools/match.py show 0x00100000
+python -I tools/match.py check src/main/<namespace>/<File>.cpp 0x00100000 --sym <symbol>
+python -I tools/progress.py
+python -I tools/honest.py
+```
+
+An address is `0x00100000` in `code.bin`, or `DllBattle:0x180` in a module (the offset in its
+file). `check` answers `MATCH` (counts), `HACK` (equal bytes by a trick: does not count),
+`MATCH?` (a call or address could not be checked) or `DIFFER`.
+
+## Writing a source
+
+- One line above each function: `//! 0x00100000 <symbol>`.
+- Something without a name carries its address: `sub_00100000` (code.bin),
+  `f_DllBattle_00000180` (a module), `data_00500000`. A name we give goes in
+  `config/as-v1.4/symbols.txt` (`name = 0x00100000`).
+- Write from what the function does, with real types in `include/`. Never paste a decompiler's
+  output or transcribe the instructions.
+- Sources are by program (`src/main/`, `src/<Module>/`), then by namespace.
+- The rules for honest matches, and what is forbidden, are in [AGENTS.md](AGENTS.md) and apply
+  to people too.
+
+## What not to bring
+
+- Bytes, assembly, data tables, text or assets of the game.
+- Anything you did not write yourself from your own copy of the game and public knowledge.
+- A decompiler's output as source.
+- The compiler.
