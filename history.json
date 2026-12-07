@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "samples": [
+    {
+      "revision": "a47699a7c77351bafdcf1d66fb457bbc0c83d9a2",
+      "timestamp": "2026-12-07T16:21:24-05:00",
+      "functions": 74085,
+      "matched_functions": 205,
+      "bytes": 9461092,
+      "matched_bytes": 3644
+    }
+  ]
+}
