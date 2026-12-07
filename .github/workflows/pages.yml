@@ -1,0 +1,105 @@
+name: Contributor Pages
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Serialize the whole publish/history cycle; never cancel a running deployment.
+concurrency:
+  group: contributor-pages-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      history_parent: ${{ steps.history.outputs.parent }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Test contributor reporting
+        run: python -I -m unittest discover -s scripts -p 'test_site.py' -v
+      - name: Load persistent trend history
+        id: history
+        shell: bash
+        run: |
+          mkdir -p build
+          if git ls-remote --exit-code origin refs/heads/progress-history; then
+            git fetch --no-tags origin refs/heads/progress-history
+            echo "parent=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
+            git show FETCH_HEAD:history.json > build/previous-history.json
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then exit "$status"; fi
+            echo "First deployment: no progress-history branch yet."
+            printf '{"version":1,"samples":[]}\n' > build/previous-history.json
+          fi
+      - name: Build site and progress JSON (honesty gate included)
+        run: python -I scripts/site.py --repository "$GITHUB_REPOSITORY" --history build/previous-history.json
+      - name: Upload Pages site
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/site
+      - name: Save history for post-deployment persistence
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: contributor-history
+          path: build/site/history.json
+          if-no-files-found: error
+
+  deploy:
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Publish site
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  persist-history:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: contributor-history
+          path: build/history
+      - name: Commit only history.json to progress-history
+        shell: bash
+        env:
+          HISTORY_PARENT: ${{ needs.build.outputs.history_parent }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          parents=()
+          if [ -n "$HISTORY_PARENT" ]; then
+            git fetch --no-tags origin refs/heads/progress-history
+            test "$(git rev-parse FETCH_HEAD)" = "$HISTORY_PARENT"
+            parents=(-p "$HISTORY_PARENT")
+          fi
+          blob=$(git hash-object -w build/history/history.json)
+          tree=$(printf '100644 blob %s\thistory.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Update contributor progress for $GITHUB_SHA")
+          git push origin "$commit:refs/heads/progress-history"

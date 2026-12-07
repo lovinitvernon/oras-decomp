@@ -60,6 +60,11 @@ python -I scripts/report.py record                 # the ledger of matches the p
 
 ## Progress
 
+The **eonRS-decomp contributor site** adds [Progress, Join, and Standards](https://lovinitvernon.github.io/alpha-sapphire-decomp/),
+with per-module functions/bytes, deployment trends, setup instructions and
+an [issue-based claims queue](https://github.com/lovinitvernon/alpha-sapphire-decomp/issues?q=is%3Aissue%20is%3Aopen%20%22%5BClaim%5D%22).
+Maintainers: see [Pages setup and workflow details](docs/CONTRIBUTOR_SITE.md) to enable publishing.
+
 Progress is tracked on [ByteMatch](https://bytematch.dev/lovinitvernon/Alpha-sapphire-decomp).
 The `Progress` workflow builds an objdiff `report.json` covering `code.bin` and every CRO module
 with `scripts/report.py`, from `functions.csv` and the ledger `config/as-v1.4/matched.csv`,

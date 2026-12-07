@@ -1,0 +1,48 @@
+<p class="eyebrow">THE COMPILER IS THE JUDGE</p>
+<h1>MATCH means exact.</h1>
+<p class="intro">Only byte-exact <strong>MATCH</strong> that passes
+  <code>tools/honest.py</code> counts. A useful approximation is still unmatched.</p>
+<section>
+  <h2>What counts</h2>
+  <ul>
+    <li><strong>MATCH:</strong> verified locally by the matching tools against your own
+      target files, using the project's compiler and flags, with no honesty violations.</li>
+    <li><strong>DIFFER:</strong> different bytes; does not count.</li>
+    <li><strong>MATCH?:</strong> an unresolved call or address prevents full verification;
+      does not count.</li>
+    <li><strong>HACK:</strong> equal bytes forced through a forbidden trick; does not count.</li>
+  </ul>
+  <p>Record accepted results with <code>python -I scripts/report.py record</code>.
+    CI reads that ledger and checks source, recursively included local headers,
+    function-table entries, and configured compiler/flags fingerprints. A stale record
+    stops counting until reverified and recorded locally.</p>
+  <p>CI has no game or compiler: the ledger is a contributor's local verification claim,
+    reviewed with the source, not a cryptographic proof of a byte comparison.
+    The site build independently runs <code>honest.py</code> and fails if it rejects a file.
+    Reviewers must check local MATCH evidence before merging. Static honesty checks cannot
+    replace compiler diagnostics or human review.</p>
+</section>
+<section>
+  <h2>Readable C++, not compiler manipulation</h2>
+  <p>Model behavior and types. Use one shared class declaration for related functions.
+    Mark guessed names, types and fields as guesses. Never write into generated folders.</p>
+  <p>Forbidden tricks include inline or embedded assembly, <code>volatile</code>, weak
+    symbols, scheduling barriers, no-op masks, dummy locals, identical if/else arms,
+    <code>goto</code>, <code>do { } while (0)</code>, code-generation pragmas,
+    noinline attributes, hand-stored vtables, and per-function compiler overrides.</p>
+  <p>The complete, authoritative rules are in
+    <a href="{{REPO}}/blob/master/AGENTS.md">AGENTS.md</a> and
+    <a href="{{REPO}}/tree/master/tools">the pinned tools submodule</a>
+    (open <code>honest.py</code> there).
+    Do not weaken the checker or add exceptions to make a submission count.</p>
+</section>
+<section>
+  <h2>Honest denominators</h2>
+  <p>Progress covers the indexed non-stub functions of <code>functions.csv</code>, including
+    unknown ownership, across <code>code.bin</code> and the CRO modules. Size is
+    <code>end - start</code> and includes literal pools. Boundaries may still include fragments;
+    do not force a fragment into a function just to improve the percentage.</p>
+  <p>Function and byte percentages are separate. No partial credit, inferred clone credit,
+    playable-game claim, asset coverage, or data coverage is implied. History begins at
+    site launch and may go down when stale matches are excluded or the table changes.</p>
+</section>

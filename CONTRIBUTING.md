@@ -50,6 +50,13 @@ It holds addresses, modes and sizes only. `body` includes the literal pool and n
 
 ## The loop
 
+Before writing source, [open a claim](https://github.com/lovinitvernon/alpha-sapphire-decomp/issues/new?template=claim.yml)
+for one module or half-open address range and check all open `[Claim]` issues for overlap.
+Wait for a maintainer's **Confirmed** comment; an issue alone is not a reservation.
+Update at least weekly, link your PR, then comment **Released** and close the issue when done
+or stepping away. After seven days without updates, a maintainer may explicitly release and
+close it before reassignment. See the [claim lifecycle](docs/CONTRIBUTOR_SITE.md#claim-lifecycle).
+
 ```sh
 python -I tools/match.py show 0x00100000
 python -I tools/match.py check src/main/<namespace>/<File>.cpp 0x00100000 --sym <symbol>

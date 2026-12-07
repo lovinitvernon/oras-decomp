@@ -1,0 +1,70 @@
+<p class="eyebrow">BRING CURIOSITY / BRING YOUR OWN COPY</p>
+<h1>Join the decomp.</h1>
+<p class="intro">Choose a small function, understand its behavior, write readable C++,
+  and let the compiler judge. Humans and coding agents follow the same rules.</p>
+<section>
+  <h2>1. Set up locally</h2>
+  <ol>
+    <li>Use Windows and Python 3.10+ for matching. Clone with the tools:
+      <pre><code>git clone --recursive {{REPO}}.git
+cd {{REPO_NAME}}
+python -m pip install capstone</code></pre></li>
+    <li>Dump and extract your own USA Alpha Sapphire and v1.4 update.
+      Place the update's decompressed <code>exefs/code.bin</code> (5,439,488 bytes),
+      <code>exheader.bin</code>, and merged <code>romfs/*.cro</code> plus
+      <code>static.crs</code> under <code>orig/as-v1.4/</code>.</li>
+    <li>Obtain armcc through the compiler source described in
+      <a href="{{REPO}}/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a>.
+      The configured path is <code>toolchain/armcc/4.1/b1049/bin/armcc.exe</code>.
+      Do not change flags or compilers per function to force a match.</li>
+    <li>Read <a href="{{REPO}}/blob/master/AGENTS.md">AGENTS.md</a> and
+      <a href="standards.html">the matching standards</a>. Keep
+      <code>orig/</code>, <code>toolchain/</code> and <code>build/</code> private and untracked.</li>
+  </ol>
+  <h3>Ready-made agent prompt</h3>
+  <pre class="prompt"><code>read AGENTS.md and set yourself up to contribute</code></pre>
+  <p>An agent without your local game and compiler cannot verify matches. Never upload
+    those files to a hosted agent or CI.</p>
+</section>
+<section>
+  <h2>2. Claim before writing</h2>
+  <p><a class="button" href="{{REPO}}/issues/new?template=claim.yml">Open a claim</a>
+    <a href="{{REPO}}/issues?q=is%3Aissue%20is%3Aopen%20%22%5BClaim%5D%22">Review open claims</a></p>
+  <ol>
+    <li>Search all open <code>[Claim]</code> issues, including pending ones. A whole-module
+      claim overlaps every address range in that module.</li>
+    <li>Specify one module and either the whole module or a half-open range
+      <code>[start, end)</code>. Use virtual addresses for <code>code.bin</code> and
+      file offsets for CRO modules. Split unrelated scopes into separate issues.</li>
+    <li>Wait for a maintainer's explicit <strong>Confirmed</strong> comment before starting.
+      Maintainers check pending and confirmed claims for overlap; the earliest
+      non-overlapping request takes precedence. An issue alone is not a reservation.</li>
+    <li>Post progress at least every seven days and link your PR. Comment
+      <strong>Released</strong> and close the issue when done or stepping away.
+      After seven days without an update, a maintainer may explicitly release and close
+      the claim before reassignment. Never assume a stale open claim is free.</li>
+  </ol>
+  <p>This is a lightweight, human-arbitrated claims queue, not an automatic lock.
+    Keep claims small so others can contribute.</p>
+</section>
+<section>
+  <h2>3. Match, record, submit</h2>
+  <pre><code>python -I tools/match.py show &lt;where&gt;
+python -I tools/match.py check &lt;file.cpp&gt; &lt;where&gt; --sym &lt;symbol&gt;
+python -I tools/progress.py
+python -I tools/honest.py
+python -I scripts/report.py record</code></pre>
+  <p>Commit authored source, relevant headers, and the generated
+    <code>config/as-v1.4/matched.csv</code> ledger together. Link your claim in the PR and
+    include check commands and results. Do not hand-edit the ledger.</p>
+</section>
+<section>
+  <h2>Legal ground rules</h2>
+  <p>Bring your own legally dumped game and update. Do not request, upload, share or link
+    ROMs, keys, decrypted binaries, assets, game bytes, game tables or assembly.
+    No leaked source, symbols, names or documents. Write your own source from behavior;
+    do not paste decompiler output or copy incompatible licensed code.</p>
+  <p>Authored contributions are dedicated under the repository's
+    <a href="{{REPO}}/blob/master/LICENSE">CC0 license</a>; the tools have their own MIT
+    license. This grants no rights to the game or compiler.</p>
+</section>

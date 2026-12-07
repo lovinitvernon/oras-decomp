@@ -1,0 +1,55 @@
+name: Claim a module or address range
+description: Request a non-overlapping matching-decomp task before writing source.
+title: "[Claim] <module>: <whole module or start-end>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search **all open [Claim] issues**, including pending requests, before submitting.
+        A maintainer must comment **Confirmed** before you start. Earliest non-overlapping
+        requests take precedence; whole-module claims overlap every range in that module.
+        This is a human-arbitrated queue, not an automatic lock.
+        Never attach game files, game bytes, disassembly, assets, keys or compiler files.
+  - type: input
+    id: module
+    attributes:
+      label: Module
+      description: Exactly one module from functions.csv (code.bin or a CRO name such as DllBattle).
+      placeholder: DllBattle
+    validations:
+      required: true
+  - type: input
+    id: scope
+    attributes:
+      label: Scope
+      description: "Write 'whole module' or a half-open [start, end) hex range. code.bin uses virtual addresses; CROs use file offsets."
+      placeholder: "[0x000021F0, 0x00002208)"
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan and overlap check
+      description: Describe the intended work and link any nearby or potentially overlapping claims.
+    validations:
+      required: true
+  - type: input
+    id: update
+    attributes:
+      label: Next progress update
+      description: Give a date within seven days. Update weekly and link your PR here.
+    validations:
+      required: true
+  - type: checkboxes
+    id: agreement
+    attributes:
+      label: Claim rules
+      options:
+        - label: I checked pending and confirmed claims and will wait for explicit maintainer confirmation.
+          required: true
+        - label: I will post an update every seven days and comment Released and close this issue when finished or stepping away.
+          required: true
+        - label: I understand that after seven days without an update a maintainer may explicitly release and close the claim before reassignment.
+          required: true
+        - label: I will follow AGENTS.md; only byte-exact MATCH passing honest.py counts, and I will not share proprietary files.
+          required: true
