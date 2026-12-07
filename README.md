@@ -1,6 +1,6 @@
 # oras-decomp
 
-[![Progress](https://bytematch.dev/lovinitvernon/oras-decomp/badge.svg)](https://bytematch.dev/lovinitvernon/oras-decomp) [![Functions](https://bytematch.dev/lovinitvernon/oras-decomp.svg?mode=shield&label=Functions&measure=matched_functions)](https://bytematch.dev/lovinitvernon/oras-decomp)
+[![Progress](https://bytematch.dev/lovinitvernon/oras-decomp/badge.svg)](https://bytematch.dev/lovinitvernon/oras-decomp)
 
 A work-in-progress **matching decompilation** of Pokémon Alpha Sapphire (Nintendo 3DS), with Omega Ruby planned.
 The goal is C++ source that the game's original compiler turns back into the game's exact bytes, one function at a time.
@@ -11,9 +11,9 @@ Part of the **eonRS** project (RS = Ruby/Sapphire).
 
 ## Status
 
-| Version | Target | Functions |
+| Version | Target | Functions matched |
 |---|---|---|
-| `as-v1.4` | Alpha Sapphire v1.4 | 74,085 |
+| `as-v1.4` | Alpha Sapphire v1.4 | 205 / 74,085 |
 | `or-v1.4` | Omega Ruby v1.4 | planned |
 
 Live progress: see the badge above or [ByteMatch](https://bytematch.dev/lovinitvernon/oras-decomp).
