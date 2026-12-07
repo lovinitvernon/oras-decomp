@@ -33,6 +33,11 @@ Not every entry of `functions.csv` is a function: the Atlas also lists import st
 never set (r4-r11, ip, the stack) or that pops without a push, or whose tail jump lands in the
 middle of another function; do not write a source for it.
 
+`scripts/scan.py` lists the next candidates (unmatched, one per new code shape, with these
+entries sorted out) and `scripts/gen3.py` checks a batch of sources written for them
+(`scripts/batches/`), keeping only MATCH. Entries given up on go in `docs/skipped.md` with the
+reason, which scan.py then leaves out.
+
 ## Writing
 
 - From what the function does, with the classes in `include/`. Do not transcribe instructions

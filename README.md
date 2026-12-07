@@ -41,7 +41,8 @@ Setup (the game's files, the compiler, Python) and the rules for sources are in
 | `src/main/`, `src/<Module>/` | the sources, by program: the executable and each module, by namespace |
 | `include/` | the headers; `version.h` holds `GAME_VERSION`'s values |
 | `config/as-v1.4/` | `functions.csv` (every function: module, start, end, body, mode, kind, name, class, slot, method, library) |
-| `scripts/` | this project's own helpers (`atlas_functions.py`) |
+| `scripts/` | this project's own helpers: `atlas_functions.py`, `scan.py` (next candidates), `gen3.py` and `batches/` (check sources, keep MATCH) |
+| `docs/skipped.md` | functions given up on, with the reason |
 | `tools/` | [matching-decomp-tools](https://github.com/Graine25/matching-decomp-tools), a submodule |
 | `orig/`, `toolchain/`, `build/` | yours: the game, the compilers, what the tools write (ignored) |
 
