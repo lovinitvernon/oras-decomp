@@ -264,6 +264,74 @@ non-veneer rejection, and preservation of manual bindings:
 python -I scripts/test_structor_symbols.py
 ```
 
+## 7. Next 40 structors: more layouts and field initialisers
+
+The next pass matched 40 more structors: 28 empty code.bin complete
+destructors (16 bytes) and 12 structors that also set a field (20-28 bytes).
+All of them are declared in `include/Unk_StructorLayouts.h`.
+
+- **More member-destructor layouts:** `UNK_LAYOUT_DTOR3/4/7/17_MEMBER` join the
+  existing 2-, 5- and 6-slot macros. Slot counts come from `vtables.csv`. The
+  2-slot macro now covers 38 classes.
+- **Fields set after the vtable store are member initialisers or destructor
+  bodies.**
+  - `X() : m_4(0) {}` and `~X() { m_4 = 0; }` both give `ldr; mov; stm {vt, 0}`.
+  - A field at a non-adjacent offset gives a separate `str` (e.g. `m_10(0)`,
+    `m_574(0)`, `~X() { m_18 = -1; }`).
+  - A `u8 m_4(a)` argument store is scheduled before the vtable store, as in
+    the game.
+- **One argument stored to two fields:** `X(u32 a) : m_4(a), m_8(a) {}`
+  reproduces the game's order: `str a,[#4]; str vt,[#0]; str a,[#8]`. DllUSAreaTenji and
+  DllUSBigFourDragon share this layout (`UNK_LAYOUT_CTOR2_ARG_TWICE`).
+- **Mixed widths:** `m_C(0), m_E(0)` with `u16`/`u8` gives the game's
+  `strh`/`strb` sequence.
+
+Held back to keep the batch at 40: `DllKawaigari:0x38F3C` (28 bytes, 2-slot
+vtable `0x000E1E9C`) matched in a trial as `~X() { m_4 = 0; m_8 = 0; }` with a
+`u32` and a `u16` field. That source order is a guess. It is not committed and
+is a ready first candidate for the next batch.
+
+Tried and rejected (left unmatched):
+
+- `0x1C16CC`, `0x24FB14`, `0x20ADC8`, `0x115BF4`: the game uses separate `str`s
+  for the vtable and an adjacent `m_4`, while armcc merges them into
+  `stm {vt, 0}`. Rejected shapes: base class, member subobject, `f32`, pointer
+  and body-assignment fields, an extra destructible member, and extra virtual
+  slots.
+- `0x272380`, `0x28A3C0`: the game uses `r2/r3` (r1 is live), and ours uses
+  `r1/r2`. An unused `u32` parameter did not change this, like the 'live
+  r1/r2' skipped group.
+- `0x17119C`: the game stores fields before the vtable, and our initialiser
+  list stores the vtable first.
+- `0x498D4C` (`~X() { m_C = 0; }`, 6 slots) differs, so it is not kept.
+
+Two delete routines are visible in tail calls: `0x2FFAAC` (1,147 code.bin
+branches, imported by 112 programs, DllBattle's `_ZdlPv` veneer target) and
+`0x1609E0` (485 branches, 4 programs). The second one's identity is unknown;
+it may be a class-specific `operator delete`. Deleting destructors stay out of
+scope for the reason given in section 6.
+
+Verification: Alpha Sapphire and Omega Ruby both report **304 / 304** honest
+`MATCH`. That is all 264 earlier matches plus 40 new ones; 5,832 bytes are now
+matched. `honest.py src` reports no tricks, and the 13 script tests pass.
+
+## Change report: next 40 structors
+
+- Task: match the next 40 smallest unmatched constructors/destructors across
+  all programs.
+- Result: 40 new honest matches; 304 total in each version; no regressions.
+- Files changed: `include/Unk_StructorLayouts.h`,
+  `src/main/unsorted/Structors.cpp`, both versions' `matched.csv`, this
+  document.
+- Files created: `src/DllUSAreaTenji/unsorted/Structors.cpp`,
+  `src/DllUSBigFourDragon/unsorted/Structors.cpp`.
+- Commands executed: `match.py check` per candidate; `progress.py --all`
+  (AS and OR); `honest.py src`; `structor_symbols.py` (no change);
+  `report.py record` for both versions; script unit tests.
+- Known limitations: field names, types and slot signatures are inferred from
+  store widths and offsets only.
+  - The `u32`/`u8` argument types are the smallest types that match.
+
 ## Change report: all-program vtables and 40 structors
 
 - Task: extend the vtable fallback to every CRO and code.bin; match the 40
