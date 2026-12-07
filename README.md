@@ -11,9 +11,9 @@ Part of the **eonRS** project (RS = Ruby/Sapphire).
 
 ## Status
 
-| Version | Target | Functions matched |
+| Version | Target | Functions |
 |---|---|---|
-| `as-v1.4` | Alpha Sapphire v1.4 | 205 / 74,085 |
+| `as-v1.4` | Alpha Sapphire v1.4 | 74,085 |
 | `or-v1.4` | Omega Ruby v1.4 | planned |
 
 Live progress: see the badge above or [ByteMatch](https://bytematch.dev/lovinitvernon/oras-decomp).
