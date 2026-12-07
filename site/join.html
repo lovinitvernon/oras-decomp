@@ -21,6 +21,19 @@ python -m pip install capstone</code></pre></li>
       <a href="standards.html">the matching standards</a>. Keep
       <code>orig/</code>, <code>toolchain/</code> and <code>build/</code> private and untracked.</li>
   </ol>
+  <h3>Optional: check Omega Ruby too</h3>
+  <p>Use your own Omega Ruby v1.4 files in <code>orig/or-v1.4/</code>, with the same
+    <code>exheader.bin</code>, decompressed <code>exefs/code.bin</code>, and merged
+    <code>romfs/*.cro</code> plus <code>static.crs</code> layout. Alpha Sapphire remains the
+    source-address version; <code>config/or-v1.4/map.csv</code> maps those addresses to OR.
+    Check and record OR independently:</p>
+  <pre><code>$env:MATCH_VERSION = "or-v1.4"
+python -I tools/progress.py --all
+python -I scripts/report.py record --version or-v1.4
+Remove-Item Env:MATCH_VERSION</code></pre>
+  <p>This writes the local-check ledger <code>config/or-v1.4/matched.csv</code>. Commit it
+    with the source changes, just like the AS ledger. The site validates both ledgers but CI
+    has no game files or compiler and cannot repeat either byte comparison.</p>
   <h3>Ready-made agent prompt</h3>
   <pre class="prompt"><code>read AGENTS.md and set yourself up to contribute</code></pre>
   <p>An agent without your local game and compiler cannot verify matches. Never upload

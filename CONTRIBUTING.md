@@ -75,6 +75,15 @@ function counts for Omega Ruby only if it MATCHes there too. Use `#if GAME_VERSI
 VERSION_OMEGA_RUBY` (`include/version.h`) only in a `differs` function and only around what
 really differs; never in a `same` or `moved` one.
 
+Record OR matches separately after checking them locally:
+
+```sh
+python -I scripts/report.py record --version or-v1.4
+```
+
+This writes `config/or-v1.4/matched.csv`. Commit it with the sources; the site reports each
+version from its own ledger and does not infer OR matches from the AS ledger or map.
+
 ## The loop
 
 Before writing source, [open a claim](https://github.com/lovinitvernon/alpha-sapphire-decomp/issues/new?template=claim.yml)

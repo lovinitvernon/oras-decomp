@@ -33,8 +33,9 @@ No remote settings have been changed by adding these files.
 
 - `.github/workflows/pages.yml`: PR checks, master push/manual build, Pages deployment,
   and post-deployment trend persistence.
-- `scripts/site.py`: runs `tools/honest.py`, reuses `scripts/report.py`'s ledger validation,
-  emits aggregate `progress.json`, then renders `site/` templates.
+- `scripts/site.py`: runs `tools/honest.py`, validates each configured version's separate
+  `matched.csv` through `scripts/report.py`, emits aggregate `progress.json`, then renders
+  `site/` templates. OR reports fingerprint `config/or-v1.4/map.csv` and `GAME_VERSION`.
 - `scripts/test_site.py`: game-free ledger integration, history, rendering and gate tests.
 - `site/layout.html`, `index.html`, `join.html`, `standards.html`: shared shell and pages.
 - `site/style.css`, `progress.js`: responsive styling, module filter and SVG history charts.
@@ -52,19 +53,28 @@ Open <http://127.0.0.1:8000>. Without `--history <previous-history.json>`, a loc
 starts a single-snapshot history. Local previews never modify the persistent branch.
 Only generated site files are uploaded from `build/site/`, never the repository root.
 
-`progress.json` version 1 includes target, repository, revision, commit timestamp, build time,
-totals and per-module counts (`functions`, `matched_functions`, `bytes`, `matched_bytes`).
-`history.json` version 1 contains `samples` with the same four totals, revision and commit
-timestamp. Sizes and denominators are exactly the existing report's: non-stub entries,
-`end - start`, literal pools included; not total ROM bytes or data coverage.
+`progress.json` version 2 includes repository, revision, commit timestamp, build time and a
+`versions` object keyed by target (`as-v1.4`, `or-v1.4`), each with totals and per-module
+counts (`functions`, `matched_functions`, `bytes`, `matched_bytes`). Its legacy top-level
+totals/modules describe the configured main version. `history.json` remains version 1 and
+contains samples with per-version totals; old samples without a `versions` object remain valid
+and appear in the AS trend only. Sizes and denominators are the AS function table's non-stub
+spans (`end - start`), including literal pools; they are not total ROM bytes or data coverage.
+
+To locally verify and record Omega Ruby matches (requires `orig/or-v1.4/` and the compiler),
+run `python -I scripts/report.py record --version or-v1.4`. It checks sources against OR with
+`GAME_VERSION=27` and writes `config/or-v1.4/matched.csv`; commit that ledger alongside the
+source changes. CI does not infer OR matches from AS records or map statuses.
 
 ## What CI proves (and does not prove)
 
 Local `tools/progress.py` distinguishes MATCH from DIFFER, HACK and MATCH?.
-`scripts/report.py record` records only MATCH. The site reuses that ledger and its source,
-header, table and compiler/flags fingerprints; stale records do not count. A stale record
-produces a warning rather than preventing publication of the reduced totals. The site
-also runs `honest.py` over current source and headers and fails on any violation.
+`scripts/report.py record` records only MATCH for AS; its `--version` option records an
+independently checked ledger for another configured target. The site checks each ledger against
+its source, headers, table, compiler and flags; non-main targets also fingerprint their map and
+`GAME_VERSION`. Stale records do not count and produce a warning rather than preventing
+publication of reduced totals. The site also runs `honest.py` over current source and headers
+and fails on any violation.
 CI cannot repeat byte comparisons, inspect original files or reproduce compiler diagnostics.
 Review local verification evidence before merging. Never hand-edit the ledger or weaken
 honesty rules for a higher number.

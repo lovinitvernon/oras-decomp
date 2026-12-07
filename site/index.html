@@ -1,21 +1,22 @@
-<p class="eyebrow">ALPHA SAPPHIRE v1.4 / CONTRIBUTOR HUB</p>
+<p class="eyebrow">ALPHA SAPPHIRE + OMEGA RUBY / CONTRIBUTOR HUB</p>
 <h1>Small functions.<br>Exact matches.</h1>
 <p class="intro">Rebuild the original code as readable C++. Only recorded, byte-exact
   <a href="standards.html">honest MATCH</a> results count.</p>
-<section class="cards" aria-label="Progress summary">
-  <article><h2>Functions matched</h2><strong>{{MATCHED_FUNCTIONS}} <small>/ {{FUNCTIONS}}</small></strong><p>{{FUNCTION_PERCENT}}</p></article>
-  <article><h2>Code bytes matched</h2><strong>{{MATCHED_BYTES}} <small>/ {{BYTES}}</small></strong><p>{{BYTE_PERCENT}}</p></article>
+<section class="cards" aria-label="Progress by game version">
+  {{VERSION_CARDS}}
 </section>
 <p class="note">Snapshot of <a href="{{REPO}}/commit/{{REVISION}}">{{SHORT_REVISION}}</a>
-  (<time>{{TIMESTAMP}}</time>). CI checks source fingerprints and runs <code>honest.py</code>;
-  it does not compile or compare game bytes. Local byte verification is recorded in the ledger.</p>
+  (<time>{{TIMESTAMP}}</time>). Each version has its own locally verified match ledger.
+  CI checks source, table and version-map fingerprints and runs <code>honest.py</code>;
+  it does not compile or compare game bytes.</p>
 <p><a class="button" href="join.html">Start contributing</a>
   <a href="{{REPO}}/issues?q=is%3Aissue%20is%3Aopen%20%22%5BClaim%5D%22">Check open claims</a>
   &middot; <a href="progress.json">Progress JSON</a> &middot; <a href="history.json">History JSON</a></p>
 <section aria-labelledby="trend-title">
   <h2 id="trend-title">Progress over time</h2>
-  <p>One snapshot per successfully deployed commit, starting with this site's launch.
-    Counts may decrease when sources or the function table change.</p>
+  <p>One snapshot per successfully deployed commit. Omega Ruby history starts with the
+    first deployment containing its separate match ledger. Counts may decrease when sources,
+    a version map or the function table changes.</p>
   <p id="trend-status" role="status">Loading deployment history...</p>
   <div class="charts">
     <figure><figcaption>Matched functions</figcaption><div id="function-chart"></div></figure>
@@ -24,23 +25,13 @@
   <noscript>Enable JavaScript for trend charts, or read the <a href="history.json">history JSON</a>.
     All current progress and module sizes remain available below.</noscript>
 </section>
-<section aria-labelledby="size-title">
-  <h2 id="size-title">Where the code lives</h2>
-  <p>Largest modules by indexed size, with the remaining modules grouped together.
-    Bytes are <code>end - start</code>, including literal pools; not ROM size or data coverage.
-    Import stubs are excluded. Table boundaries are provisional, not proof of function boundaries.</p>
-  <ul class="breakdown">{{BREAKDOWN}}</ul>
-</section>
 <section aria-labelledby="modules-title">
-  <h2 id="modules-title">Every module</h2>
+  <h2 id="modules-title">Module progress by version</h2>
   <label for="module-filter">Filter modules</label>
   <input id="module-filter" type="search" placeholder="code.bin, DllBattle..." autocomplete="off">
   <p id="filter-status" role="status"></p>
-  <div class="table-wrap" tabindex="0" role="region" aria-label="Module progress, scroll horizontally">
-    <table id="modules">
-      <caption>Recorded MATCH functions and bytes per module</caption>
-      <thead><tr><th scope="col">Module</th><th scope="col">Functions</th><th scope="col">Function %</th><th scope="col">Bytes</th><th scope="col">Byte %</th></tr></thead>
-      <tbody>{{MODULE_ROWS}}</tbody>
-    </table>
-  </div>
+  <p>Bytes are indexed function spans (<code>end - start</code>), including literal pools,
+    using the AS function table for both versions; they are not ROM or data coverage.
+    Import stubs are excluded. Table boundaries remain provisional.</p>
+  {{VERSION_DETAILS}}
 </section>

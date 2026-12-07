@@ -63,7 +63,8 @@ python -I scripts/report.py record                 # the ledger of matches the p
 ## Progress
 
 The **eonRS-decomp contributor site** adds [Progress, Join, and Standards](https://lovinitvernon.github.io/alpha-sapphire-decomp/),
-with per-module functions/bytes, deployment trends, setup instructions and
+with separate Alpha Sapphire and Omega Ruby progress, per-module functions/bytes, deployment
+trends, setup instructions and
 an [issue-based claims queue](https://github.com/lovinitvernon/alpha-sapphire-decomp/issues?q=is%3Aissue%20is%3Aopen%20%22%5BClaim%5D%22).
 Maintainers: see [Pages setup and workflow details](docs/CONTRIBUTOR_SITE.md) to enable publishing.
 
@@ -74,6 +75,8 @@ without the game or the compiler. CI cannot check matches itself, so `scripts/re
 (run with the game and the compiler) writes the ledger from `tools/progress.py`'s MATCH results.
 A function whose source, headers, table entry or compiler changed since its last `record` is not
 counted until `record` runs again.
+Omega Ruby MATCHes are recorded separately after checking against a local OR v1.4 dump with
+`python -I scripts/report.py record --version or-v1.4`; see [CONTRIBUTING.md](CONTRIBUTING.md#omega-ruby-v14).
 
 ## Layout
 
@@ -81,7 +84,7 @@ counted until `record` runs again.
 | --- | --- |
 | `src/main/`, `src/<Module>/` | the sources, by program: the executable and each module, by namespace |
 | `include/` | the headers; `version.h` holds `GAME_VERSION`'s values |
-| `config/as-v1.4/` | `functions.csv` (every function: module, start, end, body, mode, kind, name, class, slot, method, library); `matched.csv` (the ledger of matches, written by `scripts/report.py record`) |
+| `config/as-v1.4/`, `config/or-v1.4/` | AS function table and separate version match ledgers; `config/or-v1.4/map.csv` maps AS addresses to OR |
 | `scripts/` | this project's own helpers: `atlas_functions.py`, `scan.py` (next candidates), `gen3.py` and `batches/` (check sources, keep MATCH; shared classes in `batches/classes.py`), `report.py` (the ledger and the progress report) |
 | `docs/skipped.md` | functions given up on, with the reason |
 | `tools/` | [matching-decomp-tools](https://github.com/Graine25/matching-decomp-tools), a submodule |

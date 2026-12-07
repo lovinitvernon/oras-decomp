@@ -20,7 +20,7 @@ ROOT = report.ROOT
 SITE = ROOT / "site"
 
 
-def summarize(data):
+def summarize(data, target):
     def counts(measures):
         return {
             "functions": measures["total_functions"],
@@ -30,8 +30,7 @@ def summarize(data):
         }
 
     return {
-        "version": 1,
-        "target": report.VERSION,
+        "target": target,
         "totals": counts(data["measures"]),
         "modules": [
             {"name": unit["metadata"].get("module_name", "code.bin"),
@@ -39,6 +38,13 @@ def summarize(data):
             for unit in data["units"]
         ],
     }
+
+
+def version_label(version):
+    return {
+        "as-v1.4": "Alpha Sapphire v1.4",
+        "or-v1.4": "Omega Ruby v1.4",
+    }.get(version, version)
 
 
 def history_with(history, progress, revision, timestamp):
@@ -59,14 +65,29 @@ def history_with(history, progress, revision, timestamp):
         time(sample["timestamp"])
         if not re.fullmatch(r"[0-9a-f]{40}", sample["revision"]):
             raise ValueError("invalid history revision")
-        for key in ("functions", "matched_functions", "bytes", "matched_bytes"):
-            if type(sample[key]) is not int or sample[key] < 0:
-                raise ValueError(f"invalid history count: {key}")
-        if sample["matched_functions"] > sample["functions"] or sample["matched_bytes"] > sample["bytes"]:
-            raise ValueError("history matches exceed totals")
+        count_sets = {"legacy": sample}
+        if "versions" in sample:
+            if not isinstance(sample["versions"], dict):
+                raise ValueError("invalid history versions")
+            count_sets.update(sample["versions"])
+        for name, counts in count_sets.items():
+            for key in ("functions", "matched_functions", "bytes", "matched_bytes"):
+                if type(counts.get(key)) is not int or counts[key] < 0:
+                    raise ValueError(f"invalid history count: {name}.{key}")
+            if counts["matched_functions"] > counts["functions"] or counts["matched_bytes"] > counts["bytes"]:
+                raise ValueError("history matches exceed totals")
+    main_totals = progress["versions"][report.VERSION]["totals"]
     # Reruns replace their own sample; no fabricated pre-launch history.
     samples = [s for s in samples if s["revision"] != revision]
-    samples.append({"revision": revision, "timestamp": timestamp, **progress["totals"]})
+    samples.append({
+        "revision": revision,
+        "timestamp": timestamp,
+        **main_totals,
+        "versions": {
+            version: summary["totals"]
+            for version, summary in progress["versions"].items()
+        },
+    })
     return {"version": 1, "samples": sorted(samples, key=lambda s: (time(s["timestamp"]), s["revision"]))}
 
 
@@ -87,6 +108,22 @@ def module_rows(progress):
     return "\n".join(rows)
 
 
+def version_cards(versions):
+    cards = []
+    for version, data in versions.items():
+        totals = data["totals"]
+        label = escape(version_label(version))
+        cards.extend((
+            f'<article><p class="eyebrow">{label}</p><h2>Functions matched</h2>'
+            f'<strong>{totals["matched_functions"]:,} <small>/ {totals["functions"]:,}</small></strong>'
+            f'<p>{percent(totals["matched_functions"], totals["functions"])}</p></article>',
+            f'<article><p class="eyebrow">{label}</p><h2>Code bytes matched</h2>'
+            f'<strong>{totals["matched_bytes"]:,} <small>/ {totals["bytes"]:,}</small></strong>'
+            f'<p>{percent(totals["matched_bytes"], totals["bytes"])}</p></article>',
+        ))
+    return "\n".join(cards)
+
+
 def breakdown(progress):
     modules = sorted(progress["modules"], key=lambda m: (-m["bytes"], m["name"]))
     items = [(m["name"], m["bytes"]) for m in modules[:12]]
@@ -101,23 +138,36 @@ def breakdown(progress):
     )
 
 
+def version_details(versions):
+    details = []
+    for version, progress in versions.items():
+        label = escape(version_label(version))
+        details.append(
+            f'<section class="version-detail" aria-labelledby="{escape(version)}-title">'
+            f'<h3 id="{escape(version)}-title">{label}</h3>'
+            '<h4>Indexed size breakdown</h4>'
+            f'<ul class="breakdown">{breakdown(progress)}</ul>'
+            '<div class="table-wrap" tabindex="0" role="region" '
+            f'aria-label="{label} module progress, scroll horizontally">'
+            f'<table class="module-table"><caption>{label}: recorded MATCH functions and bytes per module</caption>'
+            '<thead><tr><th scope="col">Module</th><th scope="col">Functions</th>'
+            '<th scope="col">Function %</th><th scope="col">Bytes</th>'
+            '<th scope="col">Byte %</th></tr></thead>'
+            f'<tbody>{module_rows(progress)}</tbody></table></div></section>'
+        )
+    return "\n".join(details)
+
+
 def render(progress, repository):
     url = f"https://github.com/{repository}"
-    totals = progress["totals"]
     values = {
         "REPO": escape(url, quote=True),
         "REPO_NAME": escape(repository.split("/")[1]),
         "REVISION": progress["revision"],
         "SHORT_REVISION": progress["revision"][:12],
         "TIMESTAMP": escape(progress["timestamp"]),
-        "MATCHED_FUNCTIONS": f'{totals["matched_functions"]:,}',
-        "FUNCTIONS": f'{totals["functions"]:,}',
-        "MATCHED_BYTES": f'{totals["matched_bytes"]:,}',
-        "BYTES": f'{totals["bytes"]:,}',
-        "FUNCTION_PERCENT": percent(totals["matched_functions"], totals["functions"]),
-        "BYTE_PERCENT": percent(totals["matched_bytes"], totals["bytes"]),
-        "MODULE_ROWS": module_rows(progress),
-        "BREAKDOWN": breakdown(progress),
+        "VERSION_CARDS": version_cards(progress["versions"]),
+        "VERSION_DETAILS": version_details(progress["versions"]),
     }
     layout = (SITE / "layout.html").read_text(encoding="utf-8")
     pages = {}
@@ -156,9 +206,20 @@ def main():
     # Never publish a success-shaped report if the current honesty gate fails.
     subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "honest.py")],
                    cwd=ROOT, check=True)
-    report_path = ROOT / "build" / "contributor-report.json"
-    report.generate(SimpleNamespace(out=report_path, github=True, strict=False))
-    progress = summarize(json.loads(report_path.read_text(encoding="utf-8")))
+    versions = {}
+    for target in report.PROJECT.get("versions", {report.VERSION: 0}):
+        report_path = ROOT / "build" / f"contributor-report-{target}.json"
+        report.generate(SimpleNamespace(
+            out=report_path, github=True, strict=False, version=target))
+        versions[target] = summarize(
+            json.loads(report_path.read_text(encoding="utf-8")), target)
+    progress = {
+        "version": 2,
+        "target": report.VERSION,
+        "totals": versions[report.VERSION]["totals"],
+        "modules": versions[report.VERSION]["modules"],
+        "versions": versions,
+    }
     progress["revision"] = git("rev-parse", "HEAD")
     progress["timestamp"] = git("show", "-s", "--format=%cI", "HEAD")
     progress["repository"] = args.repository

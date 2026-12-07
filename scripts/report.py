@@ -1,13 +1,15 @@
 """An objdiff progress report (report.json) for ByteMatch, built without the game.
 
-  python -I scripts/report.py record          # yours: check src/, write the ledger (needs orig/, toolchain/)
-  python -I scripts/report.py [--out FILE]    # anyone, CI too: the report, from the table and the ledger
+  python -I scripts/report.py record          # locally check src/ and write the main-version ledger
+  python -I scripts/report.py record --version or-v1.4
+  python -I scripts/report.py [--version VERSION] [--out FILE]
 
 CI has neither the game nor the compiler, so it cannot tell what matches. `record` runs
 tools/progress.py and writes every function it says MATCH (not HACK or MATCH?) to
 config/<version>/matched.csv, the ledger, each with a key: a hash of its source and every
 header that source includes, its entry in functions.csv, and the compiler and flags of
-project.toml. Commit the ledger with the sources it describes.
+project.toml. Non-main versions also include their map entry and GAME_VERSION. Commit each
+ledger with the sources it describes.
 
 The report covers every function of functions.csv (code.bin and each CRO module; import stubs
 left out, as tools/progress.py does), one unit per program: `main` for code.bin and
@@ -24,6 +26,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -75,10 +78,20 @@ def read_table():
 class Keys:
     """the key of a function: what its MATCH depends on that is in the repository."""
 
-    def __init__(self, table):
+    def __init__(self, table, version=VERSION):
         c = PROJECT["compiler"]
         self.compiler = f"{c['default']}|{c['flags']}"
         self.table = table
+        self.version = version
+        self.version_map = {}
+        if version != VERSION:
+            path = ROOT / "config" / version / "map.csv"
+            if not path.exists():
+                raise FileNotFoundError(f"no {path}: run tools/versions.py {version}")
+            with open(path, encoding="utf-8", newline="") as f:
+                for row in csv.DictReader(f):
+                    self.version_map[(row["module"], int(row["start"], 16))] = (
+                        row["other"], row["status"])
         self.headers = {}
 
     def text(self, path):
@@ -107,10 +120,15 @@ class Keys:
         path = (ROOT / source).resolve()
         if not path.exists():
             return None
-        entry = self.table.get(parse_where(where))
+        place = parse_where(where)
+        entry = self.table.get(place)
+        if self.version != VERSION and place not in self.version_map:
+            return None
         h = hashlib.sha1(self.file(path).encode())
         h.update(self.compiler.encode())
         h.update(repr(entry and (entry["module"], entry["start"], entry["end"], entry["mode"], entry["kind"])).encode())
+        if self.version != VERSION:
+            h.update(f"|{self.version}|{PROJECT['versions'][self.version]}|{self.version_map[place]}".encode())
         return h.hexdigest()[:16]
 
 
@@ -130,12 +148,16 @@ def markers():
 
 def record(args):
     """run tools/progress.py and write the ledger from what it says MATCH."""
-    done = subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "progress.py")], cwd=ROOT)
+    version = getattr(args, "version", VERSION)
+    env = dict(os.environ)
+    env["MATCH_VERSION"] = version
+    done = subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "progress.py")],
+                          cwd=ROOT, env=env)
     if done.returncode:
         raise SystemExit(f"tools/progress.py failed ({done.returncode}); the ledger is unchanged")
-    checked = json.loads((ROOT / "build" / VERSION / "report.json").read_text(encoding="utf-8"))
+    checked = json.loads((ROOT / "build" / version / "report.json").read_text(encoding="utf-8"))
     table = read_table()
-    keys = Keys(table)
+    keys = Keys(table, version)
     rows = {}
     for r in checked:
         if r["status"] != "match":
@@ -145,11 +167,13 @@ def record(args):
             print(f"warning: {r['where']} ({r['source']}) matches but is not in {TABLE.name}; left out")
             continue
         rows.setdefault(place, (r["where"], r["symbol"], r["source"], keys.of(r["where"], r["source"])))
-    with open(LEDGER, "w", encoding="utf-8", newline="") as f:
+    ledger = LEDGER if version == VERSION else ROOT / "config" / version / "matched.csv"
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    with open(ledger, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(LEDGER_FIELDS)
         w.writerows(rows[p] for p in sorted(rows))
-    print(f"{LEDGER.relative_to(ROOT).as_posix()}: {len(rows)} functions")
+    print(f"{ledger.relative_to(ROOT).as_posix()}: {len(rows)} functions")
 
 
 def measures(total_code, matched_code, total_functions, matched_functions, total_units=1):
@@ -183,24 +207,26 @@ def symbol(module, start, row):
 
 
 def generate(args):
+    version = getattr(args, "version", VERSION)
+    ledger = LEDGER if version == VERSION else ROOT / "config" / version / "matched.csv"
     table = read_table()
-    keys = Keys(table)
+    keys = Keys(table, version)
     matched, warnings = set(), []
-    if LEDGER.exists():
-        with open(LEDGER, encoding="utf-8", newline="") as f:
+    if ledger.exists():
+        with open(ledger, encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
                 place = parse_where(r["where"])
                 now = keys.of(r["where"], r["source"])
                 if place not in table:
                     warnings.append(f"{r['where']}: in the ledger, not in {TABLE.name}")
                 elif now is None:
-                    warnings.append(f"{r['where']}: {r['source']} is gone")
+                    warnings.append(f"{r['where']}: {r['source']} or its version map entry is gone")
                 elif now != r["key"]:
                     warnings.append(f"{r['where']}: {r['source']} (or a header, the table or the compiler) changed since it was recorded")
                 else:
                     matched.add(place)
     else:
-        warnings.append(f"no {LEDGER.relative_to(ROOT).as_posix()}: nothing counts as matched")
+        warnings.append(f"no {ledger.relative_to(ROOT).as_posix()}: nothing counts as matched")
     unrecorded = [m for p, m in markers().items() if p not in matched and p in table]
 
     modules = {}
@@ -252,7 +278,7 @@ def generate(args):
         "categories": [{"id": "main", "name": "code.bin", "measures": measures(*cats["main"])},
                        {"id": "modules", "name": "CRO modules", "measures": measures(*cats["modules"])}],
     }
-    out = Path(args.out)
+    out = Path(args.out) if args.out else ROOT / "build" / version / "objdiff" / "report.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, separators=(",", ":")), encoding="utf-8")
 
@@ -275,13 +301,17 @@ def generate(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("mode", nargs="?", choices=("generate", "record"), default="generate")
-    ap.add_argument("--out", default=str(OUT), help="where the report goes (generate)")
+    ap.add_argument("--out", help="where the report goes (generate)")
+    ap.add_argument("--version", choices=tuple(PROJECT.get("versions", {VERSION: 0})),
+                    default=VERSION, help="version whose MATCH ledger to generate or report")
     ap.add_argument("--strict", action="store_true", help="fail when the ledger is out of date (generate)")
     ap.add_argument("--github", action="store_true", help="warnings as GitHub Actions annotations (generate)")
     args = ap.parse_args()
     if args.mode == "record":
         record(args)
         return 0
+    if args.out is None and args.version == VERSION:
+        args.out = str(OUT)
     return generate(args)
 
 

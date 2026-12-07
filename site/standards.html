@@ -12,12 +12,16 @@
       does not count.</li>
     <li><strong>HACK:</strong> equal bytes forced through a forbidden trick; does not count.</li>
   </ul>
-  <p>Record accepted results with <code>python -I scripts/report.py record</code>.
+  <p>Record Alpha Sapphire results with <code>python -I scripts/report.py record</code>.
     CI reads that ledger and checks source, recursively included local headers,
-    function-table entries, and configured compiler/flags fingerprints. A stale record
-    stops counting until reverified and recorded locally.</p>
+    function-table entries, and configured compiler/flags fingerprints. Omega Ruby has a
+    separate ledger, recorded only after checking against your own OR files with
+    <code>python -I scripts/report.py record --version or-v1.4</code>; its records also
+    fingerprint the OR address map and <code>GAME_VERSION</code>. A stale record stops counting
+    until reverified and recorded locally.</p>
   <p>CI has no game or compiler: the ledger is a contributor's local verification claim,
-    reviewed with the source, not a cryptographic proof of a byte comparison.
+    reviewed with the source, not a cryptographic proof of a byte comparison. The site shows
+    AS and OR separately and does not infer OR matches from AS matches or from the version map.
     The site build independently runs <code>honest.py</code> and fails if it rejects a file.
     Reviewers must check local MATCH evidence before merging. Static honesty checks cannot
     replace compiler diagnostics or human review.</p>
