@@ -57,10 +57,13 @@ addresses. Put your own Omega Ruby with update v1.4 in `orig/or-v1.4/`, laid out
 
 `config/or-v1.4/map.csv` maps every function of `functions.csv` to its Omega Ruby address:
 `same` (identical bytes at the same place), `moved` (equal but for branch distances and pool
-addresses) or `differs`. Rebuild it after the table changes:
+addresses) or `differs`. `config/or-v1.4/functions.csv` is Omega Ruby's own table, built from
+the map and checked against `orig/or-v1.4/`; the Omega Ruby progress report counts its
+functions. Rebuild both after the table changes:
 
 ```sh
 python -I tools/versions.py or-v1.4
+python -I scripts/version_table.py or-v1.4
 ```
 
 Check against Omega Ruby by setting `MATCH_VERSION` (PowerShell shown; the same for

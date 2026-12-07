@@ -11,8 +11,11 @@ header that source includes, its entry in functions.csv, and the compiler and fl
 project.toml. Non-main versions also include their map entry and GAME_VERSION. Commit each
 ledger with the sources it describes.
 
-The report covers every function of functions.csv (code.bin and each CRO module; import stubs
-left out, as tools/progress.py does), one unit per program: `main` for code.bin and
+The report covers every function of the version's own functions.csv (code.bin and each CRO
+module; import stubs left out, as tools/progress.py does): config/<main>/functions.csv for the
+main version, config/<version>/functions.csv (scripts/version_table.py) at the version's own
+addresses for another, its functions named and found in the ledger by their main start. One
+unit per program: `main` for code.bin and
 `cro/<Module>` for a module, in the categories `main` and `modules`. A function counts as
 matched when the ledger lists it and its key is still the one recorded: a function whose
 source, headers, table entry or compiler changed since is not counted until `record` runs
@@ -65,12 +68,18 @@ def parse_where(where):
     return module or "code.bin", int(addr, 16)
 
 
-def read_table():
-    """{(module, start): row} of functions.csv, import stubs left out."""
+def read_table(version=VERSION):
+    """{(module, start): row} of a version's functions.csv, import stubs left out. Another
+    version's table (scripts/version_table.py) is at its own addresses, and each row's
+    `main` is the function's start in the main version; the main version's is its start."""
+    path = TABLE if version == VERSION else ROOT / "config" / version / "functions.csv"
+    if version != VERSION and not path.exists():
+        raise SystemExit(f"no {path.relative_to(ROOT).as_posix()}: run scripts/version_table.py {version}")
     table = {}
-    with open(TABLE, encoding="utf-8", newline="") as f:
+    with open(path, encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
             if r["kind"] != "stub":
+                r.setdefault("main", r["start"])
                 table[(r["module"], int(r["start"], 16))] = r
     return table
 
@@ -229,8 +238,10 @@ def generate(args):
         warnings.append(f"no {ledger.relative_to(ROOT).as_posix()}: nothing counts as matched")
     unrecorded = [m for p, m in markers().items() if p not in matched and p in table]
 
+    # the report is of this version's own table; the ledger and the //! lines are by main start
+    own = table if version == VERSION else read_table(version)
     modules = {}
-    for (module, start), row in table.items():
+    for (module, start), row in own.items():
         modules.setdefault(module, []).append((start, row))
     order = ["code.bin"] + sorted(m for m in modules if m != "code.bin")
     units, cats = [], {"main": [0, 0, 0, 0, 0], "modules": [0, 0, 0, 0, 0]}
@@ -240,8 +251,9 @@ def generate(args):
         funcs, total = [], [0, 0, 0, 0]
         for start, row in sorted(modules[module]):
             size = int(row["end"], 16) - start
-            done = (module, start) in matched
-            item = {"name": symbol(module, start, row), "size": str(size), "fuzzy_match_percent": 100.0 if done else 0.0,
+            main_start = int(row["main"], 16)
+            done = (module, main_start) in matched
+            item = {"name": symbol(module, main_start, row), "size": str(size), "fuzzy_match_percent": 100.0 if done else 0.0,
                     "address": str(start)}
             if module == "code.bin":
                 item["metadata"] = {"virtual_address": str(start)}

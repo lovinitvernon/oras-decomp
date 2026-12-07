@@ -187,6 +187,9 @@ class SiteTests(unittest.TestCase):
                 "module,start,other,status\ncode.bin,00100000,00100004,moved\n",
                 encoding="utf-8")
             ledger = mapping.parent / "matched.csv"
+            (mapping.parent / "functions.csv").write_text(
+                "module,start,end,mode,kind,name,main,status\n"
+                "code.bin,00100004,0010000C,arm,-,,00100000,moved\n", encoding="utf-8")
             project = {
                 "compiler": {"default": "4.1/b1049", "flags": "-O3"},
                 "versions": {"as-v1.4": 26, "or-v1.4": 27},
@@ -203,13 +206,17 @@ class SiteTests(unittest.TestCase):
                     with redirect_stdout(io.StringIO()):
                         report.generate(SimpleNamespace(
                             out=out, version="or-v1.4", github=False, strict=False))
-                    return json.loads(out.read_text(encoding="utf-8"))["measures"]
+                    return json.loads(out.read_text(encoding="utf-8"))
 
-                self.assertEqual(generate()["matched_functions"], 1)
+                result = generate()
+                self.assertEqual(result["measures"]["matched_functions"], 1)
+                # at Omega Ruby's address, named by its Alpha Sapphire start
+                function = result["units"][0]["functions"][0]
+                self.assertEqual((function["name"], function["address"]), ("sub_00100000", str(0x100004)))
                 mapping.write_text(
                     "module,start,other,status\ncode.bin,00100000,00100008,differs\n",
                     encoding="utf-8")
-                self.assertEqual(generate()["matched_functions"], 0)
+                self.assertEqual(generate()["measures"]["matched_functions"], 0)
 
 
 if __name__ == "__main__":

@@ -18,9 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        # or-v1.4 joins once config/or-v1.4/functions.csv holds Omega Ruby's own addresses and
-        # scripts/report.py reads it (it reads the main version's table for now)
-        version: [as-v1.4]
+        version: [as-v1.4, or-v1.4]
     env:
       VERSION: ${{ matrix.version }}
     steps:
