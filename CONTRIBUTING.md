@@ -25,9 +25,11 @@
    [decompme/compilers](https://github.com/decompme/compilers) into `toolchain/armcc/`, so that
    `toolchain/armcc/4.1/b1049/bin/armcc.exe` exists. `MATCH_CC` or `--cc` names another build.
 
-   The build and flags in `project.toml` come from Solstice (Ultra Sun) and are not yet
-   verified for Alpha Sapphire. Confirm them with `tools/match.py sweep` (every build and flag
-   set against the game) before relying on them, and record what decided them.
+   The build and flags in `project.toml` come from Solstice (Ultra Sun). A `tools/match.py
+   sweep` of 10 small functions matches all 10 with every 4.1 build from b713 to b1454 under
+   them, and rules out 4.0 and 4.1/b561 (they reject `--no_allow_fpreg_for_nonfpdata` and
+   compile struct copies and VFP stores differently). The exact 4.1 build, and flags that only
+   larger functions show, are still to be decided by sweeping larger matches.
 
 3. **Python 3.10+** with `capstone` (`pip install capstone`). Run every tool with `python -I`,
    from the repository's root. Windows for now: the tools run `armcc.exe` directly.

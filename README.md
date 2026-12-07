@@ -18,8 +18,9 @@ modules and `static.crs`.
 (addresses, modes and sizes; no bytes). Until a Ghidra pass (`tools/functable.py`) refines it,
 `body` includes each function's literal pool and no function has a name yet.
 
-The compiler settings in `project.toml` are Solstice's and **not yet verified** for this game;
-`tools/match.py sweep` on the first small functions decides them.
+The compiler is armcc 4.1 (a build from b713 to b1454) with Solstice's flags: a sweep of 10 small
+functions matches all of them with those builds and rules out 4.0 and 4.1/b561. Which of the 4.1
+builds, and the flags that change only larger code, are still open (`project.toml`).
 
 ## Quick start
 

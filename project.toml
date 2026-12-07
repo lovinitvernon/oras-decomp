@@ -9,8 +9,11 @@ own = ["game"]                   # the libraries to decompile (unknown ones are 
 [versions]                       # every version of the game, and the id GAME_VERSION gets (include/version.h)
 "as-v1.4" = 26
 
-[compiler]                       # NOT YET VERIFIED for ORAS: Solstice's (Ultra Sun) settings, to be
-                                 # confirmed with tools/match.py sweep on the first small matches
+[compiler]                       # sweep of 10 small DllBattle/DllField functions (2026-12-07):
+                                 # all 10 match with 4.1 b713-b1454 and these flags (tied: the 10 do not
+                                 # tell those builds apart); 4.0 builds and 4.1/b561 match at most 6.
+                                 # -O3 -Otime, VFP and no /fpic are shown; --split_sections, --data_reorder,
+                                 # --exceptions, --no_allow_fpreg_for_nonfpdata are not yet constrained
 default = "4.1/b1049"
 flags = "--cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O3 -Otime --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_allow_fpreg_for_nonfpdata"
 
