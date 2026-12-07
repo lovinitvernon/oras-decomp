@@ -28,6 +28,11 @@ Setting up comes first (`CONTRIBUTING.md`): without the person's own copy of the
 A function without a name is `sub_<address>` in code.bin and `f_<Module>_<offset>` in a module
 (`f_DllBattle_00000180`).
 
+Not every entry of `functions.csv` is a function: the Atlas also lists import stubs
+(`ldr pc, [pc, #-4]`) and fragments of other functions. Skip an entry that reads registers it
+never set (r4-r11, ip, the stack) or that pops without a push, or whose tail jump lands in the
+middle of another function; do not write a source for it.
+
 ## Writing
 
 - From what the function does, with the classes in `include/`. Do not transcribe instructions
