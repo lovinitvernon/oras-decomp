@@ -35,8 +35,9 @@ middle of another function; do not write a source for it.
 
 `scripts/scan.py` lists the next candidates (unmatched, one per new code shape, with these
 entries sorted out) and `scripts/gen3.py` checks a batch of sources written for them
-(`scripts/batches/`), keeping only MATCH. Entries given up on go in `docs/skipped.md` with the
-reason, which scan.py then leaves out.
+(`scripts/batches/`), keeping only MATCH. Shared class headers (one layout, several functions)
+are defined once in `scripts/batches/classes.py`, which every batch imports. Entries given up on
+go in `docs/skipped.md` with the reason, which scan.py then leaves out.
 
 ## Writing
 

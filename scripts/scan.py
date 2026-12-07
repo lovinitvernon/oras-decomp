@@ -11,6 +11,8 @@ at most --max bytes:
     func      a whole function, a candidate
     stub      an import veneer (ldr pc, [pc, #-4]): no source of its own
     thunk     add/sub r0 then a branch: a this-adjusting thunk, emitted with its overrider
+    import-call  calls or branches to an import veneer: match.py cannot tell which import
+              the game called through it, so it reaches MATCH? at best
     ctor      stores a constant-data address (a vtable) into the object: written by armcc
               from a real class with virtual functions, never by hand
     fragment  not a whole function: falls through its end, reads r4-r12 or the flags
@@ -150,6 +152,11 @@ def analyse(image, addr, size, starts):
             return "fragment", f"branches into the middle of another function ({target:X})", insns, pool
         if len(insns) == 2 and insns[0].mnemonic in ("add", "sub") and insns[0].op_str.startswith("r0, r0, #"):
             return "thunk", "adjusts this, then branches", insns, pool
+    for ins in insns:
+        if ins.mnemonic in ("b", "bl") and ins.op_str.startswith("#"):
+            target = int(ins.op_str[1:], 16)
+            if not addr <= target < addr + size and image.word(target) == 0xE51FF004:
+                return "import-call", f"calls the import veneer at {target:X}", insns, pool
     for ins in insns:
         if ins.mnemonic == "str" and re.match(r"r\d+, \[r0\]$", ins.op_str):
             source = ins.op_str.split(",")[0]

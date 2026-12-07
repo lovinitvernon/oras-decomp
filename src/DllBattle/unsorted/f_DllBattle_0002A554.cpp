@@ -2,17 +2,13 @@
 
 // The class, its fields and their names are guesses: only the offsets are the game's.
 
-struct Unk_0002A554_Arg;
+#include "DllBattle/Unk_DllBattle_000648E8.h"
 
-struct Unk_0002A554_Part {
-    u32 unk_0;
-    void f_DllBattle_000648E8(Unk_0002A554_Arg* arg);
-};
 struct Unk_0002A554 {
     u8 unk_0[0x4];
-    Unk_0002A554_Arg* m_arg;
+    Unk_DllBattle_000648E8_Arg* m_arg;
     u8 unk_8[0x4];
-    Unk_0002A554_Part m_part;
+    Unk_DllBattle_000648E8 m_part;
     void f_DllBattle_0002A554();
 };
 

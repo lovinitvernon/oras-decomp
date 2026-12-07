@@ -1,33 +1,14 @@
-"""Batch 3: 65 functions of DllBattle and DllField up to 64 bytes, one per code shape, and the
+"""Batch 3: DllBattle and DllField functions up to 64 bytes, one per code shape, and the
 first shared classes (Unk_DllBattle_00012EAC, Unk_DllBattle_000D0DA4, Unk_DllField_00019BE8,
-Unk_DllField_0003A078). Every function here is MATCH; the ones that were not are in
-docs/skipped.md.
+Unk_DllField_0003A078, now in classes.py). Every function here is MATCH; the ones that were not
+are in docs/skipped.md. 0xA0CAC, 0x70654, 0xD2B60, 0x3A2E0 and 0x2A554 of this batch moved to
+shared classes in batch 4.
 
   python -I scripts/gen3.py scripts/batches/batch3.py
 """
 from gen3 import *  # noqa: F401,F403
+from classes import *  # noqa: F401,F403
 
-file('include/Vec3.h', '#ifndef VEC3_H\n#define VEC3_H\n\n#include "types.h"\n\n// A vector of three floats. The name is a guess.\nstruct Vec3 {\n    f32 x;\n    f32 y;\n    f32 z;\n};\n\n#endif\n')
-
-C1 = 'Unk_DllBattle_00012EAC'
-header(B, C1, S(C1, [(0, 'u32 unk_0'), (4, 'Vec3 m_pos'), (0x20, 'f32 m_value'), (0x4C, 'bool m_dirty'), (0x4D, 'bool m_flag4D'), (0x4E, 'bool m_flag4E')],
-                [f'void {fn(B, 0x12EAC)}(f32 value)', f'void {fn(B, 0x12EBC)}(bool flag)', f'void {fn(B, 0x12EEC)}(f32 x, f32 y, f32 z)', f'void {fn(B, 0x134C0)}()']),
-       "// One class for the functions at 0x12EAC-0x134C0, which share these fields: a position at +4,\n"
-       "// a float at +0x20 and flags at +0x4C... (the first one marks the object changed). Names guessed.", includes=('types.h', 'Vec3.h'))
-C2 = 'Unk_DllBattle_000D0DA4'
-header(B, C2, S(C2, [(0xCB8, 'u32 m_value'), (0xCC0, 'u32 m_pair[2]')],
-                [f'u32 {fn(B, 0xD0DA4)}(u32 i)', f'u32 {fn(B, 0xD0DCC)}()']),
-       "// One class for 0xD0DA4 and 0xD0DCC: a word at +0xCB8 and a pair of words at +0xCC0. Names guessed.", includes=('types.h', 'Vec3.h'))
-C3 = 'Unk_DllField_00019BE8'
-header(Fd, C3, S(C3, [(0x7D0, 'u8 m_value'), (0x7D1, 'bool m_set')],
-                 [f'void {fn(Fd, 0x19BE8)}(u8 value)', f'void {fn(Fd, 0x19E10)}()']),
-       "// One class for 0x19BE8 and 0x19E10: a byte at +0x7D0 and the flag at +0x7D1 that says it is set.\n// Names guessed.", includes=('types.h', 'Vec3.h'))
-C4 = 'Unk_DllField_0003A078'
-header(Fd, C4, S(C4, [(0, 'u32 m_a'), (4, 'u32 m_b'), (8, 'u32 m_c')],
-                 [f'void {fn(Fd, 0x3A078)}(u32 a, u32 b, u32 c)', f'void {fn(Fd, 0x3A080)}(u32 a, u32 b)']),
-       "// One class for 0x3A078 and 0x3A080: three words at +0, +4 and +8. Names guessed.", includes=('types.h', 'Vec3.h'))
-
-inc = lambda mod, cls: f'{mod}/{cls}.h'
 # re-homed earlier matches
 add(B, 0x12EBC, '', '// sets the flag at +0x4E', f'void {C1}::{fn(B, 0x12EBC)}(bool flag) {{ m_flag4E = flag; }}', inc(B, C1))
 add(B, 0x134C0, '', '// clears the changed flag', f'void {C1}::{fn(B, 0x134C0)}() {{ m_dirty = false; }}', inc(B, C1))
@@ -42,21 +23,6 @@ add(Fd, 0x19BE8, '', '// sets the byte at +0x7D0 and marks it set', f'void {C3}:
 add(Fd, 0x19E10, '', '// clears the byte at +0x7D0 and its flag', f'void {C3}::{fn(Fd, 0x19E10)}() {{\n    m_value = 0;\n    m_set = false;\n}}', inc(Fd, C3))
 
 
-def one(mod, a, fields, ret, args, body_variants, note, virt=0, extra='', bits=None, more=()):
-    cls = f'Unk_{a:08X}'
-    f = fn(mod, a)
-    decl = extra + S(cls, fields, [f'{ret} {f}({args})'] + list(more), virt, bits)
-    add(mod, a, decl, note, [body(f'{ret} {cls}::{f}({args})', b) for b in body_variants])
-
-
-def body(head, b):
-    return f'{head} {{ {b} }}' if '\n' not in b else f'{head} {{\n    {b}\n}}'
-
-
-def free(mod, a, ret, args, bodies, note, extra=''):
-    f = fn(mod, a)
-    add(mod, a, extra, note, [body(f'{ret} {f}({args})', b) for b in bodies])
-
 
 # ---- getters through pointers and offsets ----
 one(B, 0x2208, [(0xD08, 'Unk_00002208_Part m_part')], 'Unk_00002208_Part*', '', ['return &m_part;'], '// the address of the member at +0xD08', extra=S('Unk_00002208_Part', [(0, 'u32 unk_0')]))
@@ -69,15 +35,11 @@ one(Fd, 0x81D90, [(8, 'u16 m_value')], 'u8', '', ['return m_value;'], '// the lo
 one(Fd, 0x507C0, [], 'u32', 'const Unk_000507C0_Item* item', ['Unk_000507C0_Pair pair = item->m_pair;\n    return (pair.m_high << 16) + pair.m_low;', 'return (item->m_pair.m_high << 16) + item->m_pair.m_low;'],
     '// the two words at +4 and +8 of the object it is given, joined as high and low half (it does not read its own)', extra='struct Unk_000507C0_Pair {\n    u32 m_high;\n    u32 m_low;\n};\n\n' + S('Unk_000507C0_Item', [(4, 'Unk_000507C0_Pair m_pair')], bits=None))
 one(Fd, 0xE5E98, [(0x38, 'u32 m_values[4]')], 'u32', 's32 i', ['return m_values[i];'], '// word i of the array at +0x38 (its length is a guess)')
-one(B, 0x3A2E0, [(0xC, 'Unk_0003A2E0_Child* m_child')], 'Unk_0003A2E0_Part*', '', ['return &m_child->m_part;'], '// the address of the member at +0x7D8 of the object at +0xC',
-    extra=S('Unk_0003A2E0_Part', [(0, 'u32 unk_0')]) + '\n' + S('Unk_0003A2E0_Child', [(0x7D8, 'Unk_0003A2E0_Part m_part')]))
 one(B, 0x4E900, [(4, 'Unk_0004E900_A* m_a')], 'u8', '', ['return m_a->m_b->m_value;'], '// the byte at +6 of the object at +0x10 of the object at +4',
     extra=S('Unk_0004E900_B', [(6, 'u8 m_value')]) + '\n' + S('Unk_0004E900_A', [(0x10, 'Unk_0004E900_B* m_b')]))
 one(B, 0x58C98, [(4, 'Unk_00058C98_A* m_a')], 'u8', '', ['return m_a->m_b->m_value;'], '// the byte at +0 of the object at +0x10 of the object at +4',
     extra=S('Unk_00058C98_B', [(0, 'u8 m_value')]) + '\n' + S('Unk_00058C98_A', [(0x10, 'Unk_00058C98_B* m_b')]))
 one(B, 0x7D06C, [(4, 'Unk_0007D06C_A* m_a')], 'u16', '', ['return m_a->m_value;'], '// the low half of the word at +0x14 of the object at +4', extra=S('Unk_0007D06C_A', [(0x14, 'u32 m_value')]))
-one(B, 0xD2B60, [(0xC, 'Unk_000D2B60_A* m_a')], 's8', '', ['return m_a->m_b->m_value;'], '// the signed byte at +0xB0 of the object at +0x10 of the object at +0xC',
-    extra=S('Unk_000D2B60_B', [(0xB0, 's8 m_value')]) + '\n' + S('Unk_000D2B60_A', [(0x10, 'Unk_000D2B60_B* m_b')]))
 one(Fd, 0x8C078, [(0x60, 'Unk_0008C078_A* m_a')], 'u32', '', ['return m_a->m_b->m_value;'], '// the word at +0x20 of the object at +0x1C of the object at +0x60',
     extra=S('Unk_0008C078_B', [(0x20, 'u32 m_value')]) + '\n' + S('Unk_0008C078_A', [(0x1C, 'Unk_0008C078_B* m_b')]))
 # ---- flags, comparisons, bits ----
@@ -98,8 +60,6 @@ one(B, 0xC5300, [], 'bool', 'const Unk_000C5300_Item* item', ['return item->m_va
 one(Fd, 0x6B96C, [(0x430, 'void* m_ptr')], 'bool', '', ['return m_ptr != 0;'], '// whether the pointer at +0x430 is set')
 one(B, 0x482D0, [(0x740, 'u8 m_count')], 'bool', '', ['return m_count != 0;'], '// whether the byte at +0x740 is not zero')
 one(B, 0x29A98, [(0xBC, 'void* m_ptr')], 'bool', '', ['return m_ptr == 0;', 'if (m_ptr == 0) return true;\n    return false;', 'if (m_ptr != 0) return false;\n    return true;'], '// whether the pointer at +0xBC is null')
-one(Fd, 0x70654, [(0x24, 'Unk_00070654_A* m_a')], 'Unk_00070654_Part*', '', ['return m_a ? &m_a->m_part : 0;', 'if (m_a) return &m_a->m_part;\n    return 0;', 'if (m_a == 0) return 0;\n    return &m_a->m_part;'],
-    '// the address of +4 of the object at +0x24, or null when there is none', extra=S('Unk_00070654_Part', [(0, 'u32 unk_0')]) + '\n' + S('Unk_00070654_A', [(4, 'Unk_00070654_Part m_part')]))
 one(B, 0x2CEAC, [(0x40, 'Unk_0002CEAC_Part m_a'), (0x194, 'bool m_useB'), (0x1B0, 'Unk_0002CEAC_Part m_b')], 'Unk_0002CEAC_Part*', '',
     ['return m_useB ? &m_b : &m_a;', 'if (m_useB) return &m_b;\n    return &m_a;', 'if (!m_useB) return &m_a;\n    return &m_b;'], '// the member at +0x1B0 when the flag at +0x194 is set, else the one at +0x40',
     extra=S('Unk_0002CEAC_Part', [(0, 'u32 unk_0')]))
@@ -118,13 +78,9 @@ one(Fd, 0xDB2E8, [], 'void', 'Unk_000DB2E8_Item* item', ['item->m_value = 7;'], 
 one(Fd, 0xDB448, [], 'void', 'Unk_000DB448_Item* item', ['item->m_value = 0x35;'], '// sets the word at +8 of the object it is given to 0x35 (it does not touch its own)', extra=S('Unk_000DB448_Item', [(8, 'u32 m_value')]))
 one(B, 0xCB28C, [], 'bool', 'u32, u32, u32* out', ['*out = 0;\n    return false;'], '// clears what its third argument points to and answers false; the others are unused')
 # ---- globals and tables ----
-free(B, 0xA0CAC, 'void', 'u32 value', ['data_DllBattle_00104BC8.m_value = value;'], '// sets the word at +0x10 of a global object',
-     extra=S('Unk_000A0CAC_Global', [(0x10, 'u32 m_value')]) + '\nextern Unk_000A0CAC_Global data_DllBattle_00104BC8;\n')
 free(Fd, 0x38684, 'u32', 's32 i', ['return data_DllField_001421B0[i];'], '// entry i of a table of words', extra='extern const u32 data_DllField_001421B0[];\n')
 one(Fd, 0xE2374, [], 'u32', 's32 i', ['return data_DllField_000F49AC[i];'], '// entry i of a table of words (it does not read its own fields)', extra='extern const u32 data_DllField_000F49AC[];\n\n')
 # ---- calls ----
-one(B, 0x2A554, [(4, 'Unk_0002A554_Arg* m_arg'), (0xC, 'Unk_0002A554_Part m_part')], 'void', '', ['m_part.f_DllBattle_000648E8(m_arg);'], '// calls f_DllBattle_000648E8 of the member at +0xC with the pointer at +4',
-    extra='struct Unk_0002A554_Arg;\n\n' + S('Unk_0002A554_Part', [(0, 'u32 unk_0')], ['void f_DllBattle_000648E8(Unk_0002A554_Arg* arg)']))
 free(B, 0xC57A8, 'void', '', ['f_DllBattle_0006B618(0x4B, 1);'], '// calls f_DllBattle_0006B618 with 0x4B and 1', extra='void f_DllBattle_0006B618(u32 a, u32 b);\n')
 free(B, 0xC5D5C, 'void', '', ['f_DllBattle_00050DC0(0x36, 0x1AB8);'], '// calls f_DllBattle_00050DC0 with 0x36 and 0x1AB8', extra='void f_DllBattle_00050DC0(u32 a, u32 b);\n')
 one(Fd, 0xA6CD8, [], 'void', '', ['f_DllField_00075864(0x18, 0xE);'], '// calls its own f_DllField_00075864 with 0x18 and 0xE', more=['void f_DllField_00075864(u32 a, u32 b)'])

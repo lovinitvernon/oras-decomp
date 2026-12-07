@@ -7,7 +7,8 @@ A batch is a Python file that does `from gen3 import *` and lists functions with
   one(module, addr, fields, ret, args, bodies, note, virt=0, extra='', bits=None, more=())
       a member function of its own class Unk_<addr>: fields [(offset, 'type name')] are
       laid out at their offsets with padding between, virt adds that many virtual slots
-      (vf0, vf1, ...; their arguments from VARGS[(class, slot)]), more adds declarations.
+      (vf0, vf1, ...; their arguments from VARGS[(class, slot)], return types from
+      VRET[(class, slot)]), more adds declarations.
   free(module, addr, ret, args, bodies, note, extra='')
       a function outside any class.
   header(module, cls, text, note)
@@ -17,6 +18,9 @@ A batch is a Python file that does `from gen3 import *` and lists functions with
       the text of a struct, for extra= and header().
   file(path, text)
       any other shared file (include/Vec3.h ...), written before the checks.
+
+Shared classes are defined once, in scripts/batches/classes.py, which every batch imports
+(`from classes import *`): a batch's folder is on the import path.
 
 bodies is a list of source forms tried in order: the first that gives MATCH is kept, so
 list the natural form first and the variants (if/return, store order ...) after it. Every
@@ -44,6 +48,7 @@ GUESS = "// The class, its fields and their names are guesses: only the offsets 
 B, Fd = 'DllBattle', 'DllField'
 
 VARGS = {}      # (class, slot): argument list of that virtual function
+VRET = {}       # (class, slot): its return type (void when not given)
 F = []          # (module, addr, decl, note, [bodies], include)
 HEADERS = {}    # path: text
 FILES = {}      # path: text
@@ -64,7 +69,7 @@ def S(name, fields=(), methods=(), virt=0, bits=None):
     bits: {offset: bytes} for a bitfield declaration at that offset."""
     out = [f'struct {name} {{']
     for i in range(virt):
-        out.append(f'    virtual void vf{i}({VARGS.get((name, i), "")});')
+        out.append(f'    virtual {VRET.get((name, i), "void")} vf{i}({VARGS.get((name, i), "")});')
     at = 4 if virt else 0
     for off, decl in fields:
         if off > at:
@@ -161,6 +166,7 @@ def main():
     args = ap.parse_args()
 
     sys.modules['gen3'] = sys.modules[__name__]
+    sys.path.insert(0, str(Path(args.batch).resolve().parent))
     runpy.run_path(args.batch, run_name='batch')
     for path, text in list(FILES.items()) + list(HEADERS.items()):
         write(path, text)

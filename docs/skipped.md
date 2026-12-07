@@ -21,3 +21,55 @@ Reasons fall in two groups:
 | DllField:0x00006578 | not a function (for now) | A destructor-like wrapper that calls a base destructor and returns through `pop`. It has to be written as a real `~Class()` with a base class, and match.py finds destructors by class name, which needs a real name for the class (and its base) first. |
 | DllBattle:0x00079B48 / 0x00079B70 | not a function | The Atlas entry at 0x79B48 is 48 bytes, but the function there ends at 0x79B70 with `bx lr`. 0x79B70 is the start of another function the Atlas does not list, so neither has a correct size in functions.csv. |
 | DllField:0x000B5390 | not a function | A fragment: it sets `r3` and branches into the middle of the next function (a shared tail), so it has no source form of its own. |
+| DllBattle:0x0005BA4C | differs | Fills a block with one byte value. The game inlines the fill (an `and`/`orr` pattern that repeats the byte into a word, then word stores); both `memset` and a plain loop compile to a call to `__ARM_common_memset4_8` instead. The same goes for DllBattle:0x0007611C, DllBattle:0x000D3B34 and DllBattle:0x000D3B18. |
+| DllBattle:0x0007611C | differs | An inline fill, as DllBattle:0x0005BA4C. |
+| DllBattle:0x000D3B34 | differs | An inline fill, as DllBattle:0x0005BA4C. |
+| DllBattle:0x000D3B18 | differs | An inline fill, as DllBattle:0x0005BA4C. |
+| DllBattle:0x000D0EF0 | differs | A getter with a `mov r0, r0` (a NOP) in it. A plain getter, an inline accessor and a downcast all compile without it, and `__nop()` would only copy the bytes, so it is left for when we know where the NOP comes from. The same goes for DllBattle:0x000D10C4, 0x000D113C, 0x000D1498, 0x000D1F70 and 0x000A16A4. |
+| DllBattle:0x000D10C4 | differs | A `mov r0, r0` getter, as DllBattle:0x000D0EF0. |
+| DllBattle:0x000D113C | differs | A `mov r0, r0` getter, as DllBattle:0x000D0EF0. |
+| DllBattle:0x000D1498 | differs | A `mov r0, r0` getter, as DllBattle:0x000D0EF0. |
+| DllBattle:0x000D1F70 | differs | A `mov r0, r0` getter, as DllBattle:0x000D0EF0. |
+| DllBattle:0x000A16A4 | differs | A `mov r0, r0` getter, as DllBattle:0x000D0EF0. |
+| DllField:0x0000D5BC | differs | Same shape as DllField:0x0000A094 (a live `r1`). |
+| DllField:0x000E137C | differs | Same shape as DllField:0x000E0D48 (a full frame where armcc makes a tail call). |
+| DllBattle:0x00077B40 | not a function | Its literal-pool load reads a word inside another function's pool, so the size or start in the Atlas is wrong. |
+| DllField:0x000E9028 | not a function | A this-adjusting thunk (`sub r1, r0, #0x74`), as DllField:0x000E97CC. |
+| DllBattle:0x0004EEFC | not a function | The Atlas size runs past the function's `bx lr` into the code after it. |
+| DllBattle:0x0009A2E4 | not a function | The Atlas size runs past the function's return into the code after it. |
+| DllField:0x000DC4A8 | differs | An empty counting loop; armcc removes a loop with no effect, so no honest source keeps it. |
+| DllField:0x00038DFC | not a function (for now) | A conditional call (`bleq`) through an import veneer; calls through veneers only reach MATCH? until imports are linked. |
+| DllField:0x0003037C | not a function | Branches into the middle of other functions' bodies (shared tails). |
+| DllBattle:0x000132AC | differs | Sets the three scales at +0x40 to one value and marks the object changed (class Unk_DllBattle_00012EAC). armcc schedules the `mov r1, #1` before the last float store; the game stores first. Field-by-field, reversed and through a local `Vec3` all give our order. |
+| DllBattle:0x00086844 | differs | Compares the word at +0x274 with the first word of a key (`>`). Our forms load into `r0`/`r1` and set false before true; the game loads into `r2`/`r0` and sets true first. The same goes for DllBattle:0x00087DEC (`==`), 0x00087E04 (`<`) and 0x00088F38 (`!=`). Probably an inlined comparison operator of the key class. |
+| DllBattle:0x00087DEC | differs | As DllBattle:0x00086844 (`==`). |
+| DllBattle:0x00087E04 | differs | As DllBattle:0x00086844 (`<`). |
+| DllBattle:0x00088F38 | differs | As DllBattle:0x00086844 (`!=`). |
+| DllField:0x000129B8 | differs | Answers whether a call answers 0. The game sets `movne r0, #0` before `moveq r0, #1`; every form we tried gives the other order. The same pattern stops DllBattle:0x000485F0 and DllBattle:0x00002474, while DllBattle:0x00063DCC (the same source shape) matched, so the callee's return type is probably not what we assumed. |
+| DllBattle:0x000485F0 | differs | The `movne`/`moveq` order of DllField:0x000129B8. |
+| DllBattle:0x00002474 | differs | The `movne`/`moveq` order of DllField:0x000129B8 (after a virtual call). |
+| DllBattle:0x000456A8 | differs | Sets a word of a global to 0x680 when it is not already. The game loads the constant before the word. Also DllBattle:0x0003F064 and 0x0003C060, the same shape with other constants. |
+| DllBattle:0x00011FD4 | differs | Copies a constant pair and clears a third word with one `ldm`/`stm` of three registers; ours uses `ldrd`/`strd`. |
+| DllBattle:0x0004F594 | differs | Twice a value plus bit 0 of the flags, as a byte. The game uses conditional `lsl`/`add`; ours an `and`/`add`. |
+| DllBattle:0x0007F738 | differs | Packs two 6-bit values; the game builds the low part first. Every order we wrote gives the high part first. |
+| DllBattle:0x0004FD78 | differs | Packs a kind and an index into a word; the game uses a pool mask and `bic`. Bitfield and shift forms both differ. Also DllBattle:0x0004FDE8 (the same shape). |
+| DllField:0x000397C8 | differs | Copies four floats through VFP registers (`vldmia`/`vstmia`); our struct and field copies use core registers. Also DllBattle:0x000132C4 (vectors copied the same way). |
+| DllBattle:0x0003E994 | differs | Copies a vector into an object at +0x2B0; the game loads the source before the object pointer. |
+| DllBattle:0x00063FA0 | differs | Copies a word and a half word; the game uses `r3` for the second, which suggests a live `r1`. The same goes for DllBattle:0x00063FB4 (a byte) and DllBattle:0x000D3AFC. |
+| DllBattle:0x00063FB4 | differs | As DllBattle:0x00063FA0. |
+| DllBattle:0x000D3AFC | differs | As DllBattle:0x00063FA0. |
+| DllBattle:0x0007ACEC | differs | Copies two words with separate `ldr`/`str` where armcc merges them into `ldm`/`stm`. |
+| DllField:0x00082FE4 | differs | Writes 1 and a byte into two words; the game uses two `str` where ours merges them into `stm`. The same goes for DllField:0x00068484. |
+| DllField:0x00068484 | differs | As DllField:0x00082FE4. |
+| DllBattle:0x0003ECC8 | differs | Calls one of two functions by a state byte; the game's branches are laid out the other way round from every `if`/`switch` we wrote. |
+| DllBattle:0x0000CF54 | differs | Calls a function of the object at +0x40 with two words (class Unk_DllBattle_0000EF38); the game moves the second argument after the `and`. |
+| DllField:0x000C5D54 | differs | True when there is no object at +0x2C, else a virtual call; the branch layout differs. |
+| DllField:0x000DB4D4 | differs | Sets bytes and words of the object it is given while keeping `r0`; ours reuses `r0` as scratch. |
+| DllBattle:0x000768C8 | differs | Packs 3 and two 3-bit values into a word; the operation order differs from every form we wrote. |
+| DllBattle:0x00046490 | differs | Whether a virtual call answers 0x6D or 0x6E; the comparison order differs. |
+| DllField:0x0004BBF8 | differs | A call with a stack argument; the game loads the argument before setting the constants. |
+| DllBattle:0x00080230 | differs | Tests two bit groups of a value; the branch layout differs. |
+| DllBattle:0x0003F064 | differs | The shape of DllBattle:0x000456A8, with 0xECA. |
+| DllBattle:0x0003C060 | differs | The shape of DllBattle:0x000456A8, with 0x1248, and answers true. |
+| DllBattle:0x0004FDE8 | differs | The shape of DllBattle:0x0004FD78. |
+| DllBattle:0x000132C4 | differs | Copies two vectors through VFP registers, as DllField:0x000397C8. |
