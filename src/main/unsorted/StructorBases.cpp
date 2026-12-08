@@ -8,4 +8,5 @@
 Unk_main_vtable_005D47C0::~Unk_main_vtable_005D47C0() {}
 
 //! code.bin:0x0032AF98 Unk_main_vtable_005DC1FCD2Ev
+//! code.bin:0x0032AF88 Unk_main_vtable_005DC1FCD0Ev
 Unk_main_vtable_005DC1FC::~Unk_main_vtable_005DC1FC() {}

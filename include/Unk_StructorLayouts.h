@@ -284,7 +284,10 @@ struct Unk_main_vtable_005DE59C {
         Name(); \
     }
 
-UNK_LAYOUT_CTOR2(Unk_main_vtable_005D4850);
+struct Unk_main_vtable_005D4850 {
+    virtual ~Unk_main_vtable_005D4850();
+    Unk_main_vtable_005D4850();
+};
 UNK_LAYOUT_CTOR2(Unk_main_vtable_005D4D90);
 UNK_LAYOUT_CTOR2(Unk_main_vtable_005D6BA0);
 UNK_LAYOUT_CTOR2(Unk_main_vtable_005D7668);
@@ -299,7 +302,11 @@ UNK_LAYOUT_CTOR2(Unk_main_vtable_005D7668);
     }
 
 UNK_LAYOUT_CTOR3(Unk_main_vtable_005D9D28);
-UNK_LAYOUT_CTOR3(Unk_main_vtable_005DE8B0);
+struct Unk_main_vtable_005DE8B0 {
+    virtual ~Unk_main_vtable_005DE8B0();
+    virtual void vf2();
+    Unk_main_vtable_005DE8B0();
+};
 
 // 5 slots
 struct Unk_main_vtable_005D78D4 {
@@ -313,8 +320,7 @@ struct Unk_main_vtable_005D78D4 {
 
 // 7 slots
 struct Unk_main_vtable_005DBDAC {
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_main_vtable_005DBDAC();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();
@@ -335,21 +341,24 @@ struct Unk_main_vtable_005DBDAC {
         u32 m_8; \
     }
 
-UNK_LAYOUT_CTOR2_ARG_TWICE(Unk_DllUSAreaTenji_vtable_0000108C);
+struct Unk_DllUSAreaTenji_vtable_0000108C {
+    virtual ~Unk_DllUSAreaTenji_vtable_0000108C();
+    Unk_DllUSAreaTenji_vtable_0000108C(u32 a);
+    u32 m_4;
+    u32 m_8;
+};
 UNK_LAYOUT_CTOR2_ARG_TWICE(Unk_DllUSBigFourDragon_vtable_00001068);
 
 // one u32 argument and a cleared u8 flag; 2 and 4 slots
 struct Unk_main_vtable_005D4800 {
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_main_vtable_005D4800();
     Unk_main_vtable_005D4800(u32 a);
     u32 m_4;
     u8 m_8;
 };
 
 struct Unk_main_vtable_005DE60C {
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_main_vtable_005DE60C();
     virtual void vf2();
     virtual void vf3();
     Unk_main_vtable_005DE60C(u32 a);
@@ -359,8 +368,7 @@ struct Unk_main_vtable_005DE60C {
 
 // 2 slots; u8 argument
 struct Unk_main_vtable_005DD470 {
-    virtual void vf0();
-    virtual void vf1();
+    virtual ~Unk_main_vtable_005DD470();
     Unk_main_vtable_005DD470(u8 a);
     u8 m_4;
 };

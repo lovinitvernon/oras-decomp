@@ -44,4 +44,17 @@ UNK_EMPTY_DTOR(Unk_main_vtable_005DE9F4);
 UNK_EMPTY_DTOR(Unk_main_vtable_005DEDC0);
 UNK_EMPTY_DTOR(Unk_main_vtable_005DF62C);
 
+UNK_EMPTY_DTOR(Unk_main_vtable_005DF684);
+UNK_EMPTY_DTOR(Unk_main_vtable_005DF704);
+UNK_EMPTY_DTOR(Unk_main_vtable_005DF9DC);
+UNK_EMPTY_DTOR(Unk_main_vtable_005DFBD4);
+UNK_EMPTY_DTOR(Unk_main_vtable_005DFD50);
+UNK_EMPTY_DTOR(Unk_main_vtable_005DFE10);
+UNK_EMPTY_DTOR(Unk_main_vtable_005E0BB4);
+UNK_EMPTY_DTOR(Unk_main_vtable_005E0C94);
+UNK_EMPTY_DTOR(Unk_main_vtable_005E0CD4);
+UNK_EMPTY_DTOR(Unk_main_vtable_005E0CF4);
+UNK_EMPTY_DTOR(Unk_main_vtable_005E0D68);
+UNK_EMPTY_DTOR(Unk_main_vtable_005E117C);
+
 #endif

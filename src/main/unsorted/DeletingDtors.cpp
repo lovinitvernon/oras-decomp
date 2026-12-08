@@ -74,3 +74,39 @@ Unk_main_vtable_005DEDC0::~Unk_main_vtable_005DEDC0() {}
 
 //! code.bin:0x00408864 Unk_main_vtable_005DF62CD0Ev
 Unk_main_vtable_005DF62C::~Unk_main_vtable_005DF62C() {}
+//! code.bin:0x00409CD0 Unk_main_vtable_005DF684D0Ev
+Unk_main_vtable_005DF684::~Unk_main_vtable_005DF684() {}
+
+//! code.bin:0x0040F5E8 Unk_main_vtable_005DF704D0Ev
+Unk_main_vtable_005DF704::~Unk_main_vtable_005DF704() {}
+
+//! code.bin:0x0041D1A8 Unk_main_vtable_005DF9DCD0Ev
+Unk_main_vtable_005DF9DC::~Unk_main_vtable_005DF9DC() {}
+
+//! code.bin:0x00421EFC Unk_main_vtable_005DFBD4D0Ev
+Unk_main_vtable_005DFBD4::~Unk_main_vtable_005DFBD4() {}
+
+//! code.bin:0x0042922C Unk_main_vtable_005DFD50D0Ev
+Unk_main_vtable_005DFD50::~Unk_main_vtable_005DFD50() {}
+
+//! code.bin:0x0042D780 Unk_main_vtable_005DFE10D0Ev
+Unk_main_vtable_005DFE10::~Unk_main_vtable_005DFE10() {}
+
+//! code.bin:0x00463AF0 Unk_main_vtable_005E0BB4D0Ev
+Unk_main_vtable_005E0BB4::~Unk_main_vtable_005E0BB4() {}
+
+//! code.bin:0x00464A34 Unk_main_vtable_005E0C94D0Ev
+Unk_main_vtable_005E0C94::~Unk_main_vtable_005E0C94() {}
+
+//! code.bin:0x004652BC Unk_main_vtable_005E0CD4D0Ev
+Unk_main_vtable_005E0CD4::~Unk_main_vtable_005E0CD4() {}
+
+//! code.bin:0x00465464 Unk_main_vtable_005E0CF4D0Ev
+Unk_main_vtable_005E0CF4::~Unk_main_vtable_005E0CF4() {}
+
+//! code.bin:0x00466464 Unk_main_vtable_005E0D68D0Ev
+Unk_main_vtable_005E0D68::~Unk_main_vtable_005E0D68() {}
+
+//! code.bin:0x0047FA84 Unk_main_vtable_005E117CD0Ev
+Unk_main_vtable_005E117C::~Unk_main_vtable_005E117C() {}
+
