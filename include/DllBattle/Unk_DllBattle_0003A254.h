@@ -10,6 +10,8 @@ struct Unk_DllBattle_0003A254 {
     Unk_DllBattle_0005E094* m_child;
     bool f_DllBattle_0003A254();
     bool f_DllBattle_0003A26C();
+    bool f_DllBattle_0003BAB4();
+    bool f_DllBattle_0003E6F0();
     Unk_DllBattle_0005E094_Part* f_DllBattle_0003A2E0();
 };
 
