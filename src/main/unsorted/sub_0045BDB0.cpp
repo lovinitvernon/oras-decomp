@@ -1,0 +1,5 @@
+#include "types.h"
+
+// the constant the function answers; its return type is a guess
+//! code.bin:0x0045BDB0 sub_0045BDB0
+u32 sub_0045BDB0() { return 4; }
