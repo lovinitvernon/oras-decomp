@@ -1,0 +1,5 @@
+#include "types.h"
+
+// the constant the function answers; its return type is a guess
+//! DllSecretBaseQR:0x00002064 f_DllSecretBaseQR_00002064
+u32 f_DllSecretBaseQR_00002064() { return 10; }
