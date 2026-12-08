@@ -5,7 +5,6 @@
 
 // Unknown allocator functions, identified through the relocated import veneers.
 void f_DllBattle_00000228(void* allocation);
-// import-symbol _ZdlPv DllBattle:0x000001B8
 
 // Unknown base: the imported constructor initializes +4 through +0x1C.
 // Its six-slot module table and cleanup of +0x14 recur in derived destructors.
