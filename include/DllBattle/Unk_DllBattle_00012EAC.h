@@ -27,6 +27,7 @@ struct Unk_DllBattle_00012EAC {
     void f_DllBattle_00013294(const Vec3& v);
     void f_DllBattle_00013324(const Vec3& v);
     void f_DllBattle_000134D0(const Vec3& v);
+    void f_DllBattle_000134A4(f32 degrees);
     void f_DllBattle_000135B0(const Vec3& v);
     void f_DllBattle_000135DC(const Vec3& v);
     void f_DllBattle_000134C0();
