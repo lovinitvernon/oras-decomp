@@ -215,10 +215,13 @@ functions, with the destructor first.
 Not attempted, with reasons:
 
 - **Deleting destructors (`store; b operator delete`) outside DllBattle.**
-  `symbols.txt` holds one global address per name and match.py's branch check
-  ignores the binding's module. `_ZdlPv` can therefore be bound to only one
-  program's veneer, and that slot is already taken by DllBattle. Fixing this
-  needs a per-module binding in `tools/`, which is read-only here.
+  Upstream `tools/match.py` held one global address per symbol name in
+  `symbols.txt`. The `tools/` submodule now points at the fork
+  `lovinitvernon/matching-decomp-tools` (`6405baa`), which keys `_symbols` by
+  `(module, name)` (allowing `[\w.]+:` module prefixes such as `code.bin:` and
+  `DllField:`) and looks up `(prog, name)` with a `(None, name)` fallback. This
+  lets `_ZdlPv` be bound to each program's own `operator delete` veneer (or
+  `code.bin:0x002FFAAC`) without changing any other matching behaviour.
 - **26 ambiguous copies.** A `store; bx lr` labelled as a constructor sits next
   to a non-slot `store; b delete` for the same vtable. This looks like a
   duplicate destructor pair, and which identity is the right one is unclear.
