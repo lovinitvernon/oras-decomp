@@ -84,3 +84,13 @@ non-slot `store; b delete` for the same vtable, whose identity is ambiguous.
 | DllBattle:0x000D0CCC | differs | A virtual destructor with an imported base destructor and allocation at +0x180. Natural C++ gets the right size and call targets, but orders the initial member load and vtable write differently. No manual vtable store was used. |
 | DllBattle:0x000D0C8C | differs | The deleting counterpart of 0xD0CCC also differs in the initial schedule and a no-op before its final delete tail call. Its unmatched class declaration was not retained. |
 | DllBattle:0x00061554 | differs | Virtual constructor initializes +0x28, +0x30 and the pointers at +0x34/+0x38/+0x3C, then calls 0xD736C with a stack argument. Natural initializers and alternate helper return types keep the right size but save extra registers and schedule the stack argument/vtable differently. |
+| code.bin:0x0011777C | not a function | A lone `bx lr` that the instruction before it runs on into: the return of the function before, not a function of its own. |
+| code.bin:0x001236C8 | not a function | A lone `bx lr` that the instruction before it runs on into: the return of the function before, not a function of its own. |
+| code.bin:0x00132094 | not a function | A lone `bx lr` that the instruction before it runs on into: the return of the function before, not a function of its own. |
+| code.bin:0x0014EA9C | not a function | A lone `bx lr` that the instruction before it runs on into: the return of the function before, not a function of its own. |
+| code.bin:0x00177900 | not a function | A lone `bx lr` that the instruction before it runs on into: the return of the function before, not a function of its own. |
+| code.bin:0x00192400 | not a function | A lone `bx lr` that the instruction before it runs on into: the return of the function before, not a function of its own. |
+| code.bin:0x0052B4F4 | not a function | A lone `bx lr` that the instruction before it runs on into: the return of the function before, not a function of its own. |
+| code.bin:0x00303E0C | not a function | A lone `bx lr` reached only by a `b` from inside the function before it (a shared return), never called or stored. |
+| code.bin:0x003A4734 | not a function | A lone `bx lr` reached only by a `b` from inside the function before it (a shared return), never called or stored. |
+| code.bin:0x00467C44 | not a function | A lone `bx lr` reached only by a `b` from inside the function before it (a shared return), never called or stored. |
