@@ -110,3 +110,90 @@ non-slot `store; b delete` for the same vtable, whose identity is ambiguous.
 
 | DllField:0x000DCF98 | differs | Also open as a repeated shape (5 instances, kinds 2 to 6): sets a kind byte, an empty byte and two empty words. The game keeps the kind in r3 and zero in r2; every statement order and both a pointer argument and a member give the other registers. |
 | DllBackGround:0x00004640 | differs | Also open as a repeated shape (80 instances): fills four floats with two pairs of constants. The game loads both with vldr from the pool and stores s1 twice then s0 twice; an aggregate copy and per-field stores both schedule differently. |
+
+| code.bin:0x005308FC | differs | Array teardown: calls slot 0 (the destructor) of each 20-byte entry, as many as a global count says, then frees the array at +8 and clears it. The bytes match but for two registers swapped in the loop body (array base and index); a reference, a pointer local, `m_entries + i`, a non-destructor slot 0 and another loop form all keep the swap. The same for its 21 copies below (dupes.py's normalized code). |
+| code.bin:0x00530BC0 | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x00530E84 | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x005313CC | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x00531690 | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x00531954 | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x00531C18 | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x00531EB0 | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x00532174 | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x00532438 | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x005326FC | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x005329C0 | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x00532C84 | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x00532F48 | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x0053320C | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x005334D0 | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x00533794 | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x00533A58 | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x00533D1C | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x00533FE0 | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x005342A4 | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x00534568 | differs | A copy of code.bin:0x005308FC, the same reason. |
+| code.bin:0x00534F14 | differs | Array setup: allocates as many words as a global count says (calling a handler first when the count is -1) and placement-constructs each from +0x10. The bytes match but for r4 and r5 swapped (`this` and the count's address); the register choice suggests a source shape around the count we have not found. The same for its 10 copies below (dupes.py's normalized code). |
+| code.bin:0x00535054 | differs | A copy of code.bin:0x00534F14, the same reason. |
+| code.bin:0x00535194 | differs | A copy of code.bin:0x00534F14, the same reason. |
+| code.bin:0x005352D4 | differs | A copy of code.bin:0x00534F14, the same reason. |
+| code.bin:0x00535414 | differs | A copy of code.bin:0x00534F14, the same reason. |
+| code.bin:0x00535554 | differs | A copy of code.bin:0x00534F14, the same reason. |
+| code.bin:0x00535694 | differs | A copy of code.bin:0x00534F14, the same reason. |
+| code.bin:0x005357D4 | differs | A copy of code.bin:0x00534F14, the same reason. |
+| code.bin:0x00535914 | differs | A copy of code.bin:0x00534F14, the same reason. |
+| code.bin:0x00535A54 | differs | A copy of code.bin:0x00534F14, the same reason. |
+| code.bin:0x00535FE4 | differs | A copy of code.bin:0x00534F14, the same reason. |
+| code.bin:0x005308CC | differs | Entry copy: copies the four fields at +0x24 (word, byte, word, byte) into entry i of the 20-byte array at +8. The game computes the entry's address before loading the fields; a struct copy, field-by-field stores, a reference, a pointer local, an inline `Set` and a free function all load +0x24 first (eight tries). The same for its 21 copies below (dupes.py's normalized code). |
+| code.bin:0x00530B90 | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x00530E54 | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x0053139C | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x00531660 | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x00531924 | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x00531BE8 | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x00531E80 | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x00532144 | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x00532408 | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x005326CC | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x00532990 | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x00532C54 | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x00532F18 | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x005331DC | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x005334A0 | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x00533764 | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x00533A28 | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x00533CEC | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x00533FB0 | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x00534274 | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x00534538 | differs | A copy of code.bin:0x005308CC, the same reason. |
+| code.bin:0x004AF36C | differs | `new` of 0x44 bytes and a tail call to a constructor taking 0: a placement `new` with its null check. The constructor call cannot be checked: tools/match.py resolves a constructor only by an address in its mangled name, and this project names classes by their vtable. Renaming the class to suit the resolver would be a workaround. The same for its 11 copies below (dupes.py's normalized code). |
+| code.bin:0x004AF6B8 | differs | A copy of code.bin:0x004AF36C, the same reason. |
+| code.bin:0x004AF79C | differs | A copy of code.bin:0x004AF36C, the same reason. |
+| code.bin:0x004AFD94 | differs | A copy of code.bin:0x004AF36C, the same reason. |
+| code.bin:0x004AFF0C | differs | A copy of code.bin:0x004AF36C, the same reason. |
+| code.bin:0x004B0344 | differs | A copy of code.bin:0x004AF36C, the same reason. |
+| code.bin:0x004B077C | differs | A copy of code.bin:0x004AF36C, the same reason. |
+| code.bin:0x004B07A0 | differs | A copy of code.bin:0x004AF36C, the same reason. |
+| code.bin:0x004B0940 | differs | A copy of code.bin:0x004AF36C, the same reason. |
+| code.bin:0x004B099C | differs | A copy of code.bin:0x004AF36C, the same reason. |
+| code.bin:0x004B09EC | differs | A copy of code.bin:0x004AF36C, the same reason. |
+| code.bin:0x004B0D18 | differs | A copy of code.bin:0x004AF36C, the same reason. |
+| code.bin:0x004F9008 | differs | Static initializer of a global Unk_FloatQuad built as (0.7, 0.7, 1, 1), as the 54 module copies (scripts/families.py floatquad). In code.bin the global's address cannot be checked: the file defines the global, and code.bin has no relocations to tie it to the game's address, so tools/match.py says MATCH?, not MATCH. The same for its 18 copies below (dupes.py's normalized code). |
+| code.bin:0x004F9034 | differs | A copy of code.bin:0x004F9008, the same reason. |
+| code.bin:0x004FA3DC | differs | A copy of code.bin:0x004F9008, the same reason. |
+| code.bin:0x004FA8BC | differs | A copy of code.bin:0x004F9008, the same reason. |
+| code.bin:0x004FB364 | differs | A copy of code.bin:0x004F9008, the same reason. |
+| code.bin:0x004FF030 | differs | A copy of code.bin:0x004F9008, the same reason. |
+| code.bin:0x004FF82C | differs | A copy of code.bin:0x004F9008, the same reason. |
+| code.bin:0x004FF858 | differs | A copy of code.bin:0x004F9008, the same reason. |
+| code.bin:0x004FF884 | differs | A copy of code.bin:0x004F9008, the same reason. |
+| code.bin:0x004FF8FC | differs | A copy of code.bin:0x004F9008, the same reason. |
+| code.bin:0x004FF928 | differs | A copy of code.bin:0x004F9008, the same reason. |
+| code.bin:0x004FF954 | differs | A copy of code.bin:0x004F9008, the same reason. |
+| code.bin:0x005003FC | differs | A copy of code.bin:0x004F9008, the same reason. |
+| code.bin:0x00500504 | differs | A copy of code.bin:0x004F9008, the same reason. |
+| code.bin:0x00500530 | differs | A copy of code.bin:0x004F9008, the same reason. |
+| code.bin:0x0050055C | differs | A copy of code.bin:0x004F9008, the same reason. |
+| code.bin:0x00500860 | differs | A copy of code.bin:0x004F9008, the same reason. |
+| code.bin:0x00500940 | differs | A copy of code.bin:0x004F9008, the same reason. |
+| code.bin:0x005014EC | differs | A copy of code.bin:0x004F9008, the same reason. |

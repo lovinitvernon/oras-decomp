@@ -56,8 +56,8 @@ def matched():
     """{(module, address)} of every //! line in src/."""
     out = set()
     for path in (ROOT / "src").rglob("*.c*"):
-        for m in re.finditer(r"^//!\s+(\S+):0x([0-9A-Fa-f]+)", path.read_text(errors="replace"), re.M):
-            out.add((m.group(1), int(m.group(2), 16)))
+        for m in re.finditer(r"^//!\s+(?:(\S+):)?0x([0-9A-Fa-f]+)", path.read_text(errors="replace"), re.M):
+            out.add((m.group(1) or "code.bin", int(m.group(2), 16)))   # code.bin's have no module
     return out
 
 
@@ -69,7 +69,7 @@ def skipped():
     out = set()
     for line in path.read_text().splitlines():
         if line.startswith("|"):
-            for m in re.finditer(r"(\w+):(0x[0-9A-Fa-f]+)(?:\s*/\s*(0x[0-9A-Fa-f]+))?", line.split("|")[1]):
+            for m in re.finditer(r"([\w.]+):(0x[0-9A-Fa-f]+)(?:\s*/\s*(0x[0-9A-Fa-f]+))?", line.split("|")[1]):
                 out.add((m.group(1), int(m.group(2), 16)))
                 if m.group(3):
                     out.add((m.group(1), int(m.group(3), 16)))
