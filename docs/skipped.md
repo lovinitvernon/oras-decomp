@@ -91,3 +91,9 @@ non-slot `store; b delete` for the same vtable, whose identity is ambiguous.
 | DllContestOhirome:0x00001418 | differs | An address from a base plus a 12-byte stride; the game folds the stride in with one add the compiler will not produce from the field access. |
 | DllKawaigari:0x00010924 | differs | A three-way compare of two words answering 1, 0 or -1; the branch order the compiler emits differs. |
 | DllField:0x000E6730 | differs | An Atlas entry whose listed body is a 92-byte jump table; not the 20-byte comparison the entry suggests. |
+
+| DllField:0x000DCF98 | differs | Sets a kind byte, an empty byte and two empty words through its argument; the game keeps the kind in r3 and zero in r2, we always pick r2 and r1. All 24 statement orders tried. |
+| DllField:0x000DE2A4 | differs | The shape of DllField:0x000DCF98, with kind 6. |
+| DllField:0x000DF33C | differs | The shape of DllField:0x000DCF98, with kind 3. |
+| DllField:0x000DF7EC | differs | The shape of DllField:0x000DCF98, with kind 4. |
+| DllField:0x000DF95C | differs | The shape of DllField:0x000DCF98, with kind 5. |
