@@ -44,7 +44,7 @@ import scan  # noqa: E402
 
 GUESS = "// The class, its fields and their names are guesses: only the offsets are the game's.\n"
 IMM = r"(?:-?0x[0-9a-f]+|-?\d+)"
-MEMBER = re.compile(rf"^ldr r0, \[r0, #({IMM})\]$")
+MEMBER = re.compile(rf"^ldr r0, \[r0(?:, #({IMM}))?\]$")
 VTABLE = re.compile(r"^ldr (r1|r2|r3|r12), \[r0\]$")
 SLOT = re.compile(rf"^ldr (r1|r2|r3|r12), \[\1(?:, #({IMM}))?\]$")
 # the scratch register the compiler had left, and so the number of arguments passed on
@@ -52,23 +52,30 @@ ARGS = {"r1": 0, "r2": 1, "r3": 2, "r12": 3}
 
 
 def shape_of(insns):
-    """(member offset, slot index, argument count) of a wrapper, or None."""
-    if len(insns) != 7:
-        return None
+    """(member offsets, slot index, argument count) of a wrapper, or None."""
     text = [f"{i.mnemonic} {i.op_str}" for i in insns]
-    if text[1] != "cmp r0, #0" or not text[2].startswith("beq #") or text[6] != "bx lr":
+    if len(text) < 5 or text[-1] != "bx lr":
         return None
-    member = MEMBER.match(text[0])
-    table = VTABLE.match(text[3])
-    slot = SLOT.match(text[4])
-    if member is None or table is None or slot is None:
+    # the chain of pointer members, ending at the one that holds the object
+    chain = []
+    i = 0
+    while i < len(text) - 4 and (m := MEMBER.match(text[i])):
+        chain.append(int(m.group(1), 0) if m.group(1) else 0)
+        i += 1
+    if not chain or any(off < 0 for off in chain) or text[i] != "cmp r0, #0":
         return None
-    if slot.group(1) != table.group(1) or text[5] != f"bx {table.group(1)}":
+    if not text[i + 1].startswith("beq #"):
         return None
-    off, index = int(member.group(1), 0), int(slot.group(2), 0) if slot.group(2) else 0
-    if off < 0 or index < 0 or index % 4:
+    table = VTABLE.match(text[i + 2])
+    slot = SLOT.match(text[i + 3])
+    if table is None or slot is None or i + 6 != len(text):
         return None
-    return off, index // 4, ARGS[table.group(1)]
+    if slot.group(1) != table.group(1) or text[i + 4] != f"bx {table.group(1)}":
+        return None
+    index = int(slot.group(2), 0) if slot.group(2) else 0
+    if index < 0 or index % 4:
+        return None
+    return tuple(chain), index // 4, ARGS[table.group(1)]
 
 
 def symbol(module, addr):
@@ -81,24 +88,37 @@ def path_of(module, addr):
 
 
 def source_text(e):
-    """the source of one entry: the object, its class and the call to the one slot."""
+    """the source of one entry: the object, the holders of it and the call to the slot."""
     module, addr, name = e["module"], e["addr"], e["sym"]
-    off, slot, nargs = e["off"], e["slot"], e["nargs"]
+    chain, slot, nargs = e["chain"], e["slot"], e["nargs"]
     cls = f"Unk_Fwd{addr:08X}"
     obj = f"{cls}_Obj"
     params = ", ".join(f"u32 a{i}" for i in range(nargs))
     callargs = ", ".join(f"a{i}" for i in range(nargs))
     slots = "\n".join(f"    virtual void vf{i}({params if i == slot else ''});"
                       for i in range(slot + 1))
-    pad = f"    u8 unk_0[0x{off:X}];\n" if off else ""
+    # each depth is a struct whose pointer sits at the offset the game reads: the last
+    # reaches the object, the others reach the struct one depth further in
+    steps = []
+    for depth in range(len(chain) - 1, 0, -1):
+        target = obj if depth + 1 == len(chain) else f"{cls}_Step{depth + 1}"
+        pad = f"    u8 unk_0[0x{chain[depth]:X}];\n" if chain[depth] else ""
+        steps.append(f"struct {cls}_Step{depth} {{\n{pad}    {target}* m_p;\n}};\n")
+    inner = obj if len(chain) == 1 else f"{cls}_Step1"
+    pad = f"    u8 unk_0[0x{chain[0]:X}];\n" if chain[0] else ""
+    path = ", ".join(f"+0x{off:x}" for off in chain)
+    target = "m_p" if len(chain) == 1 else f"m_p->{'->'.join(['m_p'] * (len(chain) - 1))}"
     return (f'#include "types.h"\n\n{GUESS}\n'
             f'struct {obj} {{\n{slots}\n}};\n\n'
-            f'struct {cls} {{\n{pad}    {obj}* m_p;\n'
+            + "".join(steps) +
+            f'\nstruct {cls} {{\n{pad}    {inner}* m_p;\n'
             f'    void {name}({params});\n}};\n\n'
-            f'// calls virtual slot {slot} of the member at +0x{off:x} when it is there\n'
+            f'// calls virtual slot {slot} of the object reached through the pointers at {path},\n'
+            f'// when there is one\n'
             f'//! {module}:0x{addr:08X} {name}\n'
             f'void {cls}::{name}({params}) {{\n'
-            f'    if (m_p) {{\n        m_p->vf{slot}({callargs});\n    }}\n}}\n')
+            f'    {obj}* p = {target};\n'
+            f'    if (p) {{\n        p->vf{slot}({callargs});\n    }}\n}}\n')
 
 
 def candidates(modules, limit=0):
@@ -122,7 +142,7 @@ def candidates(modules, limit=0):
         if shape is None:
             continue
         found.append(dict(module=module, addr=addr, sym=symbol(module, addr),
-                          off=shape[0], slot=shape[1], nargs=shape[2], body=body))
+                          chain=shape[0], slot=shape[1], nargs=shape[2], body=body))
         if limit and len(found) >= limit:
             break
     return found
@@ -166,8 +186,8 @@ def main():
     print(f"{len(todo)} candidates in {len(modules)} modules", file=sys.stderr)
     if args.dry_run:
         for e in todo:
-            print(f'{e["module"]:9} {e["addr"]:08X} +0x{e["off"]:X} slot {e["slot"]:2} '
-                  f'{e["nargs"]} arg(s)')
+            print(f'{e["module"]:9} {e["addr"]:08X} {" -> ".join(f"+0x{o:X}" for o in e["chain"])} '
+                  f'slot {e["slot"]:2} {e["nargs"]} arg(s)')
         return
     with ThreadPoolExecutor(args.jobs) as pool:
         results = list(pool.map(check, todo))
