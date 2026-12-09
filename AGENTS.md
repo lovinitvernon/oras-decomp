@@ -77,3 +77,11 @@ A source that reaches the bytes by one of these is `HACK` (`tools/honest.py`):
 - a vtable's address stored by hand
 
 No game bytes, tables or assembly in any file.
+
+## Preserve local work (all agents, including DeepSeek)
+
+- Never run git clean, with any flags.
+- Never delete untracked or ignored files or directories, including scripts, probes, game files, toolchains, and build artifacts.
+- Preserve existing tracked edits and other agents' work. Never use destructive resets or forced checkouts to resolve conflicts.
+- If a local file blocks an operation, stop and report it; do not remove it.
+- Never force-push.

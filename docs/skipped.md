@@ -94,3 +94,19 @@ non-slot `store; b delete` for the same vtable, whose identity is ambiguous.
 | code.bin:0x00303E0C | not a function | A lone `bx lr` reached only by a `b` from inside the function before it (a shared return), never called or stored. |
 | code.bin:0x003A4734 | not a function | A lone `bx lr` reached only by a `b` from inside the function before it (a shared return), never called or stored. |
 | code.bin:0x00467C44 | not a function | A lone `bx lr` reached only by a `b` from inside the function before it (a shared return), never called or stored. |
+
+| DllBattleMatch:0x00005144 | differs | Sets a byte only when the one at +0x6C is zero, then answers 1; the game branches around the store where we merge it into a conditional move. Three source shapes tried. |
+| DllBattleMatch:0x000105F4 | differs | The shape of DllBattleMatch:0x00005144. |
+| DllContest:0x00011ED8 | differs | Tests bit 19 of the word at +8 of an array element; the game folds the array base in with a shifted add where we keep a separate multiply-add. |
+| DllContestOhirome:0x00001418 | differs | An address from a base plus a 12-byte stride; the game folds the stride in with one add the compiler will not produce from the field access. |
+| DllKawaigari:0x00010924 | differs | A three-way compare of two words answering 1, 0 or -1; the branch order the compiler emits differs. |
+| DllField:0x000E6730 | differs | An Atlas entry whose listed body is a 92-byte jump table; not the 20-byte comparison the entry suggests. |
+
+| DllField:0x000DCF98 | differs | Sets a kind byte, an empty byte and two empty words through its argument; the game keeps the kind in r3 and zero in r2, we always pick r2 and r1. All 24 statement orders tried. |
+| DllField:0x000DE2A4 | differs | The shape of DllField:0x000DCF98, with kind 6. |
+| DllField:0x000DF33C | differs | The shape of DllField:0x000DCF98, with kind 3. |
+| DllField:0x000DF7EC | differs | The shape of DllField:0x000DCF98, with kind 4. |
+| DllField:0x000DF95C | differs | The shape of DllField:0x000DCF98, with kind 5. |
+
+| DllField:0x000DCF98 | differs | Also open as a repeated shape (5 instances, kinds 2 to 6): sets a kind byte, an empty byte and two empty words. The game keeps the kind in r3 and zero in r2; every statement order and both a pointer argument and a member give the other registers. |
+| DllBackGround:0x00004640 | differs | Also open as a repeated shape (80 instances): fills four floats with two pairs of constants. The game loads both with vldr from the pool and stores s1 twice then s0 twice; an aggregate copy and per-field stores both schedule differently. |
