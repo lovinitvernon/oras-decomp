@@ -3114,6 +3114,7 @@ code.bin:0x003B819C,sub_003B819C,src/main/unsorted/sub_003B819C.cpp,6e70362d8ac5
 code.bin:0x003B81A4,sub_003B81A4,src/main/unsorted/sub_003B81A4.cpp,1da64485f5a87327
 code.bin:0x003B8340,Unk_main_vtable_005DE9CCD0Ev,src/main/unsorted/DeletingDtors.cpp,bffa5eabee89b0ae
 code.bin:0x003B8350,Unk_main_vtable_005DE9F4D0Ev,src/main/unsorted/DeletingDtors.cpp,f23c90d4c7927157
+code.bin:0x003BA368,Unk_main_vtable_005DEA20C2Ev,src/main/unsorted/Unk_main_vtable_005DEA20.cpp,8151d4440c9ada07
 code.bin:0x003BC1EC,sub_003BC1EC,src/main/unsorted/sub_003BC1EC.cpp,33509434b4560a32
 code.bin:0x003BD3F8,sub_003BD3F8,src/main/unsorted/sub_003BD3F8.cpp,c7ca0a3e6bc4372c
 0x003C4C44,sub_003C4C44,src/main/unsorted/Twins.cpp,c6d351486a660c59
