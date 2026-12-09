@@ -97,3 +97,6 @@ non-slot `store; b delete` for the same vtable, whose identity is ambiguous.
 | DllField:0x000DF33C | differs | The shape of DllField:0x000DCF98, with kind 3. |
 | DllField:0x000DF7EC | differs | The shape of DllField:0x000DCF98, with kind 4. |
 | DllField:0x000DF95C | differs | The shape of DllField:0x000DCF98, with kind 5. |
+
+| DllField:0x000DCF98 | differs | Also open as a repeated shape (5 instances, kinds 2 to 6): sets a kind byte, an empty byte and two empty words. The game keeps the kind in r3 and zero in r2; every statement order and both a pointer argument and a member give the other registers. |
+| DllBackGround:0x00004640 | differs | Also open as a repeated shape (80 instances): fills four floats with two pairs of constants. The game loads both with vldr from the pool and stores s1 twice then s0 twice; an aggregate copy and per-field stores both schedule differently. |

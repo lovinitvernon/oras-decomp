@@ -5,8 +5,8 @@
 Reads config/<main>/functions.csv and, for every unmatched ARM entry of the named modules
 (all of them by default) that scripts/scan.py calls a whole function, recognises one shape:
 
-    ldr r0, [r0, #N]      the pointer member at +N
-    cmp r0, #0
+    ldr r0, [r0, #N]      the pointer member at +N (repeated: a pointer reached through
+    cmp r0, #0            other pointers is the same shape, one load longer)
     beq <end>             nothing to do when it is null
     ldr rX, [r0]          its vtable
     ldr rX, [rX, #M]      slot M/4 of it
@@ -21,8 +21,8 @@ it with tools/match.py check and tools/honest.py. A source is kept only when bot
 no trick; otherwise the file is removed again. Files are grouped by module, so a module's
 matches can be committed together.
 
-The class, the member at +N and the slots before M are guesses (AGENTS.md): the offsets and
-the slot number are the game's, the names are not.
+The class, the members at the offsets and the slots before M are guesses (AGENTS.md): the
+offsets and the slot number are the game's, the names are not.
 
 Nothing here reads the game's bytes for anything but the shape: the source is written from
 what the function does, never from a listing.
