@@ -142,7 +142,10 @@ def run(jobs):
     kept = set()
     if not jobs:
         return kept
-    for job, (res, hacks) in zip(jobs, match.check_parallel([j[:3] for j in jobs])):
+    for target, _, text, *_ in jobs:     # check_parallel writes a text only when not cached
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8", newline="\n")
+    for job, (res, hacks) in zip(jobs, match.check_parallel([j[:2] for j in jobs])):
         target = job[0]
         ok = res[0][0] == "match" and not hacks
         print(f"{'kept' if ok else 'removed'} {target.relative_to(ROOT).as_posix()}: {res[0][0]}")
