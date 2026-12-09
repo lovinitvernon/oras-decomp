@@ -84,3 +84,10 @@ non-slot `store; b delete` for the same vtable, whose identity is ambiguous.
 | DllBattle:0x000D0CCC | differs | A virtual destructor with an imported base destructor and allocation at +0x180. Natural C++ gets the right size and call targets, but orders the initial member load and vtable write differently. No manual vtable store was used. |
 | DllBattle:0x000D0C8C | differs | The deleting counterpart of 0xD0CCC also differs in the initial schedule and a no-op before its final delete tail call. Its unmatched class declaration was not retained. |
 | DllBattle:0x00061554 | differs | Virtual constructor initializes +0x28, +0x30 and the pointers at +0x34/+0x38/+0x3C, then calls 0xD736C with a stack argument. Natural initializers and alternate helper return types keep the right size but save extra registers and schedule the stack argument/vtable differently. |
+
+| DllBattleMatch:0x00005144 | differs | Sets a byte only when the one at +0x6C is zero, then answers 1; the game branches around the store where we merge it into a conditional move. Three source shapes tried. |
+| DllBattleMatch:0x000105F4 | differs | The shape of DllBattleMatch:0x00005144. |
+| DllContest:0x00011ED8 | differs | Tests bit 19 of the word at +8 of an array element; the game folds the array base in with a shifted add where we keep a separate multiply-add. |
+| DllContestOhirome:0x00001418 | differs | An address from a base plus a 12-byte stride; the game folds the stride in with one add the compiler will not produce from the field access. |
+| DllKawaigari:0x00010924 | differs | A three-way compare of two words answering 1, 0 or -1; the branch order the compiler emits differs. |
+| DllField:0x000E6730 | differs | An Atlas entry whose listed body is a 92-byte jump table; not the 20-byte comparison the entry suggests. |
