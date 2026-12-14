@@ -610,6 +610,28 @@
           "matched_bytes": 118264
         }
       }
+    },
+    {
+      "revision": "25339af12f4f2837e3f5f6cc22c6eb1ae512b918",
+      "timestamp": "2026-12-14T16:25:26-05:00",
+      "functions": 48503,
+      "matched_functions": 13442,
+      "bytes": 9307212,
+      "matched_bytes": 215040,
+      "versions": {
+        "as-v1.4": {
+          "functions": 48503,
+          "matched_functions": 13442,
+          "bytes": 9307212,
+          "matched_bytes": 215040
+        },
+        "or-v1.4": {
+          "functions": 74085,
+          "matched_functions": 5462,
+          "bytes": 9461140,
+          "matched_bytes": 118264
+        }
+      }
     }
   ]
 }
