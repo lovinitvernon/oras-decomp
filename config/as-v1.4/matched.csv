@@ -922,6 +922,9 @@ DllBattle:0x000D3AC4,f_DllBattle_000D3AC4,src/DllBattle/unsorted/f_DllBattle_000
 DllBattle:0x000D3AD8,f_DllBattle_000D3AD8,src/DllBattle/unsorted/f_DllBattle_000D3AD8.cpp,6435dc9c2bacf17e
 DllBattle:0x000D3AEC,f_DllBattle_000D3AEC,src/DllBattle/unsorted/f_DllBattle_000D3AEC.cpp,6384fc85939d0b5d
 DllBattle:0x000D3B34,f_DllBattle_000D3B34,src/DllBattle/unsorted/ByteFill.cpp,7301da3082620474
+DllBattle:0x000D72BC,f_DllBattle_000D72BC,src/DllBattle/unsorted/f_DllBattle_000D72BC.cpp,fbdf7ace50e8f4b3
+DllBattle:0x000D759C,f_DllBattle_000D759C,src/DllBattle/unsorted/f_DllBattle_000D759C.cpp,5929fe97907bffcd
+DllBattle:0x000D7938,f_DllBattle_000D7938,src/DllBattle/unsorted/f_DllBattle_000D7938.cpp,3bd1ee80878304e2
 DllBattle:0x000D7CF4,f_DllBattle_000D7CF4,src/DllBattle/unsorted/f_DllBattle_000D7CF4.cpp,13456e8d7311726a
 DllBattle:0x000D7CFC,f_DllBattle_000D7CFC,src/DllBattle/unsorted/f_DllBattle_000D7CFC.cpp,65a1cbddc26a6366
 DllBattle:0x000D7D04,f_DllBattle_000D7D04,src/DllBattle/unsorted/f_DllBattle_000D7D04.cpp,560c8eff2e0b281e
@@ -2211,6 +2214,7 @@ DllHologramMail:0x0000D0C4,f_DllHologramMail_0000D0C4,src/DllHologramMail/unsort
 DllHologramMail:0x0000D0E0,f_DllHologramMail_0000D0E0,src/DllHologramMail/unsorted/f_DllHologramMail_0000D0E0.cpp,3fa508016a47feb9
 DllHologramMail:0x0000D0FC,f_DllHologramMail_0000D0FC,src/DllHologramMail/unsorted/f_DllHologramMail_0000D0FC.cpp,aa0e8fd5158008ee
 DllHologramMail:0x0000D118,f_DllHologramMail_0000D118,src/DllHologramMail/unsorted/f_DllHologramMail_0000D118.cpp,56a763e267f83975
+DllHologramMail:0x0000DBEC,f_DllHologramMail_0000DBEC,src/DllHologramMail/unsorted/f_DllHologramMail_0000DBEC.cpp,8e92e98f951cda81
 DllHologramMail:0x0000DFA8,f_DllHologramMail_0000DFA8,src/DllHologramMail/unsorted/f_DllHologramMail_0000DFA8.cpp,6f35acf7a27f99fb
 DllHologramMail:0x0000DFB0,f_DllHologramMail_0000DFB0,src/DllHologramMail/unsorted/f_DllHologramMail_0000DFB0.cpp,3070207bc51c3c69
 DllHologramMail:0x0000DFB8,f_DllHologramMail_0000DFB8,src/DllHologramMail/unsorted/f_DllHologramMail_0000DFB8.cpp,9d98945272302aed
@@ -2572,6 +2576,7 @@ DllSangoZukan:0x0002A800,f_DllSangoZukan_0002A800,src/DllSangoZukan/unsorted/f_D
 DllSangoZukan:0x0002A994,f_DllSangoZukan_0002A994,src/DllSangoZukan/unsorted/f_DllSangoZukan_0002A994.cpp,c736561a1cccea2c
 DllSangoZukan:0x0002A9B0,f_DllSangoZukan_0002A9B0,src/DllSangoZukan/unsorted/Twins.cpp,5763455edb5835b9
 DllSangoZukan:0x0002A9C8,f_DllSangoZukan_0002A9C8,src/DllSangoZukan/unsorted/f_DllSangoZukan_0002A9C8.cpp,ef81c38a05378094
+DllSangoZukan:0x0002B32C,f_DllSangoZukan_0002B32C,src/DllSangoZukan/unsorted/f_DllSangoZukan_0002B32C.cpp,d0d4ac44317068eb
 DllSangoZukan:0x0002B8D4,f_DllSangoZukan_0002B8D4,src/DllSangoZukan/unsorted/f_DllSangoZukan_0002B8D4.cpp,8666a764154e9b0a
 DllSangoZukan:0x0002B8DC,f_DllSangoZukan_0002B8DC,src/DllSangoZukan/unsorted/f_DllSangoZukan_0002B8DC.cpp,50f69880ddd1dc7b
 DllSangoZukan:0x0002B8E4,f_DllSangoZukan_0002B8E4,src/DllSangoZukan/unsorted/f_DllSangoZukan_0002B8E4.cpp,0dcdafe9b1d94ef0
@@ -2834,6 +2839,7 @@ DllTradelist:0x00009B20,f_DllTradelist_00009B20,src/DllTradelist/unsorted/f_DllT
 DllTradelist:0x0000B6AC,f_DllTradelist_0000B6AC,src/DllTradelist/unsorted/f_DllTradelist_0000B6AC.cpp,422df984cbaf6369
 DllTradelist:0x0000B90C,f_DllTradelist_0000B90C,src/DllTradelist/unsorted/f_DllTradelist_0000B90C.cpp,c6d9370a166295ad
 DllTradelist:0x0000B958,f_DllTradelist_0000B958,src/DllTradelist/unsorted/f_DllTradelist_0000B958.cpp,7a97d3574886c18d
+DllTrainerCase:0x00001B80,f_DllTrainerCase_00001B80,src/DllTrainerCase/unsorted/f_DllTrainerCase_00001B80.cpp,aef1c69af2f143ea
 DllTrainerCase:0x00003A78,f_DllTrainerCase_00003A78,src/DllTrainerCase/unsorted/f_DllTrainerCase_00003A78.cpp,857e26aca8c04140
 DllTrainerCase:0x00003A80,f_DllTrainerCase_00003A80,src/DllTrainerCase/unsorted/f_DllTrainerCase_00003A80.cpp,4798ba5b563857b8
 DllTrainerCase:0x00003A88,f_DllTrainerCase_00003A88,src/DllTrainerCase/unsorted/f_DllTrainerCase_00003A88.cpp,1ec76b6d1ca14c98
@@ -3399,10 +3405,20 @@ code.bin:0x002C8E40,Unk_main_vtable_005DB1F4D0Ev,src/main/unsorted/DeletingDtors
 code.bin:0x002CC534,Unk_main_vtable_005DB224D0Ev,src/main/unsorted/DeletingDtors.cpp,46607b2464e7a642
 code.bin:0x002CC698,Unk_main_vtable_005DB234D0Ev,src/main/unsorted/DeletingDtors.cpp,81ab342d07aca580
 0x002DDC2C,sub_002DDC2C,src/main/unsorted/sub_002DDC2C.cpp,7dc7fef110dea2ef
+0x002DDC90,sub_002DDC90,src/main/unsorted/sub_002DDC90.cpp,a60d8ba3b774833c
+0x002DDD14,sub_002DDD14,src/main/unsorted/sub_002DDD14.cpp,756983f814c6df09
 0x002DDD98,sub_002DDD98,src/main/unsorted/sub_002DDD98.cpp,e5f8864c93dae6d1
 0x002DDDB4,sub_002DDDB4,src/main/unsorted/sub_002DDDB4.cpp,07c26a401453d6b2
+0x002DDE0C,sub_002DDE0C,src/main/unsorted/sub_002DDE0C.cpp,a8d076928c2d27ab
+0x002DDE90,sub_002DDE90,src/main/unsorted/sub_002DDE90.cpp,e89dd654780e913d
+0x002DDF80,sub_002DDF80,src/main/unsorted/sub_002DDF80.cpp,517d80c34ce536f2
 0x002DE004,sub_002DE004,src/main/unsorted/sub_002DE004.cpp,d908ab176f5c50dc
+0x002DE194,sub_002DE194,src/main/unsorted/sub_002DE194.cpp,0d4fa6e1aaa571f7
+0x002DE218,sub_002DE218,src/main/unsorted/sub_002DE218.cpp,5caa48d4f332887d
+0x002DE29C,sub_002DE29C,src/main/unsorted/sub_002DE29C.cpp,07206619c21cbb45
 0x002DE3B4,sub_002DE3B4,src/main/unsorted/sub_002DE3B4.cpp,74fbcc05a8c9b19b
+0x002DE3D0,sub_002DE3D0,src/main/unsorted/sub_002DE3D0.cpp,25a9944cd1a659cb
+0x002DE454,sub_002DE454,src/main/unsorted/sub_002DE454.cpp,93449bc52b3de6b8
 code.bin:0x002DF344,sub_002DF344,src/main/unsorted/sub_002DF344.cpp,736b98b0c4e53cea
 code.bin:0x002DFD44,sub_002DFD44,src/main/unsorted/sub_002DFD44.cpp,e1d06e53fa219e5f
 code.bin:0x002E0288,sub_002E0288,src/main/unsorted/sub_002E0288.cpp,8ea0fd939e57edba

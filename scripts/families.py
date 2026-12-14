@@ -29,6 +29,8 @@ from its pool:
   fieldvf61    calls slot 61 (+0xF4) on holder->m_target with 0 and returns != 0
   bufstore     stores m_default into m_data[index]
   copyifnonnull copies *src to *dst when dst is non-null
+  vec3stepper  steps 3 integer tracks until m_frame reaches m_duration, then snaps to m_target
+  resultretry  retries an nn::Result call up to twice with specific error handling
 
 A copy that is matched already, listed in docs/skipped.md, has a file, or is not a whole
 function (scripts/scan.py) is left out. Each source goes to src/<program>/unsorted/<name>.cpp
@@ -434,6 +436,74 @@ def copyifnonnull(image, module, addr, size):
             '}\n')
 
 
+def vec3stepper(image, module, addr, size):
+    """steps 3 integer tracks until m_frame reaches m_duration, then snaps to m_target."""
+    name = symbol(module, addr)
+    return ('#include "Unk_Vec3Stepper.h"\n\n'
+            '// steps the X/Y/Z tracks until m_frame reaches m_duration, then snaps m_current to m_target\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'Unk_Vec3i* {name}(Unk_Vec3Stepper* self) {{\n'
+            '    if (self->m_finished != 1) {\n'
+            '        self->m_frame++;\n'
+            '        if (self->m_duration > self->m_frame) {\n'
+            '            if (self->m_trackX) {\n'
+            '                self->m_current.x = *self->m_trackX->Step();\n'
+            '            }\n'
+            '            if (self->m_trackY) {\n'
+            '                self->m_current.y = *self->m_trackY->Step();\n'
+            '            }\n'
+            '            if (self->m_trackZ) {\n'
+            '                self->m_current.z = *self->m_trackZ->Step();\n'
+            '            }\n'
+            '        } else {\n'
+            '            self->m_current = self->m_target;\n'
+            '            self->m_finished = 1;\n'
+            '        }\n'
+            '    }\n'
+            '    return &self->m_current;\n'
+            '}\n')
+
+
+def resultretry(image, module, addr, size):
+    """retries an nn::Result call up to twice with specific error handling."""
+    callee, handler = calls(image, addr, size)
+    fail_ret = image.word(addr + 0x7C)
+    pass_ret = image.word(addr + 0x80)
+    special = (fail_ret + 0x3FC) & 0xFFFFFFFF
+    name, f1, f2 = symbol(module, addr), symbol(module, callee), symbol(module, handler)
+    return ('#include "Unk_ResultRetry.h"\n\n'
+            f'Unk_ResultVal {f1}(u32 a0, u32 a1);\n'
+            f'void {f2}(u32 flag);\n\n'
+            f'// retries {f1} up to twice, handling specific nn::Result codes\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'Unk_ResultVal {name}(u32 a0, u32 a1) {{\n'
+            '    s32 i;\n'
+            '    for (i = 0; i < 2; i++) {\n'
+            f'        Unk_ResultVal res = {f1}(a0, a1);\n'
+            '        if (!res.IsFailure()) {\n'
+            '            break;\n'
+            '        }\n'
+            f'        if (res.m_value == 0x{pass_ret:08X}u) {{\n'
+            '            return res;\n'
+            '        }\n'
+            '        if ((res.m_value & 0x3FC00u) == 0x2C00u) {\n'
+            '            continue;\n'
+            '        }\n'
+            f'        if (res.m_value == 0x{special:08X}u) {{\n'
+            f'            return Unk_ResultVal(0x{fail_ret:08X}u);\n'
+            '        }\n'
+            '        u32 f = res.m_value >> 31;\n'
+            '        if (f) {\n'
+            f'            {f2}(f);\n'
+            '        }\n'
+            '    }\n'
+            '    if (i < 2) {\n'
+            '        return Unk_ResultVal(0);\n'
+            '    }\n'
+            f'    return Unk_ResultVal(0x{fail_ret:08X}u);\n'
+            '}\n')
+
+
 VTABLE_CLASS, SLOT0 = {}, {}               # code.bin: vtable -> class, class -> slot 0
 with open(config.CONFIG / "vtables.csv", newline="", encoding="utf-8") as _fh:
     for _r in csv.DictReader(_fh):
@@ -474,6 +544,8 @@ FAMILIES = {
     "fieldvf61": (("DllField", 0xE2DEC), fieldvf61),
     "bufstore": (("code.bin", 0x534EE0), bufstore),
     "copyifnonnull": (("code.bin", 0x117760), copyifnonnull),
+    "vec3stepper": (("DllBattle", 0xD72BC), vec3stepper),
+    "resultretry": (("code.bin", 0x2DDC90), resultretry),
 }
 # what every source of a family includes or declares, for --recheck
 INCLUDE = {"cycle12": '#include "Unk_Cycle12.h"', "floatquad": '#include "Unk_FloatQuad.h"',
@@ -490,7 +562,9 @@ INCLUDE = {"cycle12": '#include "Unk_Cycle12.h"', "floatquad": '#include "Unk_Fl
            "seqpass3": "fields +0x2C, +0x30, +0x34 (count 1 each)",
            "fieldvf61": '#include "DllField/Unk_FieldVCall61.h"',
            "bufstore": '#include "Unk_BufStore.h"',
-           "copyifnonnull": "// copies *src to *dst when dst is non-null"}
+           "copyifnonnull": "// copies *src to *dst when dst is non-null",
+           "vec3stepper": '#include "Unk_Vec3Stepper.h"',
+           "resultretry": '#include "Unk_ResultRetry.h"'}
 
 
 def normalized(image, addr, size):
