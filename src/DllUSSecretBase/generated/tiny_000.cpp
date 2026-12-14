@@ -421,6 +421,24 @@ u32 f_DllUSSecretBase_0000EE1C(u8 *a0, u32 a1)
     return a1;
 }
 
+//! DllUSSecretBase:0x0000EE38 f_DllUSSecretBase_0000EE38
+u32 f_DllUSSecretBase_0000EE38(u8 *a0, u32 a1, u32 a2)
+{
+    if (*(u16 *)(a0 + 58) > a1) {
+        return 0;
+    }
+    if (a1 >= (*(u16 *)(a0 + 58) + *(u16 *)(a0 + 62))) {
+        return 0;
+    }
+    if (a2 < *(u16 *)(a0 + 60)) {
+        return 0;
+    }
+    if ((*(u16 *)(a0 + 64) + *(u16 *)(a0 + 60)) > a2) {
+        return 1;
+    }
+    return 0;
+}
+
 //! DllUSSecretBase:0x0000F1F4 f_DllUSSecretBase_0000F1F4
 void f_DllUSSecretBase_0000F1F4(u32 a0, u32 a1)
 {

@@ -48,6 +48,23 @@ u32 f_DllTrialDownload_00001CE4(u8 *a0)
     return (*(u8 *)(a0 + 160) == 2 ? *(u8 *)(a0 + 184) : 5);
 }
 
+//! DllTrialDownload:0x00002824 f_DllTrialDownload_00002824
+u32 f_DllTrialDownload_00002824(u8 *a0)
+{
+    if (*(u32 *)(a0 + 168) == 0) {
+        *(u8 *)(a0 + 161) = (u8)8;
+        *(u8 *)(a0 + 162) = (u8)6;
+        *(u8 *)(a0 + 163) = (u8)8;
+        return 0xC;
+    }
+    if (*(u32 *)(a0 + 168) == 1) {
+        *(u8 *)(a0 + 184) = (u8)6;
+        *(u32 *)(a0 + 116) = 0;
+        return 5;
+    }
+    return (*(u32 *)(a0 + 168) == 2 ? 6 : 7);
+}
+
 //! DllTrialDownload:0x00002918 f_DllTrialDownload_00002918
 u32 f_DllTrialDownload_00002918(u8 *a0)
 {

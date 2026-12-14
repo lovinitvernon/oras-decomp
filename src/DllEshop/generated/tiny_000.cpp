@@ -27,6 +27,24 @@ void f_DllEshop_00000558()
 {
 }
 
+//! DllEshop:0x00000974 f_DllEshop_00000974
+u32 f_DllEshop_00000974(u8 *a0)
+{
+    if (*(u32 *)(a0 + 192) == 0) {
+        *(u8 *)(a0 + 228) = (u8)1;
+        return 1;
+    }
+    if (*(u32 *)(a0 + 192) == 1) {
+        return 0x16;
+    }
+    if (*(u32 *)(a0 + 192) != 2) {
+        return 0;
+    }
+    *(u32 *)(a0 + 196) = 0x1A;
+    *(u8 *)(a0 + 200) = (u8)0;
+    return 0x14;
+}
+
 //! DllEshop:0x00000C38 f_DllEshop_00000C38
 u32 f_DllEshop_00000C38(u8 *a0)
 {

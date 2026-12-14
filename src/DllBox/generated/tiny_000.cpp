@@ -2,6 +2,9 @@
 
 #include "types.h"
 
+u32 f_DllBox_000102D8(u32, u32);
+u32 f_DllBox_00010390(u32, u32);
+u32 f_DllBox_0001046C(u32, u32);
 u32 f_DllBox_000009F8();
 
 //! DllBox:0x00000A18 f_DllBox_00000A18
@@ -17,6 +20,21 @@ void f_DllBox_00000A24()
 //! DllBox:0x00000A28 f_DllBox_00000A28
 void f_DllBox_00000A28()
 {
+}
+
+//! DllBox:0x00004778 f_DllBox_00004778
+u32 f_DllBox_00004778(u8 *a0)
+{
+    if (*(u32 *)((u8 *)*(u32 *)(a0 + 4) + 36) == 2) {
+        f_DllBox_000102D8((u32)a0, (u32)0x8D);
+        return 0x22;
+    }
+    if (*(u32 *)((u8 *)*(u32 *)(a0 + 4) + 36) == 1) {
+        f_DllBox_00010390((u32)a0, (u32)0x8D);
+        return 0x1A;
+    }
+    f_DllBox_0001046C((u32)a0, (u32)0x8D);
+    return 0xA;
 }
 
 //! DllBox:0x00018290 f_DllBox_00018290

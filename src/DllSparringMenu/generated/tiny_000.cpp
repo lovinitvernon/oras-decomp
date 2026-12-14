@@ -25,11 +25,6 @@ void f_DllSparringMenu_00005ACC()
 {
 }
 
-//! DllSparringMenu:0x00005AD0 f_DllSparringMenu_00005AD0
-void f_DllSparringMenu_00005AD0()
-{
-}
-
 //! DllSparringMenu:0x00005AD4 f_DllSparringMenu_00005AD4
 void f_DllSparringMenu_00005AD4()
 {

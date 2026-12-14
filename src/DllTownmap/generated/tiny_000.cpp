@@ -46,11 +46,6 @@ void f_DllTownmap_00000A68()
 {
 }
 
-//! DllTownmap:0x00000E50 f_DllTownmap_00000E50
-void f_DllTownmap_00000E50()
-{
-}
-
 //! DllTownmap:0x00001580 f_DllTownmap_00001580
 u32 f_DllTownmap_00001580(u8 *a0)
 {

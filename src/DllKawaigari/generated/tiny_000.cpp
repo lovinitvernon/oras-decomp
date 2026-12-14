@@ -47,6 +47,26 @@ u32 f_DllKawaigari_00003B6C(u8 *a0)
     return 0;
 }
 
+//! DllKawaigari:0x0000EBC8 f_DllKawaigari_0000EBC8
+u32 f_DllKawaigari_0000EBC8(u8 *a0, u8 *a1)
+{
+    if (a0 == 0) {
+        return 0xFFFFFFD7;
+    }
+    if (a1 == 0) {
+        return 0xFFFFFFE1;
+    }
+    *(u16 *)(a0 + 88) = *(u16 *)(a1 + 8);
+    *(u16 *)(a0 + 90) = *(u16 *)(a1 + 38);
+    *(u16 *)(a0 + 92) = *(u16 *)(a1 + 18);
+    *(u16 *)(a0 + 94) = *(u16 *)(a1 + 38);
+    *(u16 *)(a0 + 96) = *(u16 *)(a1 + 18);
+    *(u16 *)(a0 + 98) = *(u16 *)(a1 + 28);
+    *(u16 *)(a0 + 100) = *(u16 *)(a1 + 8);
+    *(u16 *)(a0 + 102) = *(u16 *)(a1 + 28);
+    return 0;
+}
+
 //! DllKawaigari:0x00010924 f_DllKawaigari_00010924
 u32 f_DllKawaigari_00010924(u8 *a0, u8 *a1)
 {
