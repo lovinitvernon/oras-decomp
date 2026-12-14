@@ -794,6 +794,120 @@ def addrret(image, module, addr, size):
             '}\n')
 
 
+def _arm_imm(word):
+    imm = word & 0xFF
+    rot = ((word >> 8) & 0xF) * 2
+    return ((imm >> rot) | (imm << (32 - rot))) & 0xFFFFFFFF if rot else imm
+
+
+def globalget(image, module, addr, size):
+    """loads and returns a 32-bit global word."""
+    target = retarget.pool_target(image, module, addr, size)
+    if target is None:
+        return None
+    name = symbol(module, addr)
+    dname = retarget.data_name(module, target)
+    return ('#include "types.h"\n\n'
+            f'extern u32 {dname};\n\n'
+            f'// returns the global word {dname}\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'u32 {name}() {{\n'
+            f'    return {dname};\n'
+            '}\n')
+
+
+def allocinit0(image, module, addr, size):
+    """allocates N bytes and, if non-null, tail-calls an initializer with (ptr, 0)."""
+    cs = calls(image, addr, size)
+    if len(cs) != 2:
+        return None
+    alloc_fn, init_fn = cs
+    alloc_sz = _arm_imm(image.word(addr))
+    name = symbol(module, addr)
+    f1, f2 = symbol(module, alloc_fn), symbol(module, init_fn)
+    return ('#include "types.h"\n\n'
+            f'void* {f1}(u32 size);\n'
+            f'void* {f2}(void* obj, u32 arg);\n\n'
+            f'// allocates 0x{alloc_sz:X} bytes via {f1} and initializes with {f2}(p, 0)\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void* {name}() {{\n'
+            f'    void* p = {f1}(0x{alloc_sz:X}u);\n'
+            '    if (p != 0) {\n'
+            f'        return {f2}(p, 0);\n'
+            '    }\n'
+            '    return 0;\n'
+            '}\n')
+
+
+def heapfactory(image, module, addr, size):
+    """allocates N bytes from self->m_heap, constructs with arg, and stores owner at +0x1C."""
+    cs = calls(image, addr, size)
+    if len(cs) != 2:
+        return None
+    alloc_fn, ctor_fn = cs
+    alloc_sz = _arm_imm(image.word(addr + 0x10))
+    name = symbol(module, addr)
+    f1, f2 = symbol(module, alloc_fn), symbol(module, ctor_fn)
+    return ('#include "Unk_HeapFactory.h"\n\n'
+            f'void* {f1}(u32 size, void* heap);\n'
+            f'Unk_FactoryObj* {f2}(void* obj, void* arg);\n\n'
+            f'// allocates 0x{alloc_sz:X} bytes from self->m_heap, constructs via {f2}, sets owner\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'Unk_FactoryObj* {name}(Unk_FactoryArg* self, void* arg) {{\n'
+            f'    Unk_FactoryObj* obj = (Unk_FactoryObj*){f1}(0x{alloc_sz:X}u, self->m_heap);\n'
+            '    if (obj != 0) {\n'
+            f'        obj = {f2}(obj, arg);\n'
+            '    }\n'
+            '    obj->m_owner = self;\n'
+            '    return obj;\n'
+            '}\n')
+
+
+def deletearg2(image, module, addr, size):
+    """deletes its second argument via its virtual destructor."""
+    name = symbol(module, addr)
+    return ('#include "Unk_Deletable.h"\n\n'
+            '// deletes the second argument via its virtual destructor\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(void*, Unk_Deletable* p) {{\n'
+            '    delete p;\n'
+            '}\n')
+
+
+def callretthis(image, module, addr, size):
+    """calls a helper on p and returns p."""
+    cs = calls(image, addr, size)
+    if len(cs) != 1:
+        return None
+    name, fn = symbol(module, addr), symbol(module, cs[0])
+    return ('#include "types.h"\n\n'
+            f'void {fn}(void* p);\n\n'
+            f'// calls {fn}(p) and returns p\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void* {name}(void* p) {{\n'
+            f'    {fn}(p);\n'
+            '    return p;\n'
+            '}\n')
+
+
+def rettriplet(image, module, addr, size):
+    """returns a 12-byte Unk_Triplet(word0, data_ptr, imm) by value."""
+    if module != "code.bin":
+        return None
+    w0 = image.word(addr + 0x14)
+    w1 = image.word(addr + 0x18)
+    w2 = _arm_imm(image.word(addr + 0x08))
+    name = symbol(module, addr)
+    dname = retarget.data_name(module, w1)
+    return ('#include "Unk_Triplet.h"\n\n'
+            f'extern const u8 {dname}[];\n\n'
+            f'// returns Unk_Triplet(0x{w0:08X}, {dname}, 0x{w2:X})\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'Unk_Triplet {name}() {{\n'
+            f'    return Unk_Triplet(0x{w0:08X}u, {dname}, 0x{w2:X}u);\n'
+            '}\n')
+
+
 VTABLE_CLASS, SLOT0 = {}, {}               # code.bin: vtable -> class, class -> slot 0
 with open(config.CONFIG / "vtables.csv", newline="", encoding="utf-8") as _fh:
     for _r in csv.DictReader(_fh):
@@ -850,6 +964,12 @@ FAMILIES = {
     "zeroinit": (("code.bin", 0x4F8E20), zeroinit),
     "pipe1": (("DllBag", 0x1434C), pipe1),
     "addrret": (("code.bin", 0x109CD8), addrret),
+    "globalget": (("code.bin", 0x10AC68), globalget),
+    "allocinit0": (("code.bin", 0x4AF36C), allocinit0),
+    "heapfactory": (("code.bin", 0x368C58), heapfactory),
+    "deletearg2": (("code.bin", 0x2058D8), deletearg2),
+    "callretthis": (("code.bin", 0x149BCC), callretthis),
+    "rettriplet": (("code.bin", 0x20A240), rettriplet),
 }
 # what every source of a family includes or declares, for --recheck
 INCLUDE = {"cycle12": '#include "Unk_Cycle12.h"', "floatquad": '#include "Unk_FloatQuad.h"',
@@ -882,7 +1002,13 @@ INCLUDE = {"cycle12": '#include "Unk_Cycle12.h"', "floatquad": '#include "Unk_Fl
            "ptrinit": '#include "Unk_PtrInit.h"',
            "zeroinit": '#include "Unk_ZeroInit.h"',
            "pipe1": "and forwards its return value to ",
-           "addrret": "// returns the address of data_"}
+           "addrret": "// returns the address of data_",
+           "globalget": "// returns the global word data_",
+           "allocinit0": "and initializes with ",
+           "heapfactory": '#include "Unk_HeapFactory.h"',
+           "deletearg2": '#include "Unk_Deletable.h"',
+           "callretthis": "(p) and returns p",
+           "rettriplet": '#include "Unk_Triplet.h"'}
 
 
 def normalized(image, addr, size):
