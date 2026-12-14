@@ -7,6 +7,7 @@ u32 f_DllSangoZukan_000001E8();
 u32 f_DllSangoZukan_000006F0(u32);
 u32 f_DllSangoZukan_0000B560(u8 *);
 u32 f_DllSangoZukan_00024928(u32);
+u32 f_DllSangoZukan_00000180(u32);
 
 //! DllSangoZukan:0x00000FF8 f_DllSangoZukan_00000FF8
 void f_DllSangoZukan_00000FF8(u8 *a0)
@@ -283,6 +284,17 @@ void f_DllSangoZukan_00028A4C()
 u32 f_DllSangoZukan_0002A0EC(u8 *a0)
 {
     return (*(u32 *)(a0 + 4) != 0 ? 1 : *(u32 *)(a0 + 4));
+}
+
+//! DllSangoZukan:0x0002A5C4 f_DllSangoZukan_0002A5C4
+u32 f_DllSangoZukan_0002A5C4(u32 a0, u8 *a1)
+{
+    if (*(u32 *)a1 == 0) {
+        return *(u32 *)a1;
+    }
+    f_DllSangoZukan_00000180(*(u32 *)a1);
+    *(u32 *)a1 = 0;
+    return 0;
 }
 
 //! DllSangoZukan:0x0002A898 f_DllSangoZukan_0002A898

@@ -3,6 +3,7 @@
 #include "types.h"
 
 u32 f_DllPhotoViewer_0000069C(u8 *);
+u32 f_DllPhotoViewer_00000258(u32, u32, u32, u32);
 
 //! DllPhotoViewer:0x00000694 f_DllPhotoViewer_00000694
 void f_DllPhotoViewer_00000694(u8 *a0)
@@ -21,6 +22,14 @@ u32 f_DllPhotoViewer_00000804(u8 *a0)
 //! DllPhotoViewer:0x00000AE4 f_DllPhotoViewer_00000AE4
 void f_DllPhotoViewer_00000AE4()
 {
+}
+
+//! DllPhotoViewer:0x00000E80 f_DllPhotoViewer_00000E80
+u32 f_DllPhotoViewer_00000E80(u8 *a0)
+{
+    f_DllPhotoViewer_00000258((u32)2, (u32)0, (u32)8, (u32)0);
+    *(u8 *)(a0 + 88) = (u8)1;
+    return 0x16;
 }
 
 //! DllPhotoViewer:0x0000143C f_DllPhotoViewer_0000143C

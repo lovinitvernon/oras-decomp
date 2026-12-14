@@ -4,6 +4,10 @@
 
 u32 f_DllGameSync_00000B24(u8 *);
 u32 f_DllGameSync_00001A30(u8 *);
+u32 f_DllGameSync_000001E8();
+u32 f_DllGameSync_00000338(u32, u32);
+u32 f_DllGameSync_00000190(u32, u32, u32, u32);
+u32 f_DllGameSync_000004B0(u32, u32, u32, u32);
 
 //! DllGameSync:0x000005D0 f_DllGameSync_000005D0
 void f_DllGameSync_000005D0()
@@ -104,6 +108,27 @@ void f_DllGameSync_00001A28(u8 *a0)
     f_DllGameSync_00001A30((a0 - 32));
 }
 
+//! DllGameSync:0x00001D10 f_DllGameSync_00001D10
+u32 f_DllGameSync_00001D10(u8 *a0, u32 a1, u32 a2, u32 a3)
+{
+    u32 v0 = f_DllGameSync_000001E8();
+    f_DllGameSync_00000338(v0, a3);
+    *(u8 *)(a0 + 225) = (u8)4;
+    *(u32 *)(a0 + 312) = 0xF;
+    return 0xF;
+}
+
+//! DllGameSync:0x00001DA8 f_DllGameSync_00001DA8
+u32 f_DllGameSync_00001DA8(u8 *a0)
+{
+    if (*(u8 *)(a0 + 188) == 1) {
+        f_DllGameSync_00000190((u32)0x60001, (u32)0, (u32)0xFFFFFFFF, (u32)0);
+        *(u8 *)(a0 + 216) = (u8)1;
+        return 0xC;
+    }
+    return (*(u8 *)(a0 + 188) == 2 ? 7 : 0xB);
+}
+
 //! DllGameSync:0x00002CEC f_DllGameSync_00002CEC
 void f_DllGameSync_00002CEC(u8 *a0)
 {
@@ -119,6 +144,14 @@ void f_DllGameSync_00002CF8(u8 *a0)
 //! DllGameSync:0x00002D04 f_DllGameSync_00002D04
 void f_DllGameSync_00002D04()
 {
+}
+
+//! DllGameSync:0x00002FA8 f_DllGameSync_00002FA8
+u32 f_DllGameSync_00002FA8(u8 *a0)
+{
+    f_DllGameSync_000004B0((u32)2, (u32)0, (u32)8, (u32)0);
+    *(u8 *)(a0 + 88) = (u8)1;
+    return 0x17;
 }
 
 //! DllGameSync:0x00003C64 f_DllGameSync_00003C64

@@ -3,6 +3,7 @@
 #include "types.h"
 
 u32 f_DllFieldEventEntranceIn_000001A0();
+u32 f_DllFieldEventEntranceIn_000001B0(u32, u32, u32, u32);
 
 //! DllFieldEventEntranceIn:0x00000748 f_DllFieldEventEntranceIn_00000748
 void f_DllFieldEventEntranceIn_00000748()
@@ -69,6 +70,13 @@ void f_DllFieldEventEntranceIn_0000153C()
 void f_DllFieldEventEntranceIn_00001A98()
 {
     f_DllFieldEventEntranceIn_000001A0();
+}
+
+//! DllFieldEventEntranceIn:0x00001A9C f_DllFieldEventEntranceIn_00001A9C
+u32 f_DllFieldEventEntranceIn_00001A9C()
+{
+    f_DllFieldEventEntranceIn_000001B0((u32)0xA001D, (u32)0, (u32)0xFFFFFFFF, (u32)0);
+    return 2;
 }
 
 //! DllFieldEventEntranceIn:0x00001AD0 f_DllFieldEventEntranceIn_00001AD0

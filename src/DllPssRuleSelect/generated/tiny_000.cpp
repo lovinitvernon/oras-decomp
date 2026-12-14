@@ -6,6 +6,7 @@ u32 f_DllPssRuleSelect_000003AC(u32);
 u32 f_DllPssRuleSelect_000001E8(u32, u32, u32, u32);
 u32 f_DllPssRuleSelect_0000123C(u8 *);
 u32 f_DllPssRuleSelect_00001AEC(u8 *);
+u32 f_DllPssRuleSelect_00000300(u32);
 
 //! DllPssRuleSelect:0x00000338 f_DllPssRuleSelect_00000338
 void f_DllPssRuleSelect_00000338()
@@ -117,6 +118,19 @@ void f_DllPssRuleSelect_00001234(u8 *a0)
 void f_DllPssRuleSelect_00001AE4(u8 *a0)
 {
     f_DllPssRuleSelect_00001AEC((a0 - 116));
+}
+
+//! DllPssRuleSelect:0x00002414 f_DllPssRuleSelect_00002414
+u32 f_DllPssRuleSelect_00002414(u8 *a0)
+{
+    if (*(u32 *)(a0 + 36) == 0) {
+        f_DllPssRuleSelect_00000300(*(u32 *)(a0 + 32));
+        return 1;
+    }
+    ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 36)) + 60)))(*(u32 *)(a0 + 36));
+    *(u32 *)(a0 + 36) = 0;
+    f_DllPssRuleSelect_00000300(*(u32 *)(a0 + 32));
+    return 1;
 }
 
 //! DllPssRuleSelect:0x00002594 f_DllPssRuleSelect_00002594

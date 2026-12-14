@@ -4,6 +4,8 @@
 
 u32 f_DllSparring_000045AC(u32);
 u32 f_DllSparring_00005A5C(u32);
+u32 f_DllSparring_00000278();
+u32 f_DllSparring_00000450();
 u32 f_DllSparring_000002E0(u32, u32, u32);
 u32 f_DllSparring_00007910(u32, u32);
 u32 f_DllSparring_000008A8(u8 *);
@@ -17,6 +19,20 @@ u32 f_DllSparring_00001A84(u32 a0)
     f_DllSparring_000045AC(a0);
     f_DllSparring_00005A5C(a0);
     return 1;
+}
+
+//! DllSparring:0x00006618 f_DllSparring_00006618
+u32 f_DllSparring_00006618(u8 *a0)
+{
+    u32 v0 = f_DllSparring_00000278();
+    if (v0 == 0) {
+        return 5;
+    }
+    u32 v1 = f_DllSparring_00000450();
+    if (v1 == 0) {
+        return *(u32 *)(a0 + 12);
+    }
+    return 5;
 }
 
 //! DllSparring:0x0000F688 f_DllSparring_0000F688

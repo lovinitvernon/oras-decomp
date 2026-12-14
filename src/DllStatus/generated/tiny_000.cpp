@@ -6,6 +6,7 @@ extern "C" u8 data_DllStatus_00015530[];
 u32 f_DllStatus_00005F70(u32, u32);
 u32 f_DllStatus_00000578(u32, u32, u32, u32);
 u32 f_DllStatus_00000580(u32, u32, u32, u32);
+u32 f_DllStatus_000005C8(u32);
 u32 f_DllStatus_00000328();
 u32 f_DllStatus_000082BC(u8 *);
 u32 f_DllStatus_000083A0(u8 *);
@@ -51,6 +52,20 @@ void f_DllStatus_000051F0(u8 *a0, u32 a1, u32 a2)
 void f_DllStatus_00005204(u8 *a0, u32 a1, u32 a2)
 {
     f_DllStatus_00000580(*(u32 *)(a0 + 12), a2, *(u32 *)(a0 + 20), a1);
+}
+
+//! DllStatus:0x00005358 f_DllStatus_00005358
+u32 f_DllStatus_00005358(u8 *a0, u8 *a1)
+{
+    u32 v0 = f_DllStatus_000005C8(*(u32 *)(a0 + 8));
+    return ((u32)(a1 + 1) < v0 ? (u32)(a1 + 1) : 0);
+}
+
+//! DllStatus:0x0000537C f_DllStatus_0000537C
+u8 *f_DllStatus_0000537C(u8 *a0, u8 *a1)
+{
+    u32 v0 = f_DllStatus_000005C8(*(u32 *)(a0 + 8));
+    return (a1 != 0 ? (a1 - 1) : ((u8 *)(a1 != 0 ? (u32)(a1 - 1) : v0) - 1));
 }
 
 //! DllStatus:0x00005460 f_DllStatus_00005460

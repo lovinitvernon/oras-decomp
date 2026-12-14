@@ -2,6 +2,9 @@
 
 #include "types.h"
 
+u32 f_DllBattleHouseConnect_000001C0();
+u32 f_DllBattleHouseConnect_000001C8(u32);
+
 //! DllBattleHouseConnect:0x00000300 f_DllBattleHouseConnect_00000300
 void f_DllBattleHouseConnect_00000300()
 {
@@ -43,6 +46,21 @@ void f_DllBattleHouseConnect_00000AE4(u8 *a0)
 //! DllBattleHouseConnect:0x00000AF0 f_DllBattleHouseConnect_00000AF0
 void f_DllBattleHouseConnect_00000AF0()
 {
+}
+
+//! DllBattleHouseConnect:0x00000C24 f_DllBattleHouseConnect_00000C24
+u32 f_DllBattleHouseConnect_00000C24(u8 *a0)
+{
+    if (*(u32 *)(a0 + 240) == 0) {
+        return 0xF;
+    }
+    if (*(u8 *)((u8 *)*(u32 *)(a0 + 240) + 262) == 0) {
+        return 0xA;
+    }
+    u32 v0 = f_DllBattleHouseConnect_000001C0();
+    f_DllBattleHouseConnect_000001C8(v0);
+    *(u32 *)(a0 + 240) = 0;
+    return 0xF;
 }
 
 //! DllBattleHouseConnect:0x00000F54 f_DllBattleHouseConnect_00000F54

@@ -4,10 +4,16 @@
 
 u32 f_DllGift_00001398(u8 *);
 u32 f_DllGift_00002444(u8 *);
+u32 f_DllGift_000001B0();
+u32 f_DllGift_00000380(u32, u32);
+u32 f_DllGift_00000360(u32, u32);
 u32 f_DllGift_00003EE8(u8 *);
+u32 f_DllGift_00000418(u32, u32, u32, u32);
+u32 f_DllGift_00004DB0(u32, u32);
 u32 f_DllGift_00004538(u8 *);
 u32 f_DllGift_00000520(bool);
 u32 f_DllGift_00000528(bool);
+u32 f_DllGift_000006E0();
 
 //! DllGift:0x00000B00 f_DllGift_00000B00
 void f_DllGift_00000B00()
@@ -96,6 +102,24 @@ void f_DllGift_0000243C(u8 *a0)
     f_DllGift_00002444((a0 - 36));
 }
 
+//! DllGift:0x00002BA8 f_DllGift_00002BA8
+u32 f_DllGift_00002BA8(u8 *a0, u32 a1, u32 a2)
+{
+    u32 v0 = f_DllGift_000001B0();
+    f_DllGift_00000380(v0, a2);
+    *(u8 *)(a0 + 408) = (u8)1;
+    return 1;
+}
+
+//! DllGift:0x00002BCC f_DllGift_00002BCC
+u32 f_DllGift_00002BCC(u8 *a0, u32 a1, u32 a2, u32 a3)
+{
+    u32 v0 = f_DllGift_000001B0();
+    f_DllGift_00000360(v0, a3);
+    *(u8 *)(a0 + 408) = (u8)1;
+    return 1;
+}
+
 //! DllGift:0x000036FC f_DllGift_000036FC
 void f_DllGift_000036FC(u8 *a0, u8 a1, u32 a2)
 {
@@ -115,6 +139,24 @@ void f_DllGift_00003FE8(u8 *a0, u8 a1)
 {
     *(u8 *)(a0 + 400) = a1;
     *(u8 *)(a0 + 393) = (u8)1;
+}
+
+//! DllGift:0x00004254 f_DllGift_00004254
+u32 f_DllGift_00004254(u8 *a0)
+{
+    f_DllGift_00000418((u32)2, (u32)0, (u32)8, (u32)0);
+    *(u8 *)(a0 + 96) = (u8)1;
+    return 0x18;
+}
+
+//! DllGift:0x00004504 f_DllGift_00004504
+u32 f_DllGift_00004504(u8 *a0, u32 a1)
+{
+    f_DllGift_00004DB0((u32)a0, (u32)5);
+    u32 v1 = f_DllGift_000001B0();
+    f_DllGift_00000360(v1, a1);
+    *(u32 *)(a0 + 1084) = 0xFFFFFFFF;
+    return 0xFFFFFFFF;
 }
 
 //! DllGift:0x00004530 f_DllGift_00004530
@@ -140,6 +182,14 @@ void f_DllGift_0000602C()
 {
 }
 
+//! DllGift:0x00006030 f_DllGift_00006030
+u32 f_DllGift_00006030(u32 a0, u32 a1)
+{
+    u32 v0 = f_DllGift_000006E0();
+    *(u32 *)((u8 *)v0 + 40) = a1;
+    return v0;
+}
+
 //! DllGift:0x000097A0 f_DllGift_000097A0
 void f_DllGift_000097A0(u8 *a0, u8 a1)
 {
@@ -157,5 +207,13 @@ void f_DllGift_000097B0(u8 *a0)
 void f_DllGift_000097C4(u8 *a0)
 {
     f_DllGift_00000528((*(u8 *)(a0 + 12) == 4));
+}
+
+//! DllGift:0x000097D8 f_DllGift_000097D8
+u32 f_DllGift_000097D8(u32 a0, u32 a1)
+{
+    u32 v0 = f_DllGift_000006E0();
+    *(u32 *)((u8 *)v0 + 40) = a1;
+    return v0;
 }
 

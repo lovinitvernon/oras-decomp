@@ -3,7 +3,9 @@
 #include "types.h"
 
 u32 f_DllSkyTrip_00008458();
+u32 f_DllSkyTrip_00000340(u32, u32);
 u32 f_DllSkyTrip_00000350(u32, u32, u32);
+u32 f_DllSkyTrip_00000808(u32);
 
 //! DllSkyTrip:0x00000D00 f_DllSkyTrip_00000D00
 void f_DllSkyTrip_00000D00()
@@ -44,6 +46,21 @@ void f_DllSkyTrip_00002CF4()
 //! DllSkyTrip:0x00004124 f_DllSkyTrip_00004124
 void f_DllSkyTrip_00004124()
 {
+}
+
+//! DllSkyTrip:0x0000417C f_DllSkyTrip_0000417C
+void f_DllSkyTrip_0000417C(u8 *a0)
+{
+    if (*(u8 *)(a0 + 4) != 0) {
+        return;
+    }
+    u32 v0 = f_DllSkyTrip_00000340((u32)0xA00AA, (u32)0xFFFFFFFF);
+    if (v0 == 0) {
+        *(u8 *)(a0 + 4) = (u8)((u8 *)*(u8 *)(a0 + 4) + 1);
+        return;
+    }
+    f_DllSkyTrip_00000350((u32)0xA00AA, (u32)0, (u32)0xFFFFFFFF);
+    *(u8 *)(a0 + 4) = (u8)((u8 *)*(u8 *)(a0 + 4) + 1);
 }
 
 //! DllSkyTrip:0x000042B0 f_DllSkyTrip_000042B0
@@ -118,6 +135,13 @@ void f_DllSkyTrip_00008B44()
 void f_DllSkyTrip_00008B58()
 {
     f_DllSkyTrip_00008458();
+}
+
+//! DllSkyTrip:0x0000B8C8 f_DllSkyTrip_0000B8C8
+u8 *f_DllSkyTrip_0000B8C8(u8 *a0)
+{
+    u32 v0 = f_DllSkyTrip_00000808((u32)(a0 + 8));
+    return ((u8 *)v0 - 8);
 }
 
 //! DllSkyTrip:0x0000C078 f_DllSkyTrip_0000C078

@@ -3,6 +3,8 @@
 #include "types.h"
 
 u32 f_DllBag_0000BCB0(u32);
+u32 f_DllBag_00000CB8(u32);
+u32 f_DllBag_00000CC0(u32);
 u32 f_DllBag_00000CC8();
 
 //! DllBag:0x00000CE8 f_DllBag_00000CE8
@@ -30,6 +32,21 @@ u32 f_DllBag_00008274(u32 a0)
 {
     f_DllBag_0000BCB0(a0);
     return 0x29;
+}
+
+//! DllBag:0x00014310 f_DllBag_00014310
+u32 f_DllBag_00014310(u8 *a0)
+{
+    *(u32 *)(a0 + 136) = 0;
+    f_DllBag_00000CB8((u32)a0);
+    u32 v2 = f_DllBag_00000CC0((u32)a0);
+    if (v2 == 0) {
+        return v2;
+    }
+    if (*(u32 *)(a0 + 136) == 0) {
+        *(u32 *)(a0 + 136) = 1;
+    }
+    return (*(u32 *)(a0 + 136) == 0 ? 1 : *(u32 *)(a0 + 136));
 }
 
 //! DllBag:0x0001435C f_DllBag_0001435C

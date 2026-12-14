@@ -20,6 +20,7 @@ u32 f_DllTitle_000004C0();
 extern "C" u8 data_DllTitle_00022DA0[];
 u32 f_DllTitle_000005D8(u32, u32);
 u32 f_DllTitle_000005A8();
+u32 f_DllTitle_000005E8();
 u32 f_DllTitle_00010D40();
 u32 f_DllTitle_00000830(u8 *);
 extern "C" u8 data_DllTitle_00022D78[];
@@ -238,6 +239,48 @@ void f_DllTitle_00017260(u32 a0)
 void f_DllTitle_00017274()
 {
     f_DllTitle_000005A8();
+}
+
+//! DllTitle:0x00017418 f_DllTitle_00017418
+bool f_DllTitle_00017418()
+{
+    u32 v0 = f_DllTitle_000005E8();
+    return (v0 == 4);
+}
+
+//! DllTitle:0x00017444 f_DllTitle_00017444
+bool f_DllTitle_00017444()
+{
+    u32 v0 = f_DllTitle_000005E8();
+    return (v0 == 8);
+}
+
+//! DllTitle:0x0001745C f_DllTitle_0001745C
+bool f_DllTitle_0001745C()
+{
+    u32 v0 = f_DllTitle_000005E8();
+    return (v0 == 7);
+}
+
+//! DllTitle:0x00017590 f_DllTitle_00017590
+bool f_DllTitle_00017590()
+{
+    u32 v0 = f_DllTitle_000005E8();
+    return (v0 == 3);
+}
+
+//! DllTitle:0x000175A8 f_DllTitle_000175A8
+bool f_DllTitle_000175A8()
+{
+    u32 v0 = f_DllTitle_000005E8();
+    return (v0 == 2);
+}
+
+//! DllTitle:0x000175C0 f_DllTitle_000175C0
+bool f_DllTitle_000175C0()
+{
+    u32 v0 = f_DllTitle_000005E8();
+    return (v0 == 5);
 }
 
 //! DllTitle:0x00018C9C f_DllTitle_00018C9C

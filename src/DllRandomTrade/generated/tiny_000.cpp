@@ -5,6 +5,10 @@
 u32 f_DllRandomTrade_00000188();
 u32 f_DllRandomTrade_00001E54(u8 *, u8);
 u32 f_DllRandomTrade_00001D78(u32);
+u32 f_DllRandomTrade_000002D0(u32);
+u32 f_DllRandomTrade_00000470();
+u32 f_DllRandomTrade_000007A8(u32, u32);
+u32 f_DllRandomTrade_00000190(u32);
 
 //! DllRandomTrade:0x00000910 f_DllRandomTrade_00000910
 void f_DllRandomTrade_00000910()
@@ -74,5 +78,29 @@ u32 f_DllRandomTrade_00000E58(u8 *a0)
 void f_DllRandomTrade_00001D70(u8 *a0)
 {
     f_DllRandomTrade_00001D78(*(u32 *)(a0 + 4));
+}
+
+//! DllRandomTrade:0x00002D18 f_DllRandomTrade_00002D18
+u32 f_DllRandomTrade_00002D18(u8 *a0)
+{
+    u32 v0 = f_DllRandomTrade_000002D0(*(u32 *)((a0 + 4096) + 164));
+    return (v0 ^ 1);
+}
+
+//! DllRandomTrade:0x0000359C f_DllRandomTrade_0000359C
+u32 f_DllRandomTrade_0000359C(u8 *a0, u32 a1, u32 a2)
+{
+    u32 v0 = f_DllRandomTrade_00000470();
+    f_DllRandomTrade_000007A8(v0, a2);
+    *(u8 *)((u8 *)*(u32 *)(a0 + 4) + 296) = (u8)1;
+    return 1;
+}
+
+//! DllRandomTrade:0x0000437C f_DllRandomTrade_0000437C
+u32 f_DllRandomTrade_0000437C(u8 *a0)
+{
+    *(u32 *)(a0 + 1884) = 0;
+    f_DllRandomTrade_00000190((u32)0x100B2);
+    return 1;
 }
 

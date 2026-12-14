@@ -3,7 +3,9 @@
 #include "types.h"
 
 u32 f_DllPorocCase_00000184();
+u32 f_DllPorocCase_0000024C();
 u32 f_DllPorocCase_000042AC(u8 *);
+u32 f_DllPorocCase_000006F4(u32, u32, u32, u32);
 u32 f_DllPorocCase_00005BC8(u8 *);
 u32 f_DllPorocCase_0000A47C(u8 *);
 u32 f_DllPorocCase_0000A928(u8 *);
@@ -29,6 +31,48 @@ void f_DllPorocCase_00001144()
 //! DllPorocCase:0x0000148C f_DllPorocCase_0000148C
 void f_DllPorocCase_0000148C()
 {
+}
+
+//! DllPorocCase:0x00001944 f_DllPorocCase_00001944
+bool f_DllPorocCase_00001944()
+{
+    u32 v0 = f_DllPorocCase_0000024C();
+    return (v0 == 4);
+}
+
+//! DllPorocCase:0x00001970 f_DllPorocCase_00001970
+bool f_DllPorocCase_00001970()
+{
+    u32 v0 = f_DllPorocCase_0000024C();
+    return (v0 == 8);
+}
+
+//! DllPorocCase:0x00001988 f_DllPorocCase_00001988
+bool f_DllPorocCase_00001988()
+{
+    u32 v0 = f_DllPorocCase_0000024C();
+    return (v0 == 7);
+}
+
+//! DllPorocCase:0x00001ACC f_DllPorocCase_00001ACC
+bool f_DllPorocCase_00001ACC()
+{
+    u32 v0 = f_DllPorocCase_0000024C();
+    return (v0 == 3);
+}
+
+//! DllPorocCase:0x00001C3C f_DllPorocCase_00001C3C
+bool f_DllPorocCase_00001C3C()
+{
+    u32 v0 = f_DllPorocCase_0000024C();
+    return (v0 == 2);
+}
+
+//! DllPorocCase:0x00001C54 f_DllPorocCase_00001C54
+bool f_DllPorocCase_00001C54()
+{
+    u32 v0 = f_DllPorocCase_0000024C();
+    return (v0 == 5);
 }
 
 //! DllPorocCase:0x000036E4 f_DllPorocCase_000036E4
@@ -80,6 +124,15 @@ void f_DllPorocCase_000040E8()
 void f_DllPorocCase_000042A4(u8 *a0)
 {
     f_DllPorocCase_000042AC((a0 - 116));
+}
+
+//! DllPorocCase:0x000043E8 f_DllPorocCase_000043E8
+u32 f_DllPorocCase_000043E8(u8 *a0)
+{
+    f_DllPorocCase_000006F4((u32)0x60004, (u32)0, (u32)0xFFFFFFFF, (u32)0);
+    *(u8 *)(a0 + 221) = (u8)2;
+    *(u8 *)(a0 + 253) = (u8)0;
+    return 0;
 }
 
 //! DllPorocCase:0x000059D8 f_DllPorocCase_000059D8

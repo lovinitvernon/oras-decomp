@@ -2,7 +2,34 @@
 
 #include "types.h"
 
+u32 f_DllSparringMenu_0000241C(u32);
+u32 f_DllSparringMenu_000004F8(u32);
+u32 f_DllSparringMenu_00000680(u32);
+u32 f_DllSparringMenu_00000688(u32);
 u32 f_DllSparringMenu_00000690();
+
+//! DllSparringMenu:0x00003AD4 f_DllSparringMenu_00003AD4
+u32 f_DllSparringMenu_00003AD4(u8 *a0)
+{
+    f_DllSparringMenu_0000241C((u32)a0);
+    f_DllSparringMenu_000004F8((u32)0x1E);
+    return *(u32 *)(a0 + 32);
+}
+
+//! DllSparringMenu:0x00005A54 f_DllSparringMenu_00005A54
+u32 f_DllSparringMenu_00005A54(u8 *a0)
+{
+    *(u32 *)(a0 + 136) = 0;
+    f_DllSparringMenu_00000680((u32)a0);
+    u32 v2 = f_DllSparringMenu_00000688((u32)a0);
+    if (v2 == 0) {
+        return v2;
+    }
+    if (*(u32 *)(a0 + 136) == 0) {
+        *(u32 *)(a0 + 136) = 1;
+    }
+    return (*(u32 *)(a0 + 136) == 0 ? 1 : *(u32 *)(a0 + 136));
+}
 
 //! DllSparringMenu:0x00005AA0 f_DllSparringMenu_00005AA0
 void f_DllSparringMenu_00005AA0()

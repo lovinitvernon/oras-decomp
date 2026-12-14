@@ -4,6 +4,7 @@
 
 u32 f_DllKawaigari_00000188(u32, u32);
 extern "C" u8 data_DllKawaigari_000F1BE8[];
+u32 f_DllKawaigari_00000478(u32, u32);
 u32 f_DllKawaigari_00000310(u8 *);
 u32 f_DllKawaigari_00000488();
 u32 f_DllKawaigari_0001EE04(u32);
@@ -14,6 +15,7 @@ u32 f_DllKawaigari_00000BA0(u32, u32);
 u32 f_DllKawaigari_00041598(u32);
 u32 f_DllKawaigari_0003EC4C(u32);
 u32 f_DllKawaigari_00042C4C(u32);
+u32 f_DllKawaigari_00000238(u32, u32, u32);
 u32 f_DllKawaigari_00000C60(u32, u32);
 u32 f_DllKawaigari_000006A8(u32, u32);
 u32 f_DllKawaigari_00000C68(u32, u32);
@@ -101,6 +103,14 @@ void f_DllKawaigari_00037B78()
 //! DllKawaigari:0x00037B7C f_DllKawaigari_00037B7C
 void f_DllKawaigari_00037B7C()
 {
+}
+
+//! DllKawaigari:0x00037B80 f_DllKawaigari_00037B80
+u32 f_DllKawaigari_00037B80(u8 *a0, u32 a1)
+{
+    u32 v0 = f_DllKawaigari_00000478((u32)a0, a1);
+    *(u32 *)(a0 + 72) = (u32)a0;
+    return v0;
 }
 
 //! DllKawaigari:0x00037B94 f_DllKawaigari_00037B94
@@ -384,6 +394,13 @@ u32 f_DllKawaigari_00040D00(u32 a0, u8 *a1)
 u32 f_DllKawaigari_00040E80()
 {
     return (*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 72) + 40) != 0 ? *(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 72) + 40) + 28) : *(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 72) + 40));
+}
+
+//! DllKawaigari:0x00040FE0 f_DllKawaigari_00040FE0
+u32 f_DllKawaigari_00040FE0()
+{
+    f_DllKawaigari_00000238(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(data_DllKawaigari_0010CD64 + 72) + 44) + 72), (u32)0, (u32)0);
+    return 1;
 }
 
 //! DllKawaigari:0x000412E8 f_DllKawaigari_000412E8

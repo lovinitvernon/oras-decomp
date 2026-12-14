@@ -3,6 +3,10 @@
 #include "types.h"
 
 u32 f_DllTrialDownload_00001300(u8 *);
+u32 f_DllTrialDownload_000003B8(u32, u32, u32, u32);
+u32 f_DllTrialDownload_000044C4(u32, u32);
+u32 f_DllTrialDownload_00000248();
+u32 f_DllTrialDownload_000003E0(u32, u32);
 u32 f_DllTrialDownload_000003F0(u32);
 u32 f_DllTrialDownload_000003F8(u32);
 
@@ -71,6 +75,24 @@ u32 f_DllTrialDownload_00002918(u8 *a0)
     *(u32 *)(a0 + 172) = 1;
     *(u8 *)(a0 + 176) = (u8)3;
     return 0xD;
+}
+
+//! DllTrialDownload:0x00002DDC f_DllTrialDownload_00002DDC
+u32 f_DllTrialDownload_00002DDC(u8 *a0)
+{
+    f_DllTrialDownload_000003B8((u32)2, (u32)0, (u32)8, (u32)0);
+    *(u8 *)(a0 + 92) = (u8)1;
+    return 0xF;
+}
+
+//! DllTrialDownload:0x00003020 f_DllTrialDownload_00003020
+u32 f_DllTrialDownload_00003020(u8 *a0, u32 a1)
+{
+    f_DllTrialDownload_000044C4((u32)a0, (u32)3);
+    u32 v1 = f_DllTrialDownload_00000248();
+    f_DllTrialDownload_000003E0(v1, a1);
+    *(u32 *)((a0 + 31744) + 404) = 0xFFFFFFFF;
+    return 0xFFFFFFFF;
 }
 
 //! DllTrialDownload:0x00003120 f_DllTrialDownload_00003120

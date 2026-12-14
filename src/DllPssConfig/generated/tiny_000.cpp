@@ -3,9 +3,12 @@
 #include "types.h"
 
 u32 f_DllPssConfig_00000414(u8 *);
+u32 f_DllPssConfig_00000248(u32, u32, u32, u32);
+u32 f_DllPssConfig_000002B0(u32, u32);
 u32 f_DllPssConfig_00001458(u8 *);
 u32 f_DllPssConfig_00000358(u32, u32, u32);
 u32 f_DllPssConfig_00000360();
+u32 f_DllPssConfig_000003C0(u32);
 
 //! DllPssConfig:0x00000400 f_DllPssConfig_00000400
 void f_DllPssConfig_00000400()
@@ -28,11 +31,28 @@ void f_DllPssConfig_0000040C(u8 *a0)
     f_DllPssConfig_00000414((a0 - 4));
 }
 
+//! DllPssConfig:0x00000620 f_DllPssConfig_00000620
+u32 f_DllPssConfig_00000620(u8 *a0)
+{
+    *(u8 *)((u8 *)*(u32 *)(a0 + 36) + 12) = (u8)1;
+    u32 v1 = f_DllPssConfig_00000248((u32)0x60008, (u32)0, (u32)0xFFFFFFFF, (u32)0);
+    *(u8 *)(a0 + 41) = (u8)1;
+    return v1;
+}
+
 //! DllPssConfig:0x00000654 f_DllPssConfig_00000654
 void f_DllPssConfig_00000654(u8 *a0)
 {
     *(u8 *)((u8 *)*(u32 *)(a0 + 36) + 12) = (u8)3;
     *(u8 *)(a0 + 41) = (u8)1;
+}
+
+//! DllPssConfig:0x00000A50 f_DllPssConfig_00000A50
+u32 f_DllPssConfig_00000A50(u8 *a0, u32 a1)
+{
+    f_DllPssConfig_000002B0((u32)(((u8 *)*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 112) + 20) + 28)) + 73728) + 2464), (a1 ^ 1));
+    *(u8 *)((u8 *)*(u32 *)(a0 + 36) + 13) = (u8)1;
+    return 1;
 }
 
 //! DllPssConfig:0x00000C64 f_DllPssConfig_00000C64
@@ -58,6 +78,18 @@ void f_DllPssConfig_00001730(u8 *a0)
 void f_DllPssConfig_00001740()
 {
     f_DllPssConfig_00000360();
+}
+
+//! DllPssConfig:0x00001A08 f_DllPssConfig_00001A08
+u32 f_DllPssConfig_00001A08(u8 *a0)
+{
+    if (*(u32 *)(a0 + 36) == 0) {
+        f_DllPssConfig_000003C0(*(u32 *)(a0 + 32));
+        return 1;
+    }
+    ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 36)) + 40)))(*(u32 *)(a0 + 36));
+    f_DllPssConfig_000003C0(*(u32 *)(a0 + 32));
+    return 1;
 }
 
 //! DllPssConfig:0x00001BB4 f_DllPssConfig_00001BB4

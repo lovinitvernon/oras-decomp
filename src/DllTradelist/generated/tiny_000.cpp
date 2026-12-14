@@ -2,11 +2,19 @@
 
 #include "types.h"
 
+u32 f_DllTradelist_00007B88(u32, u32, u32);
+u32 f_DllTradelist_00000228();
 u32 f_DllTradelist_000070A0(u32, u32, u32);
+u32 f_DllTradelist_00006F2C(u32, u32);
+u32 f_DllTradelist_00000280(u32, u32);
+u32 f_DllTradelist_00006D9C(u32, u32);
 u32 f_DllTradelist_00000568(u32, u32, u32, u32);
 u32 f_DllTradelist_00005718(u8 *);
 u32 f_DllTradelist_00008304(u8 *);
 u32 f_DllTradelist_0000954C(u8 *);
+u32 f_DllTradelist_00000370();
+u32 f_DllTradelist_00000B20(u32, u32);
+u32 f_DllTradelist_00000B28(u32, u32);
 
 //! DllTradelist:0x00000B80 f_DllTradelist_00000B80
 void f_DllTradelist_00000B80()
@@ -48,11 +56,29 @@ void f_DllTradelist_00000CA8()
 {
 }
 
+//! DllTradelist:0x0000122C f_DllTradelist_0000122C
+u32 f_DllTradelist_0000122C(u8 *a0)
+{
+    f_DllTradelist_00007B88(*(u32 *)((a0 + 8192) + 1840), (u32)(((u8 *)*(u32 *)((a0 + 8192) + 1840) + 4096) + 184), (u32)0);
+    u32 v1 = f_DllTradelist_00000228();
+    return (v1 != 0 ? *(u32 *)(a0 + 20) : 3);
+}
+
 //! DllTradelist:0x0000314C f_DllTradelist_0000314C
 u32 f_DllTradelist_0000314C(u8 *a0)
 {
     f_DllTradelist_000070A0(*(u32 *)((u8 *)(0x2730 + (u32)a0)), (u32)((a0 + 9216) + 824), (u32)1);
     return 0x1B;
+}
+
+//! DllTradelist:0x000034B4 f_DllTradelist_000034B4
+u32 f_DllTradelist_000034B4(u8 *a0)
+{
+    f_DllTradelist_00006F2C(*(u32 *)((a0 + 8192) + 1840), (u32)0);
+    *(u32 *)((u8 *)*(u32 *)((a0 + 8192) + 1840) + 232) = (u32)a0;
+    f_DllTradelist_00000280(*(u32 *)((a0 + 8192) + 1840), (u32)1);
+    f_DllTradelist_00006D9C(*(u32 *)((a0 + 8192) + 1840), (u32)0);
+    return 4;
 }
 
 //! DllTradelist:0x00004F90 f_DllTradelist_00004F90
@@ -83,6 +109,24 @@ void f_DllTradelist_000082FC(u8 *a0)
 void f_DllTradelist_00009544(u8 *a0)
 {
     f_DllTradelist_0000954C((a0 - 120));
+}
+
+//! DllTradelist:0x0000B3F0 f_DllTradelist_0000B3F0
+u32 f_DllTradelist_0000B3F0(u8 *a0, u32 a1, u32 a2)
+{
+    u32 v0 = f_DllTradelist_00000370();
+    f_DllTradelist_00000B20(v0, a2);
+    *(u8 *)(a0 + 24) = (u8)1;
+    return 1;
+}
+
+//! DllTradelist:0x0000B414 f_DllTradelist_0000B414
+u32 f_DllTradelist_0000B414(u8 *a0, u32 a1)
+{
+    u32 v0 = f_DllTradelist_00000370();
+    f_DllTradelist_00000B28(v0, a1);
+    *(u8 *)(a0 + 24) = (u8)1;
+    return 1;
 }
 
 //! DllTradelist:0x0000B6B4 f_DllTradelist_0000B6B4

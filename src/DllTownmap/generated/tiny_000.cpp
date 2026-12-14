@@ -157,6 +157,14 @@ void f_DllTownmap_00009BDC(u8 *a0)
     f_DllTownmap_00009BE4((a0 - 116));
 }
 
+//! DllTownmap:0x0000A55C f_DllTownmap_0000A55C
+u32 f_DllTownmap_0000A55C(u8 *a0)
+{
+    f_DllTownmap_000004B8(*(u32 *)(a0 + 92), *(u32 *)(a0 + 88), (u32)0);
+    *(u8 *)(a0 + 189) = (u8)1;
+    return 1;
+}
+
 //! DllTownmap:0x0000AB08 f_DllTownmap_0000AB08
 void f_DllTownmap_0000AB08()
 {

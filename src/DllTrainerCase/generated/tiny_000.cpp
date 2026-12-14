@@ -2,9 +2,25 @@
 
 #include "types.h"
 
+u32 f_DllTrainerCase_00000198(u32, u32, u32);
+u32 f_DllTrainerCase_00003498(u32, u32);
 u32 f_DllTrainerCase_000001A0();
 u32 f_DllTrainerCase_000001D0(u32);
 u32 f_DllTrainerCase_000006A8();
+
+//! DllTrainerCase:0x00000738 f_DllTrainerCase_00000738
+u32 f_DllTrainerCase_00000738(u8 *a0, u32 a1)
+{
+    u32 v0 = f_DllTrainerCase_00000198(a1, (u32)0x10, (u32)0);
+    if (v0 != 0) {
+        return 1;
+    }
+    u32 v1 = f_DllTrainerCase_00003498(*(u32 *)(a0 + 8), a1);
+    if (v1 != 0) {
+        return 0;
+    }
+    return 1;
+}
 
 //! DllTrainerCase:0x000007C4 f_DllTrainerCase_000007C4
 void f_DllTrainerCase_000007C4()

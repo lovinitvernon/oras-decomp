@@ -11,20 +11,30 @@ u32 f_DllSequence_00000220(u32, u32, u32);
 u32 f_DllSequence_000003B8(u32);
 u32 f_DllSequence_000003E0(u32, u32, u32, u32);
 u32 f_DllSequence_00000490(u32, u32, u32, u8 *);
+u32 f_DllSequence_000004D8(u32);
 u32 f_DllSequence_00000518(u8 *, u32, u32);
 u32 f_DllSequence_00000530(u32, u32);
+u32 f_DllSequence_000001D8(u32, u32, u32);
+u32 f_DllSequence_000005D0(u32, u32);
 u32 f_DllSequence_00000608(u32, u8 *, u32);
 extern "C" u8 data_DllSequence_00015268[];
+u32 f_DllSequence_00000678(u32, u32);
+u32 f_DllSequence_00000688(u32);
+u32 f_DllSequence_00000690(u32);
 u32 f_DllSequence_0000A454();
 u32 f_DllSequence_000005F8(u32, u8 *, u32);
 u32 f_DllSequence_00000800(u32, u8);
+u32 f_DllSequence_000008C0(u32);
 u32 f_DllSequence_000008F0(u32, u32, u32);
+u32 f_DllSequence_00000280(u32);
 u32 f_DllSequence_00000990(u32, u32, u32, u32);
 u32 f_DllSequence_000009A0(u32, u32, u32, u32);
 u32 f_DllSequence_000005D8(u32, u32);
 u32 f_DllSequence_00000A88(u32);
+u32 f_DllSequence_00000A90();
 u32 f_DllSequence_00000A98(u32);
 u32 f_DllSequence_00000B30(u32, u8 *, u32);
+u32 f_DllSequence_000001A8(u32, u32, u32);
 u32 f_DllSequence_00000C40(u32, u32, u32, u32);
 
 //! DllSequence:0x00000FB8 f_DllSequence_00000FB8
@@ -659,6 +669,17 @@ void f_DllSequence_0000745C()
 {
 }
 
+//! DllSequence:0x000074E8 f_DllSequence_000074E8
+u32 f_DllSequence_000074E8(u8 *a0)
+{
+    if (*(u8 *)((u8 *)*(u32 *)(a0 + 12) + 622) == 0) {
+        return *(u32 *)(a0 + 12);
+    }
+    f_DllSequence_000004D8(*(u32 *)((u8 *)*(u32 *)(a0 + 12) + 56));
+    *(u8 *)((u8 *)*(u32 *)(a0 + 12) + 622) = (u8)0;
+    return 0;
+}
+
 //! DllSequence:0x000076EC f_DllSequence_000076EC
 void f_DllSequence_000076EC()
 {
@@ -810,9 +831,30 @@ void f_DllSequence_0000893C()
 {
 }
 
+//! DllSequence:0x00008940 f_DllSequence_00008940
+u32 f_DllSequence_00008940(u8 *a0, u32 a1)
+{
+    f_DllSequence_000001D8(a1, (u32)(a0 + 44), (u32)1);
+    f_DllSequence_000001D8(a1, (u32)(a0 + 48), (u32)1);
+    *(u8 *)((u8 *)*(u32 *)(a0 + 12) + 621) = (u8)1;
+    *(u32 *)(a0 + 52) = 0;
+    return 0;
+}
+
 //! DllSequence:0x00008984 f_DllSequence_00008984
 void f_DllSequence_00008984()
 {
+}
+
+//! DllSequence:0x00008A30 f_DllSequence_00008A30
+u32 f_DllSequence_00008A30(u8 *a0)
+{
+    if (*(u8 *)((u8 *)*(u32 *)(a0 + 12) + 622) == 0) {
+        return *(u32 *)(a0 + 12);
+    }
+    f_DllSequence_000004D8(*(u32 *)((u8 *)*(u32 *)(a0 + 12) + 56));
+    *(u8 *)((u8 *)*(u32 *)(a0 + 12) + 622) = (u8)0;
+    return 0;
 }
 
 //! DllSequence:0x00008BF8 f_DllSequence_00008BF8
@@ -928,6 +970,19 @@ void f_DllSequence_00009324()
 {
 }
 
+//! DllSequence:0x000093A4 f_DllSequence_000093A4
+u32 f_DllSequence_000093A4(u8 *a0)
+{
+    if (*(u8 *)(a0 + 56) != 0) {
+        return 1;
+    }
+    u32 v0 = f_DllSequence_000005D0(*(u32 *)((u8 *)*(u32 *)(a0 + 12) + 616), *(u32 *)(a0 + 60));
+    if (v0 == 0) {
+        return v0;
+    }
+    return 1;
+}
+
 //! DllSequence:0x00009418 f_DllSequence_00009418
 u32 f_DllSequence_00009418(u8 *a0)
 {
@@ -998,9 +1053,31 @@ s8 f_DllSequence_000098A4(u32 a0)
     return *(s8 *)((u8 *)((u32)data_DllSequence_00015268 + ((a0 + (a0 << 1)) << 2)) + 8);
 }
 
+//! DllSequence:0x00009AF0 f_DllSequence_00009AF0
+u32 f_DllSequence_00009AF0(u8 *a0)
+{
+    if (*(u8 *)((u8 *)*(u32 *)(a0 + 12) + 650) == 0) {
+        return *(u32 *)(a0 + 12);
+    }
+    f_DllSequence_00000678(*(u32 *)(a0 + 84), *(u32 *)((u8 *)*(u32 *)(a0 + 12) + 12));
+    *(u8 *)((u8 *)*(u32 *)(a0 + 12) + 650) = (u8)0;
+    return 0;
+}
+
 //! DllSequence:0x00009CA8 f_DllSequence_00009CA8
 void f_DllSequence_00009CA8()
 {
+}
+
+//! DllSequence:0x00009D30 f_DllSequence_00009D30
+u32 f_DllSequence_00009D30(u8 *a0)
+{
+    u32 v0 = f_DllSequence_00000688(*(u32 *)(a0 + 84));
+    if (v0 != 0) {
+        return 1;
+    }
+    f_DllSequence_00000690(*(u32 *)(a0 + 84));
+    return 0;
 }
 
 //! DllSequence:0x00009F40 f_DllSequence_00009F40
@@ -1348,6 +1425,14 @@ void f_DllSequence_0000CBCC()
 {
 }
 
+//! DllSequence:0x0000CBD0 f_DllSequence_0000CBD0
+u32 f_DllSequence_0000CBD0(u8 *a0, u32 a1)
+{
+    f_DllSequence_000001D8(a1, (u32)(a0 + 44), (u32)1);
+    *(u32 *)(a0 + 48) = 0;
+    return 0;
+}
+
 //! DllSequence:0x0000CBF4 f_DllSequence_0000CBF4
 void f_DllSequence_0000CBF4()
 {
@@ -1369,9 +1454,25 @@ void f_DllSequence_0000CD3C()
 {
 }
 
+//! DllSequence:0x0000CD40 f_DllSequence_0000CD40
+u32 f_DllSequence_0000CD40(u8 *a0, u32 a1)
+{
+    f_DllSequence_000001D8(a1, (u32)(a0 + 44), (u32)1);
+    f_DllSequence_000001D8(a1, (u32)(a0 + 48), (u32)1);
+    *(u8 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 12) + 92) + 3) = (u8)1;
+    return 1;
+}
+
 //! DllSequence:0x0000CDDC f_DllSequence_0000CDDC
 void f_DllSequence_0000CDDC()
 {
+}
+
+//! DllSequence:0x0000CE4C f_DllSequence_0000CE4C
+u32 f_DllSequence_0000CE4C(u8 *a0)
+{
+    u32 v0 = f_DllSequence_000008C0(*(u32 *)((u8 *)*(u32 *)(a0 + 12) + 92));
+    return (v0 != 0 ? 1 : v0);
 }
 
 //! DllSequence:0x0000CF8C f_DllSequence_0000CF8C
@@ -1481,6 +1582,22 @@ void f_DllSequence_0000DB5C()
 //! DllSequence:0x0000DB60 f_DllSequence_0000DB60
 void f_DllSequence_0000DB60()
 {
+}
+
+//! DllSequence:0x0000DB74 f_DllSequence_0000DB74
+u32 f_DllSequence_0000DB74(u8 *a0)
+{
+    if (*(u32 *)(a0 + 44) == 0) {
+        return *(u32 *)(a0 + 44);
+    }
+    ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 44)) + 4)))(*(u32 *)(a0 + 44));
+    *(u32 *)(a0 + 44) = 0;
+    if (*(u32 *)(a0 + 72) == 0) {
+        return *(u32 *)(a0 + 72);
+    }
+    u32 v2 = f_DllSequence_00000280(*(u32 *)(a0 + 72));
+    *(u32 *)(a0 + 72) = 0;
+    return v2;
 }
 
 //! DllSequence:0x0000DC94 f_DllSequence_0000DC94
@@ -1753,6 +1870,13 @@ void f_DllSequence_0000F4E0()
 {
 }
 
+//! DllSequence:0x0000F544 f_DllSequence_0000F544
+u32 f_DllSequence_0000F544(u8 *a0)
+{
+    u32 v0 = f_DllSequence_000005D0(*(u32 *)((u8 *)*(u32 *)(a0 + 12) + 616), *(u32 *)(a0 + 52));
+    return (v0 != 0 ? 1 : v0);
+}
+
 //! DllSequence:0x0000F6BC f_DllSequence_0000F6BC
 void f_DllSequence_0000F6BC()
 {
@@ -1854,6 +1978,13 @@ void f_DllSequence_0000FFA0()
 {
 }
 
+//! DllSequence:0x00010004 f_DllSequence_00010004
+u32 f_DllSequence_00010004(u8 *a0)
+{
+    u32 v0 = f_DllSequence_000005D0(*(u32 *)((u8 *)*(u32 *)(a0 + 12) + 616), *(u32 *)(a0 + 52));
+    return (v0 != 0 ? 1 : v0);
+}
+
 //! DllSequence:0x00010028 f_DllSequence_00010028
 u32 f_DllSequence_00010028(u8 *a0)
 {
@@ -1928,6 +2059,19 @@ void f_DllSequence_00010B24()
 {
 }
 
+//! DllSequence:0x00010B28 f_DllSequence_00010B28
+u32 f_DllSequence_00010B28(u8 *a0, u32 a1)
+{
+    f_DllSequence_000001D8(a1, (u32)(a0 + 44), (u32)1);
+    f_DllSequence_000001D8(a1, (u32)(a0 + 52), (u32)1);
+    f_DllSequence_000001D8(a1, (u32)(a0 + 56), (u32)1);
+    f_DllSequence_000001D8(a1, (u32)(a0 + 64), (u32)1);
+    f_DllSequence_000001D8(a1, (u32)(a0 + 60), (u32)1);
+    f_DllSequence_000001D8(a1, (u32)(a0 + 68), (u32)1);
+    *(u8 *)(a0 + 72) = (u8)0;
+    return 0;
+}
+
 //! DllSequence:0x00010BA0 f_DllSequence_00010BA0
 void f_DllSequence_00010BA0()
 {
@@ -1944,6 +2088,17 @@ void f_DllSequence_00010C7C()
 {
 }
 
+//! DllSequence:0x00010C80 f_DllSequence_00010C80
+u32 f_DllSequence_00010C80(u8 *a0, u32 a1)
+{
+    f_DllSequence_000001D8(a1, (u32)(a0 + 44), (u32)1);
+    f_DllSequence_000001D8(a1, (u32)(a0 + 48), (u32)1);
+    f_DllSequence_000001D8(a1, (u32)(a0 + 52), (u32)1);
+    f_DllSequence_000001D8(a1, (u32)(a0 + 60), (u32)1);
+    *(u8 *)(a0 + 56) = (u8)0;
+    return 0;
+}
+
 //! DllSequence:0x00010CD8 f_DllSequence_00010CD8
 void f_DllSequence_00010CD8()
 {
@@ -1953,6 +2108,13 @@ void f_DllSequence_00010CD8()
 void f_DllSequence_00010D14(u8 *a0)
 {
     f_DllSequence_00000A88((*(u32 *)(a0 + 48) & 0xFF));
+}
+
+//! DllSequence:0x00010D20 f_DllSequence_00010D20
+u32 f_DllSequence_00010D20()
+{
+    u32 v0 = f_DllSequence_00000A90();
+    return (v0 ^ 1);
 }
 
 //! DllSequence:0x00010D64 f_DllSequence_00010D64
@@ -2179,6 +2341,18 @@ void f_DllSequence_00011F00()
 {
 }
 
+//! DllSequence:0x00011F04 f_DllSequence_00011F04
+u32 f_DllSequence_00011F04(u8 *a0, u32 a1)
+{
+    f_DllSequence_000001D8(a1, (u32)(a0 + 44), (u32)1);
+    f_DllSequence_000001D8(a1, (u32)(a0 + 64), (u32)1);
+    f_DllSequence_000001D8(a1, (u32)(a0 + 48), (u32)1);
+    f_DllSequence_000001D8(a1, (u32)(a0 + 52), (u32)1);
+    f_DllSequence_000001D8(a1, (u32)(a0 + 60), (u32)1);
+    *(u8 *)(a0 + 56) = (u8)0;
+    return 0;
+}
+
 //! DllSequence:0x00011F8C f_DllSequence_00011F8C
 void f_DllSequence_00011F8C()
 {
@@ -2258,6 +2432,19 @@ void f_DllSequence_0001272C()
 {
 }
 
+//! DllSequence:0x00012730 f_DllSequence_00012730
+u32 f_DllSequence_00012730(u8 *a0, u32 a1)
+{
+    f_DllSequence_000001D8(a1, (u32)(a0 + 44), (u32)1);
+    f_DllSequence_000001D8(a1, (u32)(a0 + 52), (u32)1);
+    f_DllSequence_000001D8(a1, (u32)(a0 + 56), (u32)1);
+    f_DllSequence_000001D8(a1, (u32)(a0 + 64), (u32)1);
+    f_DllSequence_000001D8(a1, (u32)(a0 + 60), (u32)1);
+    f_DllSequence_000001D8(a1, (u32)(a0 + 68), (u32)1);
+    *(u8 *)(a0 + 72) = (u8)0;
+    return 0;
+}
+
 //! DllSequence:0x000127A8 f_DllSequence_000127A8
 void f_DllSequence_000127A8()
 {
@@ -2269,6 +2456,13 @@ void f_DllSequence_00012808(u8 *a0)
     f_DllSequence_00000A88((*(u32 *)(a0 + 56) & 0xFF));
 }
 
+//! DllSequence:0x00012814 f_DllSequence_00012814
+u32 f_DllSequence_00012814()
+{
+    u32 v0 = f_DllSequence_00000A90();
+    return (v0 ^ 1);
+}
+
 //! DllSequence:0x00012894 f_DllSequence_00012894
 void f_DllSequence_00012894()
 {
@@ -2278,6 +2472,15 @@ void f_DllSequence_00012894()
 //! DllSequence:0x00012898 f_DllSequence_00012898
 void f_DllSequence_00012898()
 {
+}
+
+//! DllSequence:0x0001289C f_DllSequence_0001289C
+u32 f_DllSequence_0001289C(u8 *a0, u32 a1)
+{
+    f_DllSequence_000001A8(a1, (u32)((u8 *)*(u32 *)(a0 + 12) + 712), (u32)1);
+    f_DllSequence_000001A8(a1, (u32)((u8 *)*(u32 *)(a0 + 12) + 716), (u32)1);
+    *(u8 *)((u8 *)*(u32 *)(a0 + 12) + 720) = (u8)1;
+    return 1;
 }
 
 //! DllSequence:0x000128E0 f_DllSequence_000128E0

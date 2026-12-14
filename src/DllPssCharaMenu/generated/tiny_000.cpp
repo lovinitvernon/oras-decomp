@@ -4,6 +4,7 @@
 
 u32 f_DllPssCharaMenu_000017F8(u8 *);
 u32 f_DllPssCharaMenu_00002914(u8 *);
+u32 f_DllPssCharaMenu_00000638(u32);
 
 //! DllPssCharaMenu:0x00000670 f_DllPssCharaMenu_00000670
 void f_DllPssCharaMenu_00000670()
@@ -46,6 +47,19 @@ void f_DllPssCharaMenu_0000290C(u8 *a0)
 void f_DllPssCharaMenu_00002D84(u8 *a0)
 {
     *(u8 *)(a0 + 190) = (u8)1;
+}
+
+//! DllPssCharaMenu:0x0000354C f_DllPssCharaMenu_0000354C
+u32 f_DllPssCharaMenu_0000354C(u8 *a0)
+{
+    if (*(u32 *)(a0 + 36) == 0) {
+        f_DllPssCharaMenu_00000638(*(u32 *)(a0 + 32));
+        return 1;
+    }
+    ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 36)) + 44)))(*(u32 *)(a0 + 36));
+    *(u32 *)(a0 + 36) = 0;
+    f_DllPssCharaMenu_00000638(*(u32 *)(a0 + 32));
+    return 1;
 }
 
 //! DllPssCharaMenu:0x00003760 f_DllPssCharaMenu_00003760

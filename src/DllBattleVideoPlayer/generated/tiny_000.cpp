@@ -3,6 +3,14 @@
 #include "types.h"
 
 u32 f_DllBattleVideoPlayer_00000188();
+u32 f_DllBattleVideoPlayer_00000520(u32, u32, u32);
+u32 f_DllBattleVideoPlayer_000006F8(u32);
+u32 f_DllBattleVideoPlayer_00000578();
+u32 f_DllBattleVideoPlayer_00000660(u32, u32);
+u32 f_DllBattleVideoPlayer_00000230(u32, u32, u32, u32);
+u32 f_DllBattleVideoPlayer_00000668(u32, u32);
+u32 f_DllBattleVideoPlayer_00000AB0(u32);
+u32 f_DllBattleVideoPlayer_00000AB8(u32);
 u32 f_DllBattleVideoPlayer_00000AC0();
 
 //! DllBattleVideoPlayer:0x00000B14 f_DllBattleVideoPlayer_00000B14
@@ -82,6 +90,46 @@ void f_DllBattleVideoPlayer_00001304()
 {
 }
 
+//! DllBattleVideoPlayer:0x00008718 f_DllBattleVideoPlayer_00008718
+u32 f_DllBattleVideoPlayer_00008718(u8 *a0)
+{
+    u32 v0 = f_DllBattleVideoPlayer_00000520(*(u32 *)(a0 + 12), (u32)0x10, (u32)0);
+    if (v0 != 0) {
+        return 1;
+    }
+    u32 v1 = f_DllBattleVideoPlayer_00000520(*(u32 *)(a0 + 12), (u32)0x20, (u32)0);
+    if (v1 != 0) {
+        return 1;
+    }
+    u32 v2 = f_DllBattleVideoPlayer_000006F8(*(u32 *)(a0 + 16));
+    if (v2 == 0) {
+        return v2;
+    }
+    return 1;
+}
+
+//! DllBattleVideoPlayer:0x00009E48 f_DllBattleVideoPlayer_00009E48
+u32 f_DllBattleVideoPlayer_00009E48(u8 *a0, u32 a1, u32 a2)
+{
+    u32 v0 = f_DllBattleVideoPlayer_00000578();
+    f_DllBattleVideoPlayer_00000660(v0, a2);
+    *(u8 *)(a0 + 44) = (u8)1;
+    u32 v3 = f_DllBattleVideoPlayer_00000230((u32)2, (u32)0, (u32)8, (u32)0);
+    *(u32 *)(a0 + 40) = 1;
+    return v3;
+}
+
+//! DllBattleVideoPlayer:0x00009E84 f_DllBattleVideoPlayer_00009E84
+u32 f_DllBattleVideoPlayer_00009E84(u8 *a0, u32 a1)
+{
+    u32 v0 = f_DllBattleVideoPlayer_00000578();
+    f_DllBattleVideoPlayer_00000668(v0, a1);
+    *(u8 *)(a0 + 44) = (u8)1;
+    u32 v3 = f_DllBattleVideoPlayer_00000230((u32)2, (u32)0, (u32)8, (u32)0);
+    *(u32 *)(a0 + 40) = 1;
+    return v3;
+}
+
 //! DllBattleVideoPlayer:0x0000AEF4 f_DllBattleVideoPlayer_0000AEF4
 void f_DllBattleVideoPlayer_0000AEF4()
 {
@@ -123,6 +171,21 @@ u32 f_DllBattleVideoPlayer_0000D9C4(u8 *a0, u32 a1)
         *(u32 *)(a0 + 136) = 2;
     }
     return 0;
+}
+
+//! DllBattleVideoPlayer:0x0000D9D8 f_DllBattleVideoPlayer_0000D9D8
+u32 f_DllBattleVideoPlayer_0000D9D8(u8 *a0)
+{
+    *(u32 *)(a0 + 136) = 0;
+    f_DllBattleVideoPlayer_00000AB0((u32)a0);
+    u32 v2 = f_DllBattleVideoPlayer_00000AB8((u32)a0);
+    if (v2 == 0) {
+        return v2;
+    }
+    if (*(u32 *)(a0 + 136) == 0) {
+        *(u32 *)(a0 + 136) = 1;
+    }
+    return (*(u32 *)(a0 + 136) == 0 ? 1 : *(u32 *)(a0 + 136));
 }
 
 //! DllBattleVideoPlayer:0x0000DA24 f_DllBattleVideoPlayer_0000DA24

@@ -5,6 +5,7 @@
 u32 f_DllPssPlaySelect_00000610(u8 *);
 u32 f_DllPssPlaySelect_00000200(u32, u32, u32);
 u32 f_DllPssPlaySelect_00000208();
+u32 f_DllPssPlaySelect_000002A0(u32);
 
 //! DllPssPlaySelect:0x000002D8 f_DllPssPlaySelect_000002D8
 void f_DllPssPlaySelect_000002D8()
@@ -44,6 +45,18 @@ void f_DllPssPlaySelect_000007C4(u8 *a0)
 void f_DllPssPlaySelect_000007D4()
 {
     f_DllPssPlaySelect_00000208();
+}
+
+//! DllPssPlaySelect:0x00000D44 f_DllPssPlaySelect_00000D44
+u32 f_DllPssPlaySelect_00000D44(u8 *a0)
+{
+    if (*(u32 *)(a0 + 36) == 0) {
+        f_DllPssPlaySelect_000002A0(*(u32 *)(a0 + 32));
+        return 1;
+    }
+    ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 36)) + 28)))(*(u32 *)(a0 + 36));
+    f_DllPssPlaySelect_000002A0(*(u32 *)(a0 + 32));
+    return 1;
 }
 
 //! DllPssPlaySelect:0x00000E98 f_DllPssPlaySelect_00000E98

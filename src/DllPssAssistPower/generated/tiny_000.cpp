@@ -3,7 +3,9 @@
 #include "types.h"
 
 u32 f_DllPssAssistPower_00000310(u32);
+u32 f_DllPssAssistPower_000003C0(u32);
 u32 f_DllPssAssistPower_000003F8();
+u32 f_DllPssAssistPower_00000408(u32);
 
 //! DllPssAssistPower:0x00000630 f_DllPssAssistPower_00000630
 void f_DllPssAssistPower_00000630()
@@ -31,10 +33,41 @@ void f_DllPssAssistPower_00000A8C(u8 *a0)
     f_DllPssAssistPower_00000310(*(u32 *)((u8 *)*(u32 *)(a0 + 40) + 4));
 }
 
+//! DllPssAssistPower:0x00000BE8 f_DllPssAssistPower_00000BE8
+u32 f_DllPssAssistPower_00000BE8(u8 *a0)
+{
+    if (*(u32 *)(a0 + 36) == 0) {
+        f_DllPssAssistPower_000003C0(*(u32 *)(a0 + 32));
+        return 1;
+    }
+    ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)((u8 *)*(u32 *)(a0 + 36)) + 20)))(*(u32 *)(a0 + 36));
+    *(u32 *)(a0 + 36) = 0;
+    f_DllPssAssistPower_000003C0(*(u32 *)(a0 + 32));
+    return 1;
+}
+
 //! DllPssAssistPower:0x00000DE0 f_DllPssAssistPower_00000DE0
 void f_DllPssAssistPower_00000DE0()
 {
     f_DllPssAssistPower_000003F8();
+}
+
+//! DllPssAssistPower:0x00000E44 f_DllPssAssistPower_00000E44
+u32 f_DllPssAssistPower_00000E44(u8 *a0, u32 a1, u32 a2)
+{
+    if (*(u32 *)(a0 + 148) == 0) {
+        return 1;
+    }
+    *(u8 *)(a0 + 171) = (u8)a2;
+    if (*(u8 *)(a0 + 173) != 1) {
+        return 1;
+    }
+    u32 v1 = f_DllPssAssistPower_00000408(a1);
+    if (v1 == 0) {
+        return 1;
+    }
+    *(u8 *)(a0 + 173) = (u8)0;
+    return 0;
 }
 
 //! DllPssAssistPower:0x00002134 f_DllPssAssistPower_00002134
