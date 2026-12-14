@@ -18,6 +18,17 @@ from its pool:
   zerovec3     sets the Vec3 it is given, and two optional others, to zero
   freebuffer   gives the buffer at +8 of an Unk_OwnedBuffer back and forgets it
   chaincall    what one call answers, and its own four arguments, on to a second call
+  fieldanim    checks whether a field object's animation reached its end frame (3) or not (2)
+  headerfree   runs a destructor/cleanup call and frees via the 8-byte header callback or fallback
+  fieldret3    calls a helper on holder->m_owner and returns 3
+  seqpass2c    forwards dst, &self->m_field2C, and 1 to a callee
+  zeroword     clears the word at *p
+  constcall    tail-calls a function with a 32-bit integer constant from the literal pool
+  seqpass2     forwards dst and fields +0x2C, +0x30 (count 1 each) to a callee
+  seqpass3     forwards dst and fields +0x2C, +0x30, +0x34 (count 1 each) to a callee
+  fieldvf61    calls slot 61 (+0xF4) on holder->m_target with 0 and returns != 0
+  bufstore     stores m_default into m_data[index]
+  copyifnonnull copies *src to *dst when dst is non-null
 
 A copy that is matched already, listed in docs/skipped.md, has a file, or is not a whole
 function (scripts/scan.py) is left out. Each source goes to src/<program>/unsorted/<name>.cpp
@@ -252,6 +263,177 @@ def chaincall(image, module, addr, size):
             '}\n')
 
 
+def fieldanim(image, module, addr, size):
+    """checks whether a field object's animation has reached its last frame (3) or not (2)."""
+    (getter,) = calls(image, addr, size)
+    words = pool_words(image, addr, size)
+    if words.get(0) != 0 or words.get(2) != 0x3F800000:
+        return None
+    name, fn = symbol(module, addr), symbol(module, getter)
+    return ('#include "DllField/Unk_FieldAnimCheck.h"\n\n'
+            f'Unk_FieldAnimState* {fn}(void* owner);\n\n'
+            '// checks whether the field object\'s animation has reached its last frame (3) or is still running (2)\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'int {name}(Unk_FieldAnimHolder* holder) {{\n'
+            f'    Unk_FieldAnimState* anim = {fn}(holder->m_owner);\n'
+            '    if (anim) {\n'
+            '        f32 end = anim->GetEndFrame();\n'
+            '        f32 frame = anim->GetFrame();\n'
+            '        if (end - 1.0f <= frame) {\n'
+            '            return 3;\n'
+            '        }\n'
+            '    }\n'
+            '    return 2;\n'
+            '}\n')
+
+
+def headerfree(image, module, addr, size):
+    """runs a cleanup call and frees the allocation via its 8-byte header callback or fallback."""
+    cleanup, fallback = calls(image, addr, size)
+    name = symbol(module, addr)
+    f1, f2 = symbol(module, cleanup), symbol(module, fallback)
+    return ('#include "Unk_AllocHeader.h"\n\n'
+            f'void* {f1}(void* obj);\n'
+            f'void {f2}(Unk_AllocHeader* header);\n\n'
+            f'// runs {f1} on obj and frees the allocation via its 8-byte header callback or {f2}\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(void* obj) {{\n'
+            f'    void* p = {f1}(obj);\n'
+            '    if (p) {\n'
+            '        Unk_AllocHeader* header = static_cast<Unk_AllocHeader*>(p) - 1;\n'
+            '        if (header->m_free) {\n'
+            '            header->m_free(header);\n'
+            '        } else {\n'
+            f'            {f2}(header);\n'
+            '        }\n'
+            '    }\n'
+            '}\n')
+
+
+def fieldret3(image, module, addr, size):
+    """calls a helper on holder->m_owner and returns 3."""
+    (callee,) = calls(image, addr, size)
+    name, fn = symbol(module, addr), symbol(module, callee)
+    return ('#include "DllField/Unk_FieldAnimCheck.h"\n\n'
+            f'void {fn}(void* owner);\n\n'
+            f'// calls {fn} on the holder\'s owner and returns 3\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'int {name}(Unk_FieldAnimHolder* holder) {{\n'
+            f'    {fn}(holder->m_owner);\n'
+            '    return 3;\n'
+            '}\n')
+
+
+def seqpass2c(image, module, addr, size):
+    """forwards dst, &self->m_field2C, and 1 to a callee."""
+    (callee,) = calls(image, addr, size)
+    name, fn = symbol(module, addr), symbol(module, callee)
+    return ('#include "DllSequence/Unk_SeqObj.h"\n\n'
+            f'void {fn}(void* dst, u32* field, u32 count);\n\n'
+            f'// forwards dst, &self->m_field2C, and 1 to {fn}\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(Unk_SeqObj* self, void* dst) {{\n'
+            f'    {fn}(dst, &self->m_field2C, 1);\n'
+            '}\n')
+
+
+def zeroword(image, module, addr, size):
+    """clears the word at *p."""
+    name = symbol(module, addr)
+    return ('#include "types.h"\n\n'
+            '// clears the word at *p\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(u32* p) {{\n'
+            '    *p = 0;\n'
+            '}\n')
+
+
+def constcall(image, module, addr, size):
+    """tail-calls a function with a 32-bit integer constant from the literal pool."""
+    if module != "code.bin" and image.reloc(addr + 8):
+        return None
+    val = image.word(addr + 8)
+    if 0x00100000 <= val < 0x00800000:
+        return None
+    (callee,) = calls(image, addr, size)
+    name, fn = symbol(module, addr), symbol(module, callee)
+    return ('#include "types.h"\n\n'
+            f'u32 {fn}(u32 value);\n\n'
+            f'// forwards constant 0x{val:X} to {fn}\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'u32 {name}() {{\n'
+            f'    return {fn}(0x{val:X}u);\n'
+            '}\n')
+
+
+def seqpass2(image, module, addr, size):
+    """forwards dst and fields +0x2C, +0x30 (count 1 each) to a callee."""
+    c1, c2 = calls(image, addr, size)
+    if c1 != c2:
+        return None
+    name, fn = symbol(module, addr), symbol(module, c1)
+    return ('#include "DllSequence/Unk_SeqObj.h"\n\n'
+            f'void {fn}(void* dst, u32* field, u32 count);\n\n'
+            f'// forwards dst, &self->m_field2C and &self->m_field30 (count 1 each) to {fn}\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(Unk_SeqObj* self, void* dst) {{\n'
+            f'    {fn}(dst, &self->m_field2C, 1);\n'
+            f'    {fn}(dst, &self->m_field30, 1);\n'
+            '}\n')
+
+
+def seqpass3(image, module, addr, size):
+    """forwards dst and fields +0x2C, +0x30, +0x34 (count 1 each) to a callee."""
+    c1, c2, c3 = calls(image, addr, size)
+    if not (c1 == c2 == c3):
+        return None
+    name, fn = symbol(module, addr), symbol(module, c1)
+    return ('#include "DllSequence/Unk_SeqObj.h"\n\n'
+            f'void {fn}(void* dst, u32* field, u32 count);\n\n'
+            f'// forwards dst and fields +0x2C, +0x30, +0x34 (count 1 each) to {fn}\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(Unk_SeqObj* self, void* dst) {{\n'
+            f'    {fn}(dst, &self->m_field2C, 1);\n'
+            f'    {fn}(dst, &self->m_field30, 1);\n'
+            f'    {fn}(dst, &self->m_field34, 1);\n'
+            '}\n')
+
+
+def fieldvf61(image, module, addr, size):
+    """calls slot 61 (+0xF4) on holder->m_target with 0 and returns != 0."""
+    name = symbol(module, addr)
+    return ('#include "DllField/Unk_FieldVCall61.h"\n\n'
+            '// calls slot 61 (+0xF4) on holder->m_target with 0 and returns whether the result is non-zero\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'bool {name}(void*, Unk_FieldHolder61* holder) {{\n'
+            '    return holder->m_target->Check(0) != 0;\n'
+            '}\n')
+
+
+def bufstore(image, module, addr, size):
+    """stores m_default into m_data[index]."""
+    name = symbol(module, addr)
+    return ('#include "Unk_BufStore.h"\n\n'
+            '// stores m_default into m_data[index]\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(Unk_BufStore* self, u32 index) {{\n'
+            '    self->m_data[index] = self->m_default;\n'
+            '}\n')
+
+
+def copyifnonnull(image, module, addr, size):
+    """copies *src to *dst when dst is non-null."""
+    name = symbol(module, addr)
+    return ('#include "types.h"\n\n'
+            '// copies *src to *dst when dst is non-null\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(const u32* src, u32* dst) {{\n'
+            '    if (dst) {\n'
+            '        *dst = *src;\n'
+            '    }\n'
+            '}\n')
+
+
 VTABLE_CLASS, SLOT0 = {}, {}               # code.bin: vtable -> class, class -> slot 0
 with open(config.CONFIG / "vtables.csv", newline="", encoding="utf-8") as _fh:
     for _r in csv.DictReader(_fh):
@@ -281,12 +463,34 @@ FAMILIES = {
     "zerovec3": (("code.bin", 0x4DF464), zerovec3),
     "freebuffer": (("code.bin", 0x534EF0), freebuffer),
     "chaincall": (("code.bin", 0x1C4EE8), chaincall),
+    "fieldanim": (("DllField", 0xEC104), fieldanim),
+    "headerfree": (("code.bin", 0x20387C), headerfree),
+    "fieldret3": (("DllField", 0xEC23C), fieldret3),
+    "seqpass2c": (("DllSequence", 0x14F8), seqpass2c),
+    "zeroword": (("code.bin", 0x11EC58), zeroword),
+    "constcall": (("code.bin", 0x10CA94), constcall),
+    "seqpass2": (("DllSequence", 0x122C), seqpass2),
+    "seqpass3": (("DllSequence", 0x6378), seqpass3),
+    "fieldvf61": (("DllField", 0xE2DEC), fieldvf61),
+    "bufstore": (("code.bin", 0x534EE0), bufstore),
+    "copyifnonnull": (("code.bin", 0x117760), copyifnonnull),
 }
 # what every source of a family includes or declares, for --recheck
 INCLUDE = {"cycle12": '#include "Unk_Cycle12.h"', "floatquad": '#include "Unk_FloatQuad.h"',
            "pooledtree": '#include "Unk_PooledTree.h"', "resultcheck": '#include "Unk_Result.h"',
            "zerovec3": "Vec3* a, Vec3* b, Vec3* c", "freebuffer": '#include "Unk_OwnedBuffer.h"',
-           "slot0dtor": "// gives back what the object holds", "chaincall": "and the four arguments, on to"}
+           "slot0dtor": "// gives back what the object holds", "chaincall": "and the four arguments, on to",
+           "fieldanim": '#include "DllField/Unk_FieldAnimCheck.h"',
+           "headerfree": '#include "Unk_AllocHeader.h"',
+           "fieldret3": "on the holder's owner and returns 3",
+           "seqpass2c": '#include "DllSequence/Unk_SeqObj.h"',
+           "zeroword": "// clears the word at *p",
+           "constcall": "// forwards constant 0x",
+           "seqpass2": "and &self->m_field30 (count 1 each)",
+           "seqpass3": "fields +0x2C, +0x30, +0x34 (count 1 each)",
+           "fieldvf61": '#include "DllField/Unk_FieldVCall61.h"',
+           "bufstore": '#include "Unk_BufStore.h"',
+           "copyifnonnull": "// copies *src to *dst when dst is non-null"}
 
 
 def normalized(image, addr, size):
@@ -310,6 +514,7 @@ def copies(family):
 
     size = sizes[(ref_module, ref_addr)]
     want = normalized(image_of(ref_module), ref_addr, size)
+    ref_kind = scan.analyse(image_of(ref_module), ref_addr, size, starts[ref_module])[0]
     done, skip = scan.matched(), scan.skipped()
     found = []
     for (module, addr), n in sizes.items():
@@ -318,7 +523,7 @@ def copies(family):
         image = image_of(module)
         if normalized(image, addr, n) != want:
             continue
-        if scan.analyse(image, addr, n, starts[module])[0] != "func":
+        if scan.analyse(image, addr, n, starts[module])[0] != ref_kind:
             continue
         found.append((module, addr, n))
     found.sort(key=lambda c: (c[:2] != (ref_module, ref_addr), c[0] != "code.bin", c[0], c[1]))
