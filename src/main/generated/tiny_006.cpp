@@ -1,0 +1,645 @@
+// written by tools/tiny.py from the instructions; each matches. plain fields until the classes have headers
+
+#include "types.h"
+
+u32 sub_004BF748(u32);
+u32 sub_004C9140(u32);
+u32 sub_001CF360(u32);
+u32 sub_001D15C4(u32);
+u32 sub_001D1DC8();
+u32 sub_001D06FC(u32, u32, u32);
+extern "C" u8 data_00617AF0[];
+extern "C" u8 data_00687BF8[];
+extern "C" u8 data_005F66C0[];
+extern "C" u8 data_006482E4[];
+u32 sub_001A4070(u8 *, u32);
+u32 sub_001A45F8(u8 *, u32);
+extern "C" u8 data_00669090[];
+u32 sub_001608C0();
+u32 sub_002A146C();
+u32 sub_0024DD10();
+extern "C" u8 data_005D5BC8[];
+u32 sub_0029F768(u8 *, u8 *);
+u32 sub_0029F768();
+u32 sub_001609E0();
+u32 sub_0027FBCC(u8 *);
+u32 sub_00170414(u32);
+u32 sub_002FFAAC();
+u32 sub_00540150(u8 *);
+u32 sub_0057963C();
+
+//! 0x004B2848 sub_004B2848
+u32 sub_004B2848(u8 *a0)
+{
+    if (*(u8 *)(a0 + 4) == 0) {
+        return 0;
+    }
+    if (*(u8 *)((u8 *)*(u32 *)a0 + 68) == 0) {
+        return *(u16 *)((u8 *)*(u32 *)a0 + 24);
+    }
+    return 0;
+}
+
+//! 0x004B2878 sub_004B2878
+u32 sub_004B2878(u8 *a0)
+{
+    if (*(u8 *)(a0 + 4) == 0) {
+        return 0;
+    }
+    if (*(u8 *)((u8 *)*(u32 *)a0 + 68) == 0) {
+        return *(u16 *)((u8 *)*(u32 *)a0 + 26);
+    }
+    return 0;
+}
+
+//! 0x004C02A0 sub_004C02A0
+u32 sub_004C02A0(u8 *a0)
+{
+    if (*(u32 *)(a0 + 4) == 0) {
+        return 0;
+    }
+    u32 v0 = sub_004BF748(*(u32 *)(a0 + 8));
+    return *(u32 *)((u8 *)v0);
+}
+
+//! 0x004C6704 sub_004C6704
+u32 sub_004C6704(u8 *a0, u32 a1)
+{
+    return *(u32 *)((u8 *)(*(u32 *)(a0 + 28) + (a1 << 3)));
+}
+
+//! 0x004C9138 sub_004C9138
+void sub_004C9138(u8 *a0)
+{
+    sub_004C9140(*(u32 *)(a0 + 4));
+}
+
+//! 0x0051C678 sub_0051C678
+u32 sub_0051C678(u8 *a0)
+{
+    if (a0 == 0) {
+        return (u32)a0;
+    }
+    return sub_001CF360(*(u32 *)a0);
+}
+
+//! 0x0051CED0 sub_0051CED0
+u32 sub_0051CED0(u8 *a0)
+{
+    sub_001D15C4(*(u32 *)((u8 *)*(u32 *)(a0 + 48)));
+    return 0;
+}
+
+//! 0x00520D20 sub_00520D20
+u32 sub_00520D20(u32 a0)
+{
+    if (a0 == 0) {
+        return a0;
+    }
+    return sub_001D1DC8();
+}
+
+//! 0x00520FE4 sub_00520FE4
+u32 sub_00520FE4(u32 a0, u32 a1, u8 *a2)
+{
+    *(u32 *)a2 = *(u32 *)((u8 *)(a0 + (a1 << 3)) + 12);
+    return 0;
+}
+
+//! 0x00521718 sub_00521718
+u32 sub_00521718(u8 *a0, u8 *a1, u32 a2)
+{
+    u32 v0 = sub_001D06FC((u32)a0, (u32)a1, a2);
+    *(u32 *)(a1 + 12) = *(u32 *)(a0 + 12);
+    return v0;
+}
+
+//! 0x00529AF0 sub_00529AF0
+u8 *sub_00529AF0()
+{
+    *(u32 *)data_00617AF0 = 0;
+    *(u32 *)(data_00617AF0 + 12) = 0;
+    return data_00617AF0;
+}
+
+//! 0x00529B08 sub_00529B08
+u32 sub_00529B08(u32 a0)
+{
+    return *(u32 *)((u8 *)((u32)data_00687BF8 + (a0 << 2)));
+}
+
+//! 0x00529B18 sub_00529B18
+u32 sub_00529B18()
+{
+    *(u32 *)(data_005F66C0 + 32) = 0;
+    if (*(u8 *)(data_005F66C0 + 20) == 1) {
+        return sub_001A4070(data_006482E4, (u32)0);
+    }
+    return sub_001A45F8(data_006482E4, (u32)0);
+}
+
+//! 0x00529B48 sub_00529B48
+u8 *sub_00529B48()
+{
+    *(u32 *)(data_00669090 + 4) = 0;
+    *(u32 *)data_00669090 = 0;
+    return data_00669090;
+}
+
+//! 0x0052B4F4 sub_0052B4F4
+void sub_0052B4F4()
+{
+}
+
+//! 0x0052B650 sub_0052B650
+void sub_0052B650()
+{
+    sub_001608C0();
+}
+
+//! 0x0052B9D8 sub_0052B9D8
+void sub_0052B9D8()
+{
+}
+
+//! 0x0052B9F4 sub_0052B9F4
+void sub_0052B9F4()
+{
+}
+
+//! 0x0052BA10 sub_0052BA10
+void sub_0052BA10()
+{
+}
+
+//! 0x0052BA2C sub_0052BA2C
+void sub_0052BA2C()
+{
+}
+
+//! 0x0052BA48 sub_0052BA48
+void sub_0052BA48()
+{
+}
+
+//! 0x0052BA64 sub_0052BA64
+void sub_0052BA64()
+{
+}
+
+//! 0x0052BFE4 sub_0052BFE4
+void sub_0052BFE4()
+{
+    sub_002A146C();
+}
+
+//! 0x0052BFF8 sub_0052BFF8
+void sub_0052BFF8()
+{
+    sub_002A146C();
+}
+
+//! 0x0052C00C sub_0052C00C
+void sub_0052C00C()
+{
+    sub_002A146C();
+}
+
+//! 0x0052C020 sub_0052C020
+void sub_0052C020()
+{
+    sub_002A146C();
+}
+
+//! 0x0052C034 sub_0052C034
+void sub_0052C034()
+{
+    sub_002A146C();
+}
+
+//! 0x0052CF50 sub_0052CF50
+void sub_0052CF50()
+{
+    sub_0024DD10();
+}
+
+//! 0x0052CFAC sub_0052CFAC
+void sub_0052CFAC()
+{
+    sub_0024DD10();
+}
+
+//! 0x0052D008 sub_0052D008
+void sub_0052D008()
+{
+    sub_0024DD10();
+}
+
+//! 0x0052D064 sub_0052D064
+void sub_0052D064()
+{
+    sub_0024DD10();
+}
+
+//! 0x0052D188 sub_0052D188
+void sub_0052D188(u8 *a0)
+{
+    *(u32 *)a0 = (u32)data_005D5BC8;
+    sub_0029F768(a0, data_005D5BC8);
+}
+
+//! 0x0052D1D4 sub_0052D1D4
+void sub_0052D1D4()
+{
+    sub_0029F768();
+}
+
+//! 0x0052D214 sub_0052D214
+void sub_0052D214()
+{
+    sub_0029F768();
+}
+
+//! 0x0052D2C4 sub_0052D2C4
+void sub_0052D2C4()
+{
+    sub_0029F768();
+}
+
+//! 0x0052EBD4 sub_0052EBD4
+bool sub_0052EBD4(u8 *a0, u32 a1)
+{
+    return (*(u32 *)(a0 + 8) == a1);
+}
+
+//! 0x0052EBF0 sub_0052EBF0
+void sub_0052EBF0()
+{
+}
+
+//! 0x0052EBF4 sub_0052EBF4
+void sub_0052EBF4()
+{
+}
+
+//! 0x0052EC60 sub_0052EC60
+bool sub_0052EC60(u8 *a0, u32 a1)
+{
+    return (*(u32 *)(a0 + 8) == a1);
+}
+
+//! 0x0052ECDC sub_0052ECDC
+bool sub_0052ECDC(u8 *a0, u32 a1)
+{
+    return (*(u32 *)(a0 + 8) == a1);
+}
+
+//! 0x0052ED38 sub_0052ED38
+bool sub_0052ED38(u8 *a0, u32 a1)
+{
+    return (*(u32 *)(a0 + 8) == a1);
+}
+
+//! 0x0052EF3C sub_0052EF3C
+bool sub_0052EF3C(u8 *a0, u32 a1)
+{
+    return (*(u32 *)(a0 + 8) == a1);
+}
+
+//! 0x0052F198 sub_0052F198
+bool sub_0052F198(u8 *a0, u32 a1)
+{
+    return (*(u32 *)(a0 + 8) == a1);
+}
+
+//! 0x0052F1B4 sub_0052F1B4
+void sub_0052F1B4()
+{
+}
+
+//! 0x0052F1B8 sub_0052F1B8
+void sub_0052F1B8()
+{
+}
+
+//! 0x0052F25C sub_0052F25C
+bool sub_0052F25C(u8 *a0, u32 a1)
+{
+    return (*(u32 *)(a0 + 8) == a1);
+}
+
+//! 0x0052F278 sub_0052F278
+void sub_0052F278()
+{
+}
+
+//! 0x0052F27C sub_0052F27C
+void sub_0052F27C()
+{
+}
+
+//! 0x0052F320 sub_0052F320
+bool sub_0052F320(u8 *a0, u32 a1)
+{
+    return (*(u32 *)(a0 + 8) == a1);
+}
+
+//! 0x0052F33C sub_0052F33C
+void sub_0052F33C()
+{
+}
+
+//! 0x0052F340 sub_0052F340
+void sub_0052F340()
+{
+}
+
+//! 0x0052F344 sub_0052F344
+void sub_0052F344()
+{
+    sub_001609E0();
+}
+
+//! 0x0052F348 sub_0052F348
+void sub_0052F348()
+{
+}
+
+//! 0x0052F5E8 sub_0052F5E8
+void sub_0052F5E8()
+{
+    sub_001609E0();
+}
+
+//! 0x0052F5EC sub_0052F5EC
+void sub_0052F5EC()
+{
+}
+
+//! 0x0052F608 sub_0052F608
+void sub_0052F608()
+{
+}
+
+//! 0x005397CC sub_005397CC
+void sub_005397CC(u8 *a0)
+{
+    sub_0027FBCC((a0 + 24));
+}
+
+//! 0x0053FCA8 sub_0053FCA8
+void sub_0053FCA8()
+{
+}
+
+//! 0x0053FCAC sub_0053FCAC
+void sub_0053FCAC(u8 *a0, u8 *a1, u8 a2)
+{
+    *(u8 *)(a0 + 4) = (u8)4;
+    *(u8 *)(a0 + 6) = a2;
+    *(u32 *)a0 = *(u32 *)a1;
+}
+
+//! 0x0053FCC4 sub_0053FCC4
+void sub_0053FCC4(u8 *a0, u8 *a1, u32 a2)
+{
+    *(u8 *)(a0 + 4) = (u8)3;
+    *(u32 *)(a0 + 16) = a2;
+    *(u32 *)a0 = *(u32 *)a1;
+}
+
+//! 0x0053FCDC sub_0053FCDC
+void sub_0053FCDC(u8 *a0, u8 *a1, u16 a2)
+{
+    *(u8 *)(a0 + 4) = (u8)2;
+    *(u16 *)(a0 + 6) = a2;
+    *(u32 *)a0 = *(u32 *)a1;
+}
+
+//! 0x0053FE64 sub_0053FE64
+void sub_0053FE64(u8 *a0, u8 *a1)
+{
+    *(u8 *)(a0 + 4) = (u8)1;
+    *(u32 *)a0 = *(u32 *)a1;
+}
+
+//! 0x0053FE78 sub_0053FE78
+void sub_0053FE78(u8 *a0, u8 *a1, u8 a2)
+{
+    *(u8 *)(a0 + 4) = (u8)4;
+    *(u8 *)(a0 + 6) = a2;
+    *(u32 *)a0 = *(u32 *)a1;
+}
+
+//! 0x0053FE90 sub_0053FE90
+void sub_0053FE90(u8 *a0, u8 *a1, u32 a2)
+{
+    *(u8 *)(a0 + 4) = (u8)3;
+    *(u32 *)(a0 + 16) = a2;
+    *(u32 *)a0 = *(u32 *)a1;
+}
+
+//! 0x0053FEA8 sub_0053FEA8
+void sub_0053FEA8(u8 *a0, u8 *a1, u16 a2)
+{
+    *(u8 *)(a0 + 4) = (u8)2;
+    *(u16 *)(a0 + 6) = a2;
+    *(u32 *)a0 = *(u32 *)a1;
+}
+
+//! 0x0053FF88 sub_0053FF88
+void sub_0053FF88(u8 *a0)
+{
+    sub_00170414(*(u32 *)(a0 + 16));
+}
+
+//! 0x00540104 sub_00540104
+void sub_00540104()
+{
+}
+
+//! 0x00540108 sub_00540108
+void sub_00540108()
+{
+}
+
+//! 0x00540140 sub_00540140
+void sub_00540140()
+{
+    sub_002FFAAC();
+}
+
+//! 0x00540144 sub_00540144
+void sub_00540144()
+{
+}
+
+//! 0x00540148 sub_00540148
+void sub_00540148(u8 *a0)
+{
+    sub_00540150((a0 + 4));
+}
+
+//! 0x00540A24 sub_00540A24
+void sub_00540A24(u8 *a0)
+{
+    *(u32 *)(a0 + 4) = (u32)(a0 + 4);
+    *(u32 *)a0 = 0;
+    *(u32 *)(a0 + 8) = (u32)(a0 + 4);
+}
+
+//! 0x0054D1F4 sub_0054D1F4
+void sub_0054D1F4()
+{
+    sub_002FFAAC();
+}
+
+//! 0x0054D1F8 sub_0054D1F8
+void sub_0054D1F8()
+{
+}
+
+//! 0x0054D4A4 sub_0054D4A4
+void sub_0054D4A4()
+{
+    sub_002FFAAC();
+}
+
+//! 0x0054D4A8 sub_0054D4A8
+void sub_0054D4A8()
+{
+}
+
+//! 0x0054EBDC sub_0054EBDC
+void sub_0054EBDC()
+{
+    sub_002FFAAC();
+}
+
+//! 0x0054EBE0 sub_0054EBE0
+void sub_0054EBE0()
+{
+}
+
+//! 0x0054EBE4 sub_0054EBE4
+void sub_0054EBE4()
+{
+}
+
+//! 0x0056B150 sub_0056B150
+void sub_0056B150()
+{
+    sub_002FFAAC();
+}
+
+//! 0x0056B154 sub_0056B154
+void sub_0056B154()
+{
+}
+
+//! 0x0056B158 sub_0056B158
+void sub_0056B158()
+{
+    sub_002FFAAC();
+}
+
+//! 0x0056B15C sub_0056B15C
+void sub_0056B15C()
+{
+}
+
+//! 0x0056B160 sub_0056B160
+void sub_0056B160()
+{
+    sub_002FFAAC();
+}
+
+//! 0x0056B164 sub_0056B164
+void sub_0056B164()
+{
+}
+
+//! 0x0056B1B0 sub_0056B1B0
+void sub_0056B1B0()
+{
+    sub_002FFAAC();
+}
+
+//! 0x0056B1B4 sub_0056B1B4
+void sub_0056B1B4()
+{
+}
+
+//! 0x0056B1B8 sub_0056B1B8
+void sub_0056B1B8()
+{
+    sub_002FFAAC();
+}
+
+//! 0x0056B1BC sub_0056B1BC
+void sub_0056B1BC()
+{
+}
+
+//! 0x0056B1C0 sub_0056B1C0
+void sub_0056B1C0()
+{
+    sub_002FFAAC();
+}
+
+//! 0x0056B1C4 sub_0056B1C4
+void sub_0056B1C4()
+{
+}
+
+//! 0x0056B1C8 sub_0056B1C8
+void sub_0056B1C8()
+{
+    sub_002FFAAC();
+}
+
+//! 0x0056B1CC sub_0056B1CC
+void sub_0056B1CC()
+{
+}
+
+//! 0x0056BCFC sub_0056BCFC
+void sub_0056BCFC()
+{
+}
+
+//! 0x0056C9E8 sub_0056C9E8
+u32 sub_0056C9E8(u8 *a0, u32 a1)
+{
+    if (*(u32 *)(a0 + 28) > a1) {
+        return 0;
+    }
+    if ((*(u32 *)(a0 + 32) + *(u32 *)(a0 + 28)) > a1) {
+        return 1;
+    }
+    return 0;
+}
+
+//! 0x0056DE58 sub_0056DE58
+void sub_0056DE58()
+{
+}
+
+//! 0x0056DE5C sub_0056DE5C
+void sub_0056DE5C()
+{
+}
+
+//! 0x0056F34C sub_0056F34C
+void sub_0056F34C(u8 *a0)
+{
+    *(u16 *)a0 = (u16)0;
+    *(u32 *)(a0 + 4) = 0;
+}
+
+//! 0x0057961C sub_0057961C
+void sub_0057961C()
+{
+    sub_0057963C();
+}
+

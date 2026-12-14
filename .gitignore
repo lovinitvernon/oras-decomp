@@ -3,9 +3,8 @@ orig/
 toolchain/
 build/
 
-# sources the tools write from each person's copy of the game (tools/refresh.py --derive):
-# only sources people wrote are kept here
-src/*/generated/
+# the sources the tools write (src/*/generated/) are kept, so the ledger and the site
+# count them; rerun the generators and scripts/report.py record together
 
 # local settings and notes
 project.local.toml

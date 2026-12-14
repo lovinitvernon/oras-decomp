@@ -1,0 +1,14 @@
+// written by tools/twins.py: the source of a matched twin with this function's values; each matches
+
+#include "types.h"
+#include "Vec3.h"
+
+struct Unk_000D9C90 {
+    u8 unk_0[0x4];
+    Vec3 m_pos;
+    void f_DllUSPassage_000026E0(Vec3* out);
+};
+
+//! DllUSPassage:0x000026E0 f_DllUSPassage_000026E0
+void Unk_000D9C90::f_DllUSPassage_000026E0(Vec3* out) { *out = m_pos; }
+
