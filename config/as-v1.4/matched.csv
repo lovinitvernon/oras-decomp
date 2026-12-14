@@ -3448,8 +3448,16 @@ code.bin:0x002BA6EC,Unk_main_vtable_005DADCCD0Ev,src/main/unsorted/DeletingDtors
 0x002BD2E4,_ZN2nn3pia5local19UdsMigrationManager23FlushPendingDisconnectsEv,src/main/nn/pia/local/UdsMigrationManager.cpp,6cdb665d2b0fc30e
 0x002BDAE8,_ZN2nn3pia5local19UdsMigrationManager16FindHostNodeInfoEv,src/main/nn/pia/local/UdsMigrationManager.cpp,e1fa3a42febe86cd
 0x002BE13C,_ZN2nn3pia5local19UdsTransportAdapter14IsValidAddressEPv,src/main/nn/pia/local/NexVirtualNetwork.cpp,a3f525ba80d2aadb
+0x002BE3A8,_ZN2nn3pia5local24UdsMigrationNodeInfoFull5ResetEv,src/main/nn/pia/local/UdsNode.cpp,7ed7b96d84d16e1c
+0x002BF0B4,_ZN2nn3pia5local7UdsNode16IsMigrationReadyEv,src/main/nn/pia/local/UdsNode.cpp,a62c559f46512fa8
+0x002C0E1C,_ZN2nn3pia5local7UdsNode12Dispatch2A70EPv,src/main/nn/pia/local/UdsNode.cpp,de7b060146e2fa12
+0x002C0E44,_ZN2nn3pia5local7UdsNode11SetPair1154Ejj,src/main/nn/pia/local/UdsNode.cpp,c6944fc89b5cbce2
 code.bin:0x002C20A0,Unk_main_vtable_005DB034C2Ev,src/main/unsorted/Structors.cpp,aa9b43fcb032eb17
 0x002C253C,sub_002C253C,src/main/unsorted/Twins.cpp,bbdec900b2fdace0
+0x002C254C,_ZNK2nn3pia6common10ResultWord11IsPiaModuleEv,src/main/nn/pia/common/PiaCommon.cpp,3111f2ff2cdb1cdd
+0x002C2564,_ZN2nn3pia6common13GetModuleBitsEjjPKNS1_10ResultWordE,src/main/nn/pia/common/PiaCommon.cpp,e6824253011807e4
+0x002C2E88,_ZN2nn3pia6common24DeletePayloadSizeManagerEPv,src/main/nn/pia/common/PiaCommon.cpp,603fe84cb103a023
+0x002C2EC0,_ZN2nn3pia6common20IsPayloadWithinLimitEj,src/main/nn/pia/common/PiaCommon.cpp,e3fbabb7aac3555f
 code.bin:0x002C4774,Unk_main_vtable_005DB100D0Ev,src/main/unsorted/DeletingDtors.cpp,809beb61d2f93fb4
 0x002C5E04,sub_002C5E04,src/main/unsorted/sub_002C5E04.cpp,59da6bab17be1a3e
 0x002C5E60,sub_002C5E60,src/main/unsorted/sub_002C5E60.cpp,0ca62a3ceecf58a9
