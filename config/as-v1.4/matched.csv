@@ -3751,6 +3751,7 @@ code.bin:0x0041FD04,sub_0041FD04,src/main/unsorted/sub_0041FD04.cpp,d4c61e119096
 code.bin:0x0041FE18,Unk_main_vtable_005DFA70D0Ev,src/main/unsorted/Structors.cpp,759f3ff1d08c2248
 code.bin:0x0041FE28,Unk_main_vtable_005DFA70D2Ev,src/main/unsorted/Structors.cpp,65e5f9c729682363
 code.bin:0x004200C8,sub_004200C8,src/main/unsorted/sub_004200C8.cpp,3f9cffea806603f3
+0x00420D90,sub_00420D90,src/main/gflnet/PiaAdapter.cpp,594073b1e7a41fcd
 code.bin:0x00421044,sub_00421044,src/main/unsorted/sub_00421044.cpp,712e0ca790d4d177
 code.bin:0x0042142C,sub_0042142C,src/main/unsorted/sub_0042142C.cpp,3f2d2d047a4b44aa
 code.bin:0x0042157C,sub_0042157C,src/main/unsorted/sub_0042157C.cpp,b4bec4978a724262
@@ -3768,6 +3769,8 @@ code.bin:0x00429140,sub_00429140,src/main/unsorted/sub_00429140.cpp,68c92dd303bf
 code.bin:0x0042922C,Unk_main_vtable_005DFD50D0Ev,src/main/unsorted/DeletingDtors.cpp,c2401630e6dfd91c
 code.bin:0x0042B5B4,sub_0042B5B4,src/main/unsorted/sub_0042B5B4.cpp,96535a67b0b3ad72
 code.bin:0x0042B5BC,sub_0042B5BC,src/main/unsorted/sub_0042B5BC.cpp,d552ff7a299e7342
+0x0042CD00,sub_0042CD00,src/main/gflnet/NetGame.cpp,60cf5be09a423090
+0x0042CDE4,sub_0042CDE4,src/main/gflnet/NetGame.cpp,8fe3b478555a42bc
 code.bin:0x0042D780,Unk_main_vtable_005DFE10D0Ev,src/main/unsorted/DeletingDtors.cpp,2272a27755514a81
 code.bin:0x00430DE4,sub_00430DE4,src/main/unsorted/sub_00430DE4.cpp,17a66e3e9b6dca51
 code.bin:0x00430E40,sub_00430E40,src/main/unsorted/sub_00430E40.cpp,072c0f39010aed56
