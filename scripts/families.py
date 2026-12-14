@@ -33,6 +33,14 @@ from its pool:
   resultretry  retries an nn::Result call up to twice with specific error handling
   vec3delete   deletes the three owned X/Y/Z tracks of an Unk_Vec3Stepper
   matchready   checks both match slots, updates ready state, and advances in DllBattleMatch
+  battlemsg    submits a battle message work when the active pokeId matches
+  fieldcleanup3 frees m_buf34 and deletes m_obj30 and m_obj2C in DllField
+  battlepost   posts (key, val) when the active pokeId matches in DllBattle
+  fieldquery   queries a temporary handle from f_DllField_00001048()->m_subC->m_sub1C
+  battlecall0  calls a 1-arg helper on self when the active pokeId matches in DllBattle
+  recthit      tests (x, y) against a 16-bit rect and dispatches on m_id in DllUSSecretBase
+  u64update    updates *self in place using an 8-byte out-param call
+  fieldcleanup24 releases m_obj24 (slot 4), calls helper on m_obj20, and returns 1
 
 A copy that is matched already, listed in docs/skipped.md, has a file, or is not a whole
 function (scripts/scan.py) is left out. Each source goes to src/<program>/unsorted/<name>.cpp
@@ -540,6 +548,180 @@ def matchready(image, module, addr, size):
             '}\n')
 
 
+def battlemsg(image, module, addr, size):
+    """submits a battle message work when the active pokeId matches."""
+    c_get, c_alloc, c_set, c_arg, c_sub = calls(image, addr, size)
+    msg_id = image.word(addr + 0x60)
+    kind_word = image.word(addr + 0x0C)
+    if (kind_word & 0xFFFFFF00) != 0xE3A00000:
+        return None
+    kind = kind_word & 0xFF
+    name = symbol(module, addr)
+    f_get, f_alloc, f_set, f_arg, f_sub = (
+        symbol(module, c_get), symbol(module, c_alloc), symbol(module, c_set),
+        symbol(module, c_arg), symbol(module, c_sub),
+    )
+    return ('#include "types.h"\n\n'
+            f'u32 {f_get}(u32 arg);\n'
+            f'u32* {f_alloc}(void* ctx, u32 kind, u32 pokeId);\n'
+            f'void {f_set}(u32* param, u32 mode, u32 msgId);\n'
+            f'void {f_arg}(u32* param, u32 pokeId);\n'
+            f'void {f_sub}(void* ctx, u32* work);\n\n'
+            f'// when {f_get}({kind}) == pokeId, allocates a battle message work (msg 0x{msg_id:X}) and submits it\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(void*, void* ctx, u32 pokeId) {{\n'
+            f'    if ({f_get}({kind}) == pokeId) {{\n'
+            f'        u32* work = {f_alloc}(ctx, 3, pokeId);\n'
+            f'        {f_set}(work + 1, 2, 0x{msg_id:X});\n'
+            f'        {f_arg}(work + 1, pokeId);\n'
+            f'        {f_sub}(ctx, work);\n'
+            '    }\n'
+            '}\n')
+
+
+def fieldcleanup3(image, module, addr, size):
+    """frees m_buf34 and deletes m_obj30 and m_obj2C in DllField."""
+    (free_fn,) = calls(image, addr, size)
+    name, fn = symbol(module, addr), symbol(module, free_fn)
+    return ('#include "DllField/Unk_FieldCleanup3.h"\n\n'
+            f'void {fn}(void* buf);\n\n'
+            f'// frees m_buf34 via {fn} and deletes m_obj30 and m_obj2C\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(Unk_FieldCleanup3* self) {{\n'
+            '    if (self->m_buf34) {\n'
+            f'        {fn}(self->m_buf34);\n'
+            '        self->m_buf34 = 0;\n'
+            '    }\n'
+            '    if (self->m_obj30) {\n'
+            '        delete self->m_obj30;\n'
+            '        self->m_obj30 = 0;\n'
+            '    }\n'
+            '    if (self->m_obj2C) {\n'
+            '        delete self->m_obj2C;\n'
+            '        self->m_obj2C = 0;\n'
+            '    }\n'
+            '}\n')
+
+
+def battlepost(image, module, addr, size):
+    """posts (key, val) when the active pokeId matches in DllBattle."""
+    c_get, c_post = calls(image, addr, size)
+    kind_w = image.word(addr + 0x08)
+    val_w = image.word(addr + 0x1C)
+    key_w = image.word(addr + 0x20)
+    if (kind_w & 0xFFFFFF00) != 0xE3A00000 or (val_w & 0xFFFFFF00) != 0xE3A01000 or (key_w & 0xFFFFFF00) != 0xE3A00000:
+        return None
+    kind, val, key = kind_w & 0xFF, val_w & 0xFF, key_w & 0xFF
+    name, f_get, f_post = symbol(module, addr), symbol(module, c_get), symbol(module, c_post)
+    return ('#include "types.h"\n\n'
+            f'u32 {f_get}(u32 arg);\n'
+            f'void {f_post}(u32 key, u32 val);\n\n'
+            f'// when {f_get}({kind}) == pokeId, posts (0x{key:X}, {val}) via {f_post}\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(void*, void*, u32 pokeId) {{\n'
+            f'    if ({f_get}({kind}) == pokeId) {{\n'
+            f'        {f_post}(0x{key:X}, {val});\n'
+            '    }\n'
+            '}\n')
+
+
+def fieldquery(image, module, addr, size):
+    """queries a temporary handle from root->m_subC->m_sub1C and cleans it up."""
+    c_root, c_init, c_get, c_read, c_dtor = calls(image, addr, size)
+    name = symbol(module, addr)
+    f_root, f_init, f_get, f_read, f_dtor = (
+        symbol(module, c_root), symbol(module, c_init), symbol(module, c_get),
+        symbol(module, c_read), symbol(module, c_dtor),
+    )
+    return ('#include "DllField/Unk_FieldQuery.h"\n\n'
+            f'Unk_FieldRoot* {f_root}();\n'
+            f'void {f_init}(void* tmp);\n'
+            f'void {f_get}(void* mgr, void* tmp);\n'
+            f'u32 {f_read}(void* tmp);\n'
+            f'void {f_dtor}(void* tmp);\n\n'
+            f'// queries a temporary handle from {f_root}()->m_subC->m_sub1C and cleans it up\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'u32 {name}() {{\n'
+            f'    void* mgr = {f_root}()->m_subC->m_sub1C;\n'
+            '    u32 tmp[2];\n'
+            f'    {f_init}(tmp);\n'
+            f'    {f_get}(mgr, tmp);\n'
+            f'    u32 res = {f_read}(tmp);\n'
+            f'    {f_dtor}(tmp);\n'
+            '    return res;\n'
+            '}\n')
+
+
+def battlecall0(image, module, addr, size):
+    """calls a 1-arg helper on self when the active pokeId matches in DllBattle."""
+    c_get, c_fn = calls(image, addr, size)
+    kind_w = image.word(addr + 0x0C)
+    if (kind_w & 0xFFFFFF00) != 0xE3A00000:
+        return None
+    kind = kind_w & 0xFF
+    name, f_get, f_fn = symbol(module, addr), symbol(module, c_get), symbol(module, c_fn)
+    return ('#include "types.h"\n\n'
+            f'u32 {f_get}(u32 arg);\n'
+            f'void {f_fn}(void* self);\n\n'
+            f'// when {f_get}({kind}) == pokeId, calls {f_fn}(self)\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(void* self, void*, u32 pokeId) {{\n'
+            f'    if ({f_get}({kind}) == pokeId) {{\n'
+            f'        {f_fn}(self);\n'
+            '    }\n'
+            '}\n')
+
+
+def recthit(image, module, addr, size):
+    """tests (x, y) against a 16-bit rect and dispatches on m_id."""
+    (c_fn,) = calls(image, addr, size)
+    name, fn = symbol(module, addr), symbol(module, c_fn)
+    return ('#include "DllUSSecretBase/Unk_RectHit.h"\n\n'
+            f'u32 {fn}(u16 id);\n\n'
+            '// tests whether (x, y) lies inside [m_x, m_x+m_w) x [m_y, m_y+m_h) and dispatches on m_id\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'u32 {name}(const Unk_RectHit* self, u32 x, u32 y) {{\n'
+            '    if (x >= self->m_x && x < (u32)(self->m_x + self->m_w) &&\n'
+            '        y >= self->m_y && y < (u32)(self->m_y + self->m_h)) {\n'
+            f'        return {fn}(self->m_id);\n'
+            '    }\n'
+            '    return 0;\n'
+            '}\n')
+
+
+def u64update(image, module, addr, size):
+    """updates *self in place using an 8-byte out-param call."""
+    (c_fn,) = calls(image, addr, size)
+    name, fn = symbol(module, addr), symbol(module, c_fn)
+    return ('#include "types.h"\n\n'
+            f'void {fn}(unsigned long long* out, unsigned long long* self, u32 arg);\n\n'
+            f'// updates *self in place using the 8-byte result of {fn}\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(unsigned long long* self, u32 arg) {{\n'
+            '    unsigned long long tmp;\n'
+            f'    {fn}(&tmp, self, arg);\n'
+            '    *self = tmp;\n'
+            '}\n')
+
+
+def fieldcleanup24(image, module, addr, size):
+    """releases m_obj24 (slot 4), calls helper on m_obj20, and returns 1."""
+    (c_fn,) = calls(image, addr, size)
+    name, fn = symbol(module, addr), symbol(module, c_fn)
+    return ('#include "DllField/Unk_FieldCleanup24.h"\n\n'
+            f'void {fn}(void* obj);\n\n'
+            f'// releases m_obj24 (slot 4), clears it, calls {fn}(m_obj20), and returns 1\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'int {name}(Unk_FieldCleanup24* self) {{\n'
+            '    if (self->m_obj24) {\n'
+            '        self->m_obj24->Release();\n'
+            '        self->m_obj24 = 0;\n'
+            '    }\n'
+            f'    {fn}(self->m_obj20);\n'
+            '    return 1;\n'
+            '}\n')
+
+
 VTABLE_CLASS, SLOT0 = {}, {}               # code.bin: vtable -> class, class -> slot 0
 with open(config.CONFIG / "vtables.csv", newline="", encoding="utf-8") as _fh:
     for _r in csv.DictReader(_fh):
@@ -584,6 +766,14 @@ FAMILIES = {
     "resultretry": (("code.bin", 0x2DDC90), resultretry),
     "vec3delete": (("DllBattle", 0xD7264), vec3delete),
     "matchready": (("DllBattleMatch", 0x2C78), matchready),
+    "battlemsg": (("DllBattle", 0xC1A18), battlemsg),
+    "fieldcleanup3": (("DllField", 0x30BD4), fieldcleanup3),
+    "battlepost": (("DllBattle", 0xB8848), battlepost),
+    "fieldquery": (("DllField", 0x4FAD4), fieldquery),
+    "battlecall0": (("DllBattle", 0xC2314), battlecall0),
+    "recthit": (("DllUSSecretBase", 0x6FE4), recthit),
+    "u64update": (("code.bin", 0x3A5CF0), u64update),
+    "fieldcleanup24": (("DllField", 0xD99C), fieldcleanup24),
 }
 # what every source of a family includes or declares, for --recheck
 INCLUDE = {"cycle12": '#include "Unk_Cycle12.h"', "floatquad": '#include "Unk_FloatQuad.h"',
@@ -604,7 +794,15 @@ INCLUDE = {"cycle12": '#include "Unk_Cycle12.h"', "floatquad": '#include "Unk_Fl
            "vec3stepper": '#include "Unk_Vec3Stepper.h"',
            "resultretry": '#include "Unk_ResultRetry.h"',
            "vec3delete": "// deletes the three owned X/Y/Z tracks",
-           "matchready": '#include "DllBattleMatch/Unk_MatchReady.h"'}
+           "matchready": '#include "DllBattleMatch/Unk_MatchReady.h"',
+           "battlemsg": "allocates a battle message work (msg 0x",
+           "fieldcleanup3": '#include "DllField/Unk_FieldCleanup3.h"',
+           "battlepost": "== pokeId, posts (0x",
+           "fieldquery": '#include "DllField/Unk_FieldQuery.h"',
+           "battlecall0": "== pokeId, calls ",
+           "recthit": '#include "DllUSSecretBase/Unk_RectHit.h"',
+           "u64update": "using the 8-byte result of ",
+           "fieldcleanup24": '#include "DllField/Unk_FieldCleanup24.h"'}
 
 
 def normalized(image, addr, size):
