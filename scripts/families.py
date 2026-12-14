@@ -31,6 +31,8 @@ from its pool:
   copyifnonnull copies *src to *dst when dst is non-null
   vec3stepper  steps 3 integer tracks until m_frame reaches m_duration, then snaps to m_target
   resultretry  retries an nn::Result call up to twice with specific error handling
+  vec3delete   deletes the three owned X/Y/Z tracks of an Unk_Vec3Stepper
+  matchready   checks both match slots, updates ready state, and advances in DllBattleMatch
 
 A copy that is matched already, listed in docs/skipped.md, has a file, or is not a whole
 function (scripts/scan.py) is left out. Each source goes to src/<program>/unsorted/<name>.cpp
@@ -504,6 +506,40 @@ def resultretry(image, module, addr, size):
             '}\n')
 
 
+def vec3delete(image, module, addr, size):
+    """deletes the three owned X/Y/Z tracks of an Unk_Vec3Stepper."""
+    name = symbol(module, addr)
+    return ('#include "Unk_Vec3Stepper.h"\n\n'
+            '// deletes the three owned X/Y/Z tracks\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(Unk_Vec3Stepper* self) {{\n'
+            '    delete self->m_trackX;\n'
+            '    delete self->m_trackY;\n'
+            '    delete self->m_trackZ;\n'
+            '}\n')
+
+
+def matchready(image, module, addr, size):
+    """checks both match slots, updates ready state, and advances in DllBattleMatch."""
+    c0, c1, c2, c3 = calls(image, addr, size)
+    if c0 != c1:
+        return None
+    name = symbol(module, addr)
+    f_check, f_set, f_next = symbol(module, c0), symbol(module, c2), symbol(module, c3)
+    return ('#include "DllBattleMatch/Unk_MatchReady.h"\n\n'
+            f'bool {f_check}(void* checker, u32 slot, u32 param);\n'
+            f'void {f_set}(Unk_BattleMatchReady* self, bool ready);\n'
+            f'void {f_next}(Unk_BattleMatchReady* self);\n\n'
+            f'// checks both match slots via {f_check}, updates ready state, and advances\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(Unk_BattleMatchReady* self) {{\n'
+            f'    bool ready = {f_check}(self->m_checker, 0, self->m_param0) &&\n'
+            f'                 {f_check}(self->m_checker, 1, self->m_param1);\n'
+            f'    {f_set}(self, ready);\n'
+            f'    {f_next}(self);\n'
+            '}\n')
+
+
 VTABLE_CLASS, SLOT0 = {}, {}               # code.bin: vtable -> class, class -> slot 0
 with open(config.CONFIG / "vtables.csv", newline="", encoding="utf-8") as _fh:
     for _r in csv.DictReader(_fh):
@@ -546,6 +582,8 @@ FAMILIES = {
     "copyifnonnull": (("code.bin", 0x117760), copyifnonnull),
     "vec3stepper": (("DllBattle", 0xD72BC), vec3stepper),
     "resultretry": (("code.bin", 0x2DDC90), resultretry),
+    "vec3delete": (("DllBattle", 0xD7264), vec3delete),
+    "matchready": (("DllBattleMatch", 0x2C78), matchready),
 }
 # what every source of a family includes or declares, for --recheck
 INCLUDE = {"cycle12": '#include "Unk_Cycle12.h"', "floatquad": '#include "Unk_FloatQuad.h"',
@@ -564,7 +602,9 @@ INCLUDE = {"cycle12": '#include "Unk_Cycle12.h"', "floatquad": '#include "Unk_Fl
            "bufstore": '#include "Unk_BufStore.h"',
            "copyifnonnull": "// copies *src to *dst when dst is non-null",
            "vec3stepper": '#include "Unk_Vec3Stepper.h"',
-           "resultretry": '#include "Unk_ResultRetry.h"'}
+           "resultretry": '#include "Unk_ResultRetry.h"',
+           "vec3delete": "// deletes the three owned X/Y/Z tracks",
+           "matchready": '#include "DllBattleMatch/Unk_MatchReady.h"'}
 
 
 def normalized(image, addr, size):

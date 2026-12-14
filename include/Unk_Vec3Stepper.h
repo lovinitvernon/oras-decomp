@@ -3,7 +3,7 @@
 
 #include "types.h"
 
-// The classes, virtual slots and field names are guesses; only the offsets and slot 3 (+0xC) are the game's.
+// The classes, virtual slots and field names are guesses; only the offsets and vtable slots are the game's.
 struct Unk_Vec3i {
     s32 x;
     s32 y;
@@ -11,9 +11,8 @@ struct Unk_Vec3i {
 };
 
 struct Unk_Vec3Track {
-    virtual void vf0();
-    virtual void vf1();
-    virtual void vf2();
+    virtual ~Unk_Vec3Track();  // slot 0 (+0x00) D1, slot 1 (+0x04) D0
+    virtual void vf2();        // slot 2 (+0x08)
     virtual const s32* Step(); // slot 3 (+0x0C)
 };
 
