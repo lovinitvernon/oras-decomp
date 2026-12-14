@@ -9598,6 +9598,7 @@ code.bin:0x002C8E40,Unk_main_vtable_005DB1F4D0Ev,src/main/unsorted/DeletingDtors
 0x002C9E5C,sub_002C9E5C,src/main/generated/tiny_002.cpp,13184af900057223
 0x002C9ED8,sub_002C9ED8,src/main/generated/tiny_002.cpp,0ed4b637246688b9
 0x002CA13C,sub_002CA13C,src/main/generated/tiny_002.cpp,7a7ad66e15b9cabf
+0x002CA1AC,sub_002CA1AC,src/main/unsorted/sub_002CA1AC.cpp,c43e956227228dec
 0x002CC3C0,sub_002CC3C0,src/main/generated/tiny_002.cpp,b59e1d987f6b2d02
 code.bin:0x002CC534,Unk_main_vtable_005DB224D0Ev,src/main/unsorted/DeletingDtors.cpp,46607b2464e7a642
 0x002CC538,sub_002CC538,src/main/generated/tiny_002.cpp,4b5a0897e402e7a5
@@ -10195,6 +10196,7 @@ code.bin:0x00360B60,Unk_main_vtable_005DD470D0Ev,src/main/unsorted/Structors.cpp
 0x00360B64,sub_00360B64,src/main/generated/tiny_002.cpp,889b694ee4702554
 0x00360FA8,24Unk_main_vtable_005DD480C1Ev,src/main/generated/dtors_001.cpp,725060b9fe9613a8
 0x00360FE4,24Unk_main_vtable_005DD480D1Ev,src/main/generated/dtors_000_part_001.cpp,bc6627d94b3fce75
+0x00361208,_ZN13Unk_Obj36120812sub_00361208Ev,src/main/unsorted/sub_00361208.cpp,d84f71b5259e8233
 0x0036129C,24Unk_main_vtable_005DD490C1Ev,src/main/generated/dtors_001.cpp,c9a42a57d6ad94fb
 0x003612E8,Unk_main_vtable_005DD490D1Ev,src/main/unsorted/Unk_main_vtable_005DD490.cpp,0b4fa2c006cda3fd
 code.bin:0x0036130C,sub_0036130C,src/main/unsorted/sub_0036130C.cpp,b40c700f4e7200f6
@@ -10719,6 +10721,7 @@ code.bin:0x003C8BA8,Unk_main_vtable_005DEDC0D0Ev,src/main/unsorted/DeletingDtors
 0x003CBD8C,sub_003CBD8C,src/main/generated/tiny_003.cpp,2ebd7fe5912e247e
 0x003CBD90,sub_003CBD90,src/main/generated/tiny_003.cpp,cb9901150dc6393b
 code.bin:0x003CBFEC,sub_003CBFEC,src/main/unsorted/sub_003CBFEC.cpp,683a48ca0f4c87e1
+0x003CC298,sub_003CC298,src/main/unsorted/sub_003CC298.cpp,36d6a575d4343e28
 0x003CC7B8,sub_003CC7B8,src/main/generated/tiny_003.cpp,f35882a7356b3394
 0x003CCC84,sub_003CCC84,src/main/generated/tiny_003.cpp,0f0796d56ade401f
 0x003CCC88,sub_003CCC88,src/main/generated/tiny_003.cpp,73ec8c4fbe2a9972
@@ -12075,6 +12078,7 @@ code.bin:0x00482204,sub_00482204,src/main/unsorted/sub_00482204.cpp,08cc2b98ee62
 0x0048842C,sub_0048842C,src/main/generated/tiny_004.cpp,ef2d07b881bb7331
 0x00488564,sub_00488564,src/main/generated/tiny_004.cpp,82549d50354f73f8
 0x00489264,sub_00489264,src/main/generated/tiny_004.cpp,3aa3bbfc3c6ddde0
+0x0048A350,sub_0048A350,src/main/unsorted/sub_0048A350.cpp,05a2abf269828648
 0x0048A98C,sub_0048A98C,src/main/generated/tiny_004.cpp,778c2044b853b2b7
 code.bin:0x0048AE18,sub_0048AE18,src/main/unsorted/sub_0048AE18.cpp,88b33124588c23c9
 0x0048AF58,sub_0048AF58,src/main/generated/tiny_004.cpp,93c0db48675ed7a0
