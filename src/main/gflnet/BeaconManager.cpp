@@ -1,9 +1,12 @@
 #include "gflnet/BeaconManager.h"
 
 void* sub_00123574(u32 size, void* heap);
+void sub_0015EBE0(void* dst, u32 size);
+u16 sub_00173F0C(const void* data, u32 size, u32 seed);
 u32 sub_002C69FC(u32* unk);
 u32 sub_002C7150(u32* unk);
 void sub_002C7A78(u32* unk, u32 val);
+void sub_003016E0(void* dst, u32 size);
 
 // stores val into m_unk52B4
 //! 0x0042DB54 sub_0042DB54
@@ -20,6 +23,23 @@ void gflnet::beacon::BeaconManager::sub_0042DE54(void* heap) {
     m_heap = heap;
     m_buf458 = sub_00123574(0x3700, heap);
     m_buf45C = sub_00123574(m_maxCount34 * 4, m_heap);
+}
+
+// inserts val into the first empty slot of m_entries[16] if not already present
+//! 0x0042E304 sub_0042E304
+bool gflnet::beacon::BeaconManager::sub_0042E304(u32 val) {
+    for (u32 i = 0; i < 16; i++) {
+        if (m_entries[i] == val) {
+            return false;
+        }
+    }
+    for (u32 i = 0; i < 16; i++) {
+        if (m_entries[i] == 0) {
+            m_entries[i] = val;
+            return true;
+        }
+    }
+    return false;
 }
 
 // calls sub_002C7150(&m_unk48); if it succeeded (top bit 0), tail-calls sub_002C69FC(&m_unk48)

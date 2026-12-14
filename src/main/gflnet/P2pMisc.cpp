@@ -1,3 +1,4 @@
+#include "Unk_ResultRetry.h"
 #include "types.h"
 
 // Reversed from gflnet P2P/error/timer/listener helpers (0x00421D20..0x0042D768).
@@ -7,9 +8,22 @@ struct Unk_GflnetTick {
     unsigned long long m_tick;
 };
 
-void sub_00163BAC(Unk_GflnetTick* out);
+void sub_001191FC(void* obj);
+void sub_00145C20();
 u32 sub_001467B4(void* arg);
+void sub_00147190(void* dst, const u8* src);
+u32 sub_00152500(void* obj);
+void sub_00160C10();
+u32 sub_00160C30();
+u32 sub_00161F68(u32 err);
+void sub_00160294(void* mutex);
+void sub_0016035C(void* mutex);
+void sub_00163BAC(Unk_GflnetTick* out);
+void sub_00163EB4(void* dst, const void* src);
 u32 sub_001713D0(void* obj);
+Unk_ResultVal sub_001F11D4();
+u32 sub_001F12EC();
+Unk_ResultVal sub_001F1500(void* unk);
 void sub_002C41BC(void* self);
 u32 sub_003AB5A0(void* self);
 u32 sub_003AB5B0(void* self);
@@ -122,6 +136,48 @@ struct Unk_GflnetU64At8 {
     u32 m_unk0;
     u32 m_unk4;
     unsigned long long m_val8;
+};
+
+struct Unk_GflnetVec3u {
+    u32 a, b, c;
+};
+
+struct Unk_GflnetArg38 {
+    u8 m_pad0[0x38];
+    Unk_GflnetVec3u m_vec38;
+};
+
+struct Unk_GflnetCb1C0 {
+    virtual void OnDone(u32 val);
+};
+
+struct Unk_GflnetListener5 {
+    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4();
+    virtual void OnError5(void* msg, u32 code); // slot 5 (+0x14)
+};
+
+struct Unk_GflnetOwner1C {
+    u8 m_pad0[0x1C];
+    Unk_GflnetListener5* m_listener1C; // +0x1C
+};
+
+struct Unk_GflnetObj22A8 {
+    u8 m_pad0[3];
+    u8 m_flag3;
+    u8 m_pad4[0x124];
+    u32 m_unk128;
+    u8 m_pad12C[0x94];
+    Unk_GflnetCb1C0* m_cb1C0;
+};
+
+struct Unk_GflnetService218 {
+    u32 m_unk0;
+    u32 m_unk4;
+    u8 m_pad8[0x208];
+    u8 m_flag210;
+    u8 m_pad211[3];
+    u32 m_unk214;
+    u32 m_mutex218;
 };
 
 // clears the flag at +0x15
@@ -292,4 +348,18 @@ void sub_0042C540(Unk_GflnetOwnerFC* self) {
 //! 0x0042D768 sub_0042D768
 void sub_0042D768(Unk_GflnetU64At8* self, unsigned long long val) {
     self->m_val8 = val;
+}
+
+// initializes a local object from arg->m_vec38, clears m_unk128/m_flag3, and notifies m_cb1C0
+//! 0x004222A8 sub_004222A8
+void sub_004222A8(Unk_GflnetObj22A8* self, const Unk_GflnetArg38* arg) {
+    u32 local[3];
+    sub_001191FC(local);
+    self->m_unk128 = 0;
+    self->m_flag3 = 0;
+    Unk_GflnetVec3u copy = arg->m_vec38;
+    sub_00163EB4(local, &copy);
+    if (self->m_cb1C0) {
+        self->m_cb1C0->OnDone(sub_00152500(local));
+    }
 }
