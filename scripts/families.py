@@ -908,6 +908,167 @@ def rettriplet(image, module, addr, size):
             '}\n')
 
 
+def poolentrycopy(image, module, addr, size):
+    stem = symbol(module, addr)
+    text = ('#include "Unk_PoolEntry20.h"\n\n'
+            '// copies the holder\'s template entry into m_array[index]\n'
+            f'//! {where(module, addr)} copyTemplate\n'
+            'void Unk_PoolArray20::copyTemplate(u32 index) {\n'
+            '    m_array[index] = m_template;\n'
+            '}\n')
+    return (text, "copyTemplate", stem)
+
+
+def poolarraydtor(image, module, addr, size):
+    target = retarget.pool_target(image, module, addr, size)
+    cs = calls(image, addr, size)
+    if target is None or len(cs) != 1:
+        return None
+    name = symbol(module, addr)
+    dname = retarget.data_name(module, target)
+    callee = symbol(module, cs[0])
+    return ('#include "Unk_PoolEntry20.h"\n\n'
+            f'extern u32 {dname};\n'
+            f'extern void {callee}(void*);\n\n'
+            '// destroys every element of m_array and frees the buffer\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(Unk_PoolArray20* self) {{\n'
+            '    if (self->m_array) {\n'
+            f'        for (u32 i = 0; i < {dname}; i++) {{\n'
+            '            Unk_PoolEntry20* p = self->m_array;\n'
+            '            p[i].~Unk_PoolEntry20();\n'
+            '        }\n'
+            f'        {callee}(self->m_array);\n'
+            '        self->m_array = 0;\n'
+            '    }\n'
+            '}\n')
+
+
+def sbevent3634(image, module, addr, size):
+    cs = calls(image, addr, size)
+    if len(cs) != 2 or cs[0] != cs[1]:
+        return None
+    name = symbol(module, addr)
+    callee = symbol(module, cs[0])
+    return ('#include "DllUSSecretBase/Unk_SBHandler.h"\n\n'
+            f'extern void {callee}(Unk_SBHandler*, u32, u32, u32, bool);\n\n'
+            'static inline void refreshMesh(Unk_SBMesh* m, u32 i) {\n'
+            '    m->v58(i);\n'
+            '    m->v51(i);\n'
+            '}\n\n'
+            '// handles SecretBase event kinds 0 and 1, refreshing 3 mesh slots on kind 1\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(Unk_SBHandler* self, Unk_SBEvent* ev) {{\n'
+            '    switch (ev->m_sub->m_kind) {\n'
+            '    case 0:\n'
+            f'        {callee}(self, 1, 0, 0, true);\n'
+            '        break;\n'
+            '    case 1:\n'
+            f'        {callee}(self, 1, 0, 0, true);\n'
+            '        for (u32 i = 0; i < 3; i++) {\n'
+            '            refreshMesh(self->m_mesh, i);\n'
+            '        }\n'
+            '        break;\n'
+            '    }\n'
+            '}\n')
+
+
+def sbevent36dc(image, module, addr, size):
+    cs = calls(image, addr, size)
+    if len(cs) != 1:
+        return None
+    name = symbol(module, addr)
+    callee = symbol(module, cs[0])
+    return ('#include "DllUSSecretBase/Unk_SBHandler.h"\n\n'
+            f'extern void {callee}(Unk_SBHandler*, u32, u32, u32, bool);\n\n'
+            'static inline void refreshMesh(Unk_SBMesh* m, u32 i) {\n'
+            '    m->v58(i);\n'
+            '    m->v51(i);\n'
+            '}\n\n'
+            '// writes m_field54 to ev->m_sub->m_kind and refreshes 3 mesh slots when non-zero\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(Unk_SBHandler* self, Unk_SBEvent* ev) {{\n'
+            '    if (ev->m_flag0F == 0) {\n'
+            '        ev->m_sub->m_kind = self->m_field54;\n'
+            '        if (self->m_field54 != 0) {\n'
+            f'            {callee}(self, 1, 0, 0, true);\n'
+            '            for (u32 i = 0; i < 3; i++) {\n'
+            '                refreshMesh(self->m_mesh, i);\n'
+            '            }\n'
+            '        }\n'
+            '    }\n'
+            '}\n')
+
+
+def battlewrappedmsg(image, module, addr, size):
+    cs = calls(image, addr, size)
+    if len(cs) != 7 or cs[1] != cs[6]:
+        return None
+    msg = image.word(addr + 0x84)
+    kind_w = image.word(addr + 0x10)
+    arg1_a_w = image.word(addr + 0x24)
+    arg1_b_w = image.word(addr + 0x34)
+    arg1_c_w = image.word(addr + 0x48)
+    arg1_d_w = image.word(addr + 0x78)
+    if ((kind_w & 0xFFFFFF00) != 0xE3A00000 or
+            (arg1_a_w & 0xFFFFFF00) != 0xE3A01000 or
+            (arg1_b_w & 0xFFFFFF00) != 0xE3A01000 or
+            (arg1_c_w & 0xFFFFFF00) != 0xE3A01000 or
+            (arg1_d_w & 0xFFFFFF00) != 0xE3A01000):
+        return None
+    kind = kind_w & 0xFF
+    a1, a2, a3, a4 = arg1_a_w & 0xFF, arg1_b_w & 0xFF, arg1_c_w & 0xFF, arg1_d_w & 0xFF
+    name = symbol(module, addr)
+    f0, f1, f2, f3, f4, f5 = [symbol(module, c) for c in cs[:6]]
+    return ('#include "types.h"\n\n'
+            f'extern u32 {f0}(u32);\n'
+            f'extern void {f1}(void*, u32, u32);\n'
+            f'extern u8* {f2}(void*, u32, u32);\n'
+            f'extern void {f3}(void*, u32, u32);\n'
+            f'extern void {f4}(void*, u32);\n'
+            f'extern void {f5}(void*, void*);\n\n'
+            'static inline void submitWrappedMsg(void* ctx, u32 pokeId, u32 msg) {\n'
+            f'    if ({f0}({kind}) == pokeId) {{\n'
+            f'        {f1}(ctx, {a1}, pokeId);\n'
+            f'        u8* work = {f2}(ctx, {a2}, pokeId);\n'
+            f'        {f3}(work + 4, {a3}, msg);\n'
+            f'        {f4}(work + 4, pokeId);\n'
+            f'        {f5}(ctx, work);\n'
+            f'        {f1}(ctx, {a4}, pokeId);\n'
+            '    }\n'
+            '}\n\n'
+            f'// submits a battle message work (msg 0x{msg:X}) wrapped in {f1}({a1}/{a4}) when pokeId matches\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(void* a0, void* ctx, u32 pokeId) {{\n'
+            f'    submitWrappedMsg(ctx, pokeId, 0x{msg:X}u);\n'
+            '}\n')
+
+
+def shaderuniforms(image, module, addr, size):
+    cs = calls(image, addr, 0xB0)
+    if len(cs) != 10 or len(set(cs)) != 1:
+        return None
+    name = symbol(module, addr)
+    callee = symbol(module, cs[0])
+    return ('#include "Unk_ShaderUniforms.h"\n\n'
+            f'extern void* {callee}(void*, const char*);\n\n'
+            '// caches 10 PICA200 shader uniform handles on self\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(Unk_ShaderUniforms* self, void* shader) {{\n'
+            '    self->m_shader = shader;\n'
+            f'    self->m_enableAlphaTest = {callee}(self->m_shader, "dmp_FragOperation.enableAlphaTest");\n'
+            f'    self->m_alphaRefValue = {callee}(self->m_shader, "dmp_FragOperation.alphaRefValue");\n'
+            f'    self->m_alphaTestFunc = {callee}(self->m_shader, "dmp_FragOperation.alphaTestFunc");\n'
+            f'    self->m_samplerType = {callee}(self->m_shader, "dmp_Texture[0].samplerType");\n'
+            f'    self->m_srcRgb = {callee}(self->m_shader, "dmp_TexEnv[0].srcRgb");\n'
+            f'    self->m_srcAlpha = {callee}(self->m_shader, "dmp_TexEnv[0].srcAlpha");\n'
+            f'    self->m_combineRgb = {callee}(self->m_shader, "dmp_TexEnv[0].combineRgb");\n'
+            f'    self->m_combineAlpha = {callee}(self->m_shader, "dmp_TexEnv[0].combineAlpha");\n'
+            f'    self->m_operandRgb = {callee}(self->m_shader, "dmp_TexEnv[0].operandRgb");\n'
+            f'    self->m_operandAlpha = {callee}(self->m_shader, "dmp_TexEnv[0].operandAlpha");\n'
+            '}\n')
+
+
 VTABLE_CLASS, SLOT0 = {}, {}               # code.bin: vtable -> class, class -> slot 0
 with open(config.CONFIG / "vtables.csv", newline="", encoding="utf-8") as _fh:
     for _r in csv.DictReader(_fh):
@@ -970,6 +1131,12 @@ FAMILIES = {
     "deletearg2": (("code.bin", 0x2058D8), deletearg2),
     "callretthis": (("code.bin", 0x149BCC), callretthis),
     "rettriplet": (("code.bin", 0x20A240), rettriplet),
+    "poolentrycopy": (("code.bin", 0x5308CC), poolentrycopy),
+    "poolarraydtor": (("code.bin", 0x5308FC), poolarraydtor),
+    "sbevent3634": (("DllUSSecretBase", 0x3634), sbevent3634),
+    "sbevent36dc": (("DllUSSecretBase", 0x36DC), sbevent36dc),
+    "battlewrappedmsg": (("DllBattle", 0xCD034), battlewrappedmsg),
+    "shaderuniforms": (("code.bin", 0x3A22D8), shaderuniforms),
 }
 # what every source of a family includes or declares, for --recheck
 INCLUDE = {"cycle12": '#include "Unk_Cycle12.h"', "floatquad": '#include "Unk_FloatQuad.h"',
@@ -1008,7 +1175,13 @@ INCLUDE = {"cycle12": '#include "Unk_Cycle12.h"', "floatquad": '#include "Unk_Fl
            "heapfactory": '#include "Unk_HeapFactory.h"',
            "deletearg2": '#include "Unk_Deletable.h"',
            "callretthis": "(p) and returns p",
-           "rettriplet": '#include "Unk_Triplet.h"'}
+           "rettriplet": '#include "Unk_Triplet.h"',
+           "poolentrycopy": "void Unk_PoolArray20::copyTemplate(u32 index)",
+           "poolarraydtor": "// destroys every element of m_array and frees the buffer",
+           "sbevent3634": "// handles SecretBase event kinds 0 and 1",
+           "sbevent36dc": "// writes m_field54 to ev->m_sub->m_kind",
+           "battlewrappedmsg": "wrapped in f_DllBattle_",
+           "shaderuniforms": '#include "Unk_ShaderUniforms.h"'}
 
 
 def normalized(image, addr, size):
