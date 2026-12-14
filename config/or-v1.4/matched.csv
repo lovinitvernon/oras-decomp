@@ -3152,6 +3152,16 @@ code.bin:0x0013F964,sub_0013F964,src/main/unsorted/sub_0013F964.cpp,d51779e92235
 0x0015845C,_ZN2nn3nex10Forward7CAEPvjjjjjj,src/main/nn/nex/NexCore.cpp,7e2ffc7135a30f62
 0x0015847C,_ZN2nn3nex10Forward889EPvjjjjjjj,src/main/nn/nex/NexCore.cpp,164f36d47d55b68c
 0x0015849C,_ZN2nn3nex10Forward89DEPvjjjjjjj,src/main/nn/nex/NexCore.cpp,02463f5f13e6718f
+0x0015E464,_ZN2nn3nex8Handle1C6ResetAEv,src/main/nn/nex/NexUtil.cpp,ffdb8f671fde922d
+0x0015E4A0,_ZN2nn3nex8Handle1C6ResetBEv,src/main/nn/nex/NexUtil.cpp,b54a89fa75153df4
+0x0015E4AC,_ZN2nn3nex13IntrusiveList5InitAEv,src/main/nn/nex/NexUtil.cpp,b096fd3df8d0fd0c
+0x0015E4C4,_ZN2nn3nex13IntrusiveList5InitBEv,src/main/nn/nex/NexUtil.cpp,0b03d2aa348dd034
+0x0016035C,_ZN2nn3nex14RecursiveMutex6UnlockEv,src/main/nn/nex/NexUtil.cpp,61b7665bd1c04f3d
+0x00160890,_ZN2nn3nex14BufferHolder184InitEjjj,src/main/nn/nex/NexUtil.cpp,dedec2263b76ced1
+0x001608C0,_ZN2nn3nex14BufferHolder187ReleaseEv,src/main/nn/nex/NexUtil.cpp,c561f399a0d3e6ec
+0x001608E0,_ZN2nn3nex14BufferHolder187DestroyEv,src/main/nn/nex/NexUtil.cpp,63eab3fc21feb3fb
+0x00160AF4,_ZN2nn3nex13CallCtxHolder13CancelPendingEv,src/main/nn/nex/NexUtil.cpp,5253fb3517dbcdde
+0x00161080,_ZN2nn3nex21GenerateEphemeralPortEv,src/main/nn/nex/NexUtil.cpp,fd9f7799361dd7c3
 code.bin:0x00163AEC,Unk_main_vtable_005D9D28C2Ev,src/main/unsorted/Structors.cpp,642a6f99f2a679cc
 code.bin:0x00163EB4,sub_00163EB4,src/main/unsorted/sub_00163EB4.cpp,298ac959606f5af7
 code.bin:0x00164EF0,sub_00164EF0,src/main/unsorted/sub_00164EF0.cpp,3ae3089d9fa69888
