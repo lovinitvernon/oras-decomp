@@ -118,6 +118,10 @@ def main():
         for i, start in enumerate(starts):
             row = dict(main_rows[(module, start)])
             end = here[i + 1] if i + 1 < len(starts) else (last_end if last_end is not None else here[i] + size[i])
+            # import stubs (left out above) between this function and the next: a verified one
+            # ends at its own size, not at the next function's start
+            if i + 1 < len(starts) and start + size[i] != starts[i + 1] and status[i] in VERIFIED:
+                end = here[i] + size[i]
             if status[i] in VERIFIED and end - here[i] != size[i]:
                 problems.append(f"{module}:{start:08X} ({status[i]}) is {size[i]:#x} bytes but {end - here[i]:#x} in {version}")
             if end <= here[i]:
