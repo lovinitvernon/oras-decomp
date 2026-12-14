@@ -7,27 +7,19 @@ namespace gfl {
 namespace grp {
 namespace g3d {
 
-// Reversed from gfl::grp::g3d::H3dModel (0x003966E0..0x00399AA0).
+// Reversed from gfl::grp::g3d::H3dModel (0x003966E0..0x0039B590).
 // PICA200 material state & TEV combiner accessors; class/field/method names are guesses.
 
-struct H3dNodeEntry {
-    u8 m_pad0[0x20];
-    u16 m_field20;     // +0x20
-    u8 m_pad22[0x132]; // total size 0x154
-};
-
-struct H3dTevOp {
-    u8 m_pad0[7];
-    u8 m_val; // +0x07 (total size 8)
-};
-
 struct H3dTevStage {
-    u32 m_00;
-    u8 m_field04;     // +0x04
-    u8 m_pad5[2];
-    u8 m_field07;     // +0x07
-    H3dTevOp m_ops[3]; // +0x08..+0x1F (op[i].m_val at +0x0F + 8*i)
-    u32 m_20;         // total size 0x24
+    u32 m_dirty;       // +0x00
+    u8 m_combineRgb;   // +0x04
+    u8 m_combineAlpha; // +0x05
+    u8 m_pad6;
+    u8 m_field07;      // +0x07
+    u8 m_ops[0x18];    // +0x08..+0x1F (3 * 8-byte TEV op structs)
+    u8 m_scaleRgb;     // +0x20
+    u8 m_scaleAlpha;   // +0x21
+    u8 m_pad22[2];     // total size 0x24
 };
 
 struct H3dMaterialState {
@@ -48,15 +40,13 @@ struct H3dMaterialState {
 };
 
 struct H3dModel {
-    u8 m_pad0[0x30];
-    H3dNodeEntry* m_nodes;       // +0x30
-    u8 m_pad34[0x38];
+    u8 m_pad0[0x6C];
     H3dMaterialState* m_mats;    // +0x6C
     u8 m_pad70[8];
     u8* m_meshVisible;           // +0x78
     u8 m_pad7C[0x68];
     u32 m_dirtyFlags;            // +0xE4
-    u8 m_padE8[0x0C];
+    Vec3 m_posE8;                // +0xE8..+0xF3
     Vec3 m_translate;            // +0xF4..+0xFF
     u8 m_pad100[0x30];
     Vec3 m_scale;                // +0x130..+0x13B
@@ -72,9 +62,11 @@ struct H3dModel {
     void SetMatField114(u32 matIdx, u8 val);
     void SetMatFieldE1(u32 matIdx, u8 val);
     void SetMatFieldE3(u32 matIdx, u8 val);
-    u8 GetTevField04(u32 matIdx, u32 stageIdx) const;
+    u8 GetTevCombineRgb(u32 matIdx, u32 stageIdx) const;
     u8 GetTevField07(u32 matIdx, u32 stageIdx) const;
     void SetMatFieldE2(u32 matIdx, u8 val);
+    u8 GetTevCombineAlpha(u32 matIdx, u32 stageIdx) const;
+    void SetPosE8(const Vec3* v);
 };
 
 struct H3dModelPair {
@@ -155,9 +147,9 @@ void H3dModel::SetMatFieldE3(u32 matIdx, u8 val) {
     mat->m_dirtyD8 |= 2;
 }
 
-//! 0x003998B4 _ZNK3gfl3grp3g3d8H3dModel13GetTevField04Ejj
-u8 H3dModel::GetTevField04(u32 matIdx, u32 stageIdx) const {
-    return m_mats[matIdx].m_tev[stageIdx].m_field04;
+//! 0x003998B4 _ZNK3gfl3grp3g3d8H3dModel16GetTevCombineRgbEjj
+u8 H3dModel::GetTevCombineRgb(u32 matIdx, u32 stageIdx) const {
+    return m_mats[matIdx].m_tev[stageIdx].m_combineRgb;
 }
 
 //! 0x003998D8 _ZNK3gfl3grp3g3d8H3dModel13GetTevField07Ejj
@@ -170,6 +162,16 @@ void H3dModel::SetMatFieldE2(u32 matIdx, u8 val) {
     H3dMaterialState* mat = &m_mats[matIdx];
     mat->m_fieldE2 = val;
     mat->m_dirtyD8 |= 2;
+}
+
+//! 0x00399B88 _ZNK3gfl3grp3g3d8H3dModel18GetTevCombineAlphaEjj
+u8 H3dModel::GetTevCombineAlpha(u32 matIdx, u32 stageIdx) const {
+    return m_mats[matIdx].m_tev[stageIdx].m_combineAlpha;
+}
+
+//! 0x0039B580 _ZN3gfl3grp3g3d8H3dModel8SetPosE8EPK4Vec3
+void H3dModel::SetPosE8(const Vec3* v) {
+    m_posE8 = *v;
 }
 
 } // namespace g3d
