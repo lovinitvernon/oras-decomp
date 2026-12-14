@@ -1,15 +1,18 @@
 #include "types.h"
 
-// Reversed from gflnet P2P/error/timer helpers (0x00421D20..0x0042D768).
-// Struct and field names are guesses; only the offsets are the game's.
+// Reversed from gflnet P2P/error/timer/listener helpers (0x00421D20..0x0042D768).
+// Struct, virtual slot and field names are guesses; only the offsets and slot indices are the game's.
 
 struct Unk_GflnetTick {
     unsigned long long m_tick;
 };
 
-void sub_001463DC(Unk_GflnetTick* out);
 void sub_00163BAC(Unk_GflnetTick* out);
+u32 sub_001467B4(void* arg);
+u32 sub_001713D0(void* obj);
 void sub_002C41BC(void* self);
+u32 sub_003AB5A0(void* self);
+u32 sub_003AB5B0(void* self);
 void sub_00425460(void* obj);
 
 struct Unk_GflnetTimer {
@@ -21,21 +24,54 @@ struct Unk_GflnetTimer {
 
 struct Unk_GflnetDeletable {
     virtual ~Unk_GflnetDeletable();
+    u32 m_unk4;
+    u32 m_unk8;
 };
 
 struct Unk_GflnetOwner1A0 {
-    u8 m_pad0[0x1A0];
+    u8 m_pad0[0x12C];
+    Unk_GflnetDeletable* m_obj12C;  // +0x12C
+    u8 m_pad130[0x70];
     Unk_GflnetDeletable* m_obj1A0;  // +0x1A0
+};
+
+struct Unk_GflnetListener1C {
+    virtual void vf0();
+    virtual void OnEvent(u32 val);  // slot 1 (+0x04)
+};
+
+struct Unk_GflnetListener24 {
+    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
+    virtual void vf4(); virtual void vf5(); virtual void vf6(); virtual void vf7();
+    virtual void vf8(); virtual void vf9();
+    virtual void OnEvent10(void* arg, u32 val); // slot 10 (+0x28)
+};
+
+struct Unk_GflnetListener14 {
+    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3();
+    virtual void vf4(); virtual void vf5(); virtual void vf6(); virtual void vf7();
+    virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();
+    virtual void OnEvent12(void* arg, u32 val); // slot 12 (+0x30)
+};
+
+struct Unk_GflnetArg4 {
+    u32 m_unk0;
+    u32 m_val4;
+};
+
+struct Unk_GflnetListeners1C {
+    u8 m_pad0[0x1C];
+    Unk_GflnetListener1C* m_listeners[4]; // +0x1C
 };
 
 struct Unk_GflnetListeners24 {
     u8 m_pad0[0x24];
-    void* m_listeners[4];           // +0x24
+    Unk_GflnetListener24* m_listeners[4]; // +0x24
 };
 
 struct Unk_GflnetListeners14 {
     u8 m_pad0[0x14];
-    void* m_listeners[4];           // +0x14
+    Unk_GflnetListener14* m_listeners[4]; // +0x14
 };
 
 struct Unk_GflnetQuad24 {
@@ -55,21 +91,26 @@ struct Unk_GflnetDualTick {
 };
 
 struct Unk_GflnetState108 {
-    u8 m_pad0[0x108];
-    s8 m_state108;
+    u8 m_pad0[0x10];
+    u32 m_unk10;                    // +0x10
+    u8 m_pad14[0xF3];
+    s8 m_state107;                  // +0x107
+    s8 m_state108;                  // +0x108
+    u8 m_pad109[0x27];
+    u8 m_mode130;                   // +0x130
 };
 
-struct Unk_GflnetFlag28 {
-    u8 m_pad0[0x28];
-    bool m_flag28;
-};
-
-struct Unk_GflnetHolder30 {
+struct Unk_GflnetPeerId {
     u32 m_unk0;
     u32 m_unk4;
-    u8 m_pad8[0x28];
-    Unk_GflnetFlag28* m_obj30;      // +0x30
-    bool m_flag34;                  // +0x34
+    unsigned long long m_id;
+};
+
+struct Unk_GflnetPeerTable {
+    u8 m_pad0[0x80];
+    unsigned long long m_peers[16]; // +0x80
+    u8 m_pad100[4];
+    bool m_flag104;                 // +0x104
 };
 
 struct Unk_GflnetOwnerFC {
@@ -103,6 +144,48 @@ bool sub_00422598(Unk_GflnetOwner1A0* self) {
     return true;
 }
 
+// finishes m_obj12C via sub_001713D0 and deletes it
+//! 0x004225D8 sub_004225D8
+u32 sub_004225D8(Unk_GflnetOwner1A0* self) {
+    if (!self->m_obj12C) {
+        return 0;
+    }
+    if (!self->m_obj12C->m_unk8) {
+        return 0;
+    }
+    u32 res = sub_001713D0(self->m_obj12C);
+    if (self->m_obj12C) {
+        delete self->m_obj12C;
+        self->m_obj12C = 0;
+    }
+    return res;
+}
+
+// notifies up to 4 listeners at +0x1C (slot 1) with arg->m_val4 when non-zero
+//! 0x004229B8 sub_004229B8
+void sub_004229B8(Unk_GflnetListeners1C* self, const Unk_GflnetArg4* arg) {
+    u32 val = arg->m_val4;
+    if (val == 0) {
+        return;
+    }
+    for (u32 i = 0; i < 4; i++) {
+        if (self->m_listeners[i]) {
+            self->m_listeners[i]->OnEvent(val);
+        }
+    }
+}
+
+// queries sub_001467B4(arg) and notifies up to 4 listeners at +0x24 (slot 10)
+//! 0x00422C9C sub_00422C9C
+void sub_00422C9C(Unk_GflnetListeners24* self, void* arg) {
+    u32 val = sub_001467B4(arg);
+    for (u32 i = 0; i < 4; i++) {
+        if (self->m_listeners[i]) {
+            self->m_listeners[i]->OnEvent10(arg, val);
+        }
+    }
+}
+
 // removes listener p from the 4-slot table at +0x24
 //! 0x004239B8 sub_004239B8
 void sub_004239B8(Unk_GflnetListeners24* self, void* p) {
@@ -110,6 +193,17 @@ void sub_004239B8(Unk_GflnetListeners24* self, void* p) {
         if (self->m_listeners[i] == p) {
             self->m_listeners[i] = 0;
             break;
+        }
+    }
+}
+
+// queries sub_001467B4(arg) and notifies up to 4 listeners at +0x14 (slot 12)
+//! 0x00424218 sub_00424218
+void sub_00424218(Unk_GflnetListeners14* self, void* arg) {
+    u32 val = sub_001467B4(arg);
+    for (u32 i = 0; i < 4; i++) {
+        if (self->m_listeners[i]) {
+            self->m_listeners[i]->OnEvent12(arg, val);
         }
     }
 }
@@ -160,6 +254,31 @@ void sub_0042810C(Unk_GflnetDualTick* self) {
 //! 0x0042890C sub_0042890C
 s8 sub_0042890C(const Unk_GflnetState108* self) {
     return self->m_state108;
+}
+
+// returns m_state107 for modes 2/3/4, else whether sub_003AB5A0, sub_003AB5B0 and m_unk10 are all 0
+//! 0x00428918 sub_00428918
+s8 sub_00428918(Unk_GflnetState108* self) {
+    u8 mode = self->m_mode130;
+    if (mode == 2 || mode == 4 || mode == 3) {
+        return self->m_state107;
+    }
+    if (sub_003AB5A0(self) == 0 && sub_003AB5B0(self) == 0 && self->m_unk10 == 0) {
+        return 1;
+    }
+    return 0;
+}
+
+// sets m_flag104 and inserts an 8-byte peer ID into the first empty slot of m_peers[16]
+//! 0x00428FBC sub_00428FBC
+void sub_00428FBC(Unk_GflnetPeerTable* self, const Unk_GflnetPeerId* peer) {
+    self->m_flag104 = true;
+    for (s32 i = 0; i < 16; i++) {
+        if (self->m_peers[i] == 0) {
+            self->m_peers[i] = peer->m_id;
+            return;
+        }
+    }
 }
 
 // calls sub_002C41BC on self and deletes m_objFC
