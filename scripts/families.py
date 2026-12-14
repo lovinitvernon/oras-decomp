@@ -722,6 +722,78 @@ def fieldcleanup24(image, module, addr, size):
             '}\n')
 
 
+def ptrinit(image, module, addr, size):
+    """sets a global pointer to the address of another global via static initializer."""
+    if module != "code.bin":
+        return None
+    dst = image.word(addr + 16)
+    src = image.word(addr + 20)
+    if dst == src:
+        return None
+    name = symbol(module, addr)
+    dname = retarget.data_name(module, dst)
+    sname = retarget.data_name(module, src)
+    return ('#include "Unk_PtrInit.h"\n\n'
+            f'extern u8 {sname}[];\n\n'
+            f'// {dname} initialized to {sname} by this file\'s static initializer\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'Unk_PtrInit {dname}({sname});\n')
+
+
+def zeroinit(image, module, addr, size):
+    """zero-initializes a global word via static initializer."""
+    if module != "code.bin":
+        return None
+    dst = image.word(addr + 16)
+    name = symbol(module, addr)
+    dname = retarget.data_name(module, dst)
+    return ('#include "Unk_ZeroInit.h"\n\n'
+            f'// {dname} zero-initialized by this file\'s static initializer\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'Unk_ZeroInit {dname};\n')
+
+
+def pipe1(image, module, addr, size):
+    """calls fn1(a0) and tail-calls fn2 with its result (e.g. deleting destructor)."""
+    cs = calls(image, addr, size)
+    if len(cs) != 2:
+        return None
+    first, second = cs
+    if first == second:
+        return None
+    name, f1, f2 = symbol(module, addr), symbol(module, first), symbol(module, second)
+    return ('#include "types.h"\n\n'
+            f'void* {f1}(void* a0);\n'
+            f'void {f2}(void* a0);\n\n'
+            f'// calls {f1} and forwards its return value to {f2}\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'void {name}(void* a0) {{\n'
+            f'    {f2}({f1}(a0));\n'
+            '}\n')
+
+
+def addrret(image, module, addr, size):
+    """returns a global data address (or 32-bit constant from the literal pool)."""
+    target = retarget.pool_target(image, module, addr, size)
+    name = symbol(module, addr)
+    if target is not None:
+        dname = retarget.data_name(module, target)
+        return ('#include "types.h"\n\n'
+                f'extern const u8 {dname}[];\n\n'
+                f'// returns the address of {dname}\n'
+                f'//! {where(module, addr)} {name}\n'
+                f'const u8* {name}() {{\n'
+                f'    return {dname};\n'
+                '}\n')
+    val = image.word(addr + 8)
+    return ('#include "types.h"\n\n'
+            f'// returns constant 0x{val:08X}\n'
+            f'//! {where(module, addr)} {name}\n'
+            f'u32 {name}() {{\n'
+            f'    return 0x{val:08X}u;\n'
+            '}\n')
+
+
 VTABLE_CLASS, SLOT0 = {}, {}               # code.bin: vtable -> class, class -> slot 0
 with open(config.CONFIG / "vtables.csv", newline="", encoding="utf-8") as _fh:
     for _r in csv.DictReader(_fh):
@@ -774,6 +846,10 @@ FAMILIES = {
     "recthit": (("DllUSSecretBase", 0x6FE4), recthit),
     "u64update": (("code.bin", 0x3A5CF0), u64update),
     "fieldcleanup24": (("DllField", 0xD99C), fieldcleanup24),
+    "ptrinit": (("code.bin", 0x4F8F30), ptrinit),
+    "zeroinit": (("code.bin", 0x4F8E20), zeroinit),
+    "pipe1": (("DllBag", 0x1434C), pipe1),
+    "addrret": (("code.bin", 0x109CD8), addrret),
 }
 # what every source of a family includes or declares, for --recheck
 INCLUDE = {"cycle12": '#include "Unk_Cycle12.h"', "floatquad": '#include "Unk_FloatQuad.h"',
@@ -802,7 +878,11 @@ INCLUDE = {"cycle12": '#include "Unk_Cycle12.h"', "floatquad": '#include "Unk_Fl
            "battlecall0": "== pokeId, calls ",
            "recthit": '#include "DllUSSecretBase/Unk_RectHit.h"',
            "u64update": "using the 8-byte result of ",
-           "fieldcleanup24": '#include "DllField/Unk_FieldCleanup24.h"'}
+           "fieldcleanup24": '#include "DllField/Unk_FieldCleanup24.h"',
+           "ptrinit": '#include "Unk_PtrInit.h"',
+           "zeroinit": '#include "Unk_ZeroInit.h"',
+           "pipe1": "and forwards its return value to ",
+           "addrret": "// returns the address of data_"}
 
 
 def normalized(image, addr, size):
