@@ -4,6 +4,7 @@
 #include "types.h"
 #include "Unk_BitFlag.h"
 #include "proj/motion/TerrainInterface.h"
+#include "field/mmodel/DrawCodeBase.h"
 
 // lane A's names, moved here unchanged from Unk_RecordCollection.h
 struct Unk_Vec3f {
@@ -12,19 +13,8 @@ struct Unk_Vec3f {
     f32 z;
 };
 
-// Virtual interface stored at Unk_Record+0xA18 (returned by CRO import 0x0019C5F0).
-// Verified vtable slots: +0x0C (slot 3), +0x14 (slot 5), +0x20 (slot 8).
-struct Unk_RecordInterface {
-    virtual void vfn_00();
-    virtual void vfn_04();
-    virtual void vfn_08();
-    virtual void vfn_0c(void* state_96c);
-    virtual void vfn_10();
-    virtual void vfn_14(void* state_96c);
-    virtual void vfn_18();
-    virtual void vfn_1c();
-    virtual void* vfn_20(void* state_96c);
-};
+// Compatibility typedef: Unk_RecordInterface is field::mmodel::DrawCodeBase (RTTI, lane R).
+typedef field::mmodel::DrawCodeBase Unk_RecordInterface;
 
 
 namespace field { namespace mmodel {
@@ -68,7 +58,9 @@ public:
     Unk_Vec3f vec_870;           // +0x870: 3-float vector (0x003F19C4)
     f32 f_87c;                   // +0x87C: float (0x003F16E8)
     f32 f_880;                   // +0x880: float (0x003F16E8)
-    u8 pad_884[0x1C];            // +0x884..+0x89F
+    u8 pad_884[3];               // +0x884..+0x886
+    u8 drawCode_887;             // +0x887: DrawCodeBase table index (< 7, name is a guess)
+    u8 pad_888[0x18];            // +0x888..+0x89F
     void* ptr_8a0;               // +0x8A0: used in 0x003EF460 (+0x7C)
     u8* ptr_8a4;                 // +0x8A4: cleared in 0x0012C578 / 0x004E3BBC
     u8 pad_8a8[0x0C];            // +0x8A8..+0x8B3
@@ -80,8 +72,8 @@ class MoveModel : public MoveModelBase {
 public:
     virtual f32 vf1();           // 0x004E4194
     u8 pad_8b4[0xB8];            // +0x8B4..+0x96B
-    u8 sub_96c[0xAC];            // +0x96C..+0xA17 (passed to iface_a18 vtable slots)
-    Unk_RecordInterface* iface_a18; // +0xA18: virtual interface pointer
+    u8 sub_96c[0xAC];            // +0x96C..+0xA17 (Unk_DrawWork passed to iface_a18 vtable slots)
+    DrawCodeBase* iface_a18;     // +0xA18: borrowed field::mmodel::DrawCodeBase* (DllField .bss+0x87C)
     u8 pad_a1c[0x94];            // +0xA1C..+0xAAF (includes 4x0x20 subarray at +0xA30)
 };
 
