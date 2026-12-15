@@ -9,6 +9,12 @@ people too.
 Setting up comes first (`CONTRIBUTING.md`): without the person's own copy of the game in
 `orig/as-v1.4/` and the compiler in `toolchain/`, nothing can be checked; say so and stop.
 
+## Research
+
+Before research, or claiming a target outside `scripts/scan.py`'s list, read
+[docs/research.md](docs/research.md): the current baseline, who holds what, what is matched
+and waiting, and the evidence a finding needs.
+
 ## What you may use
 
 - Run `tools/match.py` (`show`, `check`). Other tools rewrite files every contributor shares.
