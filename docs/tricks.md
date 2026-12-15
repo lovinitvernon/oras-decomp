@@ -543,3 +543,27 @@ and emits four separate `vstr` instructions (`vstr s1, [r0]; vstr s1, [r0, #4]; 
 vstr s0, [r0, #0xc]`), matching all 7 44-byte initializers across `DllBackGround` (`0x00004640`),
 `DllBattle` (`0x000D3CD0`, `0x000D3CFC`, `0x000D3D28`), and `DllField` (`0x000EAE78`,
 `0x000EB52C`, `0x000EB774`) with 0 tricks.
+
+## Template class destructor (`nn::nex::MethodCallJob`, `0x0052D188`)
+
+A template class's structors match as genuine C++ once `match.py` resolves the class's mangled
+name (tools `itanium.py`, `fix/template-class-mangling`): `vtables.csv` keeps a template class
+as its RTTI type name, `N2nn3nex13MethodCallJobINS0_12CallRegisterENS0_8DOHandleENS0_3JobEEE`,
+and armcc's `_ZTV` and `_ZN...D1Ev` use the same text (the ABI's substitutions count a name's
+prefixes from its start, so `S0_` is `nn::nex` in both).
+
+- **Emit it with an explicit instantiation of an out-of-line member.** `template <class T,
+  class Arg, class Base> MethodCallJob<T, Arg, Base>::~MethodCallJob() {}` and then
+  `template MethodCallJob<CallRegister, DOHandle, Job>::~MethodCallJob();` emits `D0`, `D1`
+  and `D2`. Negative control: a destructor defined in the class plus `template class
+  MethodCallJob<...>;` emits nothing with armcc 4.1.
+- **The vtable store comes from a real member.** The three `MethodCallJob<..., int, ...>`
+  instantiations' destructors are a bare `b nn::nex::Job::~Job` (`0x0052D1D4`, `0x0052D214`,
+  `0x0052D270`); only the `DOHandle` one stores its vtable first. Its Execute slot
+  (`0x0052D130`) passes the argument at `+0x48` by reference to a stack copy, so `DOHandle`
+  has a user-declared destructor. Declaring the template's `Arg m_argument;` member with
+  `DOHandle::~DOHandle() {}` reproduces the store, the same rule as section 6 with the
+  member the class really has instead of `Unk_DestructibleMember`.
+- **Open:** the deleting destructor `0x0052D16C` is the same body and then a tail call to
+  `0x001609E0`, NEX's own delete (a guess: `nn::nex::RootObject::operator delete`), not
+  `::operator delete` (`0x002FFAAC`). It needs that function identified and bound first.
