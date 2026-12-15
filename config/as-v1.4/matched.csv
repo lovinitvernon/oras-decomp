@@ -8001,7 +8001,7 @@ code.bin:0x00109CD8,sub_00109CD8,src/main/unsorted/sub_00109CD8.cpp,72dc26854d4b
 0x0010AC88,sub_0010AC88,src/main/unsorted/sub_0010AC88.cpp,cd5d182badcbcdff
 0x0010AC98,sub_0010AC98,src/main/generated/tiny_000.cpp,dee8f8faeab3d0c7
 0x0010AD84,sub_0010AD84,src/main/generated/tiny_000.cpp,fcb2fb2b53fb3835
-0x0010AE4C,24Unk_main_vtable_005DE8B0C1Ev,src/main/generated/dtors_000_part_003.cpp,d65886ec792ec2dd
+code.bin:0x0010AE4C,Unk_main_vtable_005DE8B0C2Ev,src/main/unsorted/Structors.cpp,ddacbaed067c3a20
 0x0010B5C8,sub_0010B5C8,src/main/generated/tiny_000.cpp,935dffaf43a7e540
 0x0010BAF4,sub_0010BAF4,src/main/generated/tiny_000.cpp,874cc08485ec50f4
 0x0010CA94,sub_0010CA94,src/main/unsorted/sub_0010CA94.cpp,531e4543d45bea4b
@@ -8340,7 +8340,7 @@ code.bin:0x0013F964,sub_0013F964,src/main/unsorted/sub_0013F964.cpp,8189f7fdae1a
 0x001613F4,sub_001613F4,src/main/generated/tiny_000.cpp,30133afcbfbdbe13
 0x00162BD8,sub_00162BD8,src/main/generated/tiny_000.cpp,8707bde1c6b5c97d
 0x00162BDC,sub_00162BDC,src/main/generated/tiny_000.cpp,81511a58eddff483
-0x00163AEC,24Unk_main_vtable_005D9D28C1Ev,src/main/generated/dtors_000_part_003.cpp,cb9a52801df18798
+code.bin:0x00163AEC,Unk_main_vtable_005D9D28C2Ev,src/main/unsorted/Structors.cpp,588a7569c405a506
 0x00163B9C,_ZN2nn3nex4DataC1Ev,src/main/nn/nex/Data.cpp,c13f5687a2231752
 0x00163EA4,sub_00163EA4,src/main/generated/tiny_000.cpp,c2d2aba50a8b5a2b
 code.bin:0x00163EB4,sub_00163EB4,src/main/unsorted/sub_00163EB4.cpp,a7b5ee1108e4f2cd
@@ -8349,7 +8349,7 @@ code.bin:0x00163EB4,sub_00163EB4,src/main/unsorted/sub_00163EB4.cpp,a7b5ee1108e4
 code.bin:0x00164EF0,sub_00164EF0,src/main/unsorted/sub_00164EF0.cpp,e443f7fcb43339a3
 0x00165AF4,sub_00165AF4,src/main/generated/tiny_001.cpp,bdde9045eab2ce6d
 0x00165CA8,sub_00165CA8,src/main/generated/tiny_000.cpp,a2de46115dee1d20
-0x00166658,24Unk_main_vtable_005DBDACC1Ev,src/main/generated/dtors_000_part_003.cpp,77c053efd3c6c098
+code.bin:0x00166658,Unk_main_vtable_005DBDACC2Ev,src/main/unsorted/Structors.cpp,369ea38a9c4081c6
 0x00166864,sub_00166864,src/main/generated/tiny_000.cpp,008495aa071fd8e1
 0x001689D4,sub_001689D4,src/main/generated/tiny_000.cpp,d8a80ead736aabc4
 0x00168D50,sub_00168D50,src/main/generated/tiny_000.cpp,f1446a7d5cdce02a
@@ -8394,7 +8394,7 @@ code.bin:0x0016ACB8,sub_0016ACB8,src/main/unsorted/sub_0016ACB8.cpp,af15804c4b5c
 0x001744D0,sub_001744D0,src/main/generated/tiny_000.cpp,4100e9f74cb489c8
 0x001749FC,sub_001749FC,src/main/generated/tiny_000.cpp,064157ce085ac207
 0x00174A88,sub_00174A88,src/main/generated/tiny_000.cpp,28d8571ddc66f4f2
-0x00174D24,24Unk_main_vtable_005DC3D4C1Ev,src/main/generated/dtors_000_part_003.cpp,65cdf784d062d370
+0x00174D24,24Unk_main_vtable_005DC3D4C1Ev,src/main/generated/dtors_000_part_001.cpp,32de3d03ceb4229e
 0x00175E5C,sub_00175E5C,src/main/generated/tiny_000.cpp,55a4221662427344
 0x00176124,sub_00176124,src/main/generated/tiny_000.cpp,5069b431f2361ad0
 0x0017657C,sub_0017657C,src/main/generated/tiny_000.cpp,4b5ccc1a38874526
@@ -8707,7 +8707,7 @@ code.bin:0x001EF9FC,sub_001EF9FC,src/main/unsorted/sub_001EF9FC.cpp,d4b340a05c00
 0x001F0840,sub_001F0840,src/main/generated/tiny_000.cpp,7be51da85f1d750c
 0x001F0844,sub_001F0844,src/main/generated/tiny_000.cpp,89c2642d84a5ebfc
 0x001F1058,sub_001F1058,src/main/generated/tiny_000.cpp,5993d58d29ae11a8
-0x001F1084,24Unk_main_vtable_005D4850C1Ev,src/main/generated/dtors_000_part_003.cpp,a328dabc06aa83fd
+code.bin:0x001F1084,Unk_main_vtable_005D4850C2Ev,src/main/unsorted/Structors.cpp,2c61508e2e607027
 code.bin:0x001F1094,Unk_main_vtable_005D4850D0Ev,src/main/unsorted/Structors.cpp,abb4ac9711e4bc54
 0x001F1098,sub_001F1098,src/main/generated/tiny_000.cpp,e465e695c0fc4394
 0x001F10DC,sub_001F10DC,src/main/generated/tiny_000.cpp,780d2d7a6848ed89
@@ -8806,7 +8806,7 @@ code.bin:0x002020C8,sub_002020C8,src/main/unsorted/sub_002020C8.cpp,d8196dbd4932
 0x00202AE0,sub_00202AE0,src/main/generated/tiny_000.cpp,11d3a8daaeeb336a
 0x00202F60,sub_00202F60,src/main/generated/tiny_000.cpp,677e10c218e24b38
 0x0020387C,sub_0020387C,src/main/unsorted/sub_0020387C.cpp,57be757a085f072b
-0x00203A74,24Unk_main_vtable_005D4D90C1Ev,src/main/generated/dtors_000_part_003.cpp,5679cff5611ad055
+code.bin:0x00203A74,Unk_main_vtable_005D4D90C2Ev,src/main/unsorted/Structors.cpp,7a8a1c4be32ab38d
 0x00203A9C,sub_00203A9C,src/main/generated/tiny_000.cpp,b7c5a3b2a9d8d30c
 code.bin:0x00203B64,Unk_main_vtable_005D4E00D2Ev,src/main/unsorted/Structors.cpp,eeee2fdabb244342
 0x00203C78,sub_00203C78,src/main/generated/tiny_000.cpp,9aa78e5e97b521ab
@@ -8844,8 +8844,8 @@ code.bin:0x0020ACD0,sub_0020ACD0,src/main/unsorted/sub_0020ACD0.cpp,020bbda23400
 0x0020AD44,sub_0020AD44,src/main/generated/tiny_000.cpp,2ce020b129650181
 0x0020B430,sub_0020B430,src/main/generated/tiny_000.cpp,9142d71ae34afb88
 0x0020B434,sub_0020B434,src/main/generated/tiny_000.cpp,d0b6882ac31e25c9
-0x0020B448,24Unk_main_vtable_005D6854C1Ev,src/main/generated/dtors_000_part_003.cpp,ba6a5a31642246e0
-0x0020B468,24Unk_main_vtable_005D6864C1Ev,src/main/generated/dtors_000_part_004.cpp,b1361135778fe35a
+0x0020B448,24Unk_main_vtable_005D6854C1Ev,src/main/generated/dtors_000_part_001.cpp,64fa03a7cdcc7dbf
+0x0020B468,24Unk_main_vtable_005D6864C1Ev,src/main/generated/dtors_000_part_001.cpp,1705a64bad0bb3fa
 0x0020B560,sub_0020B560,src/main/unsorted/sub_0020B560.cpp,1d230a75fe3d5260
 0x0020B774,sub_0020B774,src/main/generated/tiny_000.cpp,3b09bbf0c3320a13
 0x0020BA7C,24Unk_main_vtable_005D5394D1Ev,src/main/generated/dtors_000_part_000.cpp,8167a1de1bf4bc0b
@@ -8970,7 +8970,7 @@ code.bin:0x0022577C,sub_0022577C,src/main/unsorted/sub_0022577C.cpp,245e7b51df4f
 0x0022A378,sub_0022A378,src/main/generated/tiny_001.cpp,54dabc6204f88470
 0x0022CD58,sub_0022CD58,src/main/unsorted/sub_0022CD58.cpp,eecad30f2dff2522
 0x0022D154,sub_0022D154,src/main/generated/tiny_001.cpp,4bec1d1fc09e1787
-0x0022D2E8,24Unk_main_vtable_005DAD0CC1Ev,src/main/generated/dtors_000_part_004.cpp,a749401bee83f316
+0x0022D2E8,24Unk_main_vtable_005DAD0CC1Ev,src/main/generated/dtors_000_part_002.cpp,92953bc5c5c12da4
 code.bin:0x0022D31C,Unk_main_vtable_005D6184D2Ev,src/main/unsorted/Structors.cpp,9111a048e946a344
 0x0023235C,sub_0023235C,src/main/generated/tiny_001.cpp,bfe95545ec3fae82
 code.bin:0x0023365C,sub_0023365C,src/main/unsorted/sub_0023365C.cpp,65e3f138dad2400d
@@ -9016,7 +9016,7 @@ code.bin:0x002370A8,sub_002370A8,src/main/unsorted/sub_002370A8.cpp,bd7f50ee3389
 0x0023BD44,sub_0023BD44,src/main/generated/tiny_001.cpp,bfa0ad479cbb4392
 0x0023C710,sub_0023C710,src/main/generated/tiny_002.cpp,a57d8852431d2982
 0x0023CFC0,sub_0023CFC0,src/main/generated/tiny_001.cpp,139ae461b170f072
-0x0023D1A0,24Unk_main_vtable_005D81E4C1Ev,src/main/generated/dtors_000_part_004.cpp,c3d57f671dc63862
+0x0023D1A0,24Unk_main_vtable_005D81E4C1Ev,src/main/generated/dtors_000_part_002.cpp,52ed952a1382a10b
 0x0023D1CC,sub_0023D1CC,src/main/generated/tiny_001.cpp,ff444d07ee0bdf3a
 0x0023D1D0,sub_0023D1D0,src/main/generated/tiny_001.cpp,43968031278c09b2
 0x0023D1EC,sub_0023D1EC,src/main/generated/tiny_001.cpp,47285f5fc62e824f
@@ -9065,7 +9065,7 @@ code.bin:0x002482F0,sub_002482F0,src/main/unsorted/sub_002482F0.cpp,9ee919c54daa
 0x0024DCDC,sub_0024DCDC,src/main/unsorted/sub_0024DCDC.cpp,0ee56322430f75f0
 0x0024E404,sub_0024E404,src/main/unsorted/sub_0024E404.cpp,7268c2fa5c561e06
 0x0024FB10,sub_0024FB10,src/main/generated/tiny_001.cpp,2b09aad35d26e1cf
-0x0024FCF4,24Unk_main_vtable_005D6BA0C1Ev,src/main/generated/dtors_000_part_004.cpp,feb6f5499de209fb
+code.bin:0x0024FCF4,Unk_main_vtable_005D6BA0C2Ev,src/main/unsorted/Structors.cpp,b1cb863beeaee47e
 0x0024FD1C,sub_0024FD1C,src/main/generated/tiny_001.cpp,dd0c41b25951d46f
 0x0024FED8,sub_0024FED8,src/main/unsorted/sub_0024FED8.cpp,a5916b86ac1d5237
 0x00250414,sub_00250414,src/main/generated/tiny_001.cpp,646b7e1323d26d58
@@ -9177,7 +9177,7 @@ code.bin:0x00268068,sub_00268068,src/main/unsorted/sub_00268068.cpp,4ddf271f3084
 code.bin:0x00268070,sub_00268070,src/main/unsorted/sub_00268070.cpp,9394b296797496dd
 0x00268078,sub_00268078,src/main/generated/tiny_001.cpp,5a9c9addfea836ad
 code.bin:0x00269324,sub_00269324,src/main/unsorted/sub_00269324.cpp,35b3b57b41686cc1
-0x0026950C,24Unk_main_vtable_005D7668C1Ev,src/main/generated/dtors_000_part_004.cpp,3d2cefa7012ce8bd
+code.bin:0x0026950C,Unk_main_vtable_005D7668C2Ev,src/main/unsorted/Structors.cpp,584a1a65850d3db4
 0x0026951C,sub_0026951C,src/main/generated/tiny_001.cpp,dfbd5c81a0ad5dac
 0x00269520,sub_00269520,src/main/generated/tiny_001.cpp,a583bc7fa0d0cd56
 0x002695D4,sub_002695D4,src/main/generated/tiny_001.cpp,ac46f2a1c603f078
@@ -9205,7 +9205,7 @@ code.bin:0x0026D438,sub_0026D438,src/main/unsorted/sub_0026D438.cpp,fe2493b6e2af
 code.bin:0x0026D4F4,sub_0026D4F4,src/main/unsorted/sub_0026D4F4.cpp,787a5264ac2a8b8f
 0x0026D688,sub_0026D688,src/main/generated/tiny_001.cpp,5a6f0a5eb6bfb650
 0x0026D6C0,sub_0026D6C0,src/main/unsorted/sub_0026D6C0.cpp,3c8158e753277f28
-0x0026D7C0,24Unk_main_vtable_005D78D4C1Ev,src/main/generated/dtors_000_part_005.cpp,f2a5e390d0764d29
+code.bin:0x0026D7C0,Unk_main_vtable_005D78D4C2Ev,src/main/unsorted/Structors.cpp,5e16b1791c1f0fc0
 0x0026D7E8,sub_0026D7E8,src/main/generated/tiny_001.cpp,f5e5ea03c86a26cd
 code.bin:0x0026D930,sub_0026D930,src/main/unsorted/sub_0026D930.cpp,2a576f26a0abfb11
 0x0026E154,sub_0026E154,src/main/generated/tiny_001.cpp,6ee790481b015943
@@ -9248,7 +9248,7 @@ code.bin:0x00271E44,sub_00271E44,src/main/unsorted/sub_00271E44.cpp,39a1c0588df8
 code.bin:0x00271E4C,sub_00271E4C,src/main/unsorted/sub_00271E4C.cpp,fb6fae160aeb6fce
 0x00271E54,sub_00271E54,src/main/generated/tiny_001.cpp,a8859f27bbae7f5f
 0x00272348,sub_00272348,src/main/unsorted/sub_00272348.cpp,bd2319425551635e
-0x00272368,24Unk_main_vtable_005D9A1CC1Ev,src/main/generated/dtors_000_part_005.cpp,c03be6e98f252215
+0x00272368,24Unk_main_vtable_005D9A1CC1Ev,src/main/generated/dtors_000_part_003.cpp,430e92361f556423
 0x00272378,sub_00272378,src/main/generated/tiny_001.cpp,1fca93d147a0f619
 0x0027237C,sub_0027237C,src/main/generated/tiny_001.cpp,5d0432b37b08aac3
 0x0027239C,sub_0027239C,src/main/generated/tiny_001.cpp,5143247abe9125cd
@@ -9353,7 +9353,7 @@ code.bin:0x0028A070,sub_0028A070,src/main/unsorted/sub_0028A070.cpp,2a269fcef835
 0x0028A3BC,sub_0028A3BC,src/main/generated/tiny_001.cpp,57042e7d2c2cb4b9
 0x0028A3DC,sub_0028A3DC,src/main/generated/tiny_001.cpp,0495cbfe86ad05d2
 0x0028A3E0,sub_0028A3E0,src/main/generated/tiny_001.cpp,b09c28cc93004ae1
-0x0028A3F4,24Unk_main_vtable_005D9F78C1Ev,src/main/generated/dtors_000_part_006.cpp,e1df5a03b30a8d81
+0x0028A3F4,24Unk_main_vtable_005D9F78C1Ev,src/main/generated/dtors_000_part_003.cpp,9e01264fca803e37
 0x0028A404,sub_0028A404,src/main/generated/tiny_001.cpp,e102d72bd3a42fcc
 0x0028A408,sub_0028A408,src/main/generated/tiny_001.cpp,897f8e9784769b97
 code.bin:0x0028A41C,Unk_main_vtable_005D9164D2Ev,src/main/unsorted/Structors.cpp,b8b95e6d0f461ad0
@@ -9369,7 +9369,7 @@ code.bin:0x0028D3A4,sub_0028D3A4,src/main/unsorted/sub_0028D3A4.cpp,98d7991d3315
 code.bin:0x0028D3AC,sub_0028D3AC,src/main/unsorted/sub_0028D3AC.cpp,ae8e20b4b13e5d26
 0x0028D3B4,sub_0028D3B4,src/main/generated/tiny_001.cpp,9b3cc5e9b883ba7d
 0x0028D404,sub_0028D404,src/main/generated/tiny_001.cpp,ddfb99e50bdab016
-0x0028D418,24Unk_main_vtable_005DAD0CC1Ev,src/main/generated/dtors_000_part_007.cpp,9120eec5011ca28f
+0x0028D418,24Unk_main_vtable_005DAD0CC1Ev,src/main/generated/dtors_000_part_003.cpp,b5b1fd4d23e8cb23
 0x0028D428,sub_0028D428,src/main/generated/tiny_001.cpp,9cd389216f000821
 0x0028D42C,sub_0028D42C,src/main/generated/tiny_001.cpp,d1eff53d7e2f33d4
 0x0028D430,sub_0028D430,src/main/generated/tiny_001.cpp,7317b1ea28de448a
@@ -9393,7 +9393,7 @@ code.bin:0x0028D3AC,sub_0028D3AC,src/main/unsorted/sub_0028D3AC.cpp,ae8e20b4b13e
 0x0028FED0,sub_0028FED0,src/main/generated/tiny_001.cpp,b5e1d7b6f6f3bdee
 0x0028FED4,sub_0028FED4,src/main/generated/tiny_001.cpp,da5cb8b437648617
 0x0028FF58,sub_0028FF58,src/main/generated/tiny_001.cpp,11fbedc10e01a8e0
-0x0028FF6C,24Unk_main_vtable_005DAD0CC1Ev,src/main/generated/dtors_000_part_008.cpp,ab64e9558b6917b0
+0x0028FF6C,24Unk_main_vtable_005DAD0CC1Ev,src/main/generated/dtors_000_part_004.cpp,ab64e9558b6917b0
 0x00290088,sub_00290088,src/main/generated/tiny_001.cpp,848c2b761358a536
 0x00290324,sub_00290324,src/main/generated/tiny_001.cpp,afb32312f948dcf2
 0x002903B8,sub_002903B8,src/main/generated/tiny_001.cpp,08cf9d3ba8d8913c
@@ -9430,7 +9430,7 @@ code.bin:0x00292D50,Unk_main_vtable_005D9A1CD2Ev,src/main/unsorted/Structors.cpp
 0x0029313C,sub_0029313C,src/main/unsorted/sub_0029313C.cpp,69c35e516c17ba68
 0x00293194,sub_00293194,src/main/generated/tiny_001.cpp,90af54232d580348
 0x002931E4,sub_002931E4,src/main/generated/tiny_001.cpp,0664078804f7484f
-0x002931F8,24Unk_main_vtable_005DAD0CC1Ev,src/main/generated/dtors_001.cpp,472a66f96cc2a407
+0x002931F8,24Unk_main_vtable_005DAD0CC1Ev,src/main/generated/dtors_000_part_005.cpp,1f60c3d6d3fee192
 code.bin:0x00293208,sub_00293208,src/main/unsorted/sub_00293208.cpp,22645dec1d6b445f
 code.bin:0x00293210,sub_00293210,src/main/unsorted/sub_00293210.cpp,7dfce889cdf6847c
 0x0029326C,sub_0029326C,src/main/generated/tiny_001.cpp,69ce145a13c67758
@@ -9438,7 +9438,7 @@ code.bin:0x002932F8,sub_002932F8,src/main/unsorted/sub_002932F8.cpp,bcb8e07845d1
 0x002938E4,sub_002938E4,src/main/generated/tiny_001.cpp,d1175cf7702ce858
 0x00293D98,sub_00293D98,src/main/generated/tiny_001.cpp,b72fda46ed716bfc
 0x00293D9C,sub_00293D9C,src/main/generated/tiny_001.cpp,6ff1a92eff37b610
-0x00293DB0,24Unk_main_vtable_005DA320C1Ev,src/main/generated/dtors_001.cpp,58d4e7e158616672
+0x00293DB0,24Unk_main_vtable_005DA320C1Ev,src/main/generated/dtors_000_part_006.cpp,ee6dccaeb5a33554
 0x00293DC0,sub_00293DC0,src/main/generated/tiny_001.cpp,1c65fe15730247b6
 0x00293DC4,sub_00293DC4,src/main/generated/tiny_001.cpp,5ae76c1537abfea0
 0x00293DC8,sub_00293DC8,src/main/generated/tiny_001.cpp,22d5db43b20a0b0c
@@ -9495,7 +9495,7 @@ code.bin:0x00298220,Unk_main_vtable_005D9F78D2Ev,src/main/unsorted/Structors.cpp
 0x0029C280,sub_0029C280,src/main/unsorted/sub_0029C280.cpp,9bcc94dbb061254e
 0x0029C290,sub_0029C290,src/main/generated/tiny_001.cpp,191180bd15a70283
 0x0029C3AC,sub_0029C3AC,src/main/generated/tiny_001.cpp,47267b25b866a17f
-0x0029C470,24Unk_main_vtable_005DA510C1Ev,src/main/generated/dtors_001.cpp,b5fb6b6fd90322b1
+0x0029C470,24Unk_main_vtable_005DA510C1Ev,src/main/generated/dtors_000_part_006.cpp,0869413524c3e57f
 0x0029C480,sub_0029C480,src/main/generated/tiny_001.cpp,8a2b2d5afa001e5d
 0x0029C820,sub_0029C820,src/main/generated/tiny_001.cpp,fb587dd17342cbc2
 0x0029DE04,sub_0029DE04,src/main/generated/tiny_001.cpp,da5a807e6449e208
@@ -9696,7 +9696,7 @@ code.bin:0x002BA6EC,Unk_main_vtable_005DADCCD0Ev,src/main/unsorted/DeletingDtors
 0x002C0E1C,_ZN2nn3pia5local7UdsNode12Dispatch2A70EPv,src/main/nn/pia/local/UdsNode.cpp,e77cdb1ef352de69
 0x002C0E44,_ZN2nn3pia5local7UdsNode11SetPair1154Ejj,src/main/nn/pia/local/UdsNode.cpp,77dbc4301c8bdd71
 0x002C0E54,sub_002C0E54,src/main/generated/tiny_001.cpp,17457c7d7e833d04
-0x002C20A0,24Unk_main_vtable_005DB034C1Ev,src/main/generated/dtors_001.cpp,ed954e4b5f037a6d
+code.bin:0x002C20A0,Unk_main_vtable_005DB034C2Ev,src/main/unsorted/Structors.cpp,aa9b43fcb032eb17
 0x002C20BC,sub_002C20BC,src/main/generated/tiny_002.cpp,63a390cbcc2c8902
 0x002C20C0,sub_002C20C0,src/main/generated/tiny_002.cpp,5930de93f0cd194b
 0x002C2398,sub_002C2398,src/main/generated/tiny_002.cpp,a9efc4b3ea3f8c44
@@ -9856,7 +9856,7 @@ code.bin:0x002E6FF8,sub_002E6FF8,src/main/unsorted/sub_002E6FF8.cpp,c32c30e8f07c
 0x002E7000,_ZN2nw3gfx8Handle005ResetEv,src/main/nw/gfx/NwGfx.cpp,1e43d6f02344600f
 code.bin:0x002E700C,Unk_main_vtable_005DB43CD0Ev,src/main/unsorted/Structors.cpp,7cdf6981614c575c
 code.bin:0x002E701C,Unk_main_vtable_005DB43CD2Ev,src/main/unsorted/Structors.cpp,94742689c0df45aa
-0x002E7068,24Unk_main_vtable_005DB43CC1Ev,src/main/generated/dtors_001.cpp,36dc9e227ee5647a
+0x002E7068,24Unk_main_vtable_005DB43CC1Ev,src/main/generated/dtors_000_part_007.cpp,8bde21b1487d5431
 0x002E7818,_ZN2nw3gfx15AnimBindingStub7Clear08Ev,src/main/nw/gfx/NwGfx.cpp,4f79971807e45954
 0x002E7824,_ZN2nw3gfx15AnimBindingStub15Set08ReturnZeroEPv,src/main/nw/gfx/NwGfx.cpp,2374f9756a4789a8
 0x002EA8A8,sub_002EA8A8,src/main/generated/tiny_002.cpp,debefdedc3170db3
@@ -10305,7 +10305,7 @@ code.bin:0x0034AF1C,sub_0034AF1C,src/main/unsorted/sub_0034AF1C.cpp,a1a5e441a5bd
 0x0034EBE0,sub_0034EBE0,src/main/generated/tiny_002.cpp,6ab2630e8865da64
 0x0034FC04,sub_0034FC04,src/main/generated/tiny_002.cpp,fe07268ba48f7021
 0x0035037C,sub_0035037C,src/main/generated/tiny_002.cpp,90c56fa735dcfc0a
-0x0035048C,24Unk_main_vtable_005DD23CD1Ev,src/main/generated/dtors_000_part_001.cpp,d0cc2e8763dc80df
+0x0035048C,24Unk_main_vtable_005DD23CD1Ev,src/main/generated/dtors_000_part_000_1.cpp,e1f6e8a5bd4c4bd7
 0x0035066C,sub_0035066C,src/main/generated/tiny_002.cpp,daec85760007db57
 0x003507F8,sub_003507F8,src/main/generated/tiny_002.cpp,28878f71d20c3948
 0x00350B5C,sub_00350B5C,src/main/generated/tiny_002.cpp,0ebdc6f97bf2d25d
@@ -10357,7 +10357,7 @@ code.bin:0x0035B3C8,sub_0035B3C8,src/main/unsorted/sub_0035B3C8.cpp,c9c205567739
 0x0035C6BC,sub_0035C6BC,src/main/generated/tiny_002.cpp,4651645f81bcc674
 0x0035C7F8,sub_0035C7F8,src/main/generated/tiny_002.cpp,6e624f413291cc85
 0x0035C7FC,sub_0035C7FC,src/main/generated/tiny_002.cpp,7e6bc95f6d092add
-0x0035CDB0,24Unk_main_vtable_005DD440D1Ev,src/main/generated/dtors_000_part_001.cpp,30cfd11a388253b9
+0x0035CDB0,24Unk_main_vtable_005DD440D1Ev,src/main/generated/dtors_000_part_000_1.cpp,44655e7a024ef1ff
 code.bin:0x0035E378,sub_0035E378,src/main/unsorted/sub_0035E378.cpp,2b1b1bae372bba01
 0x0035E380,sub_0035E380,src/main/generated/tiny_002.cpp,4338a7411be087a5
 0x0035E82C,sub_0035E82C,src/main/generated/tiny_002.cpp,52d15f1dd0095b01
@@ -10375,10 +10375,10 @@ code.bin:0x00360658,sub_00360658,src/main/unsorted/sub_00360658.cpp,ecd01a779ae9
 code.bin:0x00360B4C,Unk_main_vtable_005DD470C2Eh,src/main/unsorted/Structors.cpp,4243a6997cde59c1
 code.bin:0x00360B60,Unk_main_vtable_005DD470D0Ev,src/main/unsorted/Structors.cpp,d4581eecb8bfe8d9
 0x00360B64,sub_00360B64,src/main/generated/tiny_002.cpp,457d30033734d1ee
-0x00360FA8,24Unk_main_vtable_005DD480C1Ev,src/main/generated/dtors_001.cpp,725060b9fe9613a8
-0x00360FE4,24Unk_main_vtable_005DD480D1Ev,src/main/generated/dtors_000_part_001.cpp,bc6627d94b3fce75
+code.bin:0x00360FA8,Unk_main_vtable_005DD480C2Ev,src/main/unsorted/Structors.cpp,feb1c97cff7a460f
+0x00360FE4,24Unk_main_vtable_005DD480D1Ev,src/main/generated/dtors_000_part_000_1.cpp,150ae402d4b5d16d
 0x00361208,_ZN13Unk_Obj36120812sub_00361208Ev,src/main/unsorted/sub_00361208.cpp,d84f71b5259e8233
-0x0036129C,24Unk_main_vtable_005DD490C1Ev,src/main/generated/dtors_001.cpp,c9a42a57d6ad94fb
+0x0036129C,24Unk_main_vtable_005DD490C1Ev,src/main/generated/dtors_000_part_007.cpp,200f5c473e1e4bb6
 0x003612E8,Unk_main_vtable_005DD490D1Ev,src/main/unsorted/Unk_main_vtable_005DD490.cpp,0b4fa2c006cda3fd
 code.bin:0x0036130C,sub_0036130C,src/main/unsorted/sub_0036130C.cpp,b40c700f4e7200f6
 code.bin:0x00361314,sub_00361314,src/main/unsorted/sub_00361314.cpp,ba030258a7702674
@@ -10403,7 +10403,7 @@ code.bin:0x00364398,sub_00364398,src/main/unsorted/sub_00364398.cpp,ff6aba20eeb2
 0x00364E94,sub_00364E94,src/main/generated/tiny_002.cpp,58fc6820f463dbbb
 0x00365168,sub_00365168,src/main/generated/tiny_002.cpp,e93f224e325bb555
 0x00365184,sub_00365184,src/main/generated/tiny_002.cpp,32329edfb74d6f4e
-0x0036519C,24Unk_main_vtable_005DD4B0C1Ev,src/main/generated/dtors_001.cpp,4c09aed755556001
+0x0036519C,24Unk_main_vtable_005DD4B0C1Ev,src/main/generated/dtors_000_part_007.cpp,5fd7ef253986ae7c
 code.bin:0x003651D8,Unk_main_vtable_005DD4B0D0Ev,src/main/unsorted/DeletingDtors.cpp,192bd1f4d7441f74
 0x003651DC,sub_003651DC,src/main/generated/tiny_002.cpp,630583a31b833ab4
 code.bin:0x00365E68,sub_00365E68,src/main/unsorted/sub_00365E68.cpp,e64a4c0c7aa192bf
@@ -10529,7 +10529,7 @@ code.bin:0x00376868,sub_00376868,src/main/unsorted/sub_00376868.cpp,914ba8b4d579
 0x0037AE4C,_ZN3gfl3grp3g3d14UnitAnimHolder9Forward48Ej,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,119511b6ab719aa5
 0x0037AE70,_ZN3gfl3grp3g3d14UnitAnimHolder9Forward14Ev,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,36a70eb436430249
 0x0037D6A8,Unk_main_vtable_005DDBC0D1Ev,src/main/unsorted/Unk_main_vtable_005DDBC0.cpp,b0b4324280259f8b
-0x0037F4C8,24Unk_main_vtable_005DDBD0C1Ev,src/main/generated/dtors_001.cpp,6b624e5491768c0e
+0x0037F4C8,24Unk_main_vtable_005DDBD0C1Ev,src/main/generated/dtors_000_part_007.cpp,dcf16161caab9ec9
 0x0037F52C,Unk_main_vtable_005DDBD0D1Ev,src/main/unsorted/Unk_main_vtable_005DDBD0.cpp,5be80d5818079048
 code.bin:0x0038001C,sub_0038001C,src/main/unsorted/sub_0038001C.cpp,704cfd730b9b75db
 0x00380980,_ZN3gfl3grp3g3d22DeleteH3dShaderExStateEPv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,05d0133bae354d46
@@ -10683,7 +10683,7 @@ code.bin:0x003A67C8,sub_003A67C8,src/main/unsorted/sub_003A67C8.cpp,33eba798aecf
 code.bin:0x003A67E4,sub_003A67E4,src/main/unsorted/sub_003A67E4.cpp,11818d3b3ced3ca7
 0x003A6850,sub_003A6850,src/main/generated/tiny_003.cpp,ffac159e2e7de925
 0x003A77A0,sub_003A77A0,src/main/generated/tiny_003.cpp,cd740c99e3497faa
-0x003A7ED4,24Unk_main_vtable_005DE430D1Ev,src/main/generated/dtors_000_part_002.cpp,0bec2ec67c342d27
+0x003A7ED4,24Unk_main_vtable_005DE430D1Ev,src/main/generated/dtors_000_part_000_1.cpp,addcaf5f959528e3
 0x003A7F98,sub_003A7F98,src/main/generated/tiny_003.cpp,d2fa4efa5a62a5da
 0x003A7FD0,sub_003A7FD0,src/main/generated/tiny_003.cpp,960ea2162f8541a0
 code.bin:0x003A7FE0,sub_003A7FE0,src/main/unsorted/sub_003A7FE0.cpp,d7a199ceaa8288ab
@@ -10763,8 +10763,8 @@ code.bin:0x003AA088,Unk_main_vtable_005DE60CD0Ev,src/main/unsorted/Structors.cpp
 0x003AB21C,sub_003AB21C,src/main/generated/tiny_004.cpp,f1d0c29282cd5940
 0x003AB4BC,sub_003AB4BC,src/main/generated/tiny_003.cpp,3193e7235919e777
 0x003AB508,sub_003AB508,src/main/generated/tiny_003.cpp,20bebc4a84f58d86
-0x003AB50C,24Unk_main_vtable_005DE6F4D0Ev,src/main/generated/dtors_000_part_002.cpp,bf243e111f015b46
-0x003AB544,24Unk_main_vtable_005DE6F4D1Ev,src/main/generated/dtors_000_part_002.cpp,449415c983a85cbb
+0x003AB50C,24Unk_main_vtable_005DE6F4D0Ev,src/main/generated/dtors_000_part_000_1.cpp,c9d16cdc33f76e1b
+code.bin:0x003AB544,Unk_main_vtable_005DE6F4D2Ev,src/main/unsorted/Unk_main_vtable_005DE6F4.cpp,124a380ab8d54b5d
 0x003AB5A0,sub_003AB5A0,src/main/generated/tiny_003.cpp,0fbb05ba6230fd3f
 0x003AB5B0,sub_003AB5B0,src/main/generated/tiny_003.cpp,77c7af2b7173223b
 0x003AB5C4,sub_003AB5C4,src/main/generated/tiny_003.cpp,134bd94897f8cef7
@@ -10786,14 +10786,14 @@ code.bin:0x003ADDDC,sub_003ADDDC,src/main/unsorted/sub_003ADDDC.cpp,26959ea600cd
 0x003AF9F8,sub_003AF9F8,src/main/generated/tiny_003.cpp,0fc1ebf7afd003cc
 code.bin:0x003B03FC,sub_003B03FC,src/main/unsorted/sub_003B03FC.cpp,eae7bd21de6ba475
 0x003B0788,sub_003B0788,src/main/generated/tiny_003.cpp,06e28ca540efb785
-0x003B07AC,24Unk_main_vtable_005DE7ECC1Ev,src/main/generated/dtors_001.cpp,8095c27956959d3c
+code.bin:0x003B07AC,Unk_main_vtable_005DE7ECC2Ev,src/main/unsorted/Structors.cpp,953ff02207505b73
 0x003B0C20,sub_003B0C20,src/main/generated/tiny_003.cpp,12d822928353bd9b
 0x003B0C50,sub_003B0C50,src/main/generated/tiny_003.cpp,c69078f8220de292
-0x003B0C84,24Unk_main_vtable_005DE81CD0Ev,src/main/generated/dtors_000_part_002.cpp,2dc34606e25cc620
-0x003B0CBC,24Unk_main_vtable_005DE81CD1Ev,src/main/generated/dtors_000_part_002.cpp,ab53f031a872e3f1
+0x003B0C84,24Unk_main_vtable_005DE81CD0Ev,src/main/generated/dtors_000_part_000_1.cpp,e5a2e7abbe937eab
+0x003B0CBC,24Unk_main_vtable_005DE81CD1Ev,src/main/generated/dtors_000_part_000_1.cpp,6c9b3da339f52e28
 0x003B0E0C,sub_003B0E0C,src/main/generated/tiny_003.cpp,8267cda6531c293b
-0x003B0E3C,24Unk_main_vtable_005DE83CD0Ev,src/main/generated/dtors_000_part_002.cpp,0d39e77ed79583e0
-0x003B0E74,24Unk_main_vtable_005DE83CD1Ev,src/main/generated/dtors_000_part_002.cpp,b8146f85740db58c
+0x003B0E3C,24Unk_main_vtable_005DE83CD0Ev,src/main/generated/dtors_000_part_000_1.cpp,0c13324fdcdaf92a
+0x003B0E74,24Unk_main_vtable_005DE83CD1Ev,src/main/generated/dtors_000_part_000_1.cpp,8e79d02a6bbdcc11
 0x003B0EA8,sub_003B0EA8,src/main/generated/tiny_003.cpp,8bf670db8e19a721
 0x003B0EBC,sub_003B0EBC,src/main/generated/tiny_003.cpp,2d9a1cf26791ba8c
 0x003B1290,sub_003B1290,src/main/generated/tiny_003.cpp,7c192ae3bda779a4
@@ -10820,7 +10820,7 @@ code.bin:0x003B3D94,Unk_main_vtable_005DE8C4D0Ev,src/main/unsorted/DeletingDtors
 0x003B5CA4,sub_003B5CA4,src/main/generated/tiny_003.cpp,3a9dba906f7df5c8
 0x003B5EA8,sub_003B5EA8,src/main/generated/tiny_003.cpp,f1a57f7285d0765f
 0x003B5F28,sub_003B5F28,src/main/generated/tiny_003.cpp,aa792c94d5e96adf
-0x003B5F9C,24Unk_main_vtable_005DE8F8D1Ev,src/main/generated/dtors_000_part_002.cpp,2bc0c48df98db875
+0x003B5F9C,24Unk_main_vtable_005DE8F8D1Ev,src/main/generated/dtors_000_part_000_1.cpp,8617dafc27f24fe5
 0x003B6014,sub_003B6014,src/main/generated/tiny_003.cpp,fcf5ace90b476056
 code.bin:0x003B62C8,sub_003B62C8,src/main/unsorted/sub_003B62C8.cpp,55fc42c2e9515423
 0x003B6620,sub_003B6620,src/main/unsorted/sub_003B6620.cpp,1b498639966079e9
@@ -10867,7 +10867,7 @@ code.bin:0x003B8350,Unk_main_vtable_005DE9F4D0Ev,src/main/unsorted/DeletingDtors
 0x003B8354,sub_003B8354,src/main/generated/tiny_003.cpp,a7a92335ead63262
 0x003B90C4,sub_003B90C4,src/main/generated/tiny_003.cpp,56ef0f63380e1e87
 0x003B91E0,sub_003B91E0,src/main/generated/tiny_003.cpp,b1a74b9477c74a0d
-0x003BA368,24Unk_main_vtable_005DEA20C1Ev,src/main/generated/dtors_001.cpp,39090c249cc1f564
+code.bin:0x003BA368,Unk_main_vtable_005DEA20C2Ev,src/main/unsorted/Unk_main_vtable_005DEA20.cpp,8151d4440c9ada07
 0x003BA590,sub_003BA590,src/main/generated/tiny_003.cpp,d56218a2d72392e1
 0x003BA594,sub_003BA594,src/main/generated/tiny_003.cpp,f2e4e0e25476b9d7
 0x003BA598,sub_003BA598,src/main/generated/tiny_003.cpp,4b7afc050d116b7e
@@ -10901,8 +10901,8 @@ code.bin:0x003C8B50,sub_003C8B50,src/main/unsorted/sub_003C8B50.cpp,267d16fd4b41
 code.bin:0x003C8BA0,sub_003C8BA0,src/main/unsorted/sub_003C8BA0.cpp,6c6ecd9cb8db3e10
 code.bin:0x003C8BA8,Unk_main_vtable_005DEDC0D0Ev,src/main/unsorted/DeletingDtors.cpp,ba625f64f3d35516
 0x003C8BAC,sub_003C8BAC,src/main/generated/tiny_003.cpp,d6076d460dea800a
-0x003CAA00,24Unk_main_vtable_005DEDE0D0Ev,src/main/generated/dtors_000_part_003.cpp,762e0735bc90793e
-0x003CAA3C,24Unk_main_vtable_005DEDE0D1Ev,src/main/generated/dtors_000_part_003.cpp,0e6f4bf261ccdf4f
+0x003CAA00,24Unk_main_vtable_005DEDE0D0Ev,src/main/generated/dtors_000_part_000_1.cpp,8c7d7827ebf2b5d7
+0x003CAA3C,24Unk_main_vtable_005DEDE0D1Ev,src/main/generated/dtors_000_part_000_1.cpp,a60b33c6ee4d4869
 0x003CAB1C,sub_003CAB1C,src/main/unsorted/sub_003CAB1C.cpp,55c3075df2998598
 0x003CAB28,sub_003CAB28,src/main/unsorted/sub_003CAB28.cpp,bc45bb13d287605a
 0x003CAC80,sub_003CAC80,src/main/generated/tiny_003.cpp,d304710322e771bf
@@ -11347,7 +11347,7 @@ code.bin:0x0040F5E8,Unk_main_vtable_005DF704D0Ev,src/main/unsorted/DeletingDtors
 0x004107E4,sub_004107E4,src/main/generated/tiny_003.cpp,687c63cf068cc820
 code.bin:0x004107F0,sub_004107F0,src/main/unsorted/sub_004107F0.cpp,a1756e21e50d1346
 0x00410B4C,sub_00410B4C,src/main/generated/tiny_003.cpp,f112d5302da67f43
-0x00410BAC,24Unk_main_vtable_005DF8E0C1Ev,src/main/generated/dtors_001.cpp,aab75c1cd2d91c59
+0x00410BAC,24Unk_main_vtable_005DF8E0C1Ev,src/main/generated/dtors_000_part_007.cpp,0cc0f06b97e9e55b
 0x00410BCC,sub_00410BCC,src/main/generated/tiny_003.cpp,b14d7fdd153fc77d
 0x00410C28,sub_00410C28,src/main/generated/tiny_003.cpp,2c3c11ada549bb8b
 0x00410C40,sub_00410C40,src/main/generated/tiny_003.cpp,e0bd5998b63f6c66
@@ -11355,10 +11355,10 @@ code.bin:0x004107F0,sub_004107F0,src/main/unsorted/sub_004107F0.cpp,a1756e21e50d
 0x00410E7C,sub_00410E7C,src/main/generated/tiny_003.cpp,6fd2233a91904c96
 0x00410FF4,sub_00410FF4,src/main/generated/tiny_003.cpp,c23613936cf555c4
 0x00411080,sub_00411080,src/main/unsorted/Twins.cpp,7d8ae1851f3a1496
-0x004113D8,24Unk_main_vtable_005DF8F0C1Ev,src/main/generated/dtors_001.cpp,6e1202e7d89c9fb7
+0x004113D8,24Unk_main_vtable_005DF8F0C1Ev,src/main/generated/dtors_000_part_008.cpp,d259f5acbc3b74c1
 0x004113E8,sub_004113E8,src/main/generated/tiny_003.cpp,7414d7dfb4248fdf
 0x00411400,sub_00411400,src/main/generated/tiny_003.cpp,9157f3057dec4a98
-0x00411608,24Unk_main_vtable_005DF900C1Ev,src/main/generated/dtors_001.cpp,2d5eff1085bd491b
+0x00411608,24Unk_main_vtable_005DF900C1Ev,src/main/generated/dtors_000_part_008.cpp,9fcabb90726ce3cf
 0x00411618,sub_00411618,src/main/generated/tiny_003.cpp,06d7ae345e28a09b
 0x00411D30,sub_00411D30,src/main/generated/tiny_003.cpp,30f0be07432f007f
 0x00412B28,sub_00412B28,src/main/generated/tiny_003.cpp,152f83cd9ad5f89e
@@ -11469,7 +11469,7 @@ code.bin:0x0042288C,sub_0042288C,src/main/unsorted/sub_0042288C.cpp,cc8c6b36ec98
 0x004229B8,sub_004229B8,src/main/gflnet/P2pMisc.cpp,de11d236ec8fbfc9
 0x00422C9C,sub_00422C9C,src/main/gflnet/P2pMisc.cpp,14d3b5307c03b259
 0x004239B8,sub_004239B8,src/main/gflnet/P2pMisc.cpp,4ea01df3c3b8891c
-0x00423AE8,24Unk_main_vtable_005DFC08C1Ev,src/main/generated/dtors_001.cpp,efa896d79b16e771
+0x00423AE8,24Unk_main_vtable_005DFC08C1Ev,src/main/generated/dtors_000_part_008.cpp,f224e0d4b76f75b5
 0x00423B54,Unk_main_vtable_005DFC08D1Ev,src/main/unsorted/Unk_main_vtable_005DFC08.cpp,2a74b410310a64db
 0x00423B78,sub_00423B78,src/main/generated/tiny_003.cpp,60ba0bca3b2e9bef
 0x00423D30,sub_00423D30,src/main/generated/tiny_003.cpp,0d4966087140bfda
@@ -11519,7 +11519,7 @@ code.bin:0x004283E8,Unk_main_vtable_005DFD18D2Ev,src/main/unsorted/Structors.cpp
 0x00428FBC,sub_00428FBC,src/main/gflnet/P2pMisc.cpp,d332957fe32bbd34
 code.bin:0x00429140,sub_00429140,src/main/unsorted/sub_00429140.cpp,68c92dd303bf2768
 0x0042920C,_ZN6gflnet3p2p10P2pManagerD1Ev,src/main/gflnet/p2p/P2pManager.cpp,01fc92f616b1469e
-0x0042921C,24Unk_main_vtable_005DFD50C1Ev,src/main/generated/dtors_001.cpp,30ff6060db8d74d9
+0x0042921C,24Unk_main_vtable_005DFD50C1Ev,src/main/generated/dtors_000_part_008.cpp,9b62a69afb34272b
 code.bin:0x0042922C,Unk_main_vtable_005DFD50D0Ev,src/main/unsorted/DeletingDtors.cpp,c2401630e6dfd91c
 0x00429230,sub_00429230,src/main/generated/tiny_003.cpp,3b39a7c512de5cf2
 0x00429234,sub_00429234,src/main/generated/tiny_003.cpp,45094dc5ef530047
@@ -11540,7 +11540,7 @@ code.bin:0x0042B5BC,sub_0042B5BC,src/main/unsorted/sub_0042B5BC.cpp,d552ff7a299e
 0x0042D2D4,sub_0042D2D4,src/main/generated/tiny_003.cpp,69515b8d40780576
 0x0042D338,sub_0042D338,src/main/generated/tiny_003.cpp,e899e23a7d304057
 0x0042D768,sub_0042D768,src/main/gflnet/P2pMisc.cpp,c039c1e7ae6cd392
-0x0042D770,24Unk_main_vtable_005DFE10C1Ev,src/main/generated/dtors_001.cpp,01a227b9e64c7416
+0x0042D770,24Unk_main_vtable_005DFE10C1Ev,src/main/generated/dtors_000_part_008.cpp,61ddd69f273cb51b
 code.bin:0x0042D780,Unk_main_vtable_005DFE10D0Ev,src/main/unsorted/DeletingDtors.cpp,2272a27755514a81
 0x0042D784,sub_0042D784,src/main/generated/tiny_003.cpp,e47604b53564c1f4
 0x0042DB54,sub_0042DB54,src/main/gflnet/BeaconManager.cpp,d46d5eb0c66b5851
@@ -11732,7 +11732,7 @@ code.bin:0x00442314,Unk_main_vtable_005E04F4D2Ev,src/main/unsorted/Structors.cpp
 0x00442468,_ZN6netapp11EntryHolder13MarkItemFlagsEPh,src/main/netapp/NetAppMisc.cpp,e36cf461a61b0200
 0x00442738,_ZN6netapp4http13NexHttpClient11AddListenerEPNS0_15NexHttpListenerE,src/main/netapp/NexHttpClient.cpp,f2c852cd3fea5da3
 0x004427AC,_ZN6netapp4http13NexHttpClient14RemoveListenerEPNS0_15NexHttpListenerE,src/main/netapp/NexHttpClient.cpp,4f42316e912964d0
-0x00442A4C,24Unk_main_vtable_005E0504C1Ev,src/main/generated/dtors_001.cpp,1c6c8e0378aedad8
+0x00442A4C,24Unk_main_vtable_005E0504C1Ev,src/main/generated/dtors_000_part_008.cpp,aa6d41298c08e00c
 0x00442B60,_ZN6netapp4http16DeleteHttpObjectEPv,src/main/netapp/NexHttpClient.cpp,aedf100133f90ab2
 0x00443064,_ZN6netapp4http13NexHttpClient10SetField0CEjj,src/main/netapp/NexHttpClient.cpp,e201ea7eb617d4c2
 0x0044306C,_ZN6netapp4http19DeleteHttpSubObjectEPv,src/main/netapp/NexHttpClient.cpp,769b2131357a0c74
@@ -11754,7 +11754,7 @@ code.bin:0x00448A94,sub_00448A94,src/main/unsorted/sub_00448A94.cpp,6703a8c96612
 0x00449BE4,_ZN6netapp6beacon16BeaconCallHolder13CancelPendingEv,src/main/netapp/BeaconAndRating.cpp,7525ea612c3d8ded
 0x0044A998,_ZN6netapp6rating15NexRatingClient11AddListenerEPv,src/main/netapp/BeaconAndRating.cpp,beeab93891df0a58
 0x0044AA0C,_ZN6netapp6rating15NexRatingClient14RemoveListenerEPv,src/main/netapp/BeaconAndRating.cpp,254bffe21e011b26
-0x0044AC50,24Unk_main_vtable_005E0610C1Ev,src/main/generated/dtors_001.cpp,2a326ec0e87e2224
+0x0044AC50,24Unk_main_vtable_005E0610C1Ev,src/main/generated/dtors_000_part_008.cpp,26864c7655824970
 0x0044ACA8,Unk_main_vtable_005E0610D1Ev,src/main/unsorted/Unk_main_vtable_005E0610.cpp,3af6549bca92b06e
 0x0044ACCC,sub_0044ACCC,src/main/generated/tiny_004.cpp,758b8abaa434b76b
 0x0044AE54,_ZN6netapp8live_cup9NetSystem11ReturnTrue0Ev,src/main/netapp/LiveCupNetSystem.cpp,b3392da7835fd601
@@ -11775,8 +11775,8 @@ code.bin:0x0044D1FC,sub_0044D1FC,src/main/unsorted/sub_0044D1FC.cpp,6426e9105947
 0x0044D280,sub_0044D280,src/main/generated/tiny_004.cpp,ca6697426e3d2943
 0x0044D468,sub_0044D468,src/main/generated/tiny_004.cpp,906d6cc5a151d5d4
 0x0044DEEC,sub_0044DEEC,src/main/generated/tiny_004.cpp,956adb9ba80f446a
-0x0044E0CC,24Unk_main_vtable_005E068CD1Ev,src/main/generated/dtors_000_part_003.cpp,6f427c987a8fb858
-0x0044E2AC,24Unk_main_vtable_005E069CD1Ev,src/main/generated/dtors_000_part_003.cpp,1d7256a71b68f0d4
+0x0044E0CC,24Unk_main_vtable_005E068CD1Ev,src/main/generated/dtors_000_part_001.cpp,080b007c599be54d
+0x0044E2AC,24Unk_main_vtable_005E069CD1Ev,src/main/generated/dtors_000_part_001.cpp,9ecfdf2af54dda60
 0x0044E2D0,sub_0044E2D0,src/main/generated/tiny_004.cpp,5c278233c4a40378
 0x0044E358,sub_0044E358,src/main/generated/tiny_004.cpp,7b35119c0d08cafc
 0x0044E674,sub_0044E674,src/main/generated/tiny_004.cpp,3b35b1f9746339f9
@@ -12164,7 +12164,7 @@ code.bin:0x004647E8,sub_004647E8,src/main/unsorted/sub_004647E8.cpp,2453f49c1d88
 code.bin:0x004648AC,sub_004648AC,src/main/unsorted/sub_004648AC.cpp,92fd26e221ddf18a
 code.bin:0x00464998,sub_00464998,src/main/unsorted/sub_00464998.cpp,2a92487393f35224
 0x004649A0,sub_004649A0,src/main/generated/tiny_004.cpp,dcb7139f5772490c
-0x00464A10,24Unk_main_vtable_005E0C94C1Ev,src/main/generated/dtors_001.cpp,6723a6411565408d
+0x00464A10,24Unk_main_vtable_005E0C94C1Ev,src/main/generated/dtors_000_part_008.cpp,80f5afcb8785ae47
 code.bin:0x00464A34,Unk_main_vtable_005E0C94D0Ev,src/main/unsorted/DeletingDtors.cpp,7b522c25df516db8
 0x00464A38,sub_00464A38,src/main/generated/tiny_004.cpp,261ee1135dd5b558
 code.bin:0x00464A3C,sub_00464A3C,src/main/unsorted/sub_00464A3C.cpp,075bc16d988995dd
@@ -12225,7 +12225,7 @@ code.bin:0x00465AC0,sub_00465AC0,src/main/unsorted/sub_00465AC0.cpp,16ca8ca32fb0
 0x00465DAC,sub_00465DAC,src/main/generated/tiny_004.cpp,a71f232d6e1dc2bb
 code.bin:0x00466434,sub_00466434,src/main/unsorted/sub_00466434.cpp,7114dc624e95ae7c
 0x0046643C,sub_0046643C,src/main/generated/tiny_004.cpp,382bace494d18af5
-0x0046644C,24Unk_main_vtable_005E0D68C1Ev,src/main/generated/dtors_001.cpp,066104bb7ce0066f
+code.bin:0x0046644C,Unk_main_vtable_005E0D68C2Ev,src/main/unsorted/Structors.cpp,4310135a2400eb97
 code.bin:0x00466464,Unk_main_vtable_005E0D68D0Ev,src/main/unsorted/DeletingDtors.cpp,100be8c9af98568d
 0x00466468,sub_00466468,src/main/generated/tiny_004.cpp,a91f52d503af1877
 code.bin:0x0046646C,sub_0046646C,src/main/unsorted/sub_0046646C.cpp,f2deebabcc3254c4
@@ -12324,13 +12324,13 @@ code.bin:0x0047BEC8,sub_0047BEC8,src/main/unsorted/sub_0047BEC8.cpp,ebd2ff3d87dd
 0x0047CC1C,sub_0047CC1C,src/main/generated/tiny_004.cpp,5a42667df06dec7a
 0x0047CC30,sub_0047CC30,src/main/generated/tiny_004.cpp,dc2ede3f4fdaba60
 0x0047CD0C,Unk_main_vtable_005E1004D1Ev,src/main/unsorted/Unk_main_vtable_005E1004.cpp,5e3967afeb868e01
-0x0047DAF8,24Unk_main_vtable_005E1014C1Ev,src/main/generated/dtors_001.cpp,ed2817814365698c
+0x0047DAF8,24Unk_main_vtable_005E1014C1Ev,src/main/generated/dtors_000_part_008.cpp,6dc4cbb26b3247ff
 0x0047DD38,sub_0047DD38,src/main/generated/tiny_004.cpp,2587c131db14408b
 0x0047DED0,sub_0047DED0,src/main/generated/tiny_004.cpp,03a6a3e3aadba279
 0x0047F500,sub_0047F500,src/main/generated/tiny_004.cpp,a17a34aadf6754a1
 code.bin:0x0047F564,sub_0047F564,src/main/unsorted/sub_0047F564.cpp,3e7da2f1034c06d9
 0x0047F5B4,sub_0047F5B4,src/main/generated/tiny_004.cpp,bb6eea4f676c5dc8
-0x0047FA50,24Unk_main_vtable_005E117CC1Ev,src/main/generated/dtors_001.cpp,3546dff6528fdf60
+0x0047FA50,24Unk_main_vtable_005E117CC1Ev,src/main/generated/dtors_000_part_008.cpp,d97a978d9ab922e9
 code.bin:0x0047FA84,Unk_main_vtable_005E117CD0Ev,src/main/unsorted/DeletingDtors.cpp,98a0e9247115c25e
 0x0047FA88,sub_0047FA88,src/main/generated/tiny_004.cpp,701d4263c4c3866a
 0x00480070,sub_00480070,src/main/generated/tiny_004.cpp,103d329977876a48
@@ -13839,6 +13839,7 @@ code.bin:0x005226B4,sub_005226B4,src/main/unsorted/sub_005226B4.cpp,17b9927e392e
 0x0052CFAC,sub_0052CFAC,src/main/generated/tiny_006.cpp,1e104f1a14b9f1eb
 0x0052D008,sub_0052D008,src/main/generated/tiny_006.cpp,f4a207cd2cd7df0a
 0x0052D064,sub_0052D064,src/main/generated/tiny_006.cpp,c962d8f4cbc2cb26
+0x0052D188,_ZN2nn3nex13MethodCallJobINS0_12CallRegisterENS0_8DOHandleENS0_3JobEED1Ev,src/main/nn/nex/MethodCallJob.cpp,d28475a35e2aa1b4
 0x0052D1D4,sub_0052D1D4,src/main/generated/tiny_006.cpp,6453cf437633e3c9
 0x0052D214,sub_0052D214,src/main/generated/tiny_006.cpp,e54c423b09aaff0b
 0x0052D2C4,sub_0052D2C4,src/main/generated/tiny_006.cpp,fc4b6d5e6c9166bd
