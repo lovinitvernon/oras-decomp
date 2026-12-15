@@ -1,0 +1,38 @@
+# entries of the function table that are not function starts (tools/functable.py leaves them out).
+# each line: <module> <address>  # inside <start>: ... | # data: ...  -- evidence checked against the
+# game's code and Ghidra's own analysis (docs/research.md, Function-boundary recovery).
+code.bin 004FF534  # inside 004FF530: the init_array function 004FF530 runs on to its return at 004FF53C and reads its pool at 004FF540
+code.bin 004FF5C4  # inside 004FF5B0: a register save scheduled inside the init_array function 004FF5B0, which reads its pool at 004FF5D0..004FF5D8
+code.bin 004FF610  # inside 004FF600: a register save scheduled inside the init_array function 004FF600 (its arguments are set before it); pool at 004FF640..004FF650
+code.bin 00500640  # inside 0050063C: second instruction of the init_array function 0050063C (ARM), which reads its pool at 00500670
+code.bin 005005EC  # inside 00500588: 00500588 sets registers at 005005DC and 005005E8 that are used after 005005EC, and returns at 00500600; its constants follow
+code.bin 00240800  # inside 002406FC: the middle of the virtual function 002406FC, which runs on to 00240A30 and reads its pool there
+code.bin 00250800  # data: a literal pool word of 00250714 (read at 0025071C)
+code.bin 002A0800  # data: six literal pool words of 002A06B0 (read at 002A06E8, 002A0738, 002A0730, 002A0734, 002A0768, 002A07B8)
+code.bin 004B0800  # data: the end of the UTF-16 string at 004B07D8 whose address 004B07D0 returns (computed from the pc)
+code.bin 00290064  # inside 00290040: 00290040 (ARM) runs on to its return at 00290074; this entry splits it
+code.bin 00290068  # inside 00290040: 00290040 (ARM) runs on to its return at 00290074; this entry splits it
+code.bin 00290072  # inside 00290040: 00290040 (ARM) runs on to its return at 00290074; this entry splits it
+code.bin 00290074  # inside 00290040: 00290040 (ARM) runs on to its return at 00290074; this entry splits it
+code.bin 00290078  # data: three literal pool words of 00290040 (read at 00290040, 00290048, 00290058)
+code.bin 002C0018  # inside 002BFFE0: one ARM function 002BFFE0..002C0078 in Ghidra's own analysis and in the code; this entry splits it
+code.bin 002C0026  # inside 002BFFE0: one ARM function 002BFFE0..002C0078 in Ghidra's own analysis and in the code; this entry splits it
+code.bin 002C0028  # inside 002BFFE0: one ARM function 002BFFE0..002C0078 in Ghidra's own analysis and in the code; this entry splits it
+code.bin 002C002A  # inside 002BFFE0: one ARM function 002BFFE0..002C0078 in Ghidra's own analysis and in the code; this entry splits it
+code.bin 002C002C  # inside 002BFFE0: one ARM function 002BFFE0..002C0078 in Ghidra's own analysis and in the code; this entry splits it
+code.bin 002C0078  # data: a literal pool word of 002BFFE0 (read at 002C000C)
+code.bin 002E0000  # inside 002DFD4C: one ARM function 002DFD4C..002E0048 (SHA-1 rounds) in Ghidra's own analysis and in the code
+code.bin 002E0024  # inside 002DFD4C: one ARM function 002DFD4C..002E0048 (SHA-1 rounds) in Ghidra's own analysis and in the code
+code.bin 002E0028  # inside 002DFD4C: one ARM function 002DFD4C..002E0048 (SHA-1 rounds) in Ghidra's own analysis and in the code
+code.bin 002E0030  # inside 002DFD4C: one ARM function 002DFD4C..002E0048 (SHA-1 rounds) in Ghidra's own analysis and in the code
+code.bin 002E0032  # inside 002DFD4C: one ARM function 002DFD4C..002E0048 (SHA-1 rounds) in Ghidra's own analysis and in the code
+code.bin 002E0034  # inside 002DFD4C: one ARM function 002DFD4C..002E0048 (SHA-1 rounds) in Ghidra's own analysis and in the code
+code.bin 002E0036  # inside 002DFD4C: one ARM function 002DFD4C..002E0048 (SHA-1 rounds) in Ghidra's own analysis and in the code
+code.bin 002E004C  # data: literal pool of 002DFD4C (the SHA-1 round constants at 002E0048..002E0054, read at 002DFDA4, 002DFE40, 002DFED8, 002DFF78)
+code.bin 002E0050  # data: literal pool of 002DFD4C (the SHA-1 round constants at 002E0048..002E0054, read at 002DFDA4, 002DFE40, 002DFED8, 002DFF78)
+code.bin 002E0064  # inside 002E0058: the virtual function 002E0058 (ARM, a slot of nn::crypto::Sha1Context) runs on to its return at 002E00B8
+code.bin 002E0068  # inside 002E0058: the virtual function 002E0058 (ARM, a slot of nn::crypto::Sha1Context) runs on to its return at 002E00B8
+code.bin 002E006A  # inside 002E0058: the virtual function 002E0058 (ARM, a slot of nn::crypto::Sha1Context) runs on to its return at 002E00B8
+code.bin 002E0074  # inside 002E0058: the virtual function 002E0058 (ARM, a slot of nn::crypto::Sha1Context) runs on to its return at 002E00B8
+code.bin 002E007C  # inside 002E0058: the virtual function 002E0058 (ARM, a slot of nn::crypto::Sha1Context) runs on to its return at 002E00B8
+code.bin 002E0080  # inside 002E0058: the virtual function 002E0058 (ARM, a slot of nn::crypto::Sha1Context) runs on to its return at 002E00B8

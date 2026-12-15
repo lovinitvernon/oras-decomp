@@ -1,0 +1,2 @@
+# starts no tool finds (tools/functable.py merges them).
+code.bin 0010493C thumb  # after the init_array function 0010492C (returns at 00104936, pool at 00104938): a Thumb function of its own that saves its registers first, in Ghidra and in the code
