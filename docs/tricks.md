@@ -532,3 +532,14 @@ relocation segment kind rather than overlapping file offset. Module functions th
 internal `.bss` tables or state structs can now use ordinary file-local `static` arrays and
 structs (e.g. `static void* s_drawCodeTable[7];` in `DllField:0x0004182C`, `0x0004185C`,
 `0x00044FF0`, `0x00045020`; `static Unk_BattleBss7AFC s_state;` in `DllBattle:0x00072C28`).
+
+## 4-float `.bss` static initializer via inline `Set(...)` (Cycle 23)
+
+In CRO `.bss` 4-float static initializers (`0.7f, 0.7f, 1.0f, 1.0f`), direct field writes
+`x = 0.7f; y = 0.7f; z = 1.0f; w = 1.0f;` allocate `s0 = 0.7f, s1 = 1.0f` and cause `armcc`
+to merge the middle two stores into `vstmia r1, {s0, s1}`. Calling an inline member setter
+`data.Set(0.7f, 0.7f, 1.0f, 1.0f)` on an `extern` `.bss` struct allocates `s1 = 0.7f, s0 = 1.0f`
+and emits four separate `vstr` instructions (`vstr s1, [r0]; vstr s1, [r0, #4]; vstr s0, [r0, #8];
+vstr s0, [r0, #0xc]`), matching all 7 44-byte initializers across `DllBackGround` (`0x00004640`),
+`DllBattle` (`0x000D3CD0`, `0x000D3CFC`, `0x000D3D28`), and `DllField` (`0x000EAE78`,
+`0x000EB52C`, `0x000EB774`) with 0 tricks.

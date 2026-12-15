@@ -30,7 +30,7 @@ measures, never decomp progress.
 
 | | |
 |---|---|
-| Decomp | **14,137 of 48,503 functions, 245,732 of 9,307,212 bytes (2.6402 %)** on branch `research/cycle12-record-subsystem` (`scripts/report.py record`). The branch base `668771c` has 13,900 / 239,404. Cycles 12–22 + CRO `.bss` tiny regeneration add **237 functions, 6,328 bytes**. |
+| Decomp | **14,176 of 48,503 functions, 247,232 of 9,307,212 bytes (2.6563 %)** on branch `research/cycle12-record-subsystem` (`scripts/report.py record`). The branch base `668771c` has 13,900 / 239,404. Cycles 12–23 + CRO `.bss` tiny regeneration add **276 functions, 7,828 bytes**. |
 | Tools pin | `lovinitvernon/matching-decomp-tools` `oras/candidate` at `1c9c042` (bumped in `f12f60f`; 50/50 synthetic tests pass). `project.toml` sets `[tiny] max = 128` (`4557a0b`). |
 | Bytecode research | Cycle 11. 1,157 AMX units decoded with normalized round trip, 530,246 instructions, 82 opcode IDs, 47,404 native callsites across 615 identities (45,958 registration-backed), 1,072 World-Atlas-linked units, 6,849 cross-layer relationships, 6,244 callsites with key witness, 4,197 exact encoded-to-key constants, 0 runtime binding promotions |
 | Research tests | 104 run, 103 passed, 1 skipped |
@@ -53,6 +53,7 @@ measures, never decomp progress.
 | 21 | Gemini | this repo (`9bef4b4`, snapshot `v9-cycle21-handoff`) | 44 more matched (1,200 B): 43 DllField (including all 6 `DrawCodeBase` slot-3 and all 6 slot-6 implementations, AMX wrappers), 1 DllSequence | **matched**, recorded |
 | T1 | Gemini (Claude takeover) | this repo (`4557a0b`, `f12f60f`, `2f4775d`, `c9b5f53`) | `[tiny] max = 128` refresh fix (`fix/refresh-tiny-max`, `1bee921`); published `oras/candidate` (`1c9c042`, 50/50 tests); 128-byte regression verified 0 losses; 6 CRO `.bss` tiny matches (+224 B) | **matched**, recorded |
 | 22 | Gemini | this repo (`18131ef`, `6b34e1f`, [tricks](tricks.md)) | `include/field/mmodel/DrawCodeBase.h` (`MoveModel::iface_a18` retyped); 21 more matched (+848 B): 4 DllField `.bss` (`0x0004182C`, `0x0004185C`, `0x00044FF0`, `0x00045020`), 1 DllBattle `.bss` (`0x00072C28`), 7 DllSequence `ICommand`, 9 code.bin (`SaveDataInterface`, `GameEvent`, `gfl::base::Thread`) | **matched**, recorded |
+| 23 | Gemini | this repo ([tricks](tricks.md)) | 39 more matched (+1,500 B): 32 DllField AMX wrappers (22 × 36 B + 10 × 40 B = 1,192 B), 7 CRO `.bss` 4-float static initializers (`Vec4f::Set` idiom: 1 `DllBackGround`, 3 `DllBattle`, 3 `DllField` = 308 B); integration audit, byte reconciliation, RTTI migration audit, branch readiness assessment | **matched**, recorded |
 | R1 | Claude | this file, § RTTI | root cause of the missing RTTI classes; measured what a tools fix recovers; RTTI flag regression | filed: [ShiromiyaG/matching-decomp-tools#1](https://github.com/ShiromiyaG/matching-decomp-tools/issues/1) |
 | R2 | Claude | this file, § Classes | MoveModel vtables verified, pure-virtual handler, class-oriented backlog, migration plan, regression tests for the fix | verified (static) |
 | R3 | Claude | this file, § Classes, § Tools | correction posted on the issue; 21 regression tests; 2 table defects; alias and MoveModel migration experiments; family batches and 4 lane A packages; relative-offset search | verified (static) |
@@ -122,6 +123,7 @@ files), recorded by `scripts/report.py record`. Cycle 17 added 14 rows and chang
 | `9bef4b4` (Cycle 21) | 43 DllField (`DrawCodeBase` slot-3 × 6, slot-6 × 6, AMX wrappers), 1 DllSequence (`0x000121B0`) | 1,200 |
 | `2f4775d` / `c9b5f53` (CRO `.bss` tiny) | `DllBattle:0x0005E9F0` 20, `0x000B52E8` 16, `0x000B6140` 36, `0x000B6164` 36; `DllField:0x000401E8` 44, `0x000A6CE4` 72 | 224 |
 | `6b34e1f` (Cycle 22) | 4 DllField `.bss` (`0x0004182C`, `0x0004185C`, `0x00044FF0`, `0x00045020`), 1 DllBattle `.bss` (`0x00072C28`), 7 DllSequence `ICommand` (`0x00001510`, `0x000057CC`, `0x000058FC`, `0x00007BFC`, `0x0000AD08`, `0x0000DEEC`, `0x00011048`), 9 code.bin (`0x003AC51C`, `0x003E4D0C`, `0x0045C38C`, `0x0045C874`, `0x0045C8CC`, `0x0045E340`, `0x0045EFE8`, `0x004632C8`, `0x00464AC4`) | 848 |
+| Cycle 23 | 32 DllField AMX wrappers (22 × 36 B + 10 × 40 B), 7 CRO `.bss` 4-float static initializers (`DllBackGround:0x00004640`, `DllBattle:0x000D3CD0`/`0x000D3CFC`/`0x000D3D28`, `DllField:0x000EAE78`/`0x000EB52C`/`0x000EB774`) | 1,500 |
 
 Gemini reported 11 + 3 + 7 for Cycles 14, 15 and 16, 14 for Cycle 17, 6 + 2 for Cycle 18 and
 58 + 5 for Cycle 19 (all reproduced; Cycle 18: `honest.py` 0 of 5,480, 8 rows added, none
@@ -598,7 +600,7 @@ tracking in `lovinitvernon/oras-decomp` issues (enabled), or in this file only (
 6. **Migration**: regenerating `config/` with the fix renames 909 classes used by 538 ledger rows; aliases first (§ Class-name migration).
 7. **Function table**: 78 virtual-function starts and 13 static initializers missing from `functions.csv` (§ Tools; filed as #2). Matching them needs the table fixed first.
 8. **Migration side effects**: an RTTI rename moves library classes out of the denominator and loses destructor names unless `ctors.csv` is regenerated with it (§ Class-name migration).
-9. **CRO `.bss` overlap (resolved at `1c9c042`)**: module sources now support file-local `static` `.bss` globals (5 hand-matched in Cycle 22) and `tiny.py --max 128` auto-matched 6 functions (+224 B); 371 larger or complex `.bss` functions remain open.
+9. **CRO `.bss` overlap (resolved at `1c9c042`)**: module sources now support file-local `static` `.bss` globals and `extern` `.bss` initializers (18 of the 382 inventory functions now matched = 824 B: 6 auto-tiny + 5 Cycle 22 + 7 Cycle 23); 364 remain open (`≤64 B`: 4, `65–128 B`: 22, `>128 B`: 338).
 
 ## Evidence a finding needs
 
