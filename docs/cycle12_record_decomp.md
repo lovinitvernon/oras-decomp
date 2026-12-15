@@ -15,7 +15,7 @@ Target: Pokémon Alpha Sapphire v1.4 (`orig/as-v1.4/exefs/code.bin`), compiler `
   - `code.bin` entries in `config/as-v1.4/matched.csv` and `build/as-v1.4/report.json` appear in **two** `where` formats: bare hex (`0x00109CD8`, 4,642 entries) and prefixed (`code.bin:0x00109CD8`, 1,390 entries in `matched.csv`).
   - The initial ad-hoc Cycle 12 baseline script filtered `":" not in x["where"]`, omitting all `code.bin:0x...` entries (`scripts/report.py` normalizes both via `module or "code.bin"`).
 - **Upstream overlap check**: **0 of 10** Cycle 12 targets (`0x003FE92C`, `0x003F1984`, `0x004E3870`, `0x003F1840`, `0x004DBFB8`, `0x003F189C`, `0x003F1560`, `0x004E3F90`, `0x0012C578`, `0x004E4194`) are matched in `origin/master` (`f9eed2d`) or local `HEAD` (`668771c`).
-- Reused verified Cycle 9–11 findings without modifying the active `E:\Projects\eonRS` checkout or expanding the eonRS patch stack.
+- Reused verified Cycle 9–11 findings without modifying the active `eonRS` checkout or expanding the eonRS patch stack.
 
 ## 2. Verified Subsystem Findings
 
