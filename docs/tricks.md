@@ -518,3 +518,17 @@ in Cycle 19).
   the 40-byte `Clear()` tail-call (`0x0045A460`, `0x0045BC2C`, `0x0045CE38`, `0x0045F6C8`).
 - Taking a local pointer to an embedded body struct at `+4` (`Body* body = &self->body;`)
   preserves `add r4, r0, #4` across the call and subsequent field initialization (`0x004670D0`).
+- Calling virtual slot 3 (`GetData()`) and slot 4 (`GetSize()`) and tail-calling `0x0015EBE0`
+  matches the 60-byte `Clear()` implementations (`0x0045C8CC`, `0x0045E340`, `0x0045EFE8`,
+  `0x00464AC4`, Cycle 22).
+- Writing two adjacent 64-bit `unsigned long long` fields (`body.a = 1; body.b = 1;`) after
+  clearing emits `mov r0, #1; mov r1, #0; mov r2, r0; mov r3, r1; stm r4, {r0, r1, r2, r3}`
+  (`savedata::Footer` `0x004632C8`, Cycle 22).
+
+## File-local `static` CRO `.bss` globals (Cycle 22)
+
+With `tools` at `1c9c042` (`fix/cro-bss-target-kind`), `match.py` resolves CRO `.bss` targets by
+relocation segment kind rather than overlapping file offset. Module functions that reference
+internal `.bss` tables or state structs can now use ordinary file-local `static` arrays and
+structs (e.g. `static void* s_drawCodeTable[7];` in `DllField:0x0004182C`, `0x0004185C`,
+`0x00044FF0`, `0x00045020`; `static Unk_BattleBss7AFC s_state;` in `DllBattle:0x00072C28`).

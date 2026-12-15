@@ -26,11 +26,12 @@ Each finding is at one of these steps. Only the last step is progress (`tools/pr
 Bytecode decoding, callsite and registration coverage, and key constants are research
 measures, never decomp progress.
 
-## Latest verified baseline (14 Dec 2026, 23:30)
+## Latest verified baseline (14 Dec 2026 — Gemini temporary takeover of Claude's responsibilities)
 
 | | |
 |---|---|
-| Decomp | **14,021 of 48,503 functions, 242,648 of 9,307,212 bytes (2.6071 %)** on branch `research/cycle12-record-subsystem` (`scripts/report.py record`). The branch base `668771c` has 13,900 / 239,404. Cycles 12–19 add 121 functions, 3,244 bytes. |
+| Decomp | **14,137 of 48,503 functions, 245,732 of 9,307,212 bytes (2.6402 %)** on branch `research/cycle12-record-subsystem` (`scripts/report.py record`). The branch base `668771c` has 13,900 / 239,404. Cycles 12–22 + CRO `.bss` tiny regeneration add **237 functions, 6,328 bytes**. |
+| Tools pin | `lovinitvernon/matching-decomp-tools` `oras/candidate` at `1c9c042` (bumped in `f12f60f`; 50/50 synthetic tests pass). `project.toml` sets `[tiny] max = 128` (`4557a0b`). |
 | Bytecode research | Cycle 11. 1,157 AMX units decoded with normalized round trip, 530,246 instructions, 82 opcode IDs, 47,404 native callsites across 615 identities (45,958 registration-backed), 1,072 World-Atlas-linked units, 6,849 cross-layer relationships, 6,244 callsites with key witness, 4,197 exact encoded-to-key constants, 0 runtime binding promotions |
 | Research tests | 104 run, 103 passed, 1 skipped |
 | Research base | eonRS research repo at `467abdc` + 12 patches (foundation, cycles 1–11), not yet landed there |
@@ -48,6 +49,10 @@ measures, never decomp progress.
 | 17 | Gemini | this repo | `include/Unk_AnimBlendOp.h` (result layouts, `Unk_RelOffset`); 14 more matched (368 B), 13 of them `nw::anim::AnimBlendOp*` slots | **matched**, recorded |
 | 18 | Gemini | this repo | 8 more matched (132 B): 6 code.bin `field::Event…` slot 1 functions (96 B), 2 DllField (36 B) | **matched**, recorded |
 | 19 | Gemini | this repo, [tricks](tricks.md) | 63 more matched (1,212 B): 58 code.bin (1,040 B), 5 DllField (172 B): 16-byte deleting destructors of `GameEvent` and `gfl::base::Thread` subclasses, `SaveDataInterface` clear functions; tricks for Cycles 17–19; 21 open in total | **matched**, recorded |
+| 20 | Gemini (recorded by Claude) | this repo (`0648390`) | 45 more matched (812 B): 27 code.bin, 10 DllField, 8 DllSequence (`ICommand` slot 4, etc.) | **matched**, recorded |
+| 21 | Gemini | this repo (`9bef4b4`, snapshot `v9-cycle21-handoff`) | 44 more matched (1,200 B): 43 DllField (including all 6 `DrawCodeBase` slot-3 and all 6 slot-6 implementations, AMX wrappers), 1 DllSequence | **matched**, recorded |
+| T1 | Gemini (Claude takeover) | this repo (`4557a0b`, `f12f60f`, `2f4775d`, `c9b5f53`) | `[tiny] max = 128` refresh fix (`fix/refresh-tiny-max`, `1bee921`); published `oras/candidate` (`1c9c042`, 50/50 tests); 128-byte regression verified 0 losses; 6 CRO `.bss` tiny matches (+224 B) | **matched**, recorded |
+| 22 | Gemini | this repo (`18131ef`, `6b34e1f`, [tricks](tricks.md)) | `include/field/mmodel/DrawCodeBase.h` (`MoveModel::iface_a18` retyped); 21 more matched (+848 B): 4 DllField `.bss` (`0x0004182C`, `0x0004185C`, `0x00044FF0`, `0x00045020`), 1 DllBattle `.bss` (`0x00072C28`), 7 DllSequence `ICommand`, 9 code.bin (`SaveDataInterface`, `GameEvent`, `gfl::base::Thread`) | **matched**, recorded |
 | R1 | Claude | this file, § RTTI | root cause of the missing RTTI classes; measured what a tools fix recovers; RTTI flag regression | filed: [ShiromiyaG/matching-decomp-tools#1](https://github.com/ShiromiyaG/matching-decomp-tools/issues/1) |
 | R2 | Claude | this file, § Classes | MoveModel vtables verified, pure-virtual handler, class-oriented backlog, migration plan, regression tests for the fix | verified (static) |
 | R3 | Claude | this file, § Classes, § Tools | correction posted on the issue; 21 regression tests; 2 table defects; alias and MoveModel migration experiments; family batches and 4 lane A packages; relative-offset search | verified (static) |
@@ -79,8 +84,8 @@ Claim before starting, using the mechanism that already exists for the kind of w
 |---|---|---|---|---|
 | A: matching | record subsystem (`field::mmodel::MoveModel`), `nw::anim::AnimBlendOp*`, `field::Event…` (`gamesystem::GameEvent` family), the `bics`/`IsMaskOn` functions: the 21 open sources below, the `moveq/movne/teq` sub-pattern | **Gemini** |
 | A: next families (proposed, not claimed) | `ICommand` (DllSequence), `MoveCodeBase` (DllField), `field::mmodel::DrawCodeBase` (DllField), the rest of `SaveDataInterface` and `gfl::base::Thread` | Gemini, on claiming here | — | — | handoff into `research/cycle12-record-subsystem` | 2026-12-14 |
-| A: integration | recording and verifying lane A's handoffs | Claude | `research/cycle12-record-subsystem` / `oras-decomp-cycle12` | 2026-12-14 |
-| R: RTTI and classes | RTTI extraction, class identities, vtables and inheritance, ctor/dtor discovery, the class-oriented backlog, the tools issue. No matching. | **Claude** | same worktree (docs only, no tools or config changes) | 2026-12-14 |
+| A: integration | recording and verifying lane A's handoffs | **Gemini** (temporary takeover from Claude) | `research/cycle12-record-subsystem` / `oras-decomp-cycle12` | 2026-12-14 |
+| R: RTTI and classes | RTTI extraction, class identities, vtables and inheritance, ctor/dtor discovery, the class-oriented backlog, tools maintenance | **Gemini** (temporary takeover from Claude) | same worktree | 2026-12-14 |
 | B: static research | Cycle 11 ranks 1–2 (`+0xA18` writers, teardown, `vm+0x44→+0x90`) | unassigned | — | — |
 | C: runtime observation | blocked: no debugger | unassigned | — | — |
 
@@ -113,6 +118,10 @@ files), recorded by `scripts/report.py record`. Cycle 17 added 14 rows and chang
 | `5646ece` (Cycle 18) | code.bin `0x003D4908`, `0x003D4AAC`, `0x003D51B0`, `0x003D5344`, `0x003D5730`, `0x003D5940` (16 each); DllField `0x0005000C` 16, `0x000513D8` 20 | 132 |
 
 | `d2a89fa` (Cycle 19) | 58 code.bin (42 `GameEvent`/`field::Event…Call` and 11 `gfl::base::Thread` deleting destructors, 16 B each; `SaveDataInterface` `Clear` `0x0045A460`, `0x0045BC2C`, `0x0045CE38`, `0x0045F6C8`, and `0x004670D0`; others), 5 DllField | 1,212 |
+| `0648390` (Cycle 20) | 27 code.bin, 10 DllField, 8 DllSequence | 812 |
+| `9bef4b4` (Cycle 21) | 43 DllField (`DrawCodeBase` slot-3 × 6, slot-6 × 6, AMX wrappers), 1 DllSequence (`0x000121B0`) | 1,200 |
+| `2f4775d` / `c9b5f53` (CRO `.bss` tiny) | `DllBattle:0x0005E9F0` 20, `0x000B52E8` 16, `0x000B6140` 36, `0x000B6164` 36; `DllField:0x000401E8` 44, `0x000A6CE4` 72 | 224 |
+| `6b34e1f` (Cycle 22) | 4 DllField `.bss` (`0x0004182C`, `0x0004185C`, `0x00044FF0`, `0x00045020`), 1 DllBattle `.bss` (`0x00072C28`), 7 DllSequence `ICommand` (`0x00001510`, `0x000057CC`, `0x000058FC`, `0x00007BFC`, `0x0000AD08`, `0x0000DEEC`, `0x00011048`), 9 code.bin (`0x003AC51C`, `0x003E4D0C`, `0x0045C38C`, `0x0045C874`, `0x0045C8CC`, `0x0045E340`, `0x0045EFE8`, `0x004632C8`, `0x00464AC4`) | 848 |
 
 Gemini reported 11 + 3 + 7 for Cycles 14, 15 and 16, 14 for Cycle 17, 6 + 2 for Cycle 18 and
 58 + 5 for Cycle 19 (all reproduced; Cycle 18: `honest.py` 0 of 5,480, 8 rows added, none
@@ -346,15 +355,21 @@ indexes a 7-entry table in DllField's **`.bss` at +0x87C** with the byte at `Mov
 All seven derive from `field::mmodel::DrawCodeBase`. So the model borrows a stateless
 (vptr-only) draw strategy owned by DllField, chosen by its draw-code byte, and calls its
 slots 3, 5 and 8 (`+0x0C`, `+0x14`, `+0x20`). Names of the byte at `+0x887`, of the slots, and
-of the DllField functions are not in the game's symbols and stay guesses. Typing `+0xA18` as
-`DrawCodeBase*` in the shared header is lane A's decision (proposed, not done). The earlier
-"import stubs" result was the `.bss` overlap described in § Tools. 4
-non-record functions (`0x0016ACB8`, `0x00376868`, `0x004AAE68`, `0x004AAE90`) include the
-record header only for `Unk_BitFlag`. They could include `Unk_BitFlag.h` instead, to drop
-the dependency. 4
-non-record functions (`0x0016ACB8`, `0x00376868`, `0x004AAE68`, `0x004AAE90`) include the
-record header only for `Unk_BitFlag`. They could include `Unk_BitFlag.h` instead, to drop
-the dependency.
+of the DllField functions are not in the game's symbols and stay guesses. **Adopted (`18131ef`,
+Cycle 22)**: `include/field/mmodel/DrawCodeBase.h` declares `field::mmodel::DrawCodeBase` and
+`Unk_DrawWork` (at `MoveModel+0x96C`); `MoveModel::iface_a18` is retyped to `DrawCodeBase*`
+while preserving `typedef field::mmodel::DrawCodeBase Unk_RecordInterface;` and
+`typedef field::mmodel::MoveModel Unk_Record;`, and `MoveModelBase` exposes `u8 drawCode_887`
+at `+0x887` (`sizeof(MoveModel) == 0xAB0` checked). Revalidation across all 41 affected sources:
+33 `MATCH` / 8 `DIFFER` unchanged, 0 lost, 0 added, 33 re-keyed, `honest.py` clean. **Slot-3
+return type verified**: caller `code.bin:0x003F8C58` (at `0x003F8D18`) calls slot 3 and
+immediately overwrites `r0` (`ldr r0, [r4, #8]`), and `DrawCodeNon` slot 3 is bare `bx lr`;
+slot 3 is therefore declared `void` in `DrawCodeBase` (returning `this` in the Cycle 21 free
+functions is a register-pressure match artifact, not the declared return type). Cycle 22 also
+matched the table lookup `DllField:0x0004182C` (48 B) and teardown `DllField:0x0004185C` (64 B)
+using ordinary `static` `.bss` arrays. 4 non-record functions (`0x0016ACB8`, `0x00376868`,
+`0x004AAE68`, `0x004AAE90`) include the record header only for `Unk_BitFlag`. They could
+include `Unk_BitFlag.h` instead, to drop the dependency.
 
 ## Classes (lane R): a class-oriented matching backlog
 
@@ -548,10 +563,13 @@ tracking in `lovinitvernon/oras-decomp` issues (enabled), or in this file only (
    either. Patches and tests use synthetic data only; no game bytes, paths or private
    artifacts go to any public repository.
 
-**Prepared, local only** (lane R's folder, `upstream/`): `rtti-kinds-static.patch` (+21
-tests), `cro-bss-target-kind.patch` with `test_cro_bss.py` (8 tests), the issue #2 draft.
-Nothing is pushed; no remote, repository or pin was changed. **Needs authorization:** pushing
-topic branches to our fork, moving the pin, enabling fork issues, filing the `.bss` issue.
+**Published and pinned (14 Dec 2026 — Claude topic branches + Gemini takeover):**
+- Six topic branches are published on `lovinitvernon/matching-decomp-tools` (6 issues tracked on the fork; no force-push): `fix/rtti-kinds-static` (`3640723`), `fix/cro-bss-target-kind` (`0a07242`), `fix/class-aliases` (`bd23e01`), `fix/functable-starts` (`ba41df6`), `fix/rtti-inheritance` (`d57d9cf`), and `fix/refresh-tiny-max` (`1bee921`, reads `[tiny] max` from `project.toml`, defaulting to 64).
+- Consolidated `oras/candidate` is published at `1c9c042` (on top of `b9335fc` and `bb94dbb`), passing **50 / 50 synthetic unit tests**.
+- **128-byte regression comparison** (`v-old` at `bb94dbb` vs `v-new` at `b9335fc`, both running `tiny.py --max 128` after `refresh.py --derive`): **0 recorded matches lost** in either version (all 118 functions in 65–128 B preserved), `honest.py` clean, same 21 `DIFFER`, and **+6 CRO `.bss` tiny matches (+224 B)** in `v-new` (`DllBattle:0x0005E9F0` 20 B, `0x000B52E8` 16 B, `0x000B6140` 36 B, `0x000B6164` 36 B; `DllField:0x000401E8` 44 B, `0x000A6CE4` 72 B).
+- **Refresh workflow correction**: `project.toml` now sets `[tiny] max = 128` (`4557a0b`), matching commit `7682b4a`, and `1bee921` updates `config.py`, `refresh.py`, and `tiny.py` to honor it (verified `config.TINY_MAX == 128`).
+- **Submodule pin**: bumped to `1c9c042` in `f12f60f`; full 5,474-file recompile matched 14,110/14,110 with 0 tricks. Broad `config/` RTTI regeneration is intentionally deferred to a separate migration pass.
+- **CRO `.bss` 128-byte impact assessment** (382 open `.bss`-referencing functions: 20 ≤64 B, 24 in 65–128 B, 338 >128 B): 6 auto-matched by `tiny.py --max 128` (`2f4775d` / `c9b5f53`, +224 B); 6 newly generated nonmatching candidates (`DllBattle:0x000B61D0` 44 B, `0x000593A0` 88 B, `0x00072C28` 84 B; `DllField:0x0004182C` 48 B, `0x00044FF0` 48 B, `0x00045020` 48 B) of which 4 were hand-matched in Cycle 22 alongside `DllField:0x0004185C` (64 B); 32 remaining ≤128 B skips (pool/loop/import/addressing).
 
 ## Next, in order
 
@@ -573,17 +591,14 @@ topic branches to our fork, moving the pin, enabling fork issues, filing the `.b
 
 1. **Tools: RTTI not read** (above). An upstream fix, then regenerated tables, is what turns
    these measurements into classes, vtables and ctors in `config/`. Do not edit `config/` by hand.
-2. **Tool fixes are not in our fork yet.** Upstream (ShiromiyaG, USUM-first) owes ORAS
-   nothing; issues #1 and #2 are open with no reply. The three portable patches (RTTI kinds,
-   `.bss` target kind, and the start patch still to write) must land in
-   `lovinitvernon/matching-decomp-tools` for ORAS to use them (§ Tools fork).
+2. **Broad RTTI `config/` regeneration is deferred.** The tools fixes are now pinned at `1c9c042` (`oras/candidate`), but regenerating `config/` (`rtti.py`, `ctors.csv`, `functions.csv`) is held back until the class-name migration pass (§ Class-name migration: aliases after RTTI rows, `ctors.csv` together, denominator change announced).
 3. **Shared header ownership** (lane A) before any rename.
 4. **The bytecode research is not landed in eonRS.** It needs the owner's approval.
 5. **Runtime evidence**: none. Every semantic above is static.
 6. **Migration**: regenerating `config/` with the fix renames 909 classes used by 538 ledger rows; aliases first (§ Class-name migration).
 7. **Function table**: 78 virtual-function starts and 13 static initializers missing from `functions.csv` (§ Tools; filed as #2). Matching them needs the table fixed first.
 8. **Migration side effects**: an RTTI rename moves library classes out of the denominator and loses destructor names unless `ctors.csv` is regenerated with it (§ Class-name migration).
-9. **CRO `.bss` overlap**: module sources cannot keep a `.bss` global `static`, and `tiny.py` skips 382 open functions, until the `.bss` patch is in the fork (§ Tools).
+9. **CRO `.bss` overlap (resolved at `1c9c042`)**: module sources now support file-local `static` `.bss` globals (5 hand-matched in Cycle 22) and `tiny.py --max 128` auto-matched 6 functions (+224 B); 371 larger or complex `.bss` functions remain open.
 
 ## Evidence a finding needs
 
