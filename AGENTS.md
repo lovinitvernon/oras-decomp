@@ -93,3 +93,30 @@ No game bytes, tables or assembly in any file.
 - Preserve existing tracked edits and other agents' work. Never use destructive resets or forced checkouts to resolve conflicts.
 - If a local file blocks an operation, stop and report it; do not remove it.
 - Never force-push.
+
+## Git workflow for agents
+
+Maintain one authoritative project history on `master` rather than indefinitely diverging
+agent branches:
+
+1. **Fetch and inspect first.** Before starting any cycle, run `git fetch --all` and check
+   `git branch -a`, `git worktree list`, and `docs/research.md` (active claims and owners)
+   so you do not duplicate existing branches or work.
+2. **Use one descriptive branch per task.** Branch from the latest `origin/master` (or the
+   active integration branch when explicitly assigned) using a clear, scoped name (e.g.
+   `match/<family-or-module>`, `tools/<topic>`, `integrate/<milestone>`). Do not create
+   duplicate or generic branches.
+3. **Document ownership and purpose.** Record your active branch, worktree, and target
+   scope in `docs/research.md` when starting work, and remove the claim when integrated
+   or dropped.
+4. **Commit only independently validated changes.** Every matching commit must pass
+   `tools/match.py check` (`RESULT: MATCH`), `tools/honest.py src include` (0 tricks), and
+   `scripts/report.py record` (for both `as-v1.4` and `or-v1.4` when `orig/or-v1.4` is
+   present), with **0 previously recorded matches lost**. Keep nonmatching WIP sources on
+   a separate WIP branch or commit so they never block integration into `master`.
+5. **Integrate regularly and avoid stale branches.** Consolidate completed work into an
+   integration PR against `master` regularly so CI (`Progress` and `Contributor Pages`)
+   publishes updated progression automatically. Do not leave long-lived unmerged branches.
+6. **Obtain explicit approval for destructive or authoritative Git actions.** Never merge
+   into `master`, push to `master`, delete local or remote branches, rewrite history, reset
+   existing branches, or discard uncommitted work without the maintainer's explicit approval.
