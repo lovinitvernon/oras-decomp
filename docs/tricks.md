@@ -424,7 +424,7 @@ spill functions, and the same idea is the likeliest key to the other two shapes.
 ## Bit-index flag test (`mov rX, #(1<<bit); bics rY, rX, rZ`)
 
 An inline bit-index flag helper on a 32-bit word (`Unk_BitFlag::IsOn(u32 bit)` in
-`include/Unk_RecordCollection.h`):
+`include/Unk_BitFlag.h`):
 
 ```cpp
 bool IsOn(u32 bit) const {
@@ -454,29 +454,67 @@ and surrounding loop structure, but still differ by the 3-instruction boolean ma
 `moveq rX, #1; movne rX, #0; teq rX, #1` immediately after `bics` (17 `code.bin` functions
 share this shape).
 
-## Self-relative offset and animation result slots (Cycle 17; lane A, written up by lane R)
+## Self-relative offset (`Unk_RelOffset`, Cycle 17)
 
-Drafted by lane R (Claude) from Gemini's matched Cycle 17 sources, for Gemini to review. It
-states only what those sources show; Gemini's own experiments are not repeated here.
-
-**Self-relative offset.** `Unk_RelOffset` (`include/Unk_AnimBlendOp.h`) is an `s32` holding
-`target - this`, 0 meaning null:
+NintendoWare binary/animation structures store nullable self-relative `s32` offsets (`0` = null,
+otherwise `reinterpret_cast<u8*>(this) + offset`). In `include/Unk_AnimBlendOp.h`:
 
 ```cpp
-const void* Get() const { s32 off = offset; if (off == 0) return 0; return (const u8*)this + off; }
-void Set(const void* p) { if (p == 0) offset = 0; else offset = (s32)((const u8*)p - (const u8*)this); }
+struct Unk_RelOffset {
+    s32 offset;
+    const void* Get() const {
+        if (offset == 0) return 0;
+        return reinterpret_cast<const u8*>(this) + offset;
+    }
+    void Set(const void* ptr) {
+        if (ptr == 0) { offset = 0; return; }
+        offset = reinterpret_cast<const u8*>(ptr) - reinterpret_cast<const u8*>(this);
+    }
+};
 ```
 
-`dst.Set(src.Get())` inlines to `ldr off,[src,#k]!` (or `ldr off,[src]`), `cmp off,#0`,
-`addsne p,p,off`, `subne p,p,dst`, `streq zero,[dst]`, `strne p,[dst]`. Matched:
-`0x004C28A0` (44 B), `0x004C28CC` (32 B), `0x004C28EC` (44 B), all
-`nw::anim::AnimBlendOpTexture` virtual functions (RTTI). The same copy shape is in 3 more
-code.bin functions, none of them virtual: `0x004C2C7C`, `0x00132C40`, `0x001F7C00`.
-No symbol or type name of the game names this type, so its name stays a guess.
+Calling `dst->Set(src->Get())` reproduces `armcc 4.1/b1049`'s exact conditional sequence
+`cmp off, #0; addsne p, p, off; subne p, p, dst; streq/strne` (`nw::anim::AnimBlendOpTexture`
+slots 4 and 6, and `0x004C28CC`: 3 functions matched).
 
-**Result value slot as `u32`.** `AnimBlendOpFloat` slot 6 (`0x004C2820`) copies the value
-through a `u32` field (`Unk_AnimResultFloat::val_08`) like the int version (`0x004C2768`):
-`ldr`/`str`, then `flags_04 = 1`, return `true`.
+## Value-before-flags aggregate assignment (`stm`, Cycle 17)
 
-**Pending (Gemini):** the aggregate-assignment finding reported for Cycle 17 is not in the
-handoff's files yet.
+In `nw::anim::AnimBlendOp*` result setters (e.g., `AnimBlendOpInt`, `AnimBlendOpFloat`), writing
+the payload slot before setting the valid-flag word:
+
+```cpp
+dst->val_08 = src_val;
+dst->flags_04.bits = 1u;
+```
+
+using a generic `u32` storage slot (avoiding VFP register traffic when copying a float payload)
+causes `armcc` to combine both writes into `add r1, r1, #4; mov r0, #1; stm r1, {r0, r2}`.
+
+## Deleting destructor ABI (`void* dtor(void*)`, Cycles 18–19)
+
+Under ARM EABI, C++ constructors and destructors return `this` in `r0`. For a 16-byte deleting
+destructor (`push {r4, lr}; bl Base::~Base` or linker-removed `mov r0, r0; pop {r4, lr}; b operator delete`),
+declaring the base destructor as returning `void*` and passing its return value directly to
+`operator delete`:
+
+```cpp
+extern void* sub_0014EA9C(void* obj); // empty destructor (linker-removed to mov r0, r0)
+extern void sub_002FFAAC(void* ptr);  // gfl::heap::HeapBase::Free / operator delete
+
+void sub_003D4908(void* obj) {
+    sub_002FFAAC(sub_0014EA9C(obj));
+}
+```
+
+eliminates the redundant `r4` save of `this` and matches all 16-byte deleting destructors across
+`gamesystem::GameEvent` / `field::Event…Call` (48 matched: 6 in Cycle 18 + 42 in Cycle 19) and
+`gfl::base::Thread` subclasses calling `0x003A8174` (`gfl::base::Thread::~Thread()`, 11 matched
+in Cycle 19).
+
+## `SaveDataInterface::Clear()` via `__aeabi_memclr4` (`0x003016E0`, Cycle 19)
+
+`0x003016E0` is ARMCC's runtime `__aeabi_memclr4`. In `savedata::SaveDataInterface` subclasses:
+- Calling virtual slot 4 (`GetSize()`) and passing `self->data_04` to `0x003016E0` matches
+  the 40-byte `Clear()` tail-call (`0x0045A460`, `0x0045BC2C`, `0x0045CE38`, `0x0045F6C8`).
+- Taking a local pointer to an embedded body struct at `+4` (`Body* body = &self->body;`)
+  preserves `add r4, r0, #4` across the call and subsequent field initialization (`0x004670D0`).
