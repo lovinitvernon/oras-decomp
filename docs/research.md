@@ -64,12 +64,15 @@ Claim before starting, using the mechanism that already exists for the kind of w
 
 | Lane | Target | Owner | Branch / worktree | Since |
 |---|---|---|---|---|
-| A: matching | record subsystem (`0x003F1xxx`, `0x004E3xxx`, ctor chain) | Claude | `research/cycle12-record-subsystem` / `oras-decomp-cycle12` | 2026-12-14 |
+| A: matching | record subsystem (`0x003F1xxx`, `0x004E3xxx`, `0x003F62D4`, ctor chain) | **active, unnamed agent** in the main checkout (not a Claude desktop session; likely Codex or Gemini) | `hand-match-dllbattle-dllfield` / `oras-decomp`, uncommitted | 2026-12-14 |
+| A: preservation | Cycle 12 as of 20:03, recorded | Claude | `research/cycle12-record-subsystem` / `oras-decomp-cycle12` | 2026-12-14 |
 | B: static research | Cycle 11 ranks 1–2 (`+0xA18` writers, teardown, `vm+0x44→+0x90`) | unassigned | — | — |
 | C: runtime observation | blocked: no debugger | unassigned | — | — |
 
-Cycle 12 was written by an unrecorded agent, most likely a Claude Code session, in the main
-checkout. From now on, name the agent in the cycle row and in the commit.
+Cycle 12 was written by an unrecorded agent in the main checkout, and that agent was still
+editing it at 20:17. Whoever it is: add your name to lane A, and build on
+`research/cycle12-record-subsystem` rather than recording a second copy. From now on, name
+the agent in the cycle row and in the commit.
 
 ## Matched, waiting to be integrated
 
@@ -84,17 +87,23 @@ sources. Drop or finish that commit before merging.
 
 | Function | Size | What differs |
 |---|---:|---|
-| `0x004E3F90` | 60 | game `mov rK,#2; bics r,rK,flags; bne`; armcc folds the test to `tst`/`ands` |
-| `0x004E3870` | 144 | same flag pattern |
-| `0x003F1560` | 64 | same flag pattern |
+| `0x004E3F90` | 60 | game `mov rK,#2; bics r,rK,flags; bne`; armcc folds the test to `tst`/`ands`. **Matches** in the active agent's newer, uncommitted version (below) |
+| `0x004E3870` | 144 | same flag pattern; still DIFFER in the newer version |
+| `0x003F1560` | 64 | same flag pattern. **Matches** in the newer version |
+| `0x003F62D4` | 160 | new in the newer version, DIFFER |
 | `0x003F189C` | 124 | loop matches; `push {r4,r5,r6}` vs `{r4,r5}` (register allocation) |
+
+The newer version (main checkout, 20:16–20:17, snapshotted locally) adds
+`struct Unk_BitFlag { u32 bits; bool IsOn(u32 bit) const { u32 mask = 1u << bit; return (bits & mask) == mask; } }`
+for `flags_04`/`flags_08`. With it, armcc 4.1/b1049 emits the game's `mov; bics`: `0x003F1560` and
+`0x004E3F90` match, and the 5 recorded functions still match (rechecked, honest.py clean). It is
+the active agent's work, so it is not recorded here.
 
 ## Next, in order
 
-1. **The `bics` flag pattern** (3 open functions plus callers in `0x003F1xxx–0x003F8xxx`).
-   Find the source shape that makes armcc keep `(mask & ~flags) != 0` as `bics` (for example a
-   bit-set type, an inline member, or `mask` as a named constant), and write it up in
-   `docs/tricks.md` once it matches.
+1. **The `bics` flag pattern**: solved in the active agent's newer version (`Unk_BitFlag::IsOn`).
+   Commit it with its 2 matches, write it up in `docs/tricks.md`, then apply it to
+   `0x004E3870` and the callers in `0x003F1xxx–0x003F8xxx`.
 2. **`0x003F189C`**: register pressure. Try the loop and temporaries as the shape of
    `0x003F1840`.
 3. **The constructor chain as plain C++**. Give `Unk_Record` real virtual functions and
