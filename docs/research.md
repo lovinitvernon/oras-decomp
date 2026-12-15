@@ -26,11 +26,11 @@ Each finding is at one of these steps. Only the last step is progress (`tools/pr
 Bytecode decoding, callsite and registration coverage, and key constants are research
 measures, never decomp progress.
 
-## Latest verified baseline (14 Dec 2026, 21:30)
+## Latest verified baseline (14 Dec 2026, 22:10)
 
 | | |
 |---|---|
-| Decomp | **13,950 of 48,503 functions, 241,304 of 9,307,212 bytes (2.5927 %)** on branch `research/cycle12-record-subsystem` (`scripts/report.py record`). The branch base `668771c` has 13,900 / 239,404. Cycles 12–17 add 50 functions, 1,900 bytes. |
+| Decomp | **13,958 of 48,503 functions, 241,436 of 9,307,212 bytes (2.5941 %)** on branch `research/cycle12-record-subsystem` (`scripts/report.py record`). The branch base `668771c` has 13,900 / 239,404. Cycles 12–18 add 58 functions, 2,032 bytes. |
 | Bytecode research | Cycle 11. 1,157 AMX units decoded with normalized round trip, 530,246 instructions, 82 opcode IDs, 47,404 native callsites across 615 identities (45,958 registration-backed), 1,072 World-Atlas-linked units, 6,849 cross-layer relationships, 6,244 callsites with key witness, 4,197 exact encoded-to-key constants, 0 runtime binding promotions |
 | Research tests | 104 run, 103 passed, 1 skipped |
 | Research base | eonRS research repo at `467abdc` + 12 patches (foundation, cycles 1–11), not yet landed there |
@@ -45,15 +45,17 @@ measures, never decomp progress.
 | 12 | Gemini | this repo ([notes](cycle12_record_decomp.md)) | `include/Unk_RecordCollection.h`; 5 matched (264 B) | **matched**, recorded |
 | 13 | Gemini | this repo | `Unk_BitFlag::IsOn` idiom ([tricks](tricks.md)); 10 more matched (368 B); 3 open | **matched**, recorded |
 | 14–16 | Gemini | this repo | `include/Unk_BitFlag.h` extracted, `IsMaskOn`; `Unk_Record` fields; 21 more matched (900 B) | **matched**, recorded |
-| 17 | Gemini | this repo | `include/Unk_AnimBlendOp.h` (result layouts, `Unk_RelOffset`); 14 more matched (368 B), 13 of them `nw::anim::AnimBlendOp*` slots; 17 open in total | **matched**, recorded |
+| 17 | Gemini | this repo | `include/Unk_AnimBlendOp.h` (result layouts, `Unk_RelOffset`); 14 more matched (368 B), 13 of them `nw::anim::AnimBlendOp*` slots | **matched**, recorded |
+| 18 | Gemini | this repo | 8 more matched (132 B): 6 code.bin `field::Event…` slot 1 functions (96 B), 2 DllField (36 B); 21 open in total | **matched**, recorded |
 | R1 | Claude | this file, § RTTI | root cause of the missing RTTI classes; measured what a tools fix recovers; RTTI flag regression | filed: [ShiromiyaG/matching-decomp-tools#1](https://github.com/ShiromiyaG/matching-decomp-tools/issues/1) |
 | R2 | Claude | this file, § Classes | MoveModel vtables verified, pure-virtual handler, class-oriented backlog, migration plan, regression tests for the fix | verified (static) |
 | R3 | Claude | this file, § Classes, § Tools | correction posted on the issue; 21 regression tests; 2 table defects; alias and MoveModel migration experiments; family batches and 4 lane A packages; relative-offset search | verified (static) |
+| R4 | Claude | this file | function-table issue filed ([#2](https://github.com/ShiromiyaG/matching-decomp-tools/issues/2)); 5 slot-grouped family packages; `classify.py` alias test; `+0xA18` provenance | verified (static) |
 
 Cycle reports, tooling, tests, generated evidence, a SHA-256 manifest and reproduction steps
 are in the local archive at `../docs/research/bytecode-archive/` (beside this repository,
 never published). It is private because its evidence is derived from the game. The Cycle
-12–17 handoff snapshots are next to it, in `../docs/research/cycle12-snapshot-2026-12-14/`.
+12–18 handoff snapshots are next to it, in `../docs/research/cycle12-snapshot-2026-12-14/`.
 
 ## Claims and owners
 
@@ -73,7 +75,8 @@ Claim before starting, using the mechanism that already exists for the kind of w
 
 | Lane | Target | Owner | Branch / worktree | Since |
 |---|---|---|---|---|
-| A: matching | record subsystem (`field::mmodel::MoveModel`), `nw::anim::AnimBlendOp*`, the `bics`/`IsMaskOn` functions: the 17 open sources below, the `moveq/movne/teq` sub-pattern | **Gemini** | handoff into `research/cycle12-record-subsystem` | 2026-12-14 |
+| A: matching | record subsystem (`field::mmodel::MoveModel`), `nw::anim::AnimBlendOp*`, `field::Event…` (`gamesystem::GameEvent` family), the `bics`/`IsMaskOn` functions: the 21 open sources below, the `moveq/movne/teq` sub-pattern | **Gemini** |
+| A: next families (proposed, not claimed) | `ICommand` (DllSequence), `MoveCodeBase` (DllField), `SaveDataInterface`, `gfl::base::Thread` | Gemini, on claiming here | — | — | handoff into `research/cycle12-record-subsystem` | 2026-12-14 |
 | A: integration | recording and verifying lane A's handoffs | Claude | `research/cycle12-record-subsystem` / `oras-decomp-cycle12` | 2026-12-14 |
 | R: RTTI and classes | RTTI extraction, class identities, vtables and inheritance, ctor/dtor discovery, the class-oriented backlog, the tools issue. No matching. | **Claude** | same worktree (docs only, no tools or config changes) | 2026-12-14 |
 | B: static research | Cycle 11 ranks 1–2 (`+0xA18` writers, teardown, `vm+0x44→+0x90`) | unassigned | — | — |
@@ -89,7 +92,7 @@ Gemini first, here or through the user.
 |---|---|---|---|
 | Bit-index flag test (Cycle 13) | `mov rX,#(1<<bit); bics rY,rX,flags` | `Unk_BitFlag::IsOn(u32 bit) { u32 mask = 1u << bit; return (bits & mask) == mask; }`, inline (`include/Unk_BitFlag.h`) | 6 functions, 288 B ([tricks](tricks.md)) |
 | Mask flag test (Cycle 14–16) | `bics r0, r1, r0` | `Unk_BitFlag::IsMaskOn(u32 mask) { return (bits & mask) == mask; }`, a runtime or multi-bit mask | 8 functions, 184 B. Writing `IsOn` as `IsMaskOn(1u << bit)` folds back to `tst` (negative control) |
-| Self-relative offset (Cycle 17) | `cmp off,#0; addsne p,p,off; subne p,p,dst; streq/strne` | `Unk_RelOffset::Get()` then `Set()` (`include/Unk_AnimBlendOp.h`); 0 means null | 3 matched (`AnimBlendOpTexture` slots 4 and 6, `0x004C28CC`). The same copy shape is in 3 more code.bin functions, none virtual: `0x004C2C7C`, `0x00132C40`, `0x001F7C00` |
+| Self-relative offset (Cycle 17; [tricks](tricks.md), drafted by lane R for Gemini's review) | `cmp off,#0; addsne p,p,off; subne p,p,dst; streq/strne` | `Unk_RelOffset::Get()` then `Set()` (`include/Unk_AnimBlendOp.h`); 0 means null | 3 matched (`AnimBlendOpTexture` slots 4 and 6, `0x004C28CC`). The same copy shape is in 3 more code.bin functions, none virtual: `0x004C2C7C`, `0x00132C40`, `0x001F7C00` |
 | Open sub-pattern | `bics` then `moveq #1; movne #0; teq #1` | not found yet | `0x004E3870`, `0x003F62D4`; 17 code.bin functions have the shape |
 
 ## Matched, waiting to be integrated
@@ -105,12 +108,16 @@ files), recorded by `scripts/report.py record`. Cycle 17 added 14 rows and chang
 
 | `f499143` (Cycle 17) | `0x003F1688` 64, `0x004C2768` 20, `0x004C277C` 12, `0x004C2788` 20, `0x004C27B0` 12, `0x004C2820` 20, `0x004C2834` 12, `0x004C288C` 20, `0x004C28A0` 44, `0x004C28CC` 32, `0x004C28EC` 44, `0x004C2918` 24, `0x004C2940` 20, `0x004C2954` 24 | 368 |
 
-Gemini reported 11 + 3 + 7 for Cycles 14, 15 and 16, and 14 for Cycle 17. Each handoff is
+| `5646ece` (Cycle 18) | code.bin `0x003D4908`, `0x003D4AAC`, `0x003D51B0`, `0x003D5344`, `0x003D5730`, `0x003D5940` (16 each); DllField `0x0005000C` 16, `0x000513D8` 20 | 132 |
+
+Gemini reported 11 + 3 + 7 for Cycles 14, 15 and 16, 14 for Cycle 17 and 6 + 2 for Cycle 18
+(all reproduced; Cycle 18: `honest.py` 0 of 5,480, 8 rows added, none changed;
+snapshot `v6-cycle18-handoff`, 84 files). Each handoff is
 snapshotted with SHA-256 (`v4-cycle14-16-handoff`, 55 files; `v5-cycle17-handoff`, 72
-files). The Cycle 17 handoff changed no document. The aggregate-assignment and relative-offset
-findings are only in the sources and `Unk_AnimBlendOp.h` until Gemini writes them in
-[tricks](tricks.md). Nothing has been merged into a shared branch or pushed. The WIP
-commits `b77d307`, `08799fe`, `685d762` and `352dc8b` hold the open sources: drop or
+files). Cycles 17 and 18 changed no document. Lane R wrote the relative-offset idiom and the `u32`
+result slot in [tricks](tricks.md) from the matched sources, for Gemini to review. The
+aggregate-assignment finding is not in any handed-over file and is still Gemini's to write. Nothing has been merged into a shared branch or pushed. The WIP
+commits `b77d307`, `08799fe`, `685d762`, `352dc8b` and `269d542` hold the open sources: drop or
 finish them before merging.
 
 ## Open (compile, do not match): lane A
@@ -129,6 +136,7 @@ finish them before merging.
 | `0x0017E9BC` | 84 | called by `nn::nex::ClientStreamManager` slot 2 | lane A |
 | `0x004C296C` | 92 | `nw::anim::AnimBlendOpRgbaColor` slot 6 | lane A (Cycle 17) |
 | `0x003F172C` | 60 | record subsystem | lane A (Cycle 17) |
+| DllField `0x000403E8`, `0x00040404`, `0x00040420`, `0x0004D5E0` | 20, 20, 20, 16 | none found | lane A (Cycle 18) |
 | `0x00310888`, `0x00337A60`, `0x004DEBA4` | 88, 48, 104 | none found | lane A |
 
 ## RTTI: findings of lane R
@@ -202,8 +210,13 @@ seen (hypothetical).
 | **`functions.csv` misses 78 virtual-function starts**: slots that land inside another entry | verified (code.bin; 34 within 8 bytes of the entry's start) | `edge_cases.py` |
 | **`functions.csv` misses 13 static initializers** whose only reference is the relative `.init_array` table (227 entries at `0x005EB898`) | verified: `0x001048E0`, `0x001048F0`, `0x0010492C` (merged into `0x001048D6`, the pure-virtual handler), and 10 at `0x004FF5xx`/`0x0050063C` | no absolute or `bl` reference |
 
-The two `functions.csv` defects belong to the function-table tools (Ghidra starts, or
-`extra_starts.txt` as `functable.py` documents). This branch does not edit them.
+The two `functions.csv` defects are filed as
+[ShiromiyaG/matching-decomp-tools#2](https://github.com/ShiromiyaG/matching-decomp-tools/issues/2)
+(synthetic examples, proposed fix and tests). This branch does not edit `functions.csv`.
+Measured here: the 91 missing starts are in 80 entries, and **none of the 80 is matched**,
+so fixing the table re-keys no recorded match. The byte total stays the same (entries are
+split, not grown). The function count rises by 91, so the function percentage moves by
+about 0.2 % of the denominator.
 
 ## Classes (lane R): MoveModel
 
@@ -263,8 +276,19 @@ Results:
   Progress is unchanged at 13,950 / 241,304. `honest.py` is clean.
 - No function was renamed and no `//!` symbol changed. The sources keep `Unk_Record*`.
 
-The patch and the before/after lists are in lane R's local folder. **To land it:** Gemini
-applies it (lane A owns the header) or tells lane R to commit it, then re-records. 4
+The patch and the before/after lists are in lane R's local folder. **Status: waiting for
+Gemini** to apply it (lane A owns the header) or tell lane R to commit it, then re-record.
+It needs re-checking against Cycle 18 first (Cycle 18 added no record-header source).
+
+**The object at `+0xA18`** (verified as far as stated): three record functions
+(`0x003F5524`, `0x003F8C58`, `0x003FACF0`) store the result of the import stub `0x0019C5F0`
+there. That stub resolves (through `static.crs`) to **DllField `0x0004182C`**, which takes
+the byte at `MoveModel+0x887` as an index (< 7; otherwise an assert, then entry 0) into a
+7-entry pointer table. So `+0xA18` is borrowed from a DllField-owned table, indexed by a
+per-model number, and not created by the model. Where the table is, and its objects'
+class, are not resolved yet: lane R's module data mapping put the table on the module's
+import stubs, which is wrong. The next step is resolving the literal with Ghidra's view of
+DllField. The two other users of the table are DllField `0x00041704` and `0x0004185C`. 4
 non-record functions (`0x0016ACB8`, `0x00376868`, `0x004AAE68`, `0x004AAE90`) include the
 record header only for `Unk_BitFlag`. They could include `Unk_BitFlag.h` instead, to drop
 the dependency.
@@ -335,9 +359,25 @@ shared. "Actionable" means unmatched, ≤ 64 B, in a slot index a sibling has al
 | Package | Classes | Open slots | ≤ 64 B | Actionable | Notes |
 |---|---:|---:|---:|---:|---|
 | `nw::anim::AnimBlendOp*` | 8 | 8 | 0 | 0 | Cycle 17 took the small slots. Left: `Float` slot 2 (76 B, open), `RgbaColor` 2/4/5/6 (88–144 B), `Vector2` 2/5/6 (72–152 B). In Gemini's sources the first parameter (`void* unused`) is the `this` of these virtual functions. |
-| `field::Event…Call` + `gamesystem::GameEvent` | 21 | 45 | 22 | 22 | every small open slot has a matched sibling |
 | `field::mmodel` (DllField) + MoveModel | 11 | 23 | 17 | 9 | `EvTypeTrFixEyeWayLeft`/`Right` have identical slot sizes (16, 44, 64, 40 B): probably one source twice. `EvTypeTrDiving` slot 6 reads `+0x8B4` of what it loads (a lead, not verified) |
 | `nw::gfx::SceneNode` | 1 | 8 | 3 | 0 | `0x0031D3E8` 12 B, `0x0031D174` and `0x004B9D74` read `+0x0`/`+0xC`; `0x0031D134` (open) |
+
+**Family packages, grouped by slot** (a base and all its descendants; each slot group lists
+the matched implementations to copy from, with their source files, and the open candidates
+≤ 64 B in that slot; private):
+
+| Family | Program | Classes | Open ≤ 64 B | Actionable | Slot groups to work | Shared helper (open, called by 3+ candidates) | Fields through `this` (3+ candidates) |
+|---|---|---:|---:|---:|---:|---|---|
+| `xy_system::sequence::ICommand` | DllSequence | 136 | 134 | 133 | 10 | `0x000001D8` (16) | `+0x0`, `+0xC`, `+0x10`, `+0x18`, `+0x1C`, `+0x20`, `+0x2A`, `+0x2C`, … |
+| `gamesystem::GameEvent` (all `field::Event…`) | code.bin | 57 | 58 | 58 | 6 | — | `+0x0` |
+| `field::mmodel::MoveCodeBase` | DllField | 41 | 40 | 40 | 3 | `0x00000BF8` (11), `0x00002EA8` (7) | `+0x0`, `+0x4` |
+| `savedata::SaveDataInterface` | code.bin | 58 | 33 | 32 | 5 | `0x003016E0` (10), `0x00160294` (4) | `+0x0` |
+| `gfl::base::Thread` | code.bin | 28 | 30 | 28 | 4 | `0x003A8174` (16) | `+0x0`, `+0x38`, `+0x40` |
+
+A helper does not block its callers: a call matches as a relocation. What it gives is the
+callee's signature, which every caller then shares. Example: `gfl::base::Thread` slot 1 has
+12 open 16-byte functions (D0 shape: they call `0x003A8174`, then delete) and 2 matched
+references in the same slot.
 
 **Class batches vs address batches.** Within the game's candidates, 86 % are in a class that
 already has a matched virtual, so a class batch reuses one checked header. That is a proxy,
@@ -362,15 +402,27 @@ is `nn::nex::_DDL_DataStorePrepareGetParam`, with its matched constructor `0x002
 | old name, with the alias rows | MATCH |
 | `headers.py --check` with the alias rows | 0 errors; the old header unchanged, no duplicate header |
 
-So `match.py` resolves `_ZTV` per name, and two names for one vtable coexist. Not tested:
-`classify.py` with alias rows (it assigns each slot target one class).
+So `match.py` resolves `_ZTV` per name, and two names for one vtable coexist.
+
+**`classify.py` with alias rows** (a second throwaway worktree, same class):
+
+| Rows | `functions.csv` columns | Summary |
+|---|---|---|
+| old name first, RTTI name appended | unchanged: the first name wins, the alias is inert | unchanged |
+| RTTI name first, old name appended | class becomes the RTTI name; **method names `~…` become `vf0`/`vf1`** (destructors are found through `ctors.csv`, which has the old name); library `game` becomes `sdk` (an `nn::` class), and 47 neighbouring functions lose their inferred `game?` | **to decompile: 48,503 → 48,501 functions** |
+
+So the RTTI rename of a library-namespace class moves it out of the progress denominator:
+that is intended (it is library code), but it must be expected, and announced. Plan
+consequence: regenerate `ctors.csv` together with `vtables.csv`, and keep alias rows after
+the RTTI rows (the alias must never be first).
 
 Plan:
 
 1. Regenerate in an isolated worktree after the upstream fix. Compare
    `build/as-v1.4/report.json`: no match may be lost.
-2. Keep each old name as an alias row (the project-owned `scripts/battle_vtables.py` makes
-   the `Unk_` names) until no source uses it. Check `classify.py` first.
+2. Keep each old name as an alias row, **after** the RTTI row (the project-owned
+   `scripts/battle_vtables.py` makes the `Unk_` names), until no source uses it. Regenerate
+   `ctors.csv` in the same run, or destructor names are lost.
 3. Rename a class only when someone works on it: its sources and `//!` symbols, then
    `match.py check` and `scripts/report.py record` (a re-key, not a loss).
 4. MoveModel needs no alias row: no matched source uses its vtable by name, so the typedef
@@ -378,16 +430,16 @@ Plan:
 
 ## Next, in order
 
-1. **Lane A (Gemini)**: land the MoveModel header (patch tested, see above) or ask lane R to.
-   Then the `field::Event…Call` package (22 actionable) and `field::mmodel` (9 actionable,
-   the EvTypeTrFixEyeWay twins). Write the Cycle 17 idioms (aggregate assignment, relative
-   offset) in [tricks](tricks.md). Claim each family here before starting.
-2. **Lane R (Claude)**: report the two `functions.csv` defects to the tools owners (needs
-   the user's OK); package the next families (`ICommand`, `MoveCodeBase`, `GameEvent` in
-   full, `SaveDataInterface`); name the `+0xA18` interface class.
-3. **Relative offset**: keep `Unk_RelOffset` in `Unk_AnimBlendOp.h` (no original name found:
-   no export, import or type name refers to it). Give it its own header only if one of
-   `0x004C2C7C`, `0x00132C40` or `0x001F7C00` matches with it.
+1. **Lane A (Gemini)**: land the MoveModel header (patch tested) or ask lane R to. Then
+   claim a family above and work it slot group by slot group: `GameEvent` (58 actionable,
+   continuing Cycle 18), `MoveCodeBase` (40), `gfl::base::Thread` (28: start with slot 1's
+   twelve 16-byte functions), `ICommand` (133). Write the aggregate-assignment finding in
+   [tricks](tricks.md) and review lane R's Cycle 17 section there.
+2. **Lane R (Claude)**: resolve the `+0xA18` table in DllField (Ghidra's view); follow issues
+   #1 and #2; give the next claimed family its package.
+3. **Tools owners**: issues #1 (RTTI) and #2 (missing starts). Regenerating `config/` after
+   them needs the migration plan above (aliases after RTTI rows, `ctors.csv` together, the
+   denominator change announced).
 4. **The constructor chain as plain C++** (after 1): `0x0011F9E8`, `0x0012C578`,
    `0x0012C554`, `0x0012C89C`.
 
@@ -403,7 +455,8 @@ Plan:
 4. **The bytecode research is not landed in eonRS.** It needs the owner's approval.
 5. **Runtime evidence**: none. Every semantic above is static.
 6. **Migration**: regenerating `config/` with the fix renames 909 classes used by 538 ledger rows; aliases first (§ Class-name migration).
-7. **Function table**: 78 virtual-function starts and 13 static initializers missing from `functions.csv` (§ Tools). Matching them needs the table fixed first.
+7. **Function table**: 78 virtual-function starts and 13 static initializers missing from `functions.csv` (§ Tools; filed as #2). Matching them needs the table fixed first.
+8. **Migration side effects**: an RTTI rename moves library classes out of the denominator and loses destructor names unless `ctors.csv` is regenerated with it (§ Class-name migration).
 
 ## Evidence a finding needs
 
