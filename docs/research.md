@@ -26,12 +26,13 @@ Each finding is at one of these steps. Only the last step is progress (`tools/pr
 Bytecode decoding, callsite and registration coverage, and key constants are research
 measures, never decomp progress.
 
-## Latest verified baseline (14 Dec 2026 — Gemini temporary takeover of Claude's responsibilities)
+## Latest verified baseline (15 Dec 2026 — RTTI Configuration Migration on `migrate/rtti-tables`)
 
 | | |
 |---|---|
-| Decomp | **14,176 of 48,503 functions, 247,232 of 9,307,212 bytes (2.6563 %)** on branch `research/cycle12-record-subsystem` (`scripts/report.py record`). The branch base `668771c` has 13,900 / 239,404. Cycles 12–23 + CRO `.bss` tiny regeneration add **276 functions, 7,828 bytes**. |
-| Tools pin | `lovinitvernon/matching-decomp-tools` `oras/candidate` at `1c9c042` (bumped in `f12f60f`; 50/50 synthetic tests pass). `project.toml` sets `[tiny] max = 128` (`4557a0b`). |
+| `master` (`f8dc5f3`, PR #4 merged) | **14,157 of 48,503 functions, 247,152 of 9,307,212 bytes (2.6555 %)** on Alpha Sapphire v1.4; **14,153 of 48,503 functions, 247,112 of 9,307,260 bytes (2.6550 %)** on Omega Ruby v1.4. |
+| `migrate/rtti-tables` | **14,164 of 48,503 functions, 247,368 of 9,307,212 bytes (2.6578 %)** on Alpha Sapphire v1.4 (`+7` functions, `+216 B` net vs `master`); **14,160 of 48,503 functions, 247,328 of 9,307,260 bytes (2.6574 %)** on Omega Ruby v1.4 (`+7` functions, `+216 B` net vs `master`). Game-only (`game, unknown`): **214,920 of 7,651,766 bytes (2.8088 %)** (denominator shrinks by `-8,844` functions / `-1,655,446 B` as RTTI classifies `nn::`, `nw::`, and `armlib` accurately). |
+| Tools pin | `lovinitvernon/matching-decomp-tools` `master` at `8888ead` (`fix/headers-missing-base` merged; 55/55 synthetic tests pass). `project.toml` sets `[tiny] max = 128` (`4557a0b`). |
 | Bytecode research | Cycle 11. 1,157 AMX units decoded with normalized round trip, 530,246 instructions, 82 opcode IDs, 47,404 native callsites across 615 identities (45,958 registration-backed), 1,072 World-Atlas-linked units, 6,849 cross-layer relationships, 6,244 callsites with key witness, 4,197 exact encoded-to-key constants, 0 runtime binding promotions |
 | Research tests | 104 run, 103 passed, 1 skipped |
 | Research base | eonRS research repo at `467abdc` + 12 patches (foundation, cycles 1–11), not yet landed there |
@@ -53,7 +54,8 @@ measures, never decomp progress.
 | 21 | Gemini | this repo (`9bef4b4`, snapshot `v9-cycle21-handoff`) | 44 more matched (1,200 B): 43 DllField (including all 6 `DrawCodeBase` slot-3 and all 6 slot-6 implementations, AMX wrappers), 1 DllSequence | **matched**, recorded |
 | T1 | Gemini (Claude takeover) | this repo (`4557a0b`, `f12f60f`, `2f4775d`, `c9b5f53`) | `[tiny] max = 128` refresh fix (`fix/refresh-tiny-max`, `1bee921`); published `oras/candidate` (`1c9c042`, 50/50 tests); 128-byte regression verified 0 losses; 6 CRO `.bss` tiny matches (+224 B) | **matched**, recorded |
 | 22 | Gemini | this repo (`18131ef`, `6b34e1f`, [tricks](tricks.md)) | `include/field/mmodel/DrawCodeBase.h` (`MoveModel::iface_a18` retyped); 21 more matched (+848 B): 4 DllField `.bss` (`0x0004182C`, `0x0004185C`, `0x00044FF0`, `0x00045020`), 1 DllBattle `.bss` (`0x00072C28`), 7 DllSequence `ICommand`, 9 code.bin (`SaveDataInterface`, `GameEvent`, `gfl::base::Thread`) | **matched**, recorded |
-| 23 | Gemini | this repo ([tricks](tricks.md)) | 39 more matched (+1,500 B): 32 DllField AMX wrappers (22 × 36 B + 10 × 40 B = 1,192 B), 7 CRO `.bss` 4-float static initializers (`Vec4f::Set` idiom: 1 `DllBackGround`, 3 `DllBattle`, 3 `DllField` = 308 B); integration audit, byte reconciliation, RTTI migration audit, branch readiness assessment | **matched**, recorded |
+| 23 | Gemini | this repo ([tricks](tricks.md)) | 39 more matched (+1,500 B): 32 DllField AMX wrappers (22 × 36 B + 10 × 40 B = 1,192 B), 7 CRO `.bss` 4-float static initializers (`Vec4f::Set` idiom: 1 `DllBackGround`, 3 `DllBattle`, 3 `DllField` = 308 B); consolidated and merged into `master` via PR #4 (`f8dc5f3`) | **merged** (`f8dc5f3`) |
+| M1 | Gemini | this repo (`migrate/rtti-tables`) | RTTI configuration migration (`classes.csv` 3,695 type_infos / 2,828 with bases, `vtables.csv` 3,431 vtables + 295 legacy aliases via `scripts/rtti_aliases.py`, `ctors.csv` 8,511 refs, `or-v1.4/functions.csv` synced); `tools/headers.py` missing-base fix (`8888ead`, 55/55 tests); 13/14 removed `[vtable]` tiny functions reconstructed as genuine C++ structors (316 B preserved; 1 template blocker `0x0052D188`); 8 new automatic RTTI structors (`+232 B`); net `+7` functions / `+216 B` on both AS and OR | **validated**, ready for PR review |
 | R1 | Claude | this file, § RTTI | root cause of the missing RTTI classes; measured what a tools fix recovers; RTTI flag regression | filed: [ShiromiyaG/matching-decomp-tools#1](https://github.com/ShiromiyaG/matching-decomp-tools/issues/1) |
 | R2 | Claude | this file, § Classes | MoveModel vtables verified, pure-virtual handler, class-oriented backlog, migration plan, regression tests for the fix | verified (static) |
 | R3 | Claude | this file, § Classes, § Tools | correction posted on the issue; 21 regression tests; 2 table defects; alias and MoveModel migration experiments; family batches and 4 lane A packages; relative-offset search | verified (static) |
@@ -83,10 +85,9 @@ Claim before starting, using the mechanism that already exists for the kind of w
 
 | Lane | Target | Owner | Branch / worktree | Since |
 |---|---|---|---|---|
-| A: matching | record subsystem (`field::mmodel::MoveModel`), `nw::anim::AnimBlendOp*`, `field::Event…` (`gamesystem::GameEvent` family), the `bics`/`IsMaskOn` functions: the 21 open sources below, the `moveq/movne/teq` sub-pattern | **Gemini** |
-| A: next families (proposed, not claimed) | `ICommand` (DllSequence), `MoveCodeBase` (DllField), `field::mmodel::DrawCodeBase` (DllField), the rest of `SaveDataInterface` and `gfl::base::Thread` | Gemini, on claiming here | — | — | handoff into `research/cycle12-record-subsystem` | 2026-12-14 |
-| A: integration | recording and verifying lane A's handoffs | **Gemini** (temporary takeover from Claude) | `research/cycle12-record-subsystem` / `oras-decomp-cycle12` | 2026-12-14 |
-| R: RTTI and classes | RTTI extraction, class identities, vtables and inheritance, ctor/dtor discovery, the class-oriented backlog, tools maintenance | **Gemini** (temporary takeover from Claude) | same worktree | 2026-12-14 |
+| A: WIP | 21 open `DIFFER` sources (`MoveModel`, `AnimBlendOp*`, `field::Event…`, `bics`/`IsMaskOn`) | **Gemini** | `wip/open-record-anim-dllfield` | 2026-12-15 |
+| A: next families (proposed, not claimed) | `ICommand` (DllSequence), `MoveCodeBase` (DllField), `field::mmodel::DrawCodeBase` (DllField), the rest of `SaveDataInterface` and `gfl::base::Thread` | Gemini, on claiming here | — | — |
+| R: RTTI migration | RTTI configuration migration, `headers.py` fix (`8888ead`), structor recovery, PR preparation | **Gemini** | `migrate/rtti-tables` / `oras-decomp-rtti` | 2026-12-15 |
 | B: static research | Cycle 11 ranks 1–2 (`+0xA18` writers, teardown, `vm+0x44→+0x90`) | unassigned | — | — |
 | C: runtime observation | blocked: no debugger | unassigned | — | — |
 
@@ -601,6 +602,31 @@ tracking in `lovinitvernon/oras-decomp` issues (enabled), or in this file only (
 7. **Function table**: 78 virtual-function starts and 13 static initializers missing from `functions.csv` (§ Tools; filed as #2). Matching them needs the table fixed first.
 8. **Migration side effects**: an RTTI rename moves library classes out of the denominator and loses destructor names unless `ctors.csv` is regenerated with it (§ Class-name migration).
 9. **CRO `.bss` overlap (resolved at `1c9c042`)**: module sources now support file-local `static` `.bss` globals and `extern` `.bss` initializers (18 of the 382 inventory functions now matched = 824 B: 6 auto-tiny + 5 Cycle 22 + 7 Cycle 23); 364 remain open (`≤64 B`: 4, `65–128 B`: 22, `>128 B`: 338).
+
+## RTTI Configuration Migration (`migrate/rtti-tables`)
+
+Completed on isolated branch `migrate/rtti-tables` (worktree `oras-decomp-rtti`) from `master` (`f8dc5f3`):
+
+1. **Header generator fix (`lovinitvernon/matching-decomp-tools` `8888ead`, `fix/headers-missing-base`)**:
+   - `tools/headers.py` previously crashed with `FileNotFoundError` in `person_slots(c, any_header=True)` when a derived class was visited before its base class header had been generated.
+   - Fixed by emitting base classes before derived classes (`order_bases_first`), guarding `person_slots` when a header has not yet been written, and evicting cached `declared_slots` on header emission.
+   - Added 5 synthetic tests (`test_headers_missing_base.py`); all **55 / 55** tools regression tests pass.
+   - Split hand-written `include/field/mmodel/MoveModelBase.h` and `include/nn/pia/local/UdsMigrationNodeInfo.h` out of `MoveModel.h` and `UdsMigrationManager.h`; repeat `tools/headers.py` runs deterministically with **0 errors** (2,889 headers written, 9 edited kept, 9,478 offset-checked members).
+2. **Recovered RTTI tables & compatibility aliases (`scripts/rtti_aliases.py`)**:
+   - `classes.csv`: **3,695** type_infos (**2,828** with recovered inheritance).
+   - `vtables.csv`: **3,431** canonical vtables (**26,698** canonical slots) + **295** legacy `Unk_*vtable*` compatibility aliases (**590** alias rows) appended after canonical rows.
+   - `ctors.csv`: **8,511** constructor/destructor references (**3,750** ctor, **2,516** dtor, **3,042** associated vtables); `fields.csv`: **13,482** fields; `config/or-v1.4/functions.csv` synced via `scripts/version_table.py or-v1.4`.
+3. **Classification & denominator impact**:
+   - Public website / `scripts/site.py` / `scripts/report.py --github` denominator is **unchanged**: **48,503** functions, **9,307,212** bytes (AS) / **9,307,260** bytes (OR).
+   - `tools/progress.py` game-only (`game, unknown`) denominator changes from **48,503 / 9,307,212 B** to **39,659 / 7,651,766 B** (`-8,844` functions, `-1,655,446 B`) as RTTI classifies `6,876` `nn::` (`sdk`/`sdk?`), `1,962` `nw::` (`nw`/`nw?`), and `6` `armlib` functions accurately.
+4. **Priority structor recovery (13 / 14 recovered, 1 template blocker)**:
+   - Reconstructed 13 of the 14 tiny functions removed for hand-stored `[vtable]` addresses as genuine C++ constructors/destructors (316 B preserved, 7 verified base structor bindings added to `config/as-v1.4/symbols.txt`): `0x00163B9C`, `0x002294D4`, `0x00242354`, `0x0024CCB4`, `0x00257DA0`, `0x002741A4`, `0x0028A49C`, `0x0028D374`, `0x00374F48`, `0x00389468`, `0x003B8330`, `0x003EB5C4`, `0x0042920C`.
+   - Remaining 1 blocker: `0x0052D188` (16 B, `nn::nex::MethodCallJob<nn::nex::CallRegister, nn::nex::DOHandle, nn::nex::Job>::~MethodCallJob()`, vtable `0x005D5BC8`) — `tools/match.py:mangle_class()` returns `None` for template classes, so the compiler-emitted vtable symbol cannot be bound from `vtables.csv`.
+5. **Additional automatic structor recovery**:
+   - Preserved all existing `src/*/generated/dtors_*.cpp` matches and extracted **8** newly matched RTTI destructors (**+232 B**: 6 in `code.bin` = 200 B, 2 in `DllPokeList` = 32 B) into `src/main/unsorted/RttiStructors.cpp` and `src/DllPokeList/unsorted/RttiStructors.cpp`.
+   - Net progression vs `master`: **+7 functions, +216 bytes** on both Alpha Sapphire (**14,164 / 247,368 B**) and Omega Ruby (**14,160 / 247,328 B**), `0` tricks (`honest.py` clean across 5,724 files), `0` duplicate ledger entries, `9/9` `test_site.py` passing.
+6. **Deferred function-start discovery (separate future milestone)**:
+   - `tools/starts.py --check` reports **92** missing function starts (**79** vtable slots + **13** `.init_array` entries `0x005EB898..0x005EBC24`) splitting **81** host entries, with **0** currently matched entries affected. Authoritative `functions.csv` boundary regeneration is kept separate from this migration.
 
 ## Evidence a finding needs
 
