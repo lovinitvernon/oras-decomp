@@ -2,6 +2,7 @@
 #define UNK_RECORD_COLLECTION_H
 
 #include "types.h"
+#include "Unk_BitFlag.h"
 
 // All class/struct names and field names below are guesses; only the verified
 // offsets and sizes (0x6C, 0x3C24, 0xAB0) are from Alpha Sapphire v1.4 code.bin.
@@ -10,17 +11,6 @@ struct Unk_Vec3f {
     f32 x;
     f32 y;
     f32 z;
-};
-
-// 32-bit flag word tested by bit index: u32 m = 1u << bit; return (bits & m) == m;
-// Under armcc 4.1/b1049, this ordinary inline method emits `mov rX, #(1<<bit); bics`.
-struct Unk_BitFlag {
-    u32 bits;
-
-    bool IsOn(u32 bit) const {
-        u32 mask = 1u << bit;
-        return (bits & mask) == mask;
-    }
 };
 
 // Virtual interface stored at Unk_Record+0xA18 (returned by CRO import 0x0019C5F0).
@@ -55,14 +45,28 @@ struct Unk_Record {
     Unk_Vec3f vec_28;            // +0x28: 3-float vector (zeroed in 0x0012C578)
     Unk_Vec3f vec_34;            // +0x34: 3-float vector copy target (0x003F1560)
     Unk_Vec3f vec_40;            // +0x40: 3-float vector copy target (0x003F15D4 / 0x003F1818)
-    u8 pad_4c[0x9C];             // +0x4C..+0xE7
+    u8 pad_4c[0x0C];             // +0x4C..+0x57
+    u8 unk_58;                   // +0x58: written by 0x003F1C20
+    u8 unk_59;                   // +0x59: callback table index (<0x17) in 0x003F1C20
+    u8 pad_5a[0x36];             // +0x5A..+0x8F
+    u8 sub_90[0x2C];             // +0x90..+0xBB (used in 0x003F1C54)
+    u8 sub_bc[0x2C];             // +0xBC..+0xE7 (used in 0x003F1644)
     u16 unk_e8;                  // +0xE8: checked == 1 in 0x003F1BD8 / 0x003F48BC
     u8 pad_ea[0x36];             // +0xEA..+0x11F
     Unk_Vec3f vec_120;           // +0x120: 3-float vector (0x003F1C08)
-    u8 pad_12c[0x738];           // +0x12C..+0x863 (includes 4x0x1B4 subarray at +0x154)
+    u8 pad_12c[0x24];            // +0x12C..+0x14F
+    u8 unk_150;                  // +0x150: clamped <= 5 in 0x003F19DC
+    u8 unk_151;                  // +0x151: clamped <= 5 in 0x003F1A0C
+    u8 lockMask_152;             // +0x152: bitmask guarding flags_04 bit 3 (0x003F4B08)
+    u8 pad_153[0x6F9];           // +0x153..+0x84B (includes 4x0x1B4 subarray at +0x154)
+    Unk_Vec3f vec_84c;           // +0x84C: 3-float vector (0x003F16E8)
+    Unk_Vec3f vec_858;           // +0x858: 3-float vector (0x003F16E8)
     Unk_Vec3f vec_864;           // +0x864: 3-float vector (0x003F1A3C)
     Unk_Vec3f vec_870;           // +0x870: 3-float vector (0x003F19C4)
-    u8 pad_87c[0x28];            // +0x87C..+0x8A3
+    f32 f_87c;                   // +0x87C: float (0x003F16E8)
+    f32 f_880;                   // +0x880: float (0x003F16E8)
+    u8 pad_884[0x1C];            // +0x884..+0x89F
+    void* ptr_8a0;               // +0x8A0: used in 0x003EF460 (+0x7C)
     u8* ptr_8a4;                 // +0x8A4: cleared in 0x0012C578 / 0x004E3BBC
     u8 pad_8a8[0xC4];            // +0x8A8..+0x96B
     u8 sub_96c[0xAC];            // +0x96C..+0xA17 (passed to iface_a18 vtable slots)

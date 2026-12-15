@@ -438,10 +438,18 @@ causes `armcc 4.1/b1049` to lower `(bits & mask) == mask` to `bics` before const
 `tst`/`ands`. Passing a pre-shifted mask directly (`(bits & 2u) == 2u` or `(2u & ~bits) == 0`)
 folds to `ands`/`tst`.
 
-Unlocked in `code.bin`: `0x003F1560` (64 B), `0x004E3F90` (60 B), `0x004E35A4` (32 B)
-(3 functions, 156 bytes); **359** additional unmatched `code.bin` ARM functions contain
-reg-reg `bics`.
+Unlocked in `code.bin`: `0x003F1560` (64 B), `0x004E3F90` (60 B), `0x004E35A4` (32 B),
+`0x00376868` (40 B), `0x004AAE68` (40 B), `0x003F15A0` (52 B) (6 functions, 288 bytes).
+
+Companion mask-parameter form (`Unk_BitFlag::IsMaskOn(u32 mask)`: `return (bits & mask) == mask;`)
+emits `bics r0, r1, r0` directly when `mask` is a runtime parameter or multi-bit constant
+(`0x0016ACB8`, `0x003FB6FC`, `0x003FB710`, `0x004AAE90`, `0x004DC694`, `0x004DC98C`,
+`0x004E4274`, `0x0018848C`: 8 functions, 184 bytes).
+
+Negative control: delegating `IsOn(bit)` to `return IsMaskOn(1u << bit);` lets `armcc`
+constant-fold `1u << bit` before `bics` lowering and collapses back to `tst`.
 
 Open sub-pattern: `0x004E3870` (144 B) and `0x003F62D4` (160 B) match the `mov #1; bics`
 and surrounding loop structure, but still differ by the 3-instruction boolean materialization
-`moveq rX, #1; movne rX, #0; teq rX, #1` immediately after `bics`.
+`moveq rX, #1; movne rX, #0; teq rX, #1` immediately after `bics` (17 `code.bin` functions
+share this shape).
