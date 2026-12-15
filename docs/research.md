@@ -26,12 +26,12 @@ Each finding is at one of these steps. Only the last step is progress (`tools/pr
 Bytecode decoding, callsite and registration coverage, and key constants are research
 measures, never decomp progress.
 
-## Latest verified baseline (15 Dec 2026 — RTTI Configuration Migration on `migrate/rtti-tables`, Claude takeover)
+## Latest verified baseline (15 Dec 2026 — RTTI migration merged into `master`, PR #5)
 
 | | |
 |---|---|
-| `master` (`f8dc5f3`, PR #4 merged) | **14,157 of 48,503 functions, 247,152 of 9,307,212 bytes (2.6555 %)** on Alpha Sapphire v1.4; **14,153 of 48,503 functions, 247,112 of 9,307,260 bytes (2.6550 %)** on Omega Ruby v1.4. |
-| `migrate/rtti-tables` | **14,165 of 48,503 functions, 247,384 of 9,307,212 bytes (2.6580 %)** on Alpha Sapphire v1.4 (`+8` functions, `+232 B` vs `master`); **14,161 of 48,503 functions, 247,344 of 9,307,260 bytes** on Omega Ruby v1.4 (`+8`, `+232 B`). By (module, address), 0 of `master`'s matches lost in either version. Game-only (`game, unknown`, `tools/progress.py`): **214,552 of 7,651,766 bytes (2.8040 %)**; the earlier 214,920 counted 34 functions twice (§ RTTI Configuration Migration, item 7). |
+| `master` before the migration (`f8dc5f3`, PR #4) | **14,157 of 48,503 functions, 247,152 of 9,307,212 bytes (2.6555 %)** on Alpha Sapphire v1.4; **14,153 of 48,503 functions, 247,112 of 9,307,260 bytes (2.6550 %)** on Omega Ruby v1.4. |
+| `master` (`e00e2b6`, PR #5 `migrate/rtti-tables` merged; normal merge commit) | **14,165 of 48,503 functions, 247,384 of 9,307,212 bytes (2.6580 %)** on Alpha Sapphire v1.4 (`+8` functions, `+232 B` vs `master`); **14,161 of 48,503 functions, 247,344 of 9,307,260 bytes** on Omega Ruby v1.4 (`+8`, `+232 B`). By (module, address), 0 of `master`'s matches lost in either version. Game-only (`game, unknown`, `tools/progress.py`): **214,552 of 7,651,766 bytes (2.8040 %)**; the earlier 214,920 counted 34 functions twice (§ RTTI Configuration Migration, item 7). After the merge: `Progress` and `Contributor Pages` succeeded on `e00e2b6` (build, deploy, persist-history); `progress-history` has the `e00e2b6` sample, and the published site shows both versions' figures above. |
 | Tools pin | `lovinitvernon/matching-decomp-tools` `master` = `oras/candidate` at `f0ecfb3` (`fix/template-class-mangling`, `fix/structors-preserve`, `fix/progress-where-spelling` merged on `8888ead`; **83 / 83** synthetic tests). `project.toml` sets `[tiny] max = 128` (`4557a0b`) and `[structors] libraries = game, sdk, nw`. |
 | Bytecode research | Cycle 11. 1,157 AMX units decoded with normalized round trip, 530,246 instructions, 82 opcode IDs, 47,404 native callsites across 615 identities (45,958 registration-backed), 1,072 World-Atlas-linked units, 6,849 cross-layer relationships, 6,244 callsites with key witness, 4,197 exact encoded-to-key constants, 0 runtime binding promotions |
 | Research tests | 104 run, 103 passed, 1 skipped |
@@ -56,7 +56,8 @@ measures, never decomp progress.
 | 22 | Gemini | this repo (`18131ef`, `6b34e1f`, [tricks](tricks.md)) | `include/field/mmodel/DrawCodeBase.h` (`MoveModel::iface_a18` retyped); 21 more matched (+848 B): 4 DllField `.bss` (`0x0004182C`, `0x0004185C`, `0x00044FF0`, `0x00045020`), 1 DllBattle `.bss` (`0x00072C28`), 7 DllSequence `ICommand`, 9 code.bin (`SaveDataInterface`, `GameEvent`, `gfl::base::Thread`) | **matched**, recorded |
 | 23 | Gemini | this repo ([tricks](tricks.md)) | 39 more matched (+1,500 B): 32 DllField AMX wrappers (22 × 36 B + 10 × 40 B = 1,192 B), 7 CRO `.bss` 4-float static initializers (`Vec4f::Set` idiom: 1 `DllBackGround`, 3 `DllBattle`, 3 `DllField` = 308 B); consolidated and merged into `master` via PR #4 (`f8dc5f3`) | **merged** (`f8dc5f3`) |
 | M1 | Gemini | this repo (`migrate/rtti-tables`) | RTTI configuration migration (`classes.csv` 3,695 type_infos / 2,828 with bases, `vtables.csv` 3,431 vtables + 295 legacy aliases via `scripts/rtti_aliases.py`, `ctors.csv` 8,511 refs, `or-v1.4/functions.csv` synced); `tools/headers.py` missing-base fix (`8888ead`, 55/55 tests); 13/14 removed `[vtable]` tiny functions reconstructed as genuine C++ structors (316 B preserved; 1 template blocker `0x0052D188`); 8 new automatic RTTI structors (`+232 B`); net `+7` functions / `+216 B` on both AS and OR | **validated**, ready for PR review |
-| M2 | Claude (takeover) | this repo (`migrate/rtti-tables`), tools fork | template-class mangling (`itanium.py`, checked against armcc's own symbols); `0x0052D188` matched as a genuine template destructor (14 / 14 recovered); `structors.py` keeps earlier matches and separates eligibility from library; `progress.py` double count found and fixed (34 functions); classification defect for 814 template-class functions found (fix published, not applied) | **validated**, PR prepared |
+| M2 | Claude (takeover) | this repo (`migrate/rtti-tables`), tools fork | template-class mangling (`itanium.py`, checked against armcc's own symbols); `0x0052D188` matched as a genuine template destructor (14 / 14 recovered); `structors.py` keeps earlier matches and separates eligibility from library; `progress.py` double count found and fixed (34 functions); classification defect for 814 template-class functions found (fix published, not applied) | **merged** (PR #5, `e00e2b6`) |
+| F1 | Claude | this repo (`migrate/function-boundaries`), § Function-boundary recovery | the 92 missing starts reproduced on the RTTI tables in both versions; each split walked as functions (modes, pools, jump tables, `--branchnop` tail calls); 85 verified, 7 need false existing starts removed; data entries found; Ghidra requirement | verified (static); `functions.csv` **not** changed |
 | R1 | Claude | this file, § RTTI | root cause of the missing RTTI classes; measured what a tools fix recovers; RTTI flag regression | filed: [ShiromiyaG/matching-decomp-tools#1](https://github.com/ShiromiyaG/matching-decomp-tools/issues/1) |
 | R2 | Claude | this file, § Classes | MoveModel vtables verified, pure-virtual handler, class-oriented backlog, migration plan, regression tests for the fix | verified (static) |
 | R3 | Claude | this file, § Classes, § Tools | correction posted on the issue; 21 regression tests; 2 table defects; alias and MoveModel migration experiments; family batches and 4 lane A packages; relative-offset search | verified (static) |
@@ -88,7 +89,7 @@ Claim before starting, using the mechanism that already exists for the kind of w
 |---|---|---|---|---|
 | A: WIP | 21 open `DIFFER` sources (`MoveModel`, `AnimBlendOp*`, `field::Event…`, `bics`/`IsMaskOn`) | **Gemini** | `wip/open-record-anim-dllfield` | 2026-12-15 |
 | A: next families (proposed, not claimed) | `ICommand` (DllSequence), `MoveCodeBase` (DllField), `field::mmodel::DrawCodeBase` (DllField), the rest of `SaveDataInterface` and `gfl::base::Thread` | Gemini, on claiming here | — | — |
-| R: RTTI migration | RTTI configuration migration, tools (`f0ecfb3`), structor recovery, PR for review | **Claude** (from Gemini) | `migrate/rtti-tables` / `oras-decomp-rtti` | 2026-12-15 |
+| R: function boundaries | Phase 6: missing starts, `functions.csv` inventory migration (separate from matching) | **Claude** | `migrate/function-boundaries` / `oras-decomp-boundaries` | 2026-12-15 |
 | B: static research | Cycle 11 ranks 1–2 (`+0xA18` writers, teardown, `vm+0x44→+0x90`) | unassigned | — | — |
 | C: runtime observation | blocked: no debugger | unassigned | — | — |
 
@@ -600,12 +601,12 @@ tracking in `lovinitvernon/oras-decomp` issues (enabled), or in this file only (
 4. **The bytecode research is not landed in eonRS.** It needs the owner's approval.
 5. **Runtime evidence**: none. Every semantic above is static.
 6. **Migration**: regenerating `config/` with the fix renames 909 classes used by 538 ledger rows; aliases first (§ Class-name migration).
-7. **Function table**: 78 virtual-function starts and 13 static initializers missing from `functions.csv` (§ Tools; filed as #2). Matching them needs the table fixed first.
+7. **Function table**: 79 virtual-function starts and 13 static initializers missing from `functions.csv` (§ Function-boundary recovery). Rebuilding the table needs Ghidra (`functable.py`), not installed on the maintainer's machine now; 7 of the starts also need false existing starts removed, for which `functable.py` has no input.
 8. **Migration side effects**: an RTTI rename moves library classes out of the denominator and loses destructor names unless `ctors.csv` is regenerated with it (§ Class-name migration).
 9. **CRO `.bss` overlap (resolved at `1c9c042`)**: module sources now support file-local `static` `.bss` globals and `extern` `.bss` initializers (18 of the 382 inventory functions now matched = 824 B: 6 auto-tiny + 5 Cycle 22 + 7 Cycle 23); 364 remain open (`≤64 B`: 4, `65–128 B`: 22, `>128 B`: 338).
 10. **Template-class functions classified as `game`** (814, 63,606 B): fix on `fix/classify-template-library`; needs a reviewed `functions.csv` regeneration (a classification change, announced with the game-only denominator change).
 11. **Duplicate handwritten sources** (20 functions, `code.bin:0x...` and `0x...`): counted once everywhere now; deleting the redundant `src/main/unsorted/sub_*.cpp` copies is a separate cleanup on `master`.
-12. **NEX delete `0x001609E0`**: blocks the deleting destructors that use it (first: `0x0052D16C`); it needs to be identified and bound before they can match.
+12. **NEX delete `0x001609E0`**: blocks the deleting destructors that use it (first: `0x0052D16C`); it needs to be identified and bound before they can match. Evidence (15 Dec): 472 code.bin functions branch to it (456 tail calls), almost all of `nn::nex` classes (a few `gflnet::nex`, `nn::pia`); it returns on null, steps back 8 bytes to a block header and tail-calls the free hook stored there, else `0x0030182C`. Consistent with a class-specific `operator delete` of NEX's object root (`nn::nex::RootObject`, a guess, as in Cycle 20's tricks); no symbol or export names it, so nothing is bound. Cycle 20's `sub_0026B2F0`-style sources call it by address name, which is not a destructor.
 
 ## RTTI Configuration Migration (`migrate/rtti-tables`)
 
@@ -636,6 +637,79 @@ Completed on isolated branch `migrate/rtti-tables` (worktree `oras-decomp-rtti`)
    - **Structor generator.** On the migrated tables, a plain `tools/structors.py` run would have deleted 57 of the 93 functions committed in `src/*/generated/dtors_*.cpp`: 36 of `sdk`/`nw` classes (no longer eligible by library) and 21 constructors whose class is now named by RTTI while its header exists only under the legacy `Unk_*` alias. `fix/structors-preserve`: `[structors] libraries` (eligibility apart from classification), alias-aware constructors, earlier files kept unless all they match is matched again, no function written twice, `build/<version>/structors_changes.txt` (new / again / kept / moved / removed / duplicate / stale). With `libraries = game, sdk, nw`: 69 regenerated, 10 kept, 14 moved, 0 new, 0 removed.
    - **Double count.** 34 functions (560 B) were each matched by two sources, one naming it `0x...` and the other `code.bin:0x...`. The ledger (`report.py`, the site) counted them once; `tools/progress.py` counted them twice (14,198 vs 14,164 on this branch before; the same 34 are on `master`). Fixed in `fix/progress-where-spelling`; the regeneration removed 14 of the generated copies. **20 remain**, all handwritten pairs (`src/main/unsorted/sub_*.cpp` beside a namespaced file such as `src/main/netapp/BattleMatchNetSystem.cpp`): a cleanup for `master`, not this migration.
    - **Classification.** 814 functions (63,606 B) of template classes are `game` in `functions.csv` although they are `nn::` (635, `sdk`), `std::` (150, `armlib`) or `nw::` (29): `classify.py` did not read a mangled class's namespace. Fix published as `fix/classify-template-library` (not merged into `oras/candidate`); it takes effect with a `functions.csv` regeneration and moves only the game-only denominator (`7,651,766 B` → about `7,588,160 B`), not the published one.
+
+## Function-boundary recovery (`migrate/function-boundaries`, Phase 6)
+
+Read-only so far: **`functions.csv` is unchanged** in both versions. Measured on `master`
+`e00e2b6` (tools `f0ecfb3`); the evidence scripts and their output are in the private archive
+(`../docs/research/function-boundaries/`).
+
+**Discovery reproduces on the RTTI tables.** `tools/starts.py --check` finds the same **92**
+new starts in both versions: **79 vtable slots** (all ARM) and **13 `.init_array`** entries
+(10 ARM, 3 Thumb; array `0x005EB898..0x005EBC24`, 227 entries, zero-bounded), splitting **81**
+entries. Alpha Sapphire and Omega Ruby give the same addresses, modes and sources, and the
+evidence below is identical piece for piece in the two images. **None of the 81 entries is
+matched**, so no ledger key changes; 17 of them end where a matched function starts, which a
+split leaves alone. The mode of every start comes from the game: the slot word's low bit, or
+the init entry's.
+
+**Each split was walked as functions**, not assumed: from each piece's first instruction, in
+its mode, internal branches extend the function, jump tables (`ldr pc, [pc, rX, lsl #2]`
+after `cmp rX, #n`) add their targets, an exit (return, tail branch, `pop`/`ldm` of `pc`) ends
+it once nothing branches past it, and then only its own literal pool and padding may follow.
+
+- **`mov r0, r0` before a start is a tail call, not padding.** armlink's `--branchnop`
+  replaces a branch to the next instruction with a NOP. 28 hosts become a one-instruction
+  function `b <next>` (the table already holds 92 such entries); 5 end in code and then the
+  NOP (`pop {…, lr}` and fall into the next start; `0x002298CC` is `add r0, r0, #0x10`: an
+  adjustment thunk). One vtable slot (`0x003BBDD8`) is itself such a function.
+- **Verified automatically: 85 starts.** 69 entries split into pieces that are each one whole
+  function (72 starts: 36 host remainders end cleanly, 28 are `b <next>`, 5 tail into the
+  next). 13 more starts are whole functions in entries whose remainder is not code (below).
+- **Need manual verification: 7 starts**, each a certain start whose end is wrong:
+  - `0x004FF530`, `0x004FF5B0`, `0x0050063C` (init): the function runs on past an existing
+    start (`0x004FF534`, `0x004FF5C4`, `0x00500640`) and reads its pool beyond it: those
+    existing starts are **false** (second instruction or a mid-function `push`).
+  - `0x004FF600` (init): runs past the end of its entry into `0x004FF610`'s.
+  - `0x002406FC` (vtable): runs past `0x00240800`, an existing entry that starts in the
+    middle of it.
+  - `0x002E0058` (vtable, ARM): its neighbours `0x002E004C`, `0x002E0050`, `0x002E0064`,
+    `0x002E0068` are entries over data or ARM code read as Thumb.
+  - `0x0010492C` (init, Thumb): ends at `0x0010493C`, where another function that no vtable,
+    init entry or call names begins: a 93rd missing start.
+- **Entries that are not code.** Ghidra made functions of the previous function's literal pool
+  (`0x00250800`, `0x00290078`, `0x002A0800`, `0x002C0078`) and of the tail of a UTF-16 string
+  (`0x004B0800`). A split leaves them as data-only entries, as today; 4 of the 6 are at
+  `…800`. The table has more such entries; finding them all is a separate audit.
+
+**Denominators** (if applied): bytes unchanged (entries are split, never grown), functions
+**+85** for the verified starts (`48,503` → `48,588`), **+92** with the 7 once their false
+neighbours are removed (and less by however many false entries go). This is inventory, not
+matching progress, and is reported as such.
+
+**What applying it needs.**
+
+1. **Ghidra.** `tools/functable.py` rebuilds `functions.csv` from the Ghidra server
+   (`tools/local/ghidra_server.py serve`), merging `extra_starts.txt` and
+   `discovered_starts.txt` with body 0. On this machine: Ghidra's settings remain
+   (`ghidra_12.1_PUBLIC`, JDK 21) but the install they point to is gone; `pyghidra` is in no
+   Python; no ORAS Ghidra project (`.rep`) was found; there is no `project.local.toml`
+   (`[paths] ghidra_install`, `ghidra_project`). Needed: Ghidra 12.x, a venv with `pyghidra`,
+   the ORAS project with code.bin and the CROs analysed, and those paths.
+2. **A decision on false starts.** `functable.py` can add starts but has no input to remove one
+   (only Ghidra's own table). The 7 manual starts need `0x004FF534`, `0x004FF5C4`,
+   `0x00500640`, `0x00240800` and the `0x002E00xx` entries removed: in the Ghidra project
+   (then rebuild), or through a new tools input, which would be a fork change with its own
+   tests.
+3. **Validation before the commit:** every start above confirmed, both versions'
+   `functions.csv` regenerated (`scripts/version_table.py or-v1.4`), `classify.py` and the
+   dependent tables run, the old and new function and byte denominators measured,
+   `report.py record` in both versions with 0 lost and no re-keyed rows, and the change
+   announced as an inventory correction.
+
+Without Ghidra, a script that only splits entries of today's `functions.csv` would reproduce
+what `functable.py` does for the 85 verified starts (body 0, the same ends), but it would be
+new tooling beside the existing workflow, so it is not done without the maintainer's choice.
 
 ## Evidence a finding needs
 
