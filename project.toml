@@ -32,3 +32,6 @@ St = "armlib"
 # file, kept out of git: see tools/project.example.toml.
 [ghidra]                         # tools/local/ghidra_server.py
 port = 18970
+
+[tiny]                           # commit 7682b4a generated tiny functions up to 128 bytes;
+max = 128                        # refresh.py --derive must use this limit so none are dropped
