@@ -9,5 +9,5 @@ void sub_003F1984(Unk_Record* record, u32 mask) {
         sub_0014EA9C(0, 0, 0);
         mask &= ~0x0809803Bu;
     }
-    record->flags_04 &= ~mask;
+    record->flags_04.bits &= ~mask;
 }

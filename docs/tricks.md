@@ -420,3 +420,28 @@ The frames that save `lr` or d8 with no call left suggest a call removed after
 register allocation (a late-inlined or late-expanded helper), but no source tried
 leaves one behind. Whoever finds the source of `0x0039B594` probably unlocks the 47
 spill functions, and the same idea is the likeliest key to the other two shapes.
+
+## Bit-index flag test (`mov rX, #(1<<bit); bics rY, rX, rZ`)
+
+An inline bit-index flag helper on a 32-bit word (`Unk_BitFlag::IsOn(u32 bit)` in
+`include/Unk_RecordCollection.h`):
+
+```cpp
+bool IsOn(u32 bit) const {
+    u32 mask = 1u << bit;
+    return (bits & mask) == mask;
+}
+```
+
+causes `armcc 4.1/b1049` to lower `(bits & mask) == mask` to `bics` before constant-folding
+`1u << bit` after inlining, producing `mov rX, #(1<<bit); bics rY, rX, rZ` instead of
+`tst`/`ands`. Passing a pre-shifted mask directly (`(bits & 2u) == 2u` or `(2u & ~bits) == 0`)
+folds to `ands`/`tst`.
+
+Unlocked in `code.bin`: `0x003F1560` (64 B), `0x004E3F90` (60 B), `0x004E35A4` (32 B)
+(3 functions, 156 bytes); **359** additional unmatched `code.bin` ARM functions contain
+reg-reg `bics`.
+
+Open sub-pattern: `0x004E3870` (144 B) and `0x003F62D4` (160 B) match the `mov #1; bics`
+and surrounding loop structure, but still differ by the 3-instruction boolean materialization
+`moveq rX, #1; movne rX, #0; teq rX, #1` immediately after `bics`.

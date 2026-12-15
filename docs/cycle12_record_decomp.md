@@ -2,10 +2,19 @@
 
 Target: Pokémon Alpha Sapphire v1.4 (`orig/as-v1.4/exefs/code.bin`), compiler `armcc 4.1/b1049` with shared flags in `project.toml`.
 
-## 1. Baseline Reconciliation
+## 1. Reconciled Progression Baseline (Alpha Sapphire v1.4)
 
-- Pre-Cycle 12 baseline (`build/as-v1.4/report.json`): `13,900` total matched entries (`4,642` in `code.bin`, `91,992` bytes).
-- None of the 9 target functions from Cycles 9–11 were previously matched in `config/as-v1.4/matched.csv`.
+- **Local branch & HEAD**: `hand-match-dllbattle-dllfield` at `668771c` (*Hand-match 4 larger code.bin functions (+1,672 bytes)*), which is **1 commit ahead** of `origin/master` (`f9eed2d`, *Merge pull request #3*).
+- **Website baseline (`origin/progress-history` `07df768`, built from `origin/master` `f9eed2d`)**:
+  - Total AS v1.4 matched: **13,862** functions / **237,172** bytes (out of 48,503 functions / 9,307,212 bytes).
+  - `code.bin` matched on website / `origin/master`: **6,028** functions / **103,248** bytes.
+- **Local recorded baseline (`HEAD` `668771c`, `config/as-v1.4/matched.csv`)**:
+  - Total AS v1.4 matched: **13,866** functions.
+  - `code.bin` matched locally recorded: **6,032** functions / **104,920** bytes (`+4` functions / `+1,672` bytes ahead of `origin/master`).
+- **Cause of initial `4,642` count discrepancy**:
+  - `code.bin` entries in `config/as-v1.4/matched.csv` and `build/as-v1.4/report.json` appear in **two** `where` formats: bare hex (`0x00109CD8`, 4,642 entries) and prefixed (`code.bin:0x00109CD8`, 1,390 entries in `matched.csv`).
+  - The initial ad-hoc Cycle 12 baseline script filtered `":" not in x["where"]`, omitting all `code.bin:0x...` entries (`scripts/report.py` normalizes both via `module or "code.bin"`).
+- **Upstream overlap check**: **0 of 10** Cycle 12 targets (`0x003FE92C`, `0x003F1984`, `0x004E3870`, `0x003F1840`, `0x004DBFB8`, `0x003F189C`, `0x003F1560`, `0x004E3F90`, `0x0012C578`, `0x004E4194`) are matched in `origin/master` (`f9eed2d`) or local `HEAD` (`668771c`).
 - Reused verified Cycle 9–11 findings without modifying the active `E:\Projects\eonRS` checkout or expanding the eonRS patch stack.
 
 ## 2. Verified Subsystem Findings
@@ -40,7 +49,9 @@ Shared partial header: `include/Unk_RecordCollection.h` (`Unk_Vec3f`, `Unk_Recor
 | `0x003F1560` | 64 B | `src/main/unsorted/sub_003F1560.cpp` | — | DIFFER (open) | Shared `mov #K; bics` BitFlag codegen pattern |
 | `0x004E3F90` | 60 B | `src/main/unsorted/sub_004E3F90.cpp` | — | DIFFER (open) | Shared `mov #K; bics` BitFlag codegen pattern |
 
-**Total verified new matches**: **5 functions, 264 bytes** (`code.bin`: 4,642 → 4,647 matched functions, 91,992 → 92,256 bytes once recorded via `scripts/report.py record`).
+**Net genuinely new Cycle 12 matches**: **+5 functions, +264 bytes** (locally verified in `build/as-v1.4/report.json`, unrecorded in `config/as-v1.4/matched.csv`):
+- Against `origin/master` / website (`f9eed2d`): `6,028 → 6,033` `code.bin` functions (`103,248 → 103,512` bytes, excluding the 4 separate functions in `668771c`).
+- Against local `HEAD` (`668771c`, `hand-match-dllbattle-dllfield`): `6,032 → 6,037` `code.bin` functions (`104,920 → 105,184` bytes).
 
 ## 4. Ranked Next Decompilation Candidates
 
