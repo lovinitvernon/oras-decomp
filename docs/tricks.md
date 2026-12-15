@@ -453,3 +453,30 @@ Open sub-pattern: `0x004E3870` (144 B) and `0x003F62D4` (160 B) match the `mov #
 and surrounding loop structure, but still differ by the 3-instruction boolean materialization
 `moveq rX, #1; movne rX, #0; teq rX, #1` immediately after `bics` (17 `code.bin` functions
 share this shape).
+
+## Self-relative offset and animation result slots (Cycle 17; lane A, written up by lane R)
+
+Drafted by lane R (Claude) from Gemini's matched Cycle 17 sources, for Gemini to review. It
+states only what those sources show; Gemini's own experiments are not repeated here.
+
+**Self-relative offset.** `Unk_RelOffset` (`include/Unk_AnimBlendOp.h`) is an `s32` holding
+`target - this`, 0 meaning null:
+
+```cpp
+const void* Get() const { s32 off = offset; if (off == 0) return 0; return (const u8*)this + off; }
+void Set(const void* p) { if (p == 0) offset = 0; else offset = (s32)((const u8*)p - (const u8*)this); }
+```
+
+`dst.Set(src.Get())` inlines to `ldr off,[src,#k]!` (or `ldr off,[src]`), `cmp off,#0`,
+`addsne p,p,off`, `subne p,p,dst`, `streq zero,[dst]`, `strne p,[dst]`. Matched:
+`0x004C28A0` (44 B), `0x004C28CC` (32 B), `0x004C28EC` (44 B), all
+`nw::anim::AnimBlendOpTexture` virtual functions (RTTI). The same copy shape is in 3 more
+code.bin functions, none of them virtual: `0x004C2C7C`, `0x00132C40`, `0x001F7C00`.
+No symbol or type name of the game names this type, so its name stays a guess.
+
+**Result value slot as `u32`.** `AnimBlendOpFloat` slot 6 (`0x004C2820`) copies the value
+through a `u32` field (`Unk_AnimResultFloat::val_08`) like the int version (`0x004C2768`):
+`ldr`/`str`, then `flags_04 = 1`, return `true`.
+
+**Pending (Gemini):** the aggregate-assignment finding reported for Cycle 17 is not in the
+handoff's files yet.
