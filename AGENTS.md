@@ -14,6 +14,8 @@ Setting up comes first (`CONTRIBUTING.md`): without the person's own copy of the
 Before research, or claiming a target outside `scripts/scan.py`'s list, read
 [docs/research.md](docs/research.md): the current baseline, who holds what, what is matched
 and waiting, and the evidence a finding needs.
+A defect in `tools/` is not fixed here: see the tools fork policy there
+([docs/research.md § Tools fork](docs/research.md#tools-fork-policy-lane-r-proposal-decisions-marked-are-the-maintainers)).
 
 ## What you may use
 
