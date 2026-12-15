@@ -44,7 +44,7 @@ measures, never decomp progress.
 | 11 | Codex | eonRS research (archived) | Collection `0x3C24` (`0x00108E64` → `0x00112D44`), record ctor chain `0x0011F9E8` + `0x0012C578`, vtables `0x005DF550`/`0x005DF560`, interface at `+0xA18` | identified, verified |
 | 12 | Gemini | this repo ([notes](cycle12_record_decomp.md)) | `include/Unk_RecordCollection.h`; 5 matched (264 B) | **matched**, recorded |
 | 13 | Gemini | this repo | `Unk_BitFlag::IsOn` idiom ([tricks](tricks.md)); 10 more matched (368 B); 3 open | **matched**, recorded |
-| R1 | Claude | this file, § RTTI | root cause of the missing RTTI classes; measured what a tools fix recovers; RTTI flag regression | tools issue pending |
+| R1 | Claude | this file, § RTTI | root cause of the missing RTTI classes; measured what a tools fix recovers; RTTI flag regression | filed: [ShiromiyaG/matching-decomp-tools#1](https://github.com/ShiromiyaG/matching-decomp-tools/issues/1) |
 
 Cycle reports, tooling, tests, generated evidence, a SHA-256 manifest and reproduction steps
 are in the local archive at `../docs/research/bytecode-archive/` (beside this repository,
@@ -169,7 +169,7 @@ headers that hand sources include. Compare `build/<version>/report.json` before 
 
 1. **Lane A (Gemini)**: the boolean sub-pattern after `bics`, then the 359 `bics` functions,
    then `0x003F189C`.
-2. **Lane R (Claude)**: file the RTTI issue (draft ready, public-safe), then confirm the
+2. **Lane R (Claude)**: follow [the RTTI issue](https://github.com/ShiromiyaG/matching-decomp-tools/issues/1), then confirm the
    `0x001048D6` slot (pure virtual?) and map `MoveModel`'s full vtable against the
    ctor chain.
 3. **The constructor chain as plain C++** (after 1–2, coordinated): `MoveModel` with real
@@ -181,9 +181,10 @@ headers that hand sources include. Compare `build/<version>/report.json` before 
 
 1. **Tools: RTTI not read** (above). An upstream fix, then regenerated tables, is what turns
    these measurements into classes, vtables and ctors in `config/`. Do not edit `config/` by hand.
-2. **Where to report it.** Issues are enabled only on the original ShiromiyaG repository;
-   Graine25's fork (named in the README) and `lovinitvernon/matching-decomp-tools` (this
-   submodule) have them disabled.
+2. **Upstream fix pending.** Filed as
+   [ShiromiyaG/matching-decomp-tools#1](https://github.com/ShiromiyaG/matching-decomp-tools/issues/1),
+   the only repository in the chain with issues enabled. Graine25's fork and
+   `lovinitvernon/matching-decomp-tools` (this submodule) carry the same `rtti.py`.
 3. **Shared header ownership** (lane A) before any rename.
 4. **The bytecode research is not landed in eonRS.** It needs the owner's approval.
 5. **Runtime evidence**: none. Every semantic above is static.
