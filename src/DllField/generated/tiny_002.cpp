@@ -28,6 +28,17 @@ void f_DllField_00098214(u8 *a0)
     }
 }
 
+//! DllField:0x000EE050 f_DllField_000EE050
+void f_DllField_000EE050()
+{
+}
+
+//! DllField:0x000EE0A4 f_DllField_000EE0A4
+void f_DllField_000EE0A4()
+{
+    f_DllField_00000240();
+}
+
 //! DllField:0x000EE0A8 f_DllField_000EE0A8
 void f_DllField_000EE0A8()
 {
