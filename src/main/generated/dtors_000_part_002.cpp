@@ -1,38 +1,15 @@
 // written by tools/structors.py: destructors and constructors from the headers; each matches
 
-#include "Unk_main_vtable_005DE430.h"
-#include "Unk_main_vtable_005DE6F4.h"
-#include "Unk_main_vtable_005DE81C.h"
-#include "Unk_main_vtable_005DE83C.h"
-#include "Unk_main_vtable_005DE8F8.h"
+#include "Unk_main_vtable_005D81E4.h"
+#include "Unk_main_vtable_005DAD0C.h"
 
-void sub_00139DA4(void *);
-void sub_002FFAAC(void *);
+void sub_00160F18(void *);
 
-//! 0x003A7ED4 24Unk_main_vtable_005DE430D1Ev
-Unk_main_vtable_005DE430::~Unk_main_vtable_005DE430() {
-    sub_00139DA4((void *)this->field_4);
-}
+//! 0x0022D2E8 24Unk_main_vtable_005DAD0CC1Ev
+Unk_main_vtable_005DAD0C::Unk_main_vtable_005DAD0C() {}
 
-//! 0x003AB544 24Unk_main_vtable_005DE6F4D1Ev
-//! 0x003AB50C 24Unk_main_vtable_005DE6F4D0Ev
-Unk_main_vtable_005DE6F4::~Unk_main_vtable_005DE6F4() {
-    if (this->field_14) { sub_00139DA4((void *)this->field_14); this->field_14 = 0; }
-}
-
-//! 0x003B0CBC 24Unk_main_vtable_005DE81CD1Ev
-//! 0x003B0C84 24Unk_main_vtable_005DE81CD0Ev
-Unk_main_vtable_005DE81C::~Unk_main_vtable_005DE81C() {
-    if (this->field_8) { sub_002FFAAC((void *)this->field_8); this->field_8 = 0; }
-}
-
-//! 0x003B0E74 24Unk_main_vtable_005DE83CD1Ev
-//! 0x003B0E3C 24Unk_main_vtable_005DE83CD0Ev
-Unk_main_vtable_005DE83C::~Unk_main_vtable_005DE83C() {
-    if (this->field_8) { sub_002FFAAC((void *)this->field_8); this->field_8 = 0; }
-}
-
-//! 0x003B5F9C 24Unk_main_vtable_005DE8F8D1Ev
-Unk_main_vtable_005DE8F8::~Unk_main_vtable_005DE8F8() {
-    sub_002FFAAC((void *)this->field_8);
+//! 0x0023D1A0 24Unk_main_vtable_005D81E4C1Ev
+Unk_main_vtable_005D81E4::Unk_main_vtable_005D81E4() {
+    sub_00160F18((void *)this->field_30);
+    sub_00160F18((void *)this->field_1C);
 }

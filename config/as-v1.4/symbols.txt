@@ -1,5 +1,14 @@
 # Global operator delete (_ZdlPv): code.bin body + verified CRO import veneers
 _ZdlPv = code.bin:0x002FFAAC
+
+# Verified RTTI base structors (code.bin; from vtables.csv slot 0 / ctors.csv)
+_ZN3gfl3grp3g3d9SceneNodeC1Ev = 0x003A0200
+_ZN2nn3nex3JobD1Ev = 0x0029F768
+_ZN2nn3nex6RootDOD1Ev = 0x002A35D8
+_ZN2nn3nex15SystemComponentD1Ev = 0x00241490
+_ZN4pead9IDisposerD1Ev = 0x003BD3B0
+_ZN10gamesystem9GameEventD1Ev = 0x001E838C
+_ZN3gfl4proc7ManagerD1Ev = 0x003AB724
 _ZdlPv = DllBackGround:0x000003A0
 _ZdlPv = DllBag:0x00000328
 _ZdlPv = DllBattle:0x000001B8
