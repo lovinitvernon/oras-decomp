@@ -35,3 +35,7 @@ port = 18970
 
 [tiny]                           # commit 7682b4a generated tiny functions up to 128 bytes;
 max = 128                        # refresh.py --derive must use this limit so none are dropped
+
+[structors]                      # tools/structors.py: whose classes' structors it writes. the RTTI
+libraries = ["game", "sdk", "nw"] # migration names nn:: and nw:: classes; before it they were "game" and
+                                 # their structors were written: they stay written (not decompiled: own)
