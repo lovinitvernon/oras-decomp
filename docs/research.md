@@ -26,11 +26,11 @@ Each finding is at one of these steps. Only the last step is progress (`tools/pr
 Bytecode decoding, callsite and registration coverage, and key constants are research
 measures, never decomp progress.
 
-## Latest verified baseline (14 Dec 2026, 20:50)
+## Latest verified baseline (14 Dec 2026, 21:30)
 
 | | |
 |---|---|
-| Decomp | **13,936 of 48,503 functions, 240,936 of 9,307,212 bytes (2.5887 %)** on branch `research/cycle12-record-subsystem` (`scripts/report.py record`). The branch base `668771c` has 13,900 / 239,404. Cycles 12–16 add 36 functions, 1,532 bytes. |
+| Decomp | **13,950 of 48,503 functions, 241,304 of 9,307,212 bytes (2.5927 %)** on branch `research/cycle12-record-subsystem` (`scripts/report.py record`). The branch base `668771c` has 13,900 / 239,404. Cycles 12–17 add 50 functions, 1,900 bytes. |
 | Bytecode research | Cycle 11. 1,157 AMX units decoded with normalized round trip, 530,246 instructions, 82 opcode IDs, 47,404 native callsites across 615 identities (45,958 registration-backed), 1,072 World-Atlas-linked units, 6,849 cross-layer relationships, 6,244 callsites with key witness, 4,197 exact encoded-to-key constants, 0 runtime binding promotions |
 | Research tests | 104 run, 103 passed, 1 skipped |
 | Research base | eonRS research repo at `467abdc` + 12 patches (foundation, cycles 1–11), not yet landed there |
@@ -44,14 +44,16 @@ measures, never decomp progress.
 | 11 | Codex | eonRS research (archived) | Collection `0x3C24` (`0x00108E64` → `0x00112D44`), record ctor chain `0x0011F9E8` + `0x0012C578`, vtables `0x005DF550`/`0x005DF560`, interface at `+0xA18` | identified, verified |
 | 12 | Gemini | this repo ([notes](cycle12_record_decomp.md)) | `include/Unk_RecordCollection.h`; 5 matched (264 B) | **matched**, recorded |
 | 13 | Gemini | this repo | `Unk_BitFlag::IsOn` idiom ([tricks](tricks.md)); 10 more matched (368 B); 3 open | **matched**, recorded |
-| 14–16 | Gemini | this repo | `include/Unk_BitFlag.h` extracted, `IsMaskOn`; `Unk_Record` fields; 21 more matched (900 B); 15 open in total | **matched**, recorded |
+| 14–16 | Gemini | this repo | `include/Unk_BitFlag.h` extracted, `IsMaskOn`; `Unk_Record` fields; 21 more matched (900 B) | **matched**, recorded |
+| 17 | Gemini | this repo | `include/Unk_AnimBlendOp.h` (result layouts, `Unk_RelOffset`); 14 more matched (368 B), 13 of them `nw::anim::AnimBlendOp*` slots; 17 open in total | **matched**, recorded |
 | R1 | Claude | this file, § RTTI | root cause of the missing RTTI classes; measured what a tools fix recovers; RTTI flag regression | filed: [ShiromiyaG/matching-decomp-tools#1](https://github.com/ShiromiyaG/matching-decomp-tools/issues/1) |
 | R2 | Claude | this file, § Classes | MoveModel vtables verified, pure-virtual handler, class-oriented backlog, migration plan, regression tests for the fix | verified (static) |
+| R3 | Claude | this file, § Classes, § Tools | correction posted on the issue; 21 regression tests; 2 table defects; alias and MoveModel migration experiments; family batches and 4 lane A packages; relative-offset search | verified (static) |
 
 Cycle reports, tooling, tests, generated evidence, a SHA-256 manifest and reproduction steps
 are in the local archive at `../docs/research/bytecode-archive/` (beside this repository,
 never published). It is private because its evidence is derived from the game. The Cycle
-12–16 handoff snapshots are next to it, in `../docs/research/cycle12-snapshot-2026-12-14/`.
+12–17 handoff snapshots are next to it, in `../docs/research/cycle12-snapshot-2026-12-14/`.
 
 ## Claims and owners
 
@@ -71,7 +73,7 @@ Claim before starting, using the mechanism that already exists for the kind of w
 
 | Lane | Target | Owner | Branch / worktree | Since |
 |---|---|---|---|---|
-| A: matching | record subsystem (`field::mmodel::MoveModel`) and the `bics`/`IsMaskOn` functions: the 15 open sources below, the `moveq/movne/teq` sub-pattern | **Gemini** | handoff into `research/cycle12-record-subsystem` | 2026-12-14 |
+| A: matching | record subsystem (`field::mmodel::MoveModel`), `nw::anim::AnimBlendOp*`, the `bics`/`IsMaskOn` functions: the 17 open sources below, the `moveq/movne/teq` sub-pattern | **Gemini** | handoff into `research/cycle12-record-subsystem` | 2026-12-14 |
 | A: integration | recording and verifying lane A's handoffs | Claude | `research/cycle12-record-subsystem` / `oras-decomp-cycle12` | 2026-12-14 |
 | R: RTTI and classes | RTTI extraction, class identities, vtables and inheritance, ctor/dtor discovery, the class-oriented backlog, the tools issue. No matching. | **Claude** | same worktree (docs only, no tools or config changes) | 2026-12-14 |
 | B: static research | Cycle 11 ranks 1–2 (`+0xA18` writers, teardown, `vm+0x44→+0x90`) | unassigned | — | — |
@@ -87,13 +89,13 @@ Gemini first, here or through the user.
 |---|---|---|---|
 | Bit-index flag test (Cycle 13) | `mov rX,#(1<<bit); bics rY,rX,flags` | `Unk_BitFlag::IsOn(u32 bit) { u32 mask = 1u << bit; return (bits & mask) == mask; }`, inline (`include/Unk_BitFlag.h`) | 6 functions, 288 B ([tricks](tricks.md)) |
 | Mask flag test (Cycle 14–16) | `bics r0, r1, r0` | `Unk_BitFlag::IsMaskOn(u32 mask) { return (bits & mask) == mask; }`, a runtime or multi-bit mask | 8 functions, 184 B. Writing `IsOn` as `IsMaskOn(1u << bit)` folds back to `tst` (negative control) |
+| Self-relative offset (Cycle 17) | `cmp off,#0; addsne p,p,off; subne p,p,dst; streq/strne` | `Unk_RelOffset::Get()` then `Set()` (`include/Unk_AnimBlendOp.h`); 0 means null | 3 matched (`AnimBlendOpTexture` slots 4 and 6, `0x004C28CC`). The same copy shape is in 3 more code.bin functions, none virtual: `0x004C2C7C`, `0x00132C40`, `0x001F7C00` |
 | Open sub-pattern | `bics` then `moveq #1; movne #0; teq #1` | not found yet | `0x004E3870`, `0x003F62D4`; 17 code.bin functions have the shape |
 
 ## Matched, waiting to be integrated
 
-All 36 checked on the branch after the `Unk_BitFlag.h` extraction: `match.py` MATCH one by
-one, `honest.py` clean (0 of 5,451 files), recorded by `scripts/report.py record` (21 new rows;
-the 15 earlier rows re-keyed for the header change).
+All 50 checked on the branch: `match.py` MATCH one by one, `honest.py` clean (0 of 5,468
+files), recorded by `scripts/report.py record`. Cycle 17 added 14 rows and changed none.
 
 | Commit | Functions | Bytes |
 |---|---|---|
@@ -101,10 +103,15 @@ the 15 earlier rows re-keyed for the header change).
 | `9ba8d6e` (Cycle 13) | `0x003F1560` 64, `0x003F15D4` 36, `0x003F1818` 40, `0x003F19C4` 24, `0x003F1A3C` 28, `0x003F1BD8` 32, `0x003F1C08` 24, `0x004E35A4` 32, `0x004E3BBC` 28, `0x004E3F90` 60 | 368 |
 | `2c26485` (Cycles 14–16) | `0x0016ACB8` 20, `0x0018848C` 44, `0x003035F4` 52, `0x00376868` 40, `0x003F15A0` 52, `0x003F1644` 52, `0x003F16E8` 60, `0x003F1918` 48, `0x003F19DC` 48, `0x003F1A0C` 48, `0x003F1C20` 52, `0x003F1C54` 52, `0x003F5AC0` 92, `0x003FB6FC` 20, `0x003FB710` 20, `0x004AAE68` 40, `0x004AAE90` 20, `0x004C27BC` 80, `0x004DC694` 20, `0x004DC98C` 20, `0x004E4274` 20 | 900 |
 
-Gemini reported 11 + 3 + 7 for Cycles 14, 15 and 16. The branch checks the 21 together,
-from the handoff snapshot (55 files, `v4-cycle14-16-handoff`, SHA-256 listed). Nothing has
-been merged into a shared branch or pushed. The WIP commits `b77d307`, `08799fe` and
-`685d762` hold the open sources: drop or finish them before merging.
+| `f499143` (Cycle 17) | `0x003F1688` 64, `0x004C2768` 20, `0x004C277C` 12, `0x004C2788` 20, `0x004C27B0` 12, `0x004C2820` 20, `0x004C2834` 12, `0x004C288C` 20, `0x004C28A0` 44, `0x004C28CC` 32, `0x004C28EC` 44, `0x004C2918` 24, `0x004C2940` 20, `0x004C2954` 24 | 368 |
+
+Gemini reported 11 + 3 + 7 for Cycles 14, 15 and 16, and 14 for Cycle 17. Each handoff is
+snapshotted with SHA-256 (`v4-cycle14-16-handoff`, 55 files; `v5-cycle17-handoff`, 72
+files). The Cycle 17 handoff changed no document. The aggregate-assignment and relative-offset
+findings are only in the sources and `Unk_AnimBlendOp.h` until Gemini writes them in
+[tricks](tricks.md). Nothing has been merged into a shared branch or pushed. The WIP
+commits `b77d307`, `08799fe`, `685d762` and `352dc8b` hold the open sources: drop or
+finish them before merging.
 
 ## Open (compile, do not match): lane A
 
@@ -120,6 +127,8 @@ been merged into a shared branch or pushed. The WIP commits `b77d307`, `08799fe`
 | `0x0031D134` | 64 | `nw::gfx::SceneNode` slot 8 (and `ParticleSet`, inherited) | lane A |
 | `0x003033E8` | 56 | called by `nw::gfx::AnimBlendOpTransform` slots 3 and 4 | lane A |
 | `0x0017E9BC` | 84 | called by `nn::nex::ClientStreamManager` slot 2 | lane A |
+| `0x004C296C` | 92 | `nw::anim::AnimBlendOpRgbaColor` slot 6 | lane A (Cycle 17) |
+| `0x003F172C` | 60 | record subsystem | lane A (Cycle 17) |
 | `0x00310888`, `0x00337A60`, `0x004DEBA4` | 88, 48, 104 | none found | lane A |
 
 ## RTTI: findings of lane R
@@ -165,10 +174,36 @@ pure-virtual handler. 63 this-adjusting thunks in secondary vtables. 188 primary
 have the D1/D0 destructor shape. 6 virtual-base edges. 1,727 module slots are imports.
 Slots are not functions: inherited slots repeat.
 
-**The issue's snippet needs a correction.** It returns as soon as any kind's `_ZTV` is
-exported, so partial exports still lose the other kinds. The tested version fills each
-missing kind on its own and leaves an ambiguous kind out. A follow-up comment is drafted,
-not posted.
+**Correction posted** ([comment](https://github.com/ShiromiyaG/matching-decomp-tools/issues/1#issuecomment-7720346263)):
+the first snippet returned as soon as any kind's `_ZTV` was exported, so partial exports
+still lost the other kinds. The corrected `kinds()` fills each missing kind on its own and
+leaves an ambiguous kind out.
+
+## Tools: verified defects and the portable fix (lane R)
+
+A diff against `tools/rtti.py` at `bb94dbb` (the submodule is unchanged) is kept in lane R's
+local folder. It holds the corrected `kinds()`, and modules that resolve `|static|` and see
+the three kinds imported from it. Run read-only on the game, it gives the measured counts
+(1,779 / 1,539 code.bin, 1,916 / 1,892 modules). Regression tests: **21 run, 21 passed**,
+synthetic data only. Each test is labelled: the fix itself; behaviour pinned so that a
+change is deliberate; a defect seen in the game, pinned as is; or a shape that was never
+seen (hypothetical).
+
+| Finding | Kind | Evidence |
+|---|---|---|
+| `kinds()` empty when `_ZTV` of the kinds is not exported | verified defect, fixed by the patch | issue #1 |
+| Partial `_ZTV` exports | hypothetical for this game (none exported), covered by the patch | 2 tests |
+| Modules cannot resolve `|static|` | verified defect, fixed by the patch | issue #1 |
+| Virtual base: `scan()` reports the vbase-offset slot (−12, −48) as if it were a sub-object offset | verified (6 edges in code.bin, 1 in modules; library stream classes) | pinned test |
+| Non-public base flag dropped | verified (35 edges in code.bin, 4 in modules) | pinned test |
+| Two primary vtables for one class: `match.vtable_address()` then gives None | verified (2 code.bin library interfaces with a virtual base, different slots: probably construction vtables) | pinned test |
+| Thumb slots, pure-virtual slots, adjustment thunks, duplicate type_info names | handled correctly | pinned tests |
+| A vtable running into a following code-pointer table | hypothetical: 0 seen in 3,431 vtables | test |
+| **`functions.csv` misses 78 virtual-function starts**: slots that land inside another entry | verified (code.bin; 34 within 8 bytes of the entry's start) | `edge_cases.py` |
+| **`functions.csv` misses 13 static initializers** whose only reference is the relative `.init_array` table (227 entries at `0x005EB898`) | verified: `0x001048E0`, `0x001048F0`, `0x0010492C` (merged into `0x001048D6`, the pure-virtual handler), and 10 at `0x004FF5xx`/`0x0050063C` | no absolute or `bl` reference |
+
+The two `functions.csv` defects belong to the function-table tools (Ghidra starts, or
+`extra_starts.txt` as `functable.py` documents). This branch does not edit them.
 
 ## Classes (lane R): MoveModel
 
@@ -176,35 +211,63 @@ The game's own type_info names:
 
 ```
 proj::motion::TerrainInterface   (no base; type_info only, no vtable emitted)
-  field::mmodel::MoveModelBase   vtable 0x005DF550
-    field::mmodel::MoveModel     vtable 0x005DF560  (no derived class)
+  field::mmodel::MoveModelBase   vtable 0x005DF550   fields +0x04..+0x8B3
+    field::mmodel::MoveModel     vtable 0x005DF560   fields +0x8B4..+0xAAF (size 0xAB0)
 ```
 
 | Slot | MoveModelBase | MoveModel | |
 |---|---|---|---|
 | 0 | `0x003F48BC` (588 B) | `0x003F48BC` (inherited) | this, 2 integer args and a float (`d0`). Uses the `mov #0x800; bics` flag test on `+0x04`. Calls `0x003EF460` (open, lane A). Unmatched. Name unknown. |
-| 1 | `0x001048D6` Thumb: **pure virtual** | `0x004E4194` (matched) | the `+0xA18` interface query; it calls `0x004E3F90` (matched) |
+| 1 | `0x001048D6` Thumb: **pure virtual** | `0x004E4194` (matched): `f32 (MoveModel*)` | the `+0xA18` interface query; it calls `0x004E3F90` (matched) |
 
-- **`0x001048D6` is the pure-virtual handler**, verified without a symbol. It raises
-  signal 12 (RVCT `SIGPVFN`, "pure virtual function called") through `0x00103174`, and the
-  raise hook is an empty stub. It sits in the armlib C++ runtime after `_ZnwjPv`. 365 of
-  the 373 words pointing at it are slots of RTTI vtables. It has no direct `bl`/`blx`
-  caller. Derived vtables override its slots 1,023 times. Not a decomp target.
-- **No virtual destructor.** No slot has the D1/D0 shape, and the records are built
-  without destructors (Cycle 11).
-- **One constructor.** `0x0011F9E8` is the only function holding either vtable address.
-  It installs `MoveModelBase`'s vtable, calls `0x0012C578`, then installs `MoveModel`'s.
-- **Unknown, kept open:** slot 0's name and exact parameters; what `TerrainInterface`
-  declares beyond these slots; the types of the `4 × 0x1B4` (`+0x154`) and `4 × 0x20`
-  (`+0xA30`) sub-objects (no type_info, so probably plain structs); the `+0xA18`
-  interface's class.
-- **`functions.csv` defect:** `0x001048D6` is listed as 134 B, but a separate routine
-  starts at `0x001048E0`. It belongs to the boundary tools, not a hand edit.
+- **Constructor `0x0011F9E8`, in order** (verified instruction by instruction):
+  1. install `MoveModelBase`'s vtable;
+  2. construct `4 × 0x1B4` at `+0x154` (array helper `0x0010018C`, element constructor
+     `0x0012C554`);
+  3. call `0x0012C578`, which writes the base fields `+0x04`…`+0x152` and `+0x820`…`+0x8B0`;
+  4. install `MoveModel`'s vtable;
+  5. write `+0x8B4`, `+0x8B8` and `+0x8BC` (0); `+0x9A0`…`+0x9A2` (`0xFF`), `+0x9A3` (0);
+     `+0x9A4` and `+0x9A6` (`0xFFFF`); `+0x9A8`, `+0x9EC` (0); `+0x9F0`…`+0x9F6`
+     (0, 0, 0, 3); `+0x9F8`, `+0x9FC`, `+0xA10`, `+0xA18`, `+0xA1C`, `+0xA20`, `+0xA24`
+     and `+0xA28` (0); `+0xA2C` (1);
+  6. construct `4 × 0x20` at `+0xA30` (element constructor `0x0012C89C`); element `+4` is
+     4, 5, 2, 3 and element `+8` is 0.
 
-**Proposed for lane A (not done):** `Unk_Record` → `field::mmodel::MoveModel` with
-`MoveModelBase` and an abstract `proj::motion::TerrainInterface` (2 virtual slots, slot 1
-pure), and the hand-held `vtable_00` replaced by real virtual functions. This needs
-Gemini's agreement, and a check that the 36 matches survive.
+  The base/derived split at `+0x8B4` follows from the vtable order. `+0xA18` (the interface)
+  is a `MoveModel` field, not a base field.
+- **`0x001048D6` is the pure-virtual handler** (signal 12, `SIGPVFN`; 365 vtable slots;
+  no direct caller; overridden 1,023 times). Not a decomp target.
+- **Destruction:** no virtual destructor (not in either vtable), and no function other than
+  the constructor stores either vtable. The array is allocated with a cookie (Cycle 11).
+  Whether a non-virtual destructor runs on teardown is still open.
+- **Unknown:** slot 0's name and parameters; `TerrainInterface`'s own declarations; the
+  `0x1B4` and `0x20` sub-object types; the `+0xA18` interface's class.
+
+**Migration experiment (Gemini agreed in principle; done in a throwaway worktree, since
+removed; nothing here changed).** The experiment did the following:
+
+- `include/proj/motion/TerrainInterface.h`: slot 0 is declared, and slot 1 is declared
+  `= 0` returning `f32`;
+- `include/field/mmodel/MoveModel.h`: `MoveModelBase` with Gemini's fields up to `+0x8B3`,
+  and `MoveModel` with the rest. The explicit `vtable_00` member became the real vptr. A
+  compile-time check holds the size at 0xAB0;
+- `Unk_Vec3f` and `Unk_RecordInterface` moved unchanged into the new header;
+- `Unk_RecordCollection.h` includes it and keeps `typedef field::mmodel::MoveModel Unk_Record;`
+  as the compatibility name.
+
+Results:
+
+- All 41 sources that include the record header compile. 33 match and the same 8 differ,
+  before and after.
+- `scripts/report.py record` re-keys exactly those 33 rows, with 0 rows lost and 0 added.
+  Progress is unchanged at 13,950 / 241,304. `honest.py` is clean.
+- No function was renamed and no `//!` symbol changed. The sources keep `Unk_Record*`.
+
+The patch and the before/after lists are in lane R's local folder. **To land it:** Gemini
+applies it (lane A owns the header) or tells lane R to commit it, then re-records. 4
+non-record functions (`0x0016ACB8`, `0x00376868`, `0x004AAE68`, `0x004AAE90`) include the
+record header only for `Unk_BitFlag`. They could include `Unk_BitFlag.h` instead, to drop
+the dependency.
 
 ## Classes (lane R): a class-oriented matching backlog
 
@@ -243,71 +306,90 @@ ranges and register-`bics` functions left out.
 | of them, in a class with 3 or more candidates | 284 | 1,364 |
 | library (`nn`, `nw`, `std`, `__rw`) | 665 | 1,958 |
 
-**Recommended for lane A, ranked by closeness to its verified work:**
+**Ranked family batches** (lane R's `batches.py`). A family is a base class and its direct
+subclasses. A batch ranks higher with more candidates, a checked header to reuse (matched
+methods in the family), slots that a sibling has already matched (the signature is then
+known), matched callers or callees, a verified lane A idiom, and an unmatched helper that 3
+or more candidates call. 546 game families hold 2,378 candidates. 631 of them sit in a slot
+that a sibling has matched, and 21 families have such a helper. Top game families:
 
-1. **`nw::anim::AnimBlendOp*`** (code.bin `0x004C27xx`–`0x004C29xx`): `AnimBlendOpBool`
-   slot 2 is matched; `Float` and `RgbaColor` are open. Siblings `AnimBlendOpInt` (3 small
-   virtuals: `0x004C2768`, `0x004C277C`, `0x004C2788`) and `AnimBlendOpTexture`
-   (`0x004C28A0`, `0x004C28CC`, `0x004C28EC`). Same base, same slots: one header covers all.
-2. **`field::mmodel` move codes and event types** (DllField): `EvTypeTrFixEyeWayLeft`/`Right`
-   (4 small virtuals each, 4 matched), `EvTypeEyeTarget`, `EvTypeTrDiving`, `MoveCodeFishing2`.
-   These are the same namespace as `MoveModel`, and they probably share its accessors.
-3. **`field::Event…Call` classes** (code.bin `0x003D4xxx`–`0x003EExxx`): `EventShopBuyCall`
-   (2 small virtuals + 3 structors, 3 matched), `EventContestCall`, `EventBattleCall`,
-   `EventFieldOpen`/`Close`. They call record functions already matched (above).
-4. **`nw::gfx::SceneNode`** (3 small virtuals, including the open `0x0031D134`).
+| Family (base) | Program | Candidates | Median size | Sibling-matched slot | Helper that unlocks several |
+|---|---|---:|---:|---:|---|
+| `xy_system::sequence::ICommand` | DllSequence | 132 | 48 | 132 | — |
+| `netapp::battle_match::ProcBase` | DllBattleMatch | 206 | 40 | 38 | — |
+| `gamesystem::GameEvent` (includes the `field::Event…Call` classes) | code.bin | 68 | 16 | 59 | `0x001094C4` (6 callers) |
+| `field::subscreen::pss::subproc::PssSubProcBase` | DllField | 79 | 56 | 28 | — |
+| `field::mmodel::MoveCodeBase` | DllField | 40 | 40 | 40 | — |
+| `savedata::SaveDataInterface` | code.bin | 37 | 48 | 32 | `0x003016E0` (11), `0x00160294` (5) |
+| `gfl::base::Thread` | code.bin | 32 | 32 | 30 | `0x003A8174` (17) |
+| `field::secretBase::SecretBaseGoodsModel` | DllUSSecretBase | 31 | 48 | 29 | — |
+| `field::mmodel::EvTypeBase` | DllField | 15 | 44 | 15 | — |
+| `field::mmodel::DrawCodeBase` | DllField | 12 | 28 | 12 | — |
 
-The full ranked list (1,755 classes) is private: it holds the game's class names and is
-kept in lane R's local research folder. Pick from it per class and claim the class here.
+**Lane A packages** (private: class names with the game's addresses). Each has the class
+identities, bases and derived classes, each vtable slot by slot (matched, open or pure),
+the fields a small open slot reads or writes through `this`, the structors and the fields
+they write, the signatures of the sources already written, and the open callees most
+shared. "Actionable" means unmatched, ≤ 64 B, in a slot index a sibling has already matched.
+
+| Package | Classes | Open slots | ≤ 64 B | Actionable | Notes |
+|---|---:|---:|---:|---:|---|
+| `nw::anim::AnimBlendOp*` | 8 | 8 | 0 | 0 | Cycle 17 took the small slots. Left: `Float` slot 2 (76 B, open), `RgbaColor` 2/4/5/6 (88–144 B), `Vector2` 2/5/6 (72–152 B). In Gemini's sources the first parameter (`void* unused`) is the `this` of these virtual functions. |
+| `field::Event…Call` + `gamesystem::GameEvent` | 21 | 45 | 22 | 22 | every small open slot has a matched sibling |
+| `field::mmodel` (DllField) + MoveModel | 11 | 23 | 17 | 9 | `EvTypeTrFixEyeWayLeft`/`Right` have identical slot sizes (16, 44, 64, 40 B): probably one source twice. `EvTypeTrDiving` slot 6 reads `+0x8B4` of what it loads (a lead, not verified) |
+| `nw::gfx::SceneNode` | 1 | 8 | 3 | 0 | `0x0031D3E8` 12 B, `0x0031D174` and `0x004B9D74` read `+0x0`/`+0xC`; `0x0031D134` (open) |
 
 **Class batches vs address batches.** Within the game's candidates, 86 % are in a class that
 already has a matched virtual, so a class batch reuses one checked header. That is a proxy,
 not a measured speed. Test it by timing one class batch (item 1) against a `scan.py` batch
 of the same size.
 
-## Class-name migration (plan, no renaming done)
+## Class-name migration (plan, tested in isolation, no renaming done)
 
 A regeneration with the RTTI fix renames 909 fallback classes (all of `classes.csv` today).
 291 fallback names are used by sources (253 by hand sources, 353 references). 164 sources
 (143 hand, 21 generated) have `//!` symbols that mangle a fallback name, and 538
-`matched.csv` rows have such a symbol. **Risk:** `match.py` resolves `_ZTV<class>` through
-`vtables.csv` by class name, so a source still using an old name loses its vtable
-relocation. Plan:
+`matched.csv` rows have such a symbol.
+
+**Alias test** (throwaway worktree, one class): `Unk_main_vtable_005D9F78`, whose RTTI name
+is `nn::nex::_DDL_DataStorePrepareGetParam`, with its matched constructor `0x0028A3F4`.
+
+| Case | Result |
+|---|---|
+| old name, today's tables | MATCH |
+| new name, no alias row (control) | `MATCH?`: `_ZTV` of the new name unresolved |
+| new name, with `vtables.csv` rows copied under the new name | MATCH |
+| old name, with the alias rows | MATCH |
+| `headers.py --check` with the alias rows | 0 errors; the old header unchanged, no duplicate header |
+
+So `match.py` resolves `_ZTV` per name, and two names for one vtable coexist. Not tested:
+`classify.py` with alias rows (it assigns each slot target one class).
+
+Plan:
 
 1. Regenerate in an isolated worktree after the upstream fix. Compare
    `build/as-v1.4/report.json`: no match may be lost.
-2. Keep the old names resolvable as aliases (`scripts/battle_vtables.py` is project-owned
-   and makes them) until every source has moved. Check first that `classify.py` and
-   `headers.py` treat an alias as the same class.
-3. Rename a class only when someone works on it: its sources and their `//!` symbols, then
+2. Keep each old name as an alias row (the project-owned `scripts/battle_vtables.py` makes
+   the `Unk_` names) until no source uses it. Check `classify.py` first.
+3. Rename a class only when someone works on it: its sources and `//!` symbols, then
    `match.py check` and `scripts/report.py record` (a re-key, not a loss).
-4. First candidate: `Unk_Record` → `field::mmodel::MoveModel`, with Gemini.
-
-**Compiler flag.** `tools/match.py` always passes `--no_rtti --no_rtti_data`, and
-project.toml adds `--no_rtti`. All 5,261 sources were rerun with `--rtti --rtti_data`
-instead (a local override, removed afterwards). The result is identical: 13,915 MATCH and
-the same 3 DIFFER. RTTI changes the data emitted per class (type_info, the vtable's
-type_info slot), not code. It would only change code for `dynamic_cast`/`typeid`, which no
-source uses. Keep the shared setting until a source needs RTTI, then run the same full
-regression before changing it. Note that the game shipping RTTI says the game's classes
-were compiled with RTTI. The flag here is a matching convenience, not a claim about the
-original build.
-
-**Before the tables are regenerated with the fix** (tools owners, `refresh.py --derive`):
-class names change from `Unk_…_vtable_…` to the game's names. That renames generated
-headers that hand sources include. Compare `build/<version>/report.json` before and after
-(no match may be lost), and plan the header migration.
+4. MoveModel needs no alias row: no matched source uses its vtable by name, so the typedef
+   is enough (experiment above).
 
 ## Next, in order
 
-1. **Lane A (Gemini)**: the 15 open sources; the `moveq/movne/teq` sub-pattern; then a class
-   batch from the recommended list (`nw::anim::AnimBlendOp*` first). Claim it here.
-2. **Lane A + R**: agree on `Unk_Record` → `field::mmodel::MoveModel` (the hierarchy above).
-3. **Lane R (Claude)**: the drafted correction to the RTTI issue (needs the user's OK to
-   post); name the `+0xA18` interface class (the module that exports `0x0019C5F0`); report
-   the `0x001048D6` boundary defect; give lane A the member list of the next class it claims.
-4. **The constructor chain as plain C++** (after 2): `MoveModel` with real virtual functions
-   and sub-objects, `0x0011F9E8`, `0x0012C578`, `new MoveModel[0x20]` in `0x00112D44`.
+1. **Lane A (Gemini)**: land the MoveModel header (patch tested, see above) or ask lane R to.
+   Then the `field::Event…Call` package (22 actionable) and `field::mmodel` (9 actionable,
+   the EvTypeTrFixEyeWay twins). Write the Cycle 17 idioms (aggregate assignment, relative
+   offset) in [tricks](tricks.md). Claim each family here before starting.
+2. **Lane R (Claude)**: report the two `functions.csv` defects to the tools owners (needs
+   the user's OK); package the next families (`ICommand`, `MoveCodeBase`, `GameEvent` in
+   full, `SaveDataInterface`); name the `+0xA18` interface class.
+3. **Relative offset**: keep `Unk_RelOffset` in `Unk_AnimBlendOp.h` (no original name found:
+   no export, import or type name refers to it). Give it its own header only if one of
+   `0x004C2C7C`, `0x00132C40` or `0x001F7C00` matches with it.
+4. **The constructor chain as plain C++** (after 1): `0x0011F9E8`, `0x0012C578`,
+   `0x0012C554`, `0x0012C89C`.
 
 ## Known blockers
 
@@ -321,6 +403,7 @@ headers that hand sources include. Compare `build/<version>/report.json` before 
 4. **The bytecode research is not landed in eonRS.** It needs the owner's approval.
 5. **Runtime evidence**: none. Every semantic above is static.
 6. **Migration**: regenerating `config/` with the fix renames 909 classes used by 538 ledger rows; aliases first (§ Class-name migration).
+7. **Function table**: 78 virtual-function starts and 13 static initializers missing from `functions.csv` (§ Tools). Matching them needs the table fixed first.
 
 ## Evidence a finding needs
 
