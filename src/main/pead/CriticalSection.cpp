@@ -11,5 +11,6 @@ public:
     virtual ~CriticalSection();
 };
 //! 0x003B8330 _ZN4pead15CriticalSectionD1Ev
+//! 0x003B8314 _ZN4pead15CriticalSectionD0Ev
 CriticalSection::~CriticalSection() {}
 }

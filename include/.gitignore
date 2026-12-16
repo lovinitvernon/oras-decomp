@@ -171,14 +171,11 @@
 /app/poke3select/upper/ViewListener.h
 /app/pokelist/Drawer.h
 /app/pokelist/DrawerBase.h
-/app/pokelist/FieldOperator.h
 /app/pokelist/InfoDrawer.h
-/app/pokelist/JoinOperator.h
 /app/pokelist/ListDrawer.h
 /app/pokelist/LocalWork.h
 /app/pokelist/Manager.h
 /app/pokelist/Proc.h
-/app/pokelist/PromotionOperator.h
 /app/pokelist/StaticWork.h
 /app/pokelist/SubDrawer.h
 /app/pokelist/TouchBar.h

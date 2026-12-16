@@ -13,5 +13,6 @@ public:
     virtual ~EventPssWifiProcCall();
 };
 //! 0x003EB5C4 _ZN5field20EventPssWifiProcCallD1Ev
+//! 0x003EB5A8 _ZN5field20EventPssWifiProcCallD0Ev
 EventPssWifiProcCall::~EventPssWifiProcCall() {}
 }
