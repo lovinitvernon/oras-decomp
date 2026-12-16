@@ -28,6 +28,11 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Headers kept for the tracked sources (docs/foundation.md, F1)
+        run: |
+          python -I -m unittest discover -s scripts -p 'test_headers_policy.py'
+          python -I scripts/headers_policy.py check
+
       - name: Generate progress report
         run: python -I scripts/report.py --github --version ${VERSION} --out build/${VERSION}/objdiff/report.json
 
