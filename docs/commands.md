@@ -17,6 +17,10 @@ Everything here runs from `E:\Projects\oras-decomp` in PowerShell, without an AI
 | make tasks for a browser AI | the run's `packets` step writes them (`build/as-v1.4/packets/runner-<name>/`) |
 | check a browser AI's answer | `python -I scripts/runner.py import <answer.md> --name <name>` |
 | know what really needs a local AI | the last part of `status` (`build/as-v1.4/runner/needs-local-ai.txt`) |
+| let the local Ollama model try what is left | `python -I scripts/runner.py run --local-model qwen3-coder:30b` (adds a last, build-only step) |
+| refresh the task file remote sessions claim from | `python -I scripts/tasks.py export`, then `sync` after pulling their claims |
+| check a remote agent's branch | `python -I scripts/remote_verify.py origin/<branch> --fetch` (`--comment <PR>` posts the summary) |
+| see the function-table candidates in one table | `python -I scripts/inventory.py` (`build/as-v1.4/inventory/`) |
 
 Nothing reaches `src/`, `include/` or a ledger without `integrate.py apply` or a person.
 
@@ -63,7 +67,10 @@ One unattended run, named by the date. Steps, cheapest first:
    to and have not been tried at (`scripts/strategies.py try`);
 2. **near-misses**: bounded permutation of the 50 closest attempts (`tools/local/permute.py --resume`);
 3. **packets**: 40 tier-2 functions as 4 sanitized packets for a browser AI
-   (`build/as-v1.4/packets/runner-<name>/agent_*.md`).
+   (`build/as-v1.4/packets/runner-<name>/agent_*.md`);
+4. **local-model**, only with `--local-model <model>`: `scripts/local_match.py --no-keep` with that
+   local Ollama model on the `--local-most` (10) closest open functions every script has tried.
+   Needs Ollama running (`ollama list` shows the model). Its matches stay in `build/local/`.
 
 It ends with the matches it found, which stay in `build/` for review
 (`build/as-v1.4/runner/<name>/waiting.txt`). Stopped or failed? Run the same command with
@@ -107,6 +114,58 @@ python -I scripts/research_queue.py claim 0x003E0674 --agent gemini --hours 24
 ```
 
 Lease a function so no other agent or run takes it (`release`, `claims` to list).
+
+## Tasks shared with remote sessions
+
+```powershell
+python -I scripts/tasks.py export
+```
+
+Writes `tasks/tasks.csv` (committed; addresses, class names and counts only): a task per family a
+script or a tier-2 packet can take, the 200 functions the queue ranks first for a packet or a
+strategy, and the function-table proposals with two sources. A row's `state`, `agent`, `until` and
+`result` are kept across exports. A remote session claims a row on its branch (`state` claimed,
+`agent`, `until` YYYY-MM-DD); after merging or pulling it:
+
+```powershell
+python -I scripts/tasks.py sync
+```
+
+turns claims into leases (the queue and the runner then leave those functions alone), reopens
+expired ones, and closes tasks whose functions are all matched. `list --state open --tier 2` shows them.
+
+## A remote agent's branch
+
+```powershell
+python -I scripts/remote_verify.py origin/<branch> --fetch
+```
+
+Reads the sources and headers the branch adds or changes (never checks it out), compiles them
+as an untrusted answer (`runner.py import`), and writes `summary.md` beside the results. Files it
+changes outside `src/` and `include/` are listed for a person. Post the summary on its pull
+request with `--comment <number>` (that is the only step that leaves the machine).
+
+## The function table's open questions
+
+```powershell
+python -I scripts/inventory.py
+```
+
+Every candidate list (Ghidra's independent analysis, `tailstarts.py`, `unreached.py`, the walk of
+each entry) merged by address, with how many sources agree and whether a matched function is
+touched: `build/as-v1.4/inventory/inventory.csv`, and `proposed_extra_starts.txt` /
+`proposed_excluded_starts.txt` for the ones two sources agree on. The table itself changes only
+by review (`config/<version>/extra_starts.txt`, `excluded_starts.txt`, `tools/functable.py --update`).
+The Ghidra list needs `build/as-v1.4/inventory/ghidra_independent_code.bin.txt`: the `table code.bin`
+of a Ghidra project analysed on its own, not one seeded from the table.
+
+```powershell
+python -I scripts/ctor_members.py scan
+```
+
+Member types from constructors (a call of a class's constructor on `this+offset`), joined with
+the destructors' plans: `build/as-v1.4/members/members.csv`, and `bindings.txt` with destructor
+bindings it would propose (none today; never applied by the script).
 
 ## What the system has learned
 

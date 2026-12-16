@@ -72,6 +72,57 @@ class TeardownTemplateTests(unittest.TestCase):
         self.assertEqual(self.make([("vptr", 0), ("call", 0x400000), ("deleting",)], kind="D0"), [])  # unknown call
 
 
+class InlineBasesTests(unittest.TestCase):
+    """inline_bases from a given plan, vtables, class graph and destructors: all stubbed."""
+
+    VT = {("code.bin", 0x500000): ("a::C", 0), ("code.bin", 0x500100): ("a::C", -0x54),
+          ("code.bin", 0x500200): ("a::B", 0)}
+    BASES = {"a::C": [("a::B", 0), ("a::I", 0x54)], "a::B": [], "a::I": [],
+             "a::D": [("a::B", 0)]}
+
+    def make(self, steps, cls="a::C", kind="D1"):
+        from unittest import mock
+        import teardown
+        fake_match = mock.MagicMock()
+        fake_match.locate.return_value = (object(), 0x100000, 0x100000)
+        fake_match.symbol_address.side_effect = lambda name, image: {"_ZdlPv": (None, 0x2FFAAC)}.get(name)
+        strategies._DTORS, strategies._VTABLES, strategies._BASE_OFFSETS = {}, dict(self.VT), dict(self.BASES)
+        with mock.patch.object(teardown, "plan", return_value=(steps, None)), \
+                mock.patch.dict(sys.modules, {"match": fake_match}):
+            return strategies.inline_bases(row(cls, "0"), [], {}, slot_of(kind))
+
+    def test_a_secondary_base_and_an_inline_primary_base(self):
+        out = self.make([("vptr", 0x54, 0x500100), ("vptr", 0, 0x500200), ("member", 0x40, 0x300000)])
+        self.assertEqual([v for v, _, _ in out], ["plain"])
+        text = out[0][1]
+        self.assertIn("class C : public ::a::B, public ::a::I {", text)
+        self.assertIn("    u8 pad_4[60];\n    t_00300000 m_40;", text)
+        self.assertIn("    u8 pad_41[19];  // to the next base", text)       # B ends where I starts
+        self.assertIn("    virtual ~B() {\n    }", text)                       # inline: its teardown is in C's
+        self.assertIn("//! 0x00100000 _ZN1a1CD1Ev", text)
+
+    def test_an_inline_base_with_its_own_teardown_and_a_method_call(self):
+        self.VT = {**self.VT, ("code.bin", 0x500300): ("a::D", 0)}
+        out = self.make([("vptr", 0, 0x500300), ("call", 0x400000), ("free", 0x20, 0x2FFAAC),
+                         ("vptr", 0, 0x500200), ("free", 0x14, 0x2FFAAC), ("clear", 0x14), ("deleting",)],
+                        cls="a::D", kind="D0")
+        variants = {v: t for v, t, _ in out}
+        self.assertEqual(sorted(variants), ["plain", "safe"])
+        self.assertIn("    void sub_00400000();  // a guess", variants["plain"])
+        self.assertIn("        delete m_14;\n        m_14 = 0;\n", variants["plain"])   # in B's body
+        self.assertIn("    sub_00400000();\n    delete m_20;\n", variants["plain"])     # in D's
+        self.assertIn("if (m_14) { delete m_14; m_14 = 0; }", variants["safe"])
+        self.assertIn("_ZN1a1DD0Ev", variants["plain"])
+
+    def test_what_it_cannot_write_is_declined(self):
+        self.assertEqual(self.make([("vptr", 0, 0x500000), ("delete", 4)]), [])           # member-teardown's
+        self.assertEqual(self.make([("vptr", 0x54, None), ("vptr", 0, 0x500200)]), [])    # a vtable not read
+        self.assertEqual(self.make([("vptr", 0x58, 0x500100), ("vptr", 0, 0x500200)]), [])  # offset != top
+        self.assertEqual(self.make([("vptr", 0, 0x500200), ("vptr", 0x54, 0x500100)]), [])  # starts with a base
+        self.assertEqual(self.make([("vptr", 0x54, 0x500100), ("vptr", 0, 0x500200),
+                                    ("member", 0x60, 0x300000)]), [])                     # B's field past I
+
+
 class YieldTests(unittest.TestCase):
     def test_a_strategy_that_works_ranks_first_and_one_that_never_does_sinks(self):
         ylds = {"works": (100, 40), "never": (500, 0)}
