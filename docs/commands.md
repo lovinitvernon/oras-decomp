@@ -77,6 +77,30 @@ python -I tools/attempts.py show 0x003E0674
 Every attempt at one function: tool, strategy, how close, the compiler's note.
 `best <where>` prints the closest source; `stats` totals by tool; `open` the closest open ones.
 
+## Why a group of functions does not match
+
+```powershell
+python -I scripts/nearmiss.py group fd2 --strategy family-destructor --diffs 2
+```
+
+Recompiles the closest attempt of every function a strategy came near and groups them by the
+game's function shape; `show fd2` lists the groups largest first, `why fd2` names their causes.
+Output in `build/as-v1.4/nearmiss/` (it is derived from the game: never commit it).
+
+```powershell
+python -I scripts/teardown.py plan 0x00349000
+```
+
+What one destructor destroys (members by their destructors' addresses, owned pointers, its
+base), as the `member-teardown` template reads it; `cover` measures how many of a group it reads.
+
+```powershell
+python -I scripts/strategies.py try --list build/as-v1.4/nearmiss/dtors_open.list --name <name> --max 256
+```
+
+Every template on a list of functions (one `where` a line); matches stay in
+`build/as-v1.4/strategies/<name>/` for review.
+
 ## Before review or a release
 
 ```powershell

@@ -69,7 +69,7 @@ observations, decompiler output, near matches and similarity are leads.
   - [x] `permute.py --resume` starts from `attempts.best`; validated in an interrupted run (F5).
   - [x] Dedup of identical candidates: the check cache already returns a text checked before without compiling it, for every tool; `attempts.tried` is there for a generator that wants to skip even the lookup. No generator change needed.
   - [x] Each tool's checks under its own name: `refresh.py` set no name of its own, and the derive commands set `MATCH_TOOL=refresh.py`, so 165,000 recorded checks credit `refresh.py`, not tiny/structors/twins. `refresh.py` now names each step (tools `719ae7d`). The catalog credits the older matches by the files each generator writes (tiny 7,985, twins 457, structors 129). A derive served from the cache records nothing new; per-tool records start with the next compile.
-- [x] **F3 Idiom and strategy catalog** (`scripts/catalog.toml`, 16 entries: 8 generators, 1 template, 5 idioms, 2 escalations; 3 tests)
+- [x] **F3 Idiom and strategy catalog** (`scripts/catalog.toml`, 18 entries: 8 generators, 2 templates, 6 idioms, 2 escalations; 9 tests)
   - [x] `scripts/strategies.py list`: each entry's checks, functions tried and matched (attempts store) and matches kept in its files (report.json).
   - [x] First template from the browser round trip, `family-destructor`: where the family's matched functions in a slot are D1/D0 (from their symbols, or from the table's two `~Class` slots), write the base and class with virtual destructors, plain and with a destructible member (`Unk_DestructibleMember.h`, Cycle 19), and check both.
   - [x] Validated on existing unresolved candidates, no AI: 797 open functions it applies to, 1,594 checks, **6 matches** (`0x003EB5A8`, `0x003B8314`, `0x004291F0`, `DllPokeList:0x000037E8`, `0x0000BFF4`, `0x0000D468`; `honest.py` clean), all in `build/` waiting for review. A rerun took seconds (check cache). 530 more seemed within 2 words (below: they were not). `gfl::base::Thread`'s destructors do real work (up to 124 B): left to escalation, as they should be.
@@ -77,13 +77,19 @@ observations, decompiler output, near matches and similarity are leads.
     - Fixed where it misled: `attempts.distance()` counts each word of a size gap past the first (tools, 1 test); `best()` and `open_functions()` use it, so the queue, runner and packets do. The queue's permute step fell from 1,200 functions to 239; the store has 429 open functions truly within 2 words (2,113 before).
     - `nearmiss.py group|show|why`: recompiles each function's closest attempt and groups by the game's function shape (mnemonics only, in `build/`), with callees' classes and the import a stub fills; `why` names structural causes. Reusable for any strategy (`--strategy`, `--tool`).
     - Representatives tested, the cross-family shape (11 families: D0 stores its vtable, calls one function on `this`, deletes): 8 source models on 3 functions, 24 checks, none matched; recorded as `teardown-call` (catalog, tier 2) with what each model gave. Open: the game keeps the vtable in `r1` and `this` in `r0`.
-    - A shared helper found on the way: `0x002FF2F8` is one `b _ZdlPv` (operator delete); 32 module stubs import it and 30 near misses call it after a loop. `delete[]` compiles to `_ZdaPv`, so it is probably `_ZdaPv`. Not bound: a symbol binding is a `config/` change for the maintainer, with a test first.
+    - A shared helper found on the way: `0x002FF2F8`, one `b _ZdlPv` (below: validated as `operator delete[]`, binding proposed).
+  - [x] **`member-teardown`, a tier-1 template** (16 Dec). `scripts/teardown.py` reads a destructor into a plan (own vtable stores, member objects by their destructors' addresses, owned pointers deleted through slot 1 or freed, fields cleared, base call, deleting tail), addresses and offsets only; anything it cannot read stops it, so no source is written from half a function. It reads 237 of the 530. `strategies.py`'s template writes the class with each field at its offset: `t_<address> m_<off>;` (a member type known by its destructor, which `match.py` resolves by the address in its name), `Unk_Owned*` with `delete`, `delete` or the free function on a pointer, `= 0`, and the RTTI base, out of line or inline. 4 synthetic tests.
+    - Developed on representatives, each round on the whole group: round 1 matched 20 of the 530; the closest misses (`0x00349000`, `DllField:0x0000A058`, 1 word: a branch target) showed the null test also skips the clear, GFL_SAFE_DELETE's `if (p) { delete p; p = 0; }`; round 2 with that variant: **57 of the 530**.
+    - Bounded propagation, every open destructor up to 256 B (1,978): **76 matched** (74 member-teardown, 2 family-destructor) in 2 min 4 s, no AI; `honest.py` clean on all 76; in `build/as-v1.4/strategies/td3/` for review (`matches.txt`).
+    - What it does not do yet: secondary bases (a second vtable store, e.g. `netapp::battle_match::ProcBase`, 27 near misses), loops over arrays, calls it cannot attribute (293 of the 530 unread, reasons listed by `teardown.py cover`), and the member *types* from the constructor (a member's class from the constructor's calls at the same offset, `ctors.csv`): the next step, which would also name `t_<address>` types by their classes.
+    - A recurring open difference, now on two shapes: deleting destructors (D0) whose teardown is inline keep `this` in `r0` and load the vtable early in the game, never in ours. Tried: 9 source models, the destructor in the class body included (`teardown-call` in the catalog). Escalation material: it needs an idea, not more variants.
+  - [x] **`0x002FF2F8` validated as `operator delete[]` (`_ZdaPv`); binding proposed, not applied.** Independent evidence, not its behaviour alone: (1) armcc compiles `delete[] p` of a trivial type to a call of `_ZdaPv`; three already-matched destructors (`0x0035048C`, `0x0044E2AC`, `0x0044E0CC`) rewritten with `delete[]` are `MATCH?` unbound, `MATCH` with `_ZdaPv` at `0x002FF2F8`, `DIFFER` with it at operator delete (in-process binding, `config/` untouched; `build/probes/zdapv/judge.py`). (2) The allocation side: per class and field offset, a field its constructor fills from `0x00123574` is freed with `0x002FF2F8` in 16 of 19 pairings; fields from the twin allocator `0x001235A8` (identical body) are freed with plain `delete`. So `0x00123574`/`0x001235A8` are `new[]`/`new` with a heap, and `0x002FF2F8` is `delete[]`. The 3 exceptions are one class (`netapp::battle_match::NetSystem`) freeing array memory with a null-tested plain `delete`, a source-level mismatch, not a contradiction. Proposal for the maintainer: `_ZdaPv = code.bin:0x002FF2F8` and one line per module stub (32, found by their relocation to it), then sources may write `delete[]`; the heap `new`s need their own names (`_ZnwjPN3gfl4heap8HeapBaseE`-style, the parameter type unverified) before they are bound.
   - [ ] The idioms (tier 2) as templates where a selector can find their shape without the game's code.
-  - [ ] Member teardown as a tier-3 template: the destructor's members from its constructor (`ctors.csv`, `fields.csv`), so the 333 vtable-storing destructors get members of the right types. The next reusable step for these 530.
 - [x] **F4 Research queue** (`scripts/research_queue.py`; tools `attempts.claim`; 2 + 2 tests)
   - [x] Every open function up to 128 B ranked by named reasons (near miss, untried strategy, matched sibling, size, attempts without progress), each with its next step: of 10,576, permute 1,200, strategy 408, packet (tier 2) 1,085, local (tier 3) 7,883 (16 Dec, before the strategy run).
   - [x] Claims are leases in the attempts store: one holder, renewal, expiry, release. No second database.
   - [x] The runner takes its strategy and packet lists from the queue; a strategy already tried at a function is not offered again (the val4 run: "nothing in the queue for it" after val3 tried all 797).
+  - [x] Strategy selection from the record (16 Dec): each untried strategy is weighed by its yield in the attempts store (functions matched / tried, a prior of 1 in 10), so proven ones come first; a strategy still always ranks above a packet (scripts before AI). Today: `member-teardown` 74 of 315 (23 %), `family-destructor` 8 of 3,028. 2 tests.
   - [ ] Inventory items and families as tasks, not only functions; the export as task files for remote sessions (F8).
 - [x] **F5 Unattended batch runner** (operational)
   - [x] `scripts/runner.py run`: journal in `build/<v>/runner/<name>/`, finished steps skipped on a rerun.
@@ -149,10 +155,19 @@ archive is the copy, and `recover.sh` proves it complete.
 
 ## Next actions
 
-1. Maintainer: merge `lovinitvernon/matching-decomp-tools#7` and ORAS PR #8 (approved 16 Dec; needs a GitHub sign-in in the browser), then the `tools/foundation-3` PR.
-2. F3: member teardown from constructors (the 530); `_ZdaPv` binding (maintainer); the tier-2 idioms as templates.
+1. Maintainer: the `_ZdaPv` binding (F3, evidence above); review of the 76 template matches in `build/as-v1.4/strategies/td3/`.
+2. F3: member types from constructors; secondary bases in `teardown.py`; the tier-2 idioms as templates.
 3. F4/F8: families and inventory items as tasks; the queue exported as task files for remote sessions.
 4. eonRS owner: whether the 12 AMX patches land on an eonRS research branch.
-5. When matching resumes: the 7 reviewed candidates (below) into `src/` with `report.py record`; reconcile `match/cycle24-gflnet-threads`.
+5. When matching resumes: reconcile `match/cycle24-gflnet-threads`.
 
-**Reviewed in `build/` (16 Dec), waiting for integration**: `MATCH` and `honest.py` clean, none in `matched.csv` yet. `0x003EB5A8`, `0x003B8314`, `0x004291F0` (family-destructor, member variant); `DllPokeList:0x000037E8`, `0x0000BFF4`, `0x0000D468` (plain); `DllBattle:0x0007F5AC` (permuted: one temporary folded into the return; the temp file is gone, the attempts store kept the text).
+**Integrated (16 Dec, PR #10, `3f16d83`)**: the 7 candidates found by the unattended runs (`0x003EB5A8`, `0x003B8314`, `0x004291F0`, `DllPokeList:0x000037E8`, `0x0000BFF4`, `0x0000D468`, `DllBattle:0x0007F5AC`); both ledgers 7 added, 0 lost.
+
+## Measured (16 Dec)
+
+| | |
+|---|---|
+| Work done without AI | 83 functions matched by scripts alone (7 integrated, 76 in review), from 2 templates and the permuter |
+| Time | 1,978 destructors through both templates in 2 min 4 s; the 530-function group in 28–31 s a round |
+| Repeated work avoided | 5,727 checks asked, 1,694 compiled: the check cache answered 70 %; a strategy already tried at a function is never queued again; the queue's permute step fell from 1,200 to 239 functions once size gaps counted |
+| AI used | none in these runs; the open D0 scheduling difference is the one question left for it |

@@ -21,6 +21,70 @@ def slot_of(kind):
     return lambda siblings: kind
 
 
+class TeardownTemplateTests(unittest.TestCase):
+    """member_teardown from a given plan: teardown.plan and the game's lookups are stubbed."""
+
+    def make(self, steps, kind="D1", base=None):
+        from unittest import mock
+        import teardown
+        fake_match = mock.MagicMock()
+        fake_match.locate.return_value = (object(), 0x100000, 0x100000)
+        fake_match.symbol_address.return_value = (None, 0x2FFAAC)
+        strategies._DTORS = {("code.bin", 0x200000): "x::Base"}
+        with mock.patch.object(teardown, "plan", return_value=(steps, None)), \
+                mock.patch.dict(sys.modules, {"match": fake_match}):
+            return strategies.member_teardown(row("a::C", "0"), [], {"a::C": [base]} if base else {}, slot_of(kind))
+
+    def test_members_owned_pointers_and_the_safe_form(self):
+        out = self.make([("vptr", 0), ("delete", 0x1C), ("clear", 0x1C), ("member", 0x10, 0x300000)])
+        variants = {v: text for v, text, _ in out}
+        self.assertEqual(sorted(variants), ["plain", "safe"])
+        plain = variants["plain"]
+        self.assertIn("struct t_00300000 { ~t_00300000(); };", plain)
+        self.assertIn("    u8 pad_4[12];\n    t_00300000 m_10;", plain)
+        self.assertIn("    u8 pad_11[11];\n    Unk_Owned* m_1C;", plain)
+        self.assertIn("    delete m_1C;\n    m_1C = 0;\n", plain)
+        self.assertIn("    if (m_1C) { delete m_1C; m_1C = 0; }\n", variants["safe"])
+
+    def test_operator_delete_and_another_free_function(self):
+        out = self.make([("vptr", 0), ("free", 4, 0x2FFAAC), ("free", 8, 0x2FF2F8)])
+        text = out[0][1]
+        self.assertIn("u8* m_4;", text)
+        self.assertIn("delete m_4;", text)
+        self.assertIn("void sub_002FF2F8(void*);", text)
+        self.assertIn("sub_002FF2F8(m_8);", text)
+
+    def test_the_base_inline_only_when_its_destructor_is_not_called(self):
+        out = self.make([("vptr", 0), ("delete", 4)], base="x::Base")
+        self.assertEqual([v for v, _, _ in out], ["plain", "inline-base"])
+        self.assertIn("virtual ~Base() {}", out[1][1])
+        out = self.make([("vptr", 0), ("delete", 4), ("base", 0x200000)], base="x::Base")
+        self.assertEqual([v for v, _, _ in out], ["plain"])
+
+    def test_what_it_cannot_write_is_declined(self):
+        self.assertEqual(self.make([("vptr", 0x54), ("vptr", 0), ("member", 0x40, 0x300000)]), [])  # secondary base
+        self.assertEqual(self.make([("vptr", 0), ("member", 8, 0x300000), ("member", 0x10, 0x300004)]), [])  # order
+        self.assertEqual(self.make([("vptr", 0), ("delete", 4), ("deleting",)], kind="D1"), [])  # D0 shape in D1
+        self.assertEqual(self.make([("vptr", 0), ("call", 0x400000), ("deleting",)], kind="D0"), [])  # unknown call
+
+
+class YieldTests(unittest.TestCase):
+    def test_a_strategy_that_works_ranks_first_and_one_that_never_does_sinks(self):
+        ylds = {"works": (100, 40), "never": (500, 0)}
+        self.assertGreater(research_queue.worth("works", ylds), research_queue.worth("new", ylds))
+        self.assertGreater(research_queue.worth("new", ylds), research_queue.worth("never", ylds))
+
+    def test_the_queue_offers_the_better_strategy_first(self):
+        r = row("C", "0")
+        out = research_queue.rank([r], {}, [r], {}, {}, lambda r, s: ["never", "works"],
+                                  ylds={"works": (100, 40), "never": (500, 0)})
+        self.assertEqual(out[0][2], "strategy")
+        self.assertTrue(out[0][3][0].startswith("strategy works"))
+        proven = research_queue.rank([r], {}, [r], {}, {}, lambda r, s: ["works"], ylds={"works": (100, 40)})
+        never = research_queue.rank([r], {}, [r], {}, {}, lambda r, s: ["never"], ylds={"never": (500, 0)})
+        self.assertGreater(proven[0][0], never[0][0])
+
+
 class CatalogTests(unittest.TestCase):
     def test_the_catalog_is_complete(self):
         found = strategies.catalog()
