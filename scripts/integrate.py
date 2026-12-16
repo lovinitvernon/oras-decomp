@@ -3,8 +3,8 @@
   python -I scripts/integrate.py plan  <matches.txt>   what would be written where; writes nothing
   python -I scripts/integrate.py apply <matches.txt> [--only WHERE ...]
 
-<matches.txt> is the list `strategies.py try` and `runner.py run` print (`MATCH <where> by
-<strategy> (<path>)`). For each class it writes one file, `src/<main|Module>/<namespace>/<Class>.cpp`,
+<matches.txt> is the list `strategies.py try` prints (`MATCH <where> by <strategy> (<path>)`) or a
+runner's `waiting.txt`. For each class it writes one file, `src/<main|Module>/<namespace>/<Class>.cpp`,
 with a D1 and a D0 whose bodies are the same written once under both `//!` lines. A member type
 the template wrote as `t_<address>` is named by the class whose destructor is at that address
 (functions.csv, `~Class`) when the source still matches with that name; otherwise it stays as
@@ -45,12 +45,21 @@ def demangle_dtor(sym):
     return parts, m.group(2)
 
 
+WAITING = re.compile(r"^(\S+) \S+ (\S+\.(?:c|cpp)) \((.+)\)$")
+
+
 def read_entries(path):
+    """[(where, strategy or tool, source)] from `strategies.py try`'s MATCH lines or a runner's
+    waiting.txt (`<where> <symbol> <source> (<tool>)`)."""
     out = []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         m = ENTRY.search(line)
         if m:
             out.append((m.group(1), m.group(2), ROOT / m.group(3)))
+            continue
+        m = WAITING.match(line.strip())
+        if m:
+            out.append((m.group(1), m.group(3), ROOT / m.group(2)))
     return out
 
 

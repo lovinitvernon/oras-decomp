@@ -9,10 +9,10 @@ tests, not yet in the workflow), **implemented** (code exists, unvalidated), **a
 (kept, not integrated), **blocked** (waits on a named dependency), **deferred** (left out on
 purpose), **missing**.
 
-Last checked: 16 Dec 2026. `master` `63a7941` (PR #7 merged; tools pinned at `f91bbe1`), AS
-14,327 / OR 14,323 of 48,561 functions. Open for merge: `tools/foundation-2` (PR #8) and the
-tools fork's `oras/foundation-candidate` (fork PR #7); `tools/foundation-3` carries what came
-after. Commands for the maintainer, no AI session needed: [commands.md](commands.md).
+Last checked: 16 Dec 2026. `master` `3f16d83` (PR #10 merged; tools pinned at `aca590e`), AS
+14,334 / OR 14,330 of 48,561 functions; on `match/teardown-76` (after `foundation/teardown`)
+AS 14,410 / OR 14,406. Open for merge: `foundation/teardown`, then `match/teardown-76`; the
+tools fork's `oras/foundation-candidate` (fork PR #7). Commands for the maintainer, no AI session needed: [commands.md](commands.md).
 Discretionary matching is paused; `match/cycle24-gflnet-threads` is kept as it is and its
 ledger is re-recorded against `master` when matching resumes.
 
@@ -46,7 +46,8 @@ observations, decompiler output, near matches and similarity are leads.
 | C10 | Research queue with claims | ORAS: `scripts/research_queue.py` with leases in the attempts store (`attempts.claim`), eonRS `research.py`'s lease design, not its code; prose claims for whole lanes in `docs/research.md`. eonRS: `tools/game_knowledge/research.py` (leased sqlite queue, dossiers, gatekeeper) | operational in both, separately |
 | C11 | AI escalation packets | `tools/local/packets.py`: sanitized by default (`--local` for the game's code, this machine only); per function its tier, the family's matched sources in the same slot, the class's header, destructor slots named, earlier attempts with the compiler's note and the closest source; `--class`/`--family` with a slot overview | operational |
 | C12 | Unattended local model matching | `scripts/local_match.py` (Ollama, CSV log) | implemented; not a runner step yet |
-| C13 | Resumable unattended batches | `scripts/runner.py run`: journaled steps, resumes by name; build-only by default (strategies from the queue, permutation of near misses, tier-2 packets; `--apply` adds the generators that write `src/`); bounded; ends with the matches waiting for review | operational (validated: F5) |
+| C13 | Resumable unattended batches | `scripts/runner.py run`: journaled steps, resumes by name; build-only by default (strategies from the queue, permutation of near misses, tier-2 packets; `--apply` adds the generators that write `src/`); bounded; ends with the matches waiting for review. `runner.py status`: each run's steps (done, failed, interrupted, with the resume command), what waits for review, imported answers, and the open functions every script has tried (`needs-local-ai.txt`) | operational (validated: F5); `status` tested on the real store |
+| C20 | Review into `src/` | `scripts/integrate.py plan|apply` on a `matches.txt` or a runner's `waiting.txt`: one file per class, D1/D0 under one definition, `t_<address>` member types named by their destructor's class when the source still matches, each file rechecked in place in both versions and removed again if not; never writes over a file; 6 synthetic tests | operational (76 integrated, 16 Dec) |
 | C14 | Bytecode (AMX) discovery, structure recovery | eonRS Discovery Cycles 1–11: private archive `E:/Projects/docs/research/bytecode-archive` (patches on eonRS `467abdc`); `recover.sh` there rebuilds it without touching the eonRS repository | recovered and reproducible (16 Dec, § AMX); landing in eonRS needs its owner's approval |
 | C15 | Evidence-backed knowledge store, reviewed-definition loop | eonRS `game_knowledge` (`service.py`, `records/`, `auto_verify.py` clone propagation) | operational in eonRS; ORAS feeds only address-level native facts |
 | C16 | Runtime-assisted discovery | eonRS surface diagnostics, Bug Lab battle observations, `observation.py` wire contract (reads no guest memory) | deferred: no function-execution trace exists (F7) |
@@ -77,13 +78,14 @@ observations, decompiler output, near matches and similarity are leads.
     - Fixed where it misled: `attempts.distance()` counts each word of a size gap past the first (tools, 1 test); `best()` and `open_functions()` use it, so the queue, runner and packets do. The queue's permute step fell from 1,200 functions to 239; the store has 429 open functions truly within 2 words (2,113 before).
     - `nearmiss.py group|show|why`: recompiles each function's closest attempt and groups by the game's function shape (mnemonics only, in `build/`), with callees' classes and the import a stub fills; `why` names structural causes. Reusable for any strategy (`--strategy`, `--tool`).
     - Representatives tested, the cross-family shape (11 families: D0 stores its vtable, calls one function on `this`, deletes): 8 source models on 3 functions, 24 checks, none matched; recorded as `teardown-call` (catalog, tier 2) with what each model gave. Open: the game keeps the vtable in `r1` and `this` in `r0`.
-    - A shared helper found on the way: `0x002FF2F8`, one `b _ZdlPv` (below: validated as `operator delete[]`, binding proposed).
+    - A shared helper found on the way: `0x002FF2F8`, one `b _ZdlPv` (below: validated as `operator delete[]`, now bound).
   - [x] **`member-teardown`, a tier-1 template** (16 Dec). `scripts/teardown.py` reads a destructor into a plan (own vtable stores, member objects by their destructors' addresses, owned pointers deleted through slot 1 or freed, fields cleared, base call, deleting tail), addresses and offsets only; anything it cannot read stops it, so no source is written from half a function. It reads 237 of the 530. `strategies.py`'s template writes the class with each field at its offset: `t_<address> m_<off>;` (a member type known by its destructor, which `match.py` resolves by the address in its name), `Unk_Owned*` with `delete`, `delete` or the free function on a pointer, `= 0`, and the RTTI base, out of line or inline. 4 synthetic tests.
     - Developed on representatives, each round on the whole group: round 1 matched 20 of the 530; the closest misses (`0x00349000`, `DllField:0x0000A058`, 1 word: a branch target) showed the null test also skips the clear, GFL_SAFE_DELETE's `if (p) { delete p; p = 0; }`; round 2 with that variant: **57 of the 530**.
-    - Bounded propagation, every open destructor up to 256 B (1,978): **76 matched** (74 member-teardown, 2 family-destructor) in 2 min 4 s, no AI; `honest.py` clean on all 76; in `build/as-v1.4/strategies/td3/` for review (`matches.txt`).
+    - Bounded propagation, every open destructor up to 256 B (1,978): **76 matched** (74 member-teardown, 2 family-destructor) in 2 min 4 s, no AI; `honest.py` clean on all 76.
+    - **Integrated (16 Dec, `match/teardown-76`)** by `scripts/integrate.py`: 69 files, 7 D1/D0 pairs sharing a definition, 2 member types named (`nn::nex::Message`, `nn::nex::Key`); all MATCH in place in AS and OR; ledgers 76 added, 0 lost, 0 re-keyed in both; +4,188 B.
     - What it does not do yet: secondary bases (a second vtable store, e.g. `netapp::battle_match::ProcBase`, 27 near misses), loops over arrays, calls it cannot attribute (293 of the 530 unread, reasons listed by `teardown.py cover`), and the member *types* from the constructor (a member's class from the constructor's calls at the same offset, `ctors.csv`): the next step, which would also name `t_<address>` types by their classes.
     - A recurring open difference, now on two shapes: deleting destructors (D0) whose teardown is inline keep `this` in `r0` and load the vtable early in the game, never in ours. Tried: 9 source models, the destructor in the class body included (`teardown-call` in the catalog). Escalation material: it needs an idea, not more variants.
-  - [x] **`0x002FF2F8` validated as `operator delete[]` (`_ZdaPv`); binding proposed, not applied.** Independent evidence, not its behaviour alone: (1) armcc compiles `delete[] p` of a trivial type to a call of `_ZdaPv`; three already-matched destructors (`0x0035048C`, `0x0044E2AC`, `0x0044E0CC`) rewritten with `delete[]` are `MATCH?` unbound, `MATCH` with `_ZdaPv` at `0x002FF2F8`, `DIFFER` with it at operator delete (in-process binding, `config/` untouched; `build/probes/zdapv/judge.py`). (2) The allocation side: per class and field offset, a field its constructor fills from `0x00123574` is freed with `0x002FF2F8` in 16 of 19 pairings; fields from the twin allocator `0x001235A8` (identical body) are freed with plain `delete`. So `0x00123574`/`0x001235A8` are `new[]`/`new` with a heap, and `0x002FF2F8` is `delete[]`. The 3 exceptions are one class (`netapp::battle_match::NetSystem`) freeing array memory with a null-tested plain `delete`, a source-level mismatch, not a contradiction. Proposal for the maintainer: `_ZdaPv = code.bin:0x002FF2F8` and one line per module stub (32, found by their relocation to it), then sources may write `delete[]`; the heap `new`s need their own names (`_ZnwjPN3gfl4heap8HeapBaseE`-style, the parameter type unverified) before they are bound.
+  - [x] **`0x002FF2F8` validated as `operator delete[]` (`_ZdaPv`); bound (16 Dec, `b5d82b5`).** Independent evidence, not its behaviour alone: (1) armcc compiles `delete[] p` of a trivial type to a call of `_ZdaPv`; three already-matched destructors (`0x0035048C`, `0x0044E2AC`, `0x0044E0CC`) rewritten with `delete[]` are `MATCH?` unbound, `MATCH` with `_ZdaPv` at `0x002FF2F8`, `DIFFER` with it at operator delete (in-process binding, `config/` untouched; `build/probes/zdapv/judge.py`). (2) The allocation side: per class and field offset, a field its constructor fills from `0x00123574` is freed with `0x002FF2F8` in 16 of 19 pairings; fields from the twin allocator `0x001235A8` (identical body) are freed with plain `delete`. So `0x00123574`/`0x001235A8` are `new[]`/`new` with a heap, and `0x002FF2F8` is `delete[]`. The 3 exceptions are one class (`netapp::battle_match::NetSystem`) freeing array memory with a null-tested plain `delete`, a source-level mismatch, not a contradiction. Applied: `_ZdaPv = code.bin:0x002FF2F8` and the 32 module veneers, read from the CROs' `static.crs` imports in both versions (the same reading reproduces all 112 bound `_ZdlPv` veneers); a module check (`DllSangoZukan:0x00028530` with `delete[]`) is MATCH with it and `MATCH?` without; a full re-record leaves both ledgers byte-identical. `member-teardown` now writes `delete[] m_X;` for it (1 test). Open: the heap `new`s need their own names (`_ZnwjPN3gfl4heap8HeapBaseE`-style, the parameter type unverified) before they are bound.
   - [ ] The idioms (tier 2) as templates where a selector can find their shape without the game's code.
 - [x] **F4 Research queue** (`scripts/research_queue.py`; tools `attempts.claim`; 2 + 2 tests)
   - [x] Every open function up to 128 B ranked by named reasons (near miss, untried strategy, matched sibling, size, attempts without progress), each with its next step: of 10,576, permute 1,200, strategy 408, packet (tier 2) 1,085, local (tier 3) 7,883 (16 Dec, before the strategy run).
@@ -111,6 +113,18 @@ observations, decompiler output, near matches and similarity are leads.
   - [ ] Patches from outside (a unified diff for `tools/` or `scripts/`): applied on a topic branch with `git apply --check` first; its synthetic tests must pass before review. No new tool needed.
   - [ ] Research tasks as files in the repository (F4's queue exported), so remote and local sessions claim and close the same tasks.
   - [x] Remote tool development: tool changes come with synthetic tests that run without `orig/` (135 tools, 39 scripts); CI runs the header-policy tests.
+
+## Owner's priorities (16 Dec 2026), mapped to this checklist
+
+| # | Priority | State | Where / what is left |
+|---|---|---|---|
+| P1 | Constructor-derived structure and member recovery | started | member types named by their destructor's class at integration (C20); left: a member's class from the constructor's calls at the same offset (`ctors.csv`), for `t_<address>` types whose destructor has no class (`nn::nex` template members such as `t_0052E020`) and for `Unk_Owned*`/`void*` fields; secondary bases in `teardown.py` |
+| P2 | More reusable matching strategies from verified evidence | ongoing | `member-teardown` (tier 1, 74 kept) is the model: a reader of the game's shape into a plan, a writer from the plan, checked on representatives, then propagated. Next candidates: tier-2 idioms as templates (F3), the D0 scheduling difference (escalation) |
+| P3 | Strategy selection from recorded outcomes | operational | F4: yield-weighted (`research_queue.py`) |
+| P4 | Persistent compiler and game knowledge | operational for compiler outcomes | attempts store, catalog, check cache, `symbols.txt` bindings; game knowledge stays address-level here and in eonRS (P6) |
+| P5 | AMX semantic discovery, reviewed-definition feedback, automatic reanalysis | recovered, not landed | § AMX: the archive rebuilds and tests; landing needs a port (dependencies below) |
+| P6 | Integration boundary eonRS ↔ ORAS Decomp | documented | § AMX, "Boundary" |
+| P7 | Owner workflow without an AI session | operational | `docs/commands.md` § The owner's loop: `runner.py run/status/import`, `integrate.py plan/apply` |
 
 ## Who does what
 
@@ -153,12 +167,36 @@ the export), as the archive recorded. How its parts map to this foundation, with
 Landing the patches in eonRS (a research branch) is the eonRS owner's decision; until then the
 archive is the copy, and `recover.sh` proves it complete.
 
+**Approved (16 Dec), and why it is a port, not a patch.** The owner approved recovering the AMX
+system into `E:\Projects\eonRS-Git`, the authoritative eonRS workspace, without the obsolete
+emulator-era architecture and without a second knowledge store. The patches target the old
+Python eonRS (`467abdc`); eonRS-Git is the Rust recompiler (`crates/eonrs-*`) and has none of
+what they import: `tools.world_atlas.formats` (GARC, LZ), `game_knowledge.atlas_db`/`service`/
+`mapping`/`sango` (the old knowledge store, which `research.py`'s 1,503 lines wrap). What carries
+over without them: the 13 `bytecode*.py` analyses (decoding, operands, dependencies,
+registration, VM semantics, context, record provenance, structure recovery) and their 12 test
+files, which read bytes, digests and JSON. The port: those modules on eonRS-Git's own atlas
+(`crates/eonrs-atlas`, sqlite) in place of `atlas_db`; the research queue and reviewed
+definitions as one store, not a copy of `research.py` beside ORAS's `attempts` (decide which);
+Sango Studio stays an external pinned checkout, never vendored (GPL). eonRS-Git's working tree
+has another branch's uncommitted work (`perf/threaded-renderer-dev-record`), so the port starts
+on its own branch once that is settled.
+
+**Boundary.** eonRS produces gameplay and bytecode evidence; ORAS Decomp consumes only
+address-level native facts: a function's address and role, a structure's layout and offsets, a
+class or method name with the evidence it rests on. They arrive as text a person or a local
+session turns into a header, a `docs/research.md` note or a `symbols.txt` binding, never as
+generated tables, decoded scripts or game bytes. ORAS gives back matched sources and the ledger,
+which eonRS reads. Neither counts the other's measures as progress (bytecode coverage is not
+decomp progress; a match is not a gameplay finding). A runtime observation stays a lead until
+static evidence or a MATCH confirms it (F7).
+
 ## Next actions
 
-1. Maintainer: the `_ZdaPv` binding (F3, evidence above); review of the 76 template matches in `build/as-v1.4/strategies/td3/`.
-2. F3: member types from constructors; secondary bases in `teardown.py`; the tier-2 idioms as templates.
+1. Maintainer: merge `foundation/teardown`, then `match/teardown-76` (76 matches, `_ZdaPv`, `integrate.py`, `runner.py status`).
+2. P1/F3: member types from constructors; secondary bases in `teardown.py`; the tier-2 idioms as templates.
 3. F4/F8: families and inventory items as tasks; the queue exported as task files for remote sessions.
-4. eonRS owner: whether the 12 AMX patches land on an eonRS research branch.
+4. P5: the AMX port into eonRS-Git on its own branch (§ AMX, "Approved"), once its current branch's work is committed.
 5. When matching resumes: reconcile `match/cycle24-gflnet-threads`.
 
 **Integrated (16 Dec, PR #10, `3f16d83`)**: the 7 candidates found by the unattended runs (`0x003EB5A8`, `0x003B8314`, `0x004291F0`, `DllPokeList:0x000037E8`, `0x0000BFF4`, `0x0000D468`, `DllBattle:0x0007F5AC`); both ledgers 7 added, 0 lost.
@@ -167,7 +205,7 @@ archive is the copy, and `recover.sh` proves it complete.
 
 | | |
 |---|---|
-| Work done without AI | 83 functions matched by scripts alone (7 integrated, 76 in review), from 2 templates and the permuter |
+| Work done without AI | 83 functions matched by scripts alone, all integrated (7 in PR #10, 76 on `match/teardown-76`), from 2 templates and the permuter |
 | Time | 1,978 destructors through both templates in 2 min 4 s; the 530-function group in 28–31 s a round |
 | Repeated work avoided | 5,727 checks asked, 1,694 compiled: the check cache answered 70 %; a strategy already tried at a function is never queued again; the queue's permute step fell from 1,200 to 239 functions once size gaps counted |
 | AI used | none in these runs; the open D0 scheduling difference is the one question left for it |

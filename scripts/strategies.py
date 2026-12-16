@@ -193,9 +193,13 @@ def member_teardown(r, siblings, bases, structor_slot, every=()):
             return []
         if s[0] == "free":
             callee = s[2]
-            if match.symbol_address("_ZdlPv", image) and callee == match.symbol_address("_ZdlPv", image)[1]:
+            dl, da = match.symbol_address("_ZdlPv", image), match.symbol_address("_ZdaPv", image)
+            if dl and callee == dl[1]:
                 fields[off] = "u8*"
                 body.append(f"delete m_{off:X};")
+            elif da and callee == da[1]:        # operator delete[], bound in symbols.txt
+                fields[off] = "u8*"
+                body.append(f"delete[] m_{off:X};")
             else:
                 fields[off] = "void*"
                 name = f"sub_{callee:08X}" if module == "code.bin" else f"f_{module}_{callee:08X}"

@@ -29,7 +29,8 @@ class TeardownTemplateTests(unittest.TestCase):
         import teardown
         fake_match = mock.MagicMock()
         fake_match.locate.return_value = (object(), 0x100000, 0x100000)
-        fake_match.symbol_address.return_value = (None, 0x2FFAAC)
+        fake_match.symbol_address.side_effect = lambda name, image: {
+            "_ZdlPv": (None, 0x2FFAAC), "_ZdaPv": (None, 0x2FF2F8)}.get(name)
         strategies._DTORS = {("code.bin", 0x200000): "x::Base"}
         with mock.patch.object(teardown, "plan", return_value=(steps, None)), \
                 mock.patch.dict(sys.modules, {"match": fake_match}):
@@ -47,12 +48,15 @@ class TeardownTemplateTests(unittest.TestCase):
         self.assertIn("    if (m_1C) { delete m_1C; m_1C = 0; }\n", variants["safe"])
 
     def test_operator_delete_and_another_free_function(self):
-        out = self.make([("vptr", 0), ("free", 4, 0x2FFAAC), ("free", 8, 0x2FF2F8)])
+        out = self.make([("vptr", 0), ("free", 4, 0x2FFAAC), ("free", 8, 0x2FF000), ("free", 0xC, 0x2FF2F8)])
         text = out[0][1]
         self.assertIn("u8* m_4;", text)
         self.assertIn("delete m_4;", text)
-        self.assertIn("void sub_002FF2F8(void*);", text)
-        self.assertIn("sub_002FF2F8(m_8);", text)
+        self.assertIn("void sub_002FF000(void*);", text)
+        self.assertIn("sub_002FF000(m_8);", text)
+        self.assertIn("u8* m_C;", text)                 # operator delete[] once bound (_ZdaPv)
+        self.assertIn("delete[] m_C;", text)
+        self.assertNotIn("sub_002FF2F8", text)
 
     def test_the_base_inline_only_when_its_destructor_is_not_called(self):
         out = self.make([("vptr", 0), ("delete", 4)], base="x::Base")

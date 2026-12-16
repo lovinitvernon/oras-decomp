@@ -4,6 +4,53 @@ Every command runs from the project's root (`E:\Projects\oras-decomp`), needs no
 checkout, `orig/` and `toolchain/`, and writes only to `build/` and `knowledge/` (both local,
 outside git), unless the command says otherwise. What the system is and why: `docs/foundation.md`.
 
+## The owner's loop, start to finish
+
+Everything here runs from `E:\Projects\oras-decomp` in PowerShell, without an AI session.
+
+| I want to | Command |
+|---|---|
+| start a run of the scripts | `python -I scripts/runner.py run` |
+| see how runs went, what waits, what is stuck | `python -I scripts/runner.py status` |
+| go on with a run that stopped | `python -I scripts/runner.py run --name <name>` (`status` prints it) |
+| look at what a run found, then put it in `src/` | `python -I scripts/integrate.py plan <waiting.txt>`, then `apply` (below) |
+| make tasks for a browser AI | the run's `packets` step writes them (`build/as-v1.4/packets/runner-<name>/`) |
+| check a browser AI's answer | `python -I scripts/runner.py import <answer.md> --name <name>` |
+| know what really needs a local AI | the last part of `status` (`build/as-v1.4/runner/needs-local-ai.txt`) |
+
+Nothing reaches `src/`, `include/` or a ledger without `integrate.py apply` or a person.
+
+## Putting found matches into src/
+
+```powershell
+python -I scripts/integrate.py plan build/as-v1.4/runner/<name>/waiting.txt
+```
+
+Lists the file each match would go to (one per class; a D1 and D0 with the same body share one
+definition). Then:
+
+```powershell
+python -I scripts/integrate.py apply build/as-v1.4/runner/<name>/waiting.txt
+```
+
+Writes them and checks each again where it now is, in both versions; a file that does not match
+there is taken out again. Then, before committing:
+
+```powershell
+python -I tools/honest.py src include
+```
+
+```powershell
+python -I scripts/report.py record
+```
+
+```powershell
+python -I scripts/report.py record --version or-v1.4
+```
+
+`git diff --stat config` must show only added rows. It also takes a template run's
+`matches.txt` (`build/as-v1.4/strategies/<name>/matches.txt`).
+
 ## Every day: let the scripts work
 
 ```powershell
