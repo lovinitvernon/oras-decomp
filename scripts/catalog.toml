@@ -1,0 +1,161 @@
+# The matching strategies and compiler idioms this project knows, as data.
+#
+# One table per strategy. scripts/strategies.py reads it: `list` shows each with what the
+# attempts store (tools/attempts.py) says it has done, `try` runs the ones a function's shape
+# allows before a packet goes to an AI. Game-free: shapes in words, addresses as evidence,
+# never bytes or instructions.
+#
+#   id          a short name; `try` records its checks with MATCH_STRATEGY = "<id>[:variant]"
+#   kind        generator (a script writes sources), template (strategies.py writes them),
+#               idiom (a source form a person or an AI applies), escalation (an AI)
+#   tier        1 scripts, 2 browser/remote AI, 3 local AI, 4 maintainer (docs/foundation.md)
+#   applies     when it applies, in words; `selector` is what `try` tests, when it can
+#   run         the command, in build-only form where the tool has one
+#   recorded    the tool name(s) its checks are recorded under in the attempts store
+#   sources     glob(s) of the files its matches are kept in (credits matches older than the store)
+#   evidence    matched functions or documents that show it works
+#   source      for an idiom: the source form
+
+[[strategy]]
+id = "tiny"
+kind = "generator"
+tier = 1
+applies = "a whole function of up to [tiny] max bytes that a rule writes (returns, stubs, import thunks, .bss initializers)"
+run = "python -I tools/refresh.py --derive"
+recorded = ["tiny.py"]
+sources = ["src/*/generated/tiny*"]
+evidence = "7,985 functions"
+
+[[strategy]]
+id = "structors"
+kind = "generator"
+tier = 1
+applies = "a constructor or destructor of a class RTTI names (ctors.csv), of an eligible library"
+run = "python -I tools/refresh.py --derive"
+recorded = ["structors.py"]
+sources = ["src/*/generated/dtors*"]
+evidence = "129 functions; reproducible since F1"
+
+[[strategy]]
+id = "twins"
+kind = "generator"
+tier = 1
+applies = "a function whose code equals a matched one's once addresses are masked"
+run = "python -I tools/refresh.py --derive"
+recorded = ["twins.py", "copies.py"]
+sources = ["src/*/generated/twins*", "src/*/unsorted/Twins.cpp"]
+evidence = "457 functions"
+
+[[strategy]]
+id = "getters"
+kind = "generator"
+tier = 1
+applies = "two instructions ending in bx lr: a member's address, a field read or written, a constant"
+run = "python -I scripts/getters.py --dry-run"
+recorded = ["getters.py"]
+evidence = "scripts/getters.py docstring"
+
+[[strategy]]
+id = "forwarders"
+kind = "generator"
+tier = 1
+applies = "a wrapper that calls a virtual function of a member when the member is not null"
+run = "python -I scripts/forwarders.py --dry-run"
+recorded = ["forwarders.py"]
+evidence = "scripts/forwarders.py docstring"
+
+[[strategy]]
+id = "families"
+kind = "generator"
+tier = 1
+applies = "a copy of a hand-matched function (scripts/dupes.py groups them) with its own names, data and callees"
+run = "python -I scripts/families.py <family>"
+recorded = ["families.py"]
+evidence = "scripts/families.py docstring"
+
+[[strategy]]
+id = "retarget"
+kind = "generator"
+tier = 1
+applies = "a copy of a matched function that differs only in the data it points to"
+run = "python -I scripts/retarget.py <source>"
+recorded = ["retarget.py"]
+evidence = "scripts/retarget.py docstring"
+
+[[strategy]]
+id = "permute"
+kind = "generator"
+tier = 1
+applies = "a near miss (few words differ): bounded random edits from the closest attempt"
+run = "python -I scripts/runner.py run (near-misses step)"
+recorded = ["permute.py", "runner.py near-misses"]
+evidence = "DllBattle:0x0007F5AC (runner val1, waiting for review)"
+
+[[strategy]]
+id = "family-destructor"
+kind = "template"
+tier = 1
+applies = "a slot whose matched functions in the class's family are the complete-object (D1) or deleting (D0) destructor"
+selector = "family-destructor"
+run = "python -I scripts/strategies.py try --list <file>"
+recorded = ["strategies.py"]
+evidence = "0x003EB5C4 (field::EventPssWifiProcCall D1, hand-written); the first browser round trip (docs/foundation.md F8)"
+source = "the base class declared with `virtual ~Base();`, the class with `virtual ~Class();` (and, when it keeps its own vtable store, a member with a destructor: include/Unk_DestructibleMember.h), then `Class::~Class() {}` under the D1 or D0 symbol"
+
+[[strategy]]
+id = "bit-index-flag"
+kind = "idiom"
+tier = 2
+applies = "`mov rX,#(1<<bit); bics rY,rX,flags`"
+evidence = "Cycle 13, 6 functions, 288 B (docs/research.md, Verified compiler idioms)"
+source = "Unk_BitFlag::IsOn(u32 bit) { u32 mask = 1u << bit; return (bits & mask) == mask; } (include/Unk_BitFlag.h)"
+
+[[strategy]]
+id = "mask-flag"
+kind = "idiom"
+tier = 2
+applies = "`bics r0, r1, r0` with a runtime or multi-bit mask"
+evidence = "Cycles 14-16, 8 functions, 184 B; IsMaskOn(1u << bit) folds to tst (negative control)"
+source = "Unk_BitFlag::IsMaskOn(u32 mask) { return (bits & mask) == mask; }"
+
+[[strategy]]
+id = "self-relative-offset"
+kind = "idiom"
+tier = 2
+applies = "`cmp off,#0; addsne p,p,off; subne p,p,dst; streq/strne`"
+evidence = "Cycle 17, 3 functions (0x004C28CC and AnimBlendOpTexture slots 4, 6)"
+source = "Unk_RelOffset::Get() then Set() (include/Unk_AnimBlendOp.h); 0 means null"
+
+[[strategy]]
+id = "vec4-set"
+kind = "idiom"
+tier = 2
+applies = "a CRO .bss static initializer that stores four floats"
+evidence = "Cycle 23, 7 functions, 308 B (docs/tricks.md)"
+source = "Vec4f::Set on a static .bss object"
+
+[[strategy]]
+id = "deleting-destructor-16"
+kind = "idiom"
+tier = 2
+applies = "a 16-byte slot 1 that calls the complete destructor, then the class's delete"
+evidence = "Cycle 19, 53 GameEvent and gfl::base::Thread deleting destructors (docs/tricks.md)"
+source = "sub_<delete>(sub_<dtor>(obj)), or the class's virtual destructor declared and D0 compiled"
+
+[[strategy]]
+id = "local-model"
+kind = "escalation"
+tier = 3
+applies = "functions scan.py lists, no strategy above applies"
+run = "python -I scripts/local_match.py --list <file>"
+recorded = ["local_match.py"]
+evidence = "scripts/local_match.py docstring"
+
+[[strategy]]
+id = "browser-packet"
+kind = "escalation"
+tier = 2
+applies = "a function whose family has a matched function in the same slot, and no tier 1 strategy matched it"
+run = "python -I tools/local/packets.py --tier 2 ...; answer back: python -I scripts/runner.py import <answer.md>"
+recorded = ["runner.py import", "runner.py verify-imports"]
+evidence = "the first browser round trip, 4 rounds (docs/foundation.md F8)"
