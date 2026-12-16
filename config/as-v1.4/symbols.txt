@@ -122,6 +122,43 @@ _ZdlPv = DllVSDemo:0x000001F8
 _ZdlPv = DllWazaOboe:0x00000438
 _ZdlPv = DllWazaOmoidashi:0x00000208
 
+# Global operator delete[] (_ZdaPv): code.bin body + CRO import veneers (docs/foundation.md F3:
+# delete[] of 3 matched destructors matches only with this address; 16 of 19 fields allocated
+# by new[] 0x00123574 are freed here; the 32 veneers read from the CROs' static.crs imports)
+_ZdaPv = code.bin:0x002FF2F8
+_ZdaPv = DllBackGround:0x00000398
+_ZdaPv = DllBag:0x00000330
+_ZdaPv = DllBattle:0x000012D8
+_ZdaPv = DllBattleHouseConnect:0x00000278
+_ZdaPv = DllBoxSearch:0x00000308
+_ZdaPv = DllField:0x00000530
+_ZdaPv = DllFieldDemo:0x00000200
+_ZdaPv = DllGift:0x000004B8
+_ZdaPv = DllGts:0x000005A4
+_ZdaPv = DllHologramMail:0x000006C0
+_ZdaPv = DllKawaigari:0x00000310
+_ZdaPv = DllPCMenu:0x00000450
+_ZdaPv = DllPoke3Select:0x00000194
+_ZdaPv = DllPorocCase:0x00000244
+_ZdaPv = DllPssAssistPower:0x00000390
+_ZdaPv = DllPssCharaMenu:0x00000330
+_ZdaPv = DllSangoIntro:0x000001A0
+_ZdaPv = DllSangoStaffroll:0x000001A0
+_ZdaPv = DllSangoZukan:0x00000228
+_ZdaPv = DllSecretBaseQR:0x000002F0
+_ZdaPv = DllSequence:0x00000510
+_ZdaPv = DllSkyTrip:0x00000468
+_ZdaPv = DllSparring:0x00000458
+_ZdaPv = DllStrInput:0x00000558
+_ZdaPv = DllTownmap:0x00000678
+_ZdaPv = DllTradelist:0x00000220
+_ZdaPv = DllTrialDownload:0x00000358
+_ZdaPv = DllUSAreaBridge:0x00000210
+_ZdaPv = DllUSAreaFriendShip:0x000001F0
+_ZdaPv = DllUSGymWater:0x000002C8
+_ZdaPv = DllUSR113:0x00000238
+_ZdaPv = DllUSSecretBase:0x000001D0
+
 # BEGIN generated unknown structor imports
 _ZN24Unk_main_vtable_005D47C0D2Ev = 0x001E838C  # unknown identity; slot 0 of its own vtable
 _ZN24Unk_main_vtable_005DC1FCD2Ev = 0x0032AF98  # unknown identity; slot 0 of its own vtable
