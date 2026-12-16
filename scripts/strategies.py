@@ -59,7 +59,7 @@ def record(strategies, db=None, report=None):
                       "FROM attempt WHERE version = ? GROUP BY tool, strategy", (config.VERSION,)).fetchall()
     for tool, strategy, checks, tried, matched in rows:
         ids = by_tool.get(tool, [])
-        if tool == "strategies.py" and strategy:
+        if strategy and (tool == "strategies.py" or strategy.split(":")[0] in out):
             ids = [strategy.split(":")[0]]
         for i in ids:
             if i in out:
