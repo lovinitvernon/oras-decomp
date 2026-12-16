@@ -4,8 +4,8 @@
 
 u32 f_DllPokeList_00000184();
 u32 f_DllPokeList_000003CC(u8 *, u32, u32);
-u32 f_DllPokeList_00007E60();
 u32 f_DllPokeList_000066AC(u8 *);
+u32 f_DllPokeList_00007E60();
 u32 f_DllPokeList_00008FA0(u8 *);
 u32 f_DllPokeList_00000674(u32, u32, u32, u32);
 u32 f_DllPokeList_000008A4(u32);
@@ -55,12 +55,6 @@ void f_DllPokeList_000021B8(u8 *a0)
     f_DllPokeList_000003CC((a0 + 41), (u32)6, (u32)1);
 }
 
-//! DllPokeList:0x00004098 f_DllPokeList_00004098
-void f_DllPokeList_00004098()
-{
-    f_DllPokeList_00007E60();
-}
-
 //! DllPokeList:0x000066A4 f_DllPokeList_000066A4
 void f_DllPokeList_000066A4(u8 *a0)
 {
@@ -87,12 +81,6 @@ void f_DllPokeList_0000C004()
 
 //! DllPokeList:0x0000C5C8 f_DllPokeList_0000C5C8
 void f_DllPokeList_0000C5C8()
-{
-    f_DllPokeList_00007E60();
-}
-
-//! DllPokeList:0x0000CD20 f_DllPokeList_0000CD20
-void f_DllPokeList_0000CD20()
 {
     f_DllPokeList_00007E60();
 }

@@ -27,7 +27,7 @@ public:
     virtual void vf57(u32 a1, f32 f0);  // overrides  // slot 57, code.bin:003977F0; the parameters are a guess from its code (types too)
     virtual void vf58(u32 a1);  // overrides  // slot 58, code.bin:004ED98C; the parameters are a guess from its code (types too)
     virtual void vf59(u32 a1, f32 f0, f32 f1);  // overrides  // slot 59, code.bin:00482210; the parameters are a guess from its code (types too)
-    virtual void vf61(u32 a1);  // overrides  // slot 61, code.bin:004EDA90; the parameters are a guess from its code (types too)
+    virtual bool vf61(u32 a1);  // overrides  // slot 61, code.bin:004EDA90; the parameters are a guess from its code (types too); the return type is a guess from its code
     virtual void vf62(u32 a1);  // overrides  // slot 62, code.bin:004EDAE4; the parameters are a guess from its code (types too)
     virtual void vf63(u32 a1);  // overrides  // slot 63, code.bin:004ED91C; the parameters are a guess from its code (types too)
     virtual void vf64(u32 a1, u32 a2);  // overrides  // slot 64, code.bin:00480F14; the parameters are a guess from its code (types too)

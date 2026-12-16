@@ -4,6 +4,7 @@
 
 u32 f_DllTitle_000001B0();
 extern "C" u8 data_DllTitle_00022D94[];
+u32 f_DllTitle_00010D40();
 u32 f_DllTitle_0001248C(u32);
 u32 f_DllTitle_000124E0(u32);
 u32 f_DllTitle_00000460(u32);
@@ -21,7 +22,6 @@ extern "C" u8 data_DllTitle_00022DA0[];
 u32 f_DllTitle_000005D8(u32, u32);
 u32 f_DllTitle_000005A8();
 u32 f_DllTitle_000005E8();
-u32 f_DllTitle_00010D40();
 u32 f_DllTitle_00000830(u8 *);
 extern "C" u8 data_DllTitle_00022D78[];
 extern "C" u8 data_DllTitle_00022D80[];
@@ -85,6 +85,12 @@ void f_DllTitle_0000F1E0(u32 a0, u8 *a1, u8 *a2)
     if (v1 != 0) {
         *(u32 *)(a1 + 20) = *(u32 *)(a2 + 20);
     }
+}
+
+//! DllTitle:0x00010D3C f_DllTitle_00010D3C
+void f_DllTitle_00010D3C()
+{
+    f_DllTitle_00010D40();
 }
 
 //! DllTitle:0x00012484 f_DllTitle_00012484

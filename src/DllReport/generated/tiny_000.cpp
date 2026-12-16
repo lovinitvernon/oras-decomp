@@ -42,11 +42,6 @@ void f_DllReport_00003084()
 {
 }
 
-//! DllReport:0x00003088 f_DllReport_00003088
-void f_DllReport_00003088()
-{
-}
-
 //! DllReport:0x0000308C f_DllReport_0000308C
 void f_DllReport_0000308C()
 {
