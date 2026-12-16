@@ -118,5 +118,33 @@ class JournalTests(unittest.TestCase):
             self.assertEqual(runner.journal(j), {"a": 0, "b": 2})
 
 
+class WaitingTests(unittest.TestCase):
+    def test_build_matches_not_in_src_are_listed(self):
+        import sqlite3
+        with tempfile.TemporaryDirectory() as tmp:
+            db = sqlite3.connect(":memory:")
+            db.executescript(runner.attempts.SCHEMA)
+            v = runner.config.VERSION
+            rows = [(100, v, "0x00100000", "code.bin:00100000", "a", "h", "build/x/a.cpp", "match"),
+                    (100, v, "0x00100010", "code.bin:00100010", "b", "h", "src/main/b.cpp", "match"),
+                    (100, v, "0x00100020", "code.bin:00100020", "c", "h", "build/x/c.cpp", "differ"),
+                    (100, v, "0x00100030", "code.bin:00100030", "d", "h", "build/x/d.cpp", "match"),
+                    (1, v, "0x00100040", "code.bin:00100040", "e", "h", "build/x/e.cpp", "match")]
+            db.executemany("INSERT INTO attempt (at, version, where_, func, symbol, text, path, status) "
+                           "VALUES (?,?,?,?,?,?,?,?)", rows)
+            Path(tmp, "report.json").write_text(json.dumps([{"where": "0x00100030", "status": "match"}]))
+            with mock.patch.object(runner.attempts, "db", lambda: db), \
+                    mock.patch.object(runner.config, "BUILD", Path(tmp)):
+                got = [w for w, *_ in runner.waiting(50)]
+        self.assertEqual(got, ["0x00100000"])     # not src, not matched in src already, not before the run
+
+    def test_first_start(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            j = Path(tmp) / "journal.jsonl"
+            self.assertIsNone(runner.first_start(j))
+            j.write_text(json.dumps({"event": "start", "at": 5}) + "\n" + json.dumps({"at": 9}) + "\n")
+            self.assertEqual(runner.first_start(j), 5)
+
+
 if __name__ == "__main__":
     unittest.main()

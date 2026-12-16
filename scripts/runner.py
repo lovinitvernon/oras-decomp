@@ -31,8 +31,9 @@ where it stopped. The default plan:
   1. scripts/getters.py, scripts/forwarders.py: the shapes they know, kept only if they match
   2. near misses: tools/local/permute.py --resume on each function tools/attempts.py has
      tried and not matched, with at most --near words differing, from its closest attempt
-  3. tools/local/packets.py --sanitized for the functions tried and still open: what is
-     left for an agent, with what was tried
+  3. tools/local/packets.py --tier 2 (sanitized, the default) for the functions tried and
+     still open whose family has a match in the same slot: what a browser AI can take, with
+     what was tried
 
 A plan file (--plan) is JSON: [{"name": "...", "argv": ["python", "-I", "scripts/x.py", ...]}].
 Every check a step makes is recorded by tools/attempts.py, tagged with the step's name.
@@ -48,6 +49,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+import attempts
 import config
 import match
 
@@ -176,7 +178,9 @@ def verify(paths, out=None):
             rel = src.as_posix()
         for (where, sym), (status, diffs, opens, size) in zip(items, res):
             rows.append({"where": where, "symbol": sym, "source": rel, "status": status, "diffs": diffs,
-                         "opens": opens, "size": size, "tricks": list(tricks),
+                         "opens": opens, "size": size,
+                         "note": attempts.note(tricks[0]) if status == "error" and tricks else None,
+                         "tricks": [] if status == "error" else list(tricks),
                          "text": hashlib.sha256(text.encode("utf-8")).hexdigest()[:20]})
     doc = {"schema": SCHEMA, "version": config.VERSION, "tools": tools_commit(),
            "compiler": config.DEFAULT_CC, "flags": config.DEFAULT_FLAGS,
@@ -188,15 +192,15 @@ def verify(paths, out=None):
     return doc
 
 
-def near_misses(near, folder):
+def near_misses(near, folder, most=50):
     """a permute list of the functions tried and not matched with at most near words
-    differing: each closest attempt written to folder, so permute starts from it."""
-    import attempts
+    differing, the closest first, at most `most`: each closest attempt written to folder, so
+    permute starts from it."""
     folder.mkdir(parents=True, exist_ok=True)
     lines = []
-    for func, n, fewest, _ in attempts.open_functions(limit=10000):
-        if fewest is None or fewest > near:
-            continue
+    found = [(fewest, func) for func, n, fewest, _ in attempts.open_functions(limit=100000)
+             if fewest is not None and 0 < fewest <= near]
+    for fewest, func in sorted(found)[:most]:
         best = attempts.best(func)
         text = attempts.source_of(best) if best else None
         if not text or not best["symbol"]:
@@ -207,27 +211,42 @@ def near_misses(near, folder):
     return lines
 
 
-def open_list(folder):
-    import attempts
+def open_list(folder, most=50):
+    """the functions tried and still open, the closest first, at most `most`."""
     folder.mkdir(parents=True, exist_ok=True)
-    wheres = [f for f, *_ in attempts.open_functions(limit=10000)]
+    found = sorted((fewest if fewest is not None else 1 << 30, f) for f, n, fewest, _ in attempts.open_functions(limit=100000))
+    wheres = [f for _, f in found[:most]]
     path = folder / "open.txt"
     path.write_text("".join(w + "\n" for w in wheres), encoding="utf-8", newline="\n")
     return path, len(wheres)
 
 
-def default_plan(name, near):
+def default_plan(name, near, tries=300):
     py = [sys.executable, "-I"]
     work = config.BUILD / "runner" / name
     return [
         {"name": "getters", "argv": py + ["scripts/getters.py"]},
         {"name": "forwarders", "argv": py + ["scripts/forwarders.py"]},
-        {"name": "near-misses", "prepare": "near", "argv": py + ["tools/local/permute.py", "--resume", "--list",
-                                                                 str(work / "near.txt")]},
+        {"name": "near-misses", "prepare": "near", "argv": py + ["tools/local/permute.py", "--resume", "--tries",
+                                                                 str(tries), "--list", str(work / "near.txt")]},
         {"name": "packets", "prepare": "open", "argv": py + ["tools/local/packets.py", "--name", f"runner-{name}",
                                                              "--list", str(work / "open" / "open.txt"),
-                                                             "--agents", "1", "--sanitized"]},
+                                                             "--agents", "4", "--tier", "2", "--count", "40"]},
     ]
+
+
+def waiting(since):
+    """matches found by checks since `since` whose source is not in src/ (build/ candidates): a
+    function leaves the open queue once matched, so these are listed for review, never lost."""
+    rows = attempts.db().execute(
+        "SELECT where_, symbol, path, tool FROM attempt WHERE at >= ? AND status = 'match' AND version = ? "
+        "AND (path IS NULL OR path NOT LIKE 'src/%') GROUP BY func ORDER BY where_", (since, config.VERSION)).fetchall()
+    report = config.BUILD / "report.json"
+    done = set()
+    if report.exists():
+        for r in json.loads(report.read_text(encoding="utf-8")):
+            done.add(attempts.key(r["where"]))
+    return [r for r in rows if attempts.key(r[0]) not in done]
 
 
 def journal(path):
@@ -240,7 +259,7 @@ def journal(path):
     return done
 
 
-def run(name, plan, near):
+def run(name, plan, near, most=50):
     work = config.BUILD / "runner" / name
     work.mkdir(parents=True, exist_ok=True)
     jpath = work / "journal.jsonl"
@@ -250,19 +269,20 @@ def run(name, plan, near):
         with jpath.open("a", encoding="utf-8", newline="\n") as f:
             f.write(json.dumps(dict(e, at=time.time())) + "\n")
 
+    begun = min([e for e in [first_start(jpath)] if e] + [time.time()])
     for step in plan:
         if done.get(step["name"]) == 0:
             print(f"== {step['name']}: done earlier, skipped", flush=True)
             continue
         if step.get("prepare") == "near":
-            lines = near_misses(near, work / "near")
+            lines = near_misses(near, work / "near", most)
             (work / "near.txt").write_text("".join(l + "\n" for l in lines), encoding="utf-8", newline="\n")
             if not lines:
                 log(event="end", step=step["name"], code=0, note="no near miss")
                 print(f"== {step['name']}: no near miss", flush=True)
                 continue
         if step.get("prepare") == "open":
-            _, count = open_list(work / "open")
+            _, count = open_list(work / "open", 1 << 30)    # packets.py keeps the tier asked, up to --count
             if not count:
                 log(event="end", step=step["name"], code=0, note="nothing open")
                 print(f"== {step['name']}: nothing open", flush=True)
@@ -277,7 +297,26 @@ def run(name, plan, near):
             print(f"== {step['name']} failed ({code}): run again with --name {name} to go on from here")
             return code
     print(f"== {name}: every step done (journal {jpath.relative_to(ROOT).as_posix()})")
+    found = waiting(begun)
+    if found:
+        def place(w, p):
+            inside = p and not Path(p).is_absolute()
+            return p if inside else f"python -I tools/attempts.py best {w}"   # a temporary file: the store keeps it
+        lines = [f"{w} {s or ''} {place(w, p)} ({tool})" for w, s, p, tool in found]
+        (work / "waiting.txt").write_text("".join(l + "\n" for l in lines), encoding="utf-8", newline="\n")
+        print(f"{len(found)} matches found in build/, waiting for review before src/ "
+              f"({(work / 'waiting.txt').relative_to(ROOT).as_posix()}):")
+        for l in lines:
+            print("  " + l)
     return 0
+
+
+def first_start(path):
+    """when a run's journal began, so a resumed run reports what all its parts found."""
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            return json.loads(line).get("at")
+    return None
 
 
 def main():
@@ -293,6 +332,8 @@ def main():
     r.add_argument("--name", default=time.strftime("%Y%m%d"))
     r.add_argument("--plan")
     r.add_argument("--near", type=int, default=4)
+    r.add_argument("--most", type=int, default=50, help="near misses permuted in one run, the closest first")
+    r.add_argument("--tries", type=int, default=300, help="permute.py's tries per function")
     r.add_argument("--list", action="store_true", help="print the plan and stop")
     a = p.parse_args()
     if a.cmd == "verify":
@@ -311,14 +352,15 @@ def main():
         for label, why in refused:
             print(f"refused {label}: {why}")
         for r_ in doc["results"]:
-            print(f"{r_['status']:7} {r_['diffs']:3} {r_['where']} {r_['source']}")
+            print(f"{r_['status']:7} {r_['diffs']:3} {r_['where']} {r_['source']}"
+                  + (f"\n        {r_['note']}" if r_.get("note") else ""))
         return
-    plan = json.loads(Path(a.plan).read_text(encoding="utf-8")) if a.plan else default_plan(a.name, a.near)
+    plan = json.loads(Path(a.plan).read_text(encoding="utf-8")) if a.plan else default_plan(a.name, a.near, a.tries)
     if a.list:
         for s in plan:
             print(f"{s['name']}: {' '.join(s['argv'])}")
         return
-    sys.exit(run(a.name, plan, a.near))
+    sys.exit(run(a.name, plan, a.near, a.most))
 
 
 if __name__ == "__main__":
