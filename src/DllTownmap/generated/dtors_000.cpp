@@ -1,6 +1,6 @@
 // written by tools/structors.py: destructors and constructors from the headers; each matches
 
-#include "Unk_DllTownmap_vtable_0000F168.h"
+#include "app/townmap/MainSystem.h"
 
-//! DllTownmap:0x00000E50 30Unk_DllTownmap_vtable_0000F168D1Ev
-Unk_DllTownmap_vtable_0000F168::~Unk_DllTownmap_vtable_0000F168() {}
+//! DllTownmap:0x00000E50 3app7townmap10MainSystemD1Ev
+app::townmap::MainSystem::~MainSystem() {}

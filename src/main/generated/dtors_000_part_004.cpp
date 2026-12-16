@@ -1,6 +1,6 @@
 // written by tools/structors.py: destructors and constructors from the headers; each matches
 
-#include "Unk_main_vtable_005DAD0C.h"
+#include "nn/nex/DataStoreProtocolClient.h"
 
-//! 0x0028FF6C 24Unk_main_vtable_005DAD0CC1Ev
-Unk_main_vtable_005DAD0C::Unk_main_vtable_005DAD0C() {}
+//! 0x002880C8 2nn3nex23DataStoreProtocolClientD1Ev
+nn::nex::DataStoreProtocolClient::~DataStoreProtocolClient() {}

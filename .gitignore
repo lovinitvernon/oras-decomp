@@ -3,6 +3,9 @@ orig/
 toolchain/
 build/
 
+# what tools/attempts.py learns: every candidate checked and its result (not a cache: keep it)
+knowledge/
+
 # the sources the tools write (src/*/generated/) are kept, so the ledger and the site
 # count them; rerun the generators and scripts/report.py record together
 

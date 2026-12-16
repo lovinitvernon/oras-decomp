@@ -64,7 +64,7 @@ public:
     virtual void vf38(u32 a1, u32 a2);  // slot 38, code.bin:0039694C; the parameters are a guess from its code (types too)
     virtual u16 vf39(u32 a1);  // slot 39, code.bin:004CD4FC; the parameters are a guess from its code (types too); the return type is a guess from its code
     virtual void vf40();  // slot 40, code.bin:004CD1B8
-    virtual void vf41();  // slot 41, code.bin:004CD2A0
+    virtual u16 vf41();  // slot 41, code.bin:004CD2A0; the return type is a guess from its code
     virtual void vf42(u32 a1);  // slot 42, code.bin:004CD1C4; the parameters are a guess from its code (types too)
     virtual void vf43(u32 a1);  // slot 43, code.bin:004CD0D8; the parameters are a guess from its code (types too)
     virtual bool vf44(u32 a1);  // slot 44, code.bin:004CD258; the parameters are a guess from its code (types too); the return type is a guess from its code
@@ -84,7 +84,7 @@ public:
     virtual void vf58(u32 a1);  // slot 58, code.bin:004CD2AC; the parameters are a guess from its code (types too)
     virtual void vf59(u32 a1, f32 f0, f32 f1);  // slot 59, code.bin:00398D34; the parameters are a guess from its code (types too)
     virtual bool vf60(u32 a1);  // slot 60, code.bin:004CD820; the parameters are a guess from its code (types too); the return type is a guess from its code
-    virtual void vf61(u32 a1);  // slot 61, code.bin:004CD758; the parameters are a guess from its code (types too)
+    virtual bool vf61(u32 a1);  // slot 61, code.bin:004CD758; the parameters are a guess from its code (types too); the return type is a guess from its code
     virtual void vf62(u32 a1);  // slot 62, code.bin:004CDA3C; the parameters are a guess from its code (types too)
     virtual void vf63(u32 a1);  // slot 63, code.bin:004CD130; the parameters are a guess from its code (types too)
     virtual void vf64(u32 a1, u32 a2);  // slot 64, code.bin:003969E8; the parameters are a guess from its code (types too)
@@ -103,8 +103,8 @@ public:
     u32 field_24;  // +0x24, a guess: from 1 function
     void *field_28;  // +0x28, a guess: a pointer, from 24 functions
     f32 field_2C;  // +0x2c, a guess: from 3 functions
-    u32 field_30;  // +0x30, a guess: from 2 functions
-    u32 field_34;  // +0x34, a guess: from 1 function
+    u32 field_30;  // +0x30, a guess: from 3 functions
+    u32 field_34;  // +0x34, a guess: from 2 functions
     u8 unk_38[0x1];  // +0x38: nothing seen to use it
     u8 field_39;  // +0x39, a guess: from 1 function
     u8 unk_3A[0x2];  // +0x3a: nothing seen to use it
@@ -140,7 +140,7 @@ public:
     u8 unk_F4[0x8];  // +0xf4: nothing seen to use it
     f32 field_FC;  // +0xfc, a guess: from 2 functions
     u8 unk_100[0x3c];  // +0x100: nothing seen to use it
-    void *field_13C;  // +0x13c, a guess: a pointer, from 25 functions
+    void *field_13C;  // +0x13c, a guess: a pointer, from 48 functions
     u32 field_140;  // +0x140, a guess: from 1 function
     u32 field_144;  // +0x144, a guess: from 1 function
     u32 field_148;  // +0x148, a guess: from 1 function

@@ -100,11 +100,6 @@ void f_DllPorocCase_000040D8()
 {
 }
 
-//! DllPorocCase:0x000040DC f_DllPorocCase_000040DC
-void f_DllPorocCase_000040DC()
-{
-}
-
 //! DllPorocCase:0x000040E0 f_DllPorocCase_000040E0
 void f_DllPorocCase_000040E0()
 {
@@ -208,11 +203,6 @@ void f_DllPorocCase_0000C540()
 
 //! DllPorocCase:0x0000C750 f_DllPorocCase_0000C750
 void f_DllPorocCase_0000C750()
-{
-}
-
-//! DllPorocCase:0x0000C754 f_DllPorocCase_0000C754
-void f_DllPorocCase_0000C754()
 {
 }
 
