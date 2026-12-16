@@ -92,6 +92,20 @@ def safe_relative(text):
     return Path(*parts)
 
 
+def safe_header(text):
+    """the include/-relative path of a proposed header, or None: under include/, a .h file,
+    and the same character rules as a source."""
+    parts = text.replace("\\", "/").split("/")
+    if len(parts) < 2 or parts[0] != "include" or any(not PART.match(x) or x in (".", "..") for x in parts):
+        return None
+    if Path(parts[-1]).suffix != ".h":
+        return None
+    return Path(*parts[1:])
+
+
+OVERLAY = "_include"     # an import's proposed headers, ahead of include/ when its sources are checked
+
+
 def include_problem(body):
     """why a block's #include could read outside the project's headers, or None."""
     for _, name in INCLUDE.findall(body):
@@ -121,37 +135,78 @@ def import_answer(answer, name):
         f = FILE.match(body)
         label = f.group(1) if f else body.split("\n", 1)[0][:60]
         why = None
+        header = bool(f) and f.group(1).replace("\\", "/").startswith("include/")
         if not f:
             why = "no `// file:` line"
-        elif not LINE.search(body):
-            why = "no `//!` line"
         elif len(body.encode("utf-8")) > MAX_BLOCK:
             why = "too large"
-        elif (rel := safe_relative(f.group(1))) is None:
+        elif header:
+            rel = safe_header(f.group(1))
+            if rel is None:
+                why = "not a path under include/ to a .h file"
+            elif ("h", rel.as_posix()) in seen:
+                why = "the same file twice"
+            else:
+                why = include_problem(body)
+        elif not LINE.search(body):
+            why = "no `//!` line"
+        elif (rel := safe_relative(f.group(1))) is None or rel.parts[0] == OVERLAY:
             why = "not a path under src/ to a .c or .cpp file"
-        elif rel.as_posix() in seen:
+        elif ("c", rel.as_posix()) in seen:
             why = "the same file twice"
         else:
             why = include_problem(body)
         if why:
             refused.append((label, why))
             continue
-        seen.add(rel.as_posix())
-        planned.append((folder / rel, body))
+        seen.add(("h" if header else "c", rel.as_posix()))
+        body = body if body.endswith("\n") else body + "\n"
+        if header:      # the marker is the answer's, not the header's: it would end up in the patch
+            body = body.split("\n", 1)[1] if FILE.match(body) else body
+        target = Path(("include" if header else "src"), rel).as_posix()
+        planned.append(((folder / OVERLAY / rel) if header else (folder / rel), body, target))
     if len(planned) > MAX_FILES:
         raise SystemExit(f"{len(planned)} files, more than {MAX_FILES}")
-    if not planned:
+    if not any(target.startswith("src/") for _, _, target in planned):
         raise SystemExit(f"nothing to import from {answer}: "
-                         + ("; ".join(f"{l}: {w}" for l, w in refused) or "no fenced cpp block"))
-    written = []
-    for path, body in planned:
+                         + ("; ".join(f"{l}: {w}" for l, w in refused) or "no fenced cpp block with a source"))
+    written, targets = [], []
+    for path, body, target in planned:
         path = path.resolve()
         path.relative_to(folder)  # raises if it is outside, which safe_relative already rules out
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(body, encoding="utf-8", newline="\n")
         written.append(path)
-    doc = verify(written, folder / "results.json")
+        targets.append((path, target))
+    overlay = folder / OVERLAY
+    headers = [(p, t_) for p, t_ in targets if t_.startswith("include/")]
+    doc = verify([p for p, t_ in targets if t_.startswith("src/")], folder / "results.json",
+                 overlay if headers else None,
+                 [{"path": t_, "proposal": "changes" if (ROOT / t_).exists() else "new"} for _, t_ in headers])
+    (folder / "accept.patch").write_text(accept_patch(targets), encoding="utf-8", newline="\n")
     return doc, written, refused
+
+
+def accept_patch(targets):
+    """a patch that puts an import's files where they would go (src/, include/), for a person
+    to review and apply with `git apply`: the import itself never writes there."""
+    import difflib
+    out = []
+    for path, target in targets:
+        new = path.read_text(encoding="utf-8").splitlines(keepends=True)
+        old_file = ROOT / target
+        old = old_file.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n").splitlines(keepends=True) \
+            if old_file.exists() else []
+        if old == new:
+            continue
+        for lines in (old, new):
+            if lines and not lines[-1].endswith("\n"):
+                lines[-1] += "\n"
+        out.append(f"diff --git a/{target} b/{target}\n")
+        if not old_file.exists():
+            out.append("new file mode 100644\n")
+        out += difflib.unified_diff(old, new, f"a/{target}" if old_file.exists() else "/dev/null", f"b/{target}")
+    return "".join(out)
 
 
 def tools_commit():
@@ -160,8 +215,10 @@ def tools_commit():
     return r.stdout.strip() or None
 
 
-def verify(paths, out=None):
-    """{"results": [...]} for every //! function of the sources; written to out when given."""
+def verify(paths, out=None, overlay=None, headers=None):
+    """{"results": [...]} for every //! function of the sources; written to out when given.
+    overlay: a folder of proposed headers searched before include/ (an import's); the cache
+    keys on it, so a result with a proposal is never taken for one without."""
     os.environ.setdefault("MATCH_TOOL", "runner.py verify")
     jobs, rows = [], []
     for src in sources(paths):
@@ -169,7 +226,8 @@ def verify(paths, out=None):
         items = [(w, s or None) for w, s in LINE.findall(text)]
         if items:
             jobs.append((src, items, text))
-    results = match.check_parallel([(str(s), items) for s, items, _ in jobs]) if jobs else []
+    flags = config.DEFAULT_FLAGS + (f" -I {overlay}" if overlay else "")
+    results = match.check_parallel([(str(s), items) for s, items, _ in jobs], flags=flags) if jobs else []
     import hashlib
     for (src, items, text), (res, tricks) in zip(jobs, results):
         try:
@@ -183,7 +241,7 @@ def verify(paths, out=None):
                          "tricks": [] if status == "error" else list(tricks),
                          "text": hashlib.sha256(text.encode("utf-8")).hexdigest()[:20]})
     doc = {"schema": SCHEMA, "version": config.VERSION, "tools": tools_commit(),
-           "compiler": config.DEFAULT_CC, "flags": config.DEFAULT_FLAGS,
+           "compiler": config.DEFAULT_CC, "flags": config.DEFAULT_FLAGS, "proposed_headers": headers or [],
            "counts": {s: sum(1 for r in rows if r["status"] == s) for s in ("match", "hack", "match?", "differ", "error")},
            "results": rows}
     if out:
@@ -221,18 +279,40 @@ def open_list(folder, most=50):
     return path, len(wheres)
 
 
-def default_plan(name, near, tries=300):
+def default_plan(name, near, tries=300, apply=False):
+    """known strategies first (scripts/catalog.toml, from the queue), then permutation of near
+    misses, then tier-2 packets for what is left. everything stays in build/; with apply, the
+    generators that write their matches to src/ (getters, forwarders) run first."""
     py = [sys.executable, "-I"]
     work = config.BUILD / "runner" / name
-    return [
-        {"name": "getters", "argv": py + ["scripts/getters.py"]},
-        {"name": "forwarders", "argv": py + ["scripts/forwarders.py"]},
+    plan = [
+        {"name": "strategies", "prepare": "strategy", "argv": py + ["scripts/strategies.py", "try", "--list",
+                                                                    str(work / "strategy.txt"), "--name", f"runner-{name}"]},
         {"name": "near-misses", "prepare": "near", "argv": py + ["tools/local/permute.py", "--resume", "--tries",
                                                                  str(tries), "--list", str(work / "near.txt")]},
-        {"name": "packets", "prepare": "open", "argv": py + ["tools/local/packets.py", "--name", f"runner-{name}",
-                                                             "--list", str(work / "open" / "open.txt"),
-                                                             "--agents", "4", "--tier", "2", "--count", "40"]},
+        {"name": "packets", "prepare": "packet", "argv": py + ["tools/local/packets.py", "--name", f"runner-{name}",
+                                                               "--list", str(work / "packet.txt"),
+                                                               "--agents", "4", "--tier", "2", "--count", "40"]},
     ]
+    if apply:
+        plan = [{"name": "getters", "argv": py + ["scripts/getters.py"]},
+                {"name": "forwarders", "argv": py + ["scripts/forwarders.py"]}] + plan
+    return plan
+
+
+def from_queue(kind, path, most):
+    """the queue's functions for a step (scripts/research_queue.py): `strategy`, those a template strategy
+    applies to and was not tried at; `packet`, those whose next step is a tier-2 packet."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import research_queue as work_queue
+    ranked = work_queue.build()
+    if kind == "strategy":
+        chosen = [r for _, r, _, why in ranked if any(w.startswith("strategy ") for w in why)]
+    else:
+        chosen = [r for _, r, step, _ in ranked if step == "packet"]
+    chosen = chosen[:most]
+    path.write_text("".join(work_queue.where(r) + "\n" for r in chosen), encoding="utf-8", newline="\n")
+    return len(chosen)
 
 
 def waiting(since):
@@ -259,7 +339,7 @@ def journal(path):
     return done
 
 
-def run(name, plan, near, most=50):
+def run(name, plan, near, most=50, queue_most=2000):
     work = config.BUILD / "runner" / name
     work.mkdir(parents=True, exist_ok=True)
     jpath = work / "journal.jsonl"
@@ -286,6 +366,13 @@ def run(name, plan, near, most=50):
             if not count:
                 log(event="end", step=step["name"], code=0, note="nothing open")
                 print(f"== {step['name']}: nothing open", flush=True)
+                continue
+        if step.get("prepare") in ("strategy", "packet"):
+            count = from_queue(step["prepare"], work / f"{step['prepare']}.txt",
+                               queue_most if step["prepare"] == "strategy" else 40)
+            if not count:
+                log(event="end", step=step["name"], code=0, note="nothing in the queue for it")
+                print(f"== {step['name']}: nothing in the queue for it", flush=True)
                 continue
         print(f"== {step['name']}", flush=True)
         log(event="start", step=step["name"], argv=step["argv"])
@@ -335,6 +422,9 @@ def main():
     r.add_argument("--most", type=int, default=50, help="near misses permuted in one run, the closest first")
     r.add_argument("--tries", type=int, default=300, help="permute.py's tries per function")
     r.add_argument("--list", action="store_true", help="print the plan and stop")
+    r.add_argument("--apply", action="store_true",
+                   help="also run the generators that write their matches to src/ (getters, forwarders)")
+    r.add_argument("--strategies", type=int, default=2000, help="functions the strategies step tries, best first")
     a = p.parse_args()
     if a.cmd == "verify":
         doc = verify(a.paths, a.out)
@@ -355,12 +445,12 @@ def main():
             print(f"{r_['status']:7} {r_['diffs']:3} {r_['where']} {r_['source']}"
                   + (f"\n        {r_['note']}" if r_.get("note") else ""))
         return
-    plan = json.loads(Path(a.plan).read_text(encoding="utf-8")) if a.plan else default_plan(a.name, a.near, a.tries)
+    plan = json.loads(Path(a.plan).read_text(encoding="utf-8")) if a.plan else default_plan(a.name, a.near, a.tries, a.apply)
     if a.list:
         for s in plan:
             print(f"{s['name']}: {' '.join(s['argv'])}")
         return
-    sys.exit(run(a.name, plan, a.near, a.most))
+    sys.exit(run(a.name, plan, a.near, a.most, a.strategies))
 
 
 if __name__ == "__main__":

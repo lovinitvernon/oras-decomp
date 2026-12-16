@@ -43,7 +43,7 @@ class ImportTests(unittest.TestCase):
         self.answer = self.base / "answer.md"
         self.answer.write_text(ANSWER, encoding="utf-8")
         self.p = [mock.patch.object(runner.config, "BUILD", self.base / "build"),
-                  mock.patch.object(runner, "verify", lambda paths, out: {"paths": [str(p) for p in paths]})]
+                  mock.patch.object(runner, "verify", lambda paths, out, *rest: {"paths": [str(p) for p in paths]})]
         for p in self.p:
             p.start()
 
@@ -106,6 +106,76 @@ class ImportTests(unittest.TestCase):
         self.answer.write_text("no code here", encoding="utf-8")
         with self.assertRaises(SystemExit):
             runner.import_answer(self.answer, "t")
+
+
+class HeaderProposalTests(unittest.TestCase):
+    """a proposed header goes to the import's own folder, never include/; the sources are
+    checked with that folder searched first; accept.patch says what a reviewer would apply."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self.tmp.name)
+        (self.base / "include" / "k").mkdir(parents=True)
+        (self.base / "include" / "k" / "A.h").write_text("struct A { int vf0(); };\n", encoding="utf-8")
+        self.seen = {}
+
+        def fake_verify(paths, out, overlay=None, headers=None):
+            self.seen.update(paths=paths, overlay=overlay, headers=headers)
+            return {}
+        self.p = [mock.patch.object(runner.config, "BUILD", self.base / "build"),
+                  mock.patch.object(runner, "ROOT", self.base),
+                  mock.patch.object(runner, "verify", fake_verify)]
+        for p in self.p:
+            p.start()
+
+    def tearDown(self):
+        for p in self.p:
+            p.stop()
+        self.tmp.cleanup()
+
+    def run_answer(self, text, name="h"):
+        answer = self.base / "answer.md"
+        answer.write_text(text, encoding="utf-8")
+        return runner.import_answer(answer, name)
+
+    def test_header_goes_to_the_overlay_and_the_patch(self):
+        header = "```cpp\n// file: include/k/A.h\nstruct A { virtual ~A(); };\n```\n"
+        source = "```cpp\n// file: src/main/k/A.cpp\n#include \"k/A.h\"\n//! 0x00100000 f\nA::~A() {}\n```\n"
+        _, written, refused = self.run_answer(header + source)
+        self.assertEqual(refused, [])
+        folder = (self.base / "build" / "runner" / "imports" / "h").resolve()
+        self.assertEqual(self.seen["overlay"], folder / runner.OVERLAY)
+        self.assertEqual(self.seen["headers"], [{"path": "include/k/A.h", "proposal": "changes"}])
+        self.assertEqual(len(self.seen["paths"]), 1)
+        self.assertIn("virtual ~A()", (folder / runner.OVERLAY / "k" / "A.h").read_text(encoding="utf-8"))
+        self.assertEqual((self.base / "include" / "k" / "A.h").read_text(encoding="utf-8"),
+                         "struct A { int vf0(); };\n")        # the real header is untouched
+        patch = (folder / "accept.patch").read_text(encoding="utf-8")
+        self.assertIn("--- a/include/k/A.h", patch)
+        self.assertIn("-struct A { int vf0(); };", patch)
+        self.assertIn("+++ b/src/main/k/A.cpp", patch)
+        self.assertIn("new file mode", patch)
+
+    def test_bad_header_paths_are_refused(self):
+        src = "```cpp\n// file: src/main/ok.cpp\n//! 0x00100000 f\nvoid f() {}\n```\n"
+        for i, bad in enumerate(("include/../x.h", "include/x.cpp", "include/", "include/a/./b.h", "include\\..\\x.h")):
+            with self.subTest(bad=bad):
+                _, _, refused = self.run_answer(f"```cpp\n// file: {bad}\nstruct X;\n```\n" + src, f"b{i}")
+                self.assertEqual([w for _, w in refused], ["not a path under include/ to a .h file"])
+
+    def test_a_header_includes_nothing_outside(self):
+        src = "```cpp\n// file: src/main/ok.cpp\n//! 0x00100000 f\nvoid f() {}\n```\n"
+        _, _, refused = self.run_answer("```cpp\n// file: include/k/B.h\n#include \"../../orig/x\"\n```\n" + src)
+        self.assertIn("reaches outside include/", refused[0][1])
+
+    def test_sources_cannot_land_in_the_overlay(self):
+        bad = "```cpp\n// file: src/_include/k/A.cpp\n//! 0x00100000 f\nvoid f() {}\n```\n"
+        ok = "```cpp\n// file: src/main/ok.cpp\n//! 0x00100000 f\nvoid f() {}\n```\n"
+        _, _, refused = self.run_answer(bad + ok)
+        self.assertEqual([w for _, w in refused], ["not a path under src/ to a .c or .cpp file"])
+
+    def test_headers_alone_are_not_an_import(self):
+        with self.assertRaises(SystemExit):
+            self.run_answer("```cpp\n// file: include/k/A.h\nstruct A {};\n```\n")
 
 
 class JournalTests(unittest.TestCase):

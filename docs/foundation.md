@@ -9,8 +9,10 @@ tests, not yet in the workflow), **implemented** (code exists, unvalidated), **a
 (kept, not integrated), **blocked** (waits on a named dependency), **deferred** (left out on
 purpose), **missing**.
 
-Last checked: 15 Dec 2026. `master` `63a7941` (PR #7 merged; tools pinned at `f91bbe1`), AS
-14,327 / OR 14,323 of 48,561 functions. Branch `tools/foundation-2` carries what came after.
+Last checked: 16 Dec 2026. `master` `63a7941` (PR #7 merged; tools pinned at `f91bbe1`), AS
+14,327 / OR 14,323 of 48,561 functions. Open for merge: `tools/foundation-2` (PR #8) and the
+tools fork's `oras/foundation-candidate` (fork PR #7); `tools/foundation-3` carries what came
+after. Commands for the maintainer, no AI session needed: [commands.md](commands.md).
 Discretionary matching is paused; `match/cycle24-gflnet-threads` is kept as it is and its
 ledger is re-recorded against `master` when matching resumes.
 
@@ -34,23 +36,23 @@ observations, decompiler output, near matches and similarity are leads.
 |---|---|---|---|
 | C1 | Extraction: function table, classes, vtables, ctors | `tools/functable.py` (Ghidra, `--update`), `starts.py`, `rtti.py`, `ctors.py`, `classify.py`, excluded/extra starts in `config/<v>/` | operational |
 | C2 | Derived tables and headers | `refresh.py --derive`: `fields`, `enums`, `callers`, `headers`, `bounds`; `scripts/headers_policy.py` (which generated headers are kept) | operational: reproducible (F1) |
-| C3 | Candidate generation and prioritization | `scripts/scan.py` (one per code shape), `scripts/batches` + `families.py`/`batches.py` ranking (research.md § Classes), `tools/local/packets.py` | operational, no shared queue (F4) |
+| C3 | Candidate generation and prioritization | `scripts/research_queue.py` (every open function ranked by named reasons, with its next step and tier; claims), `scripts/scan.py` (one per code shape), `scripts/batches` + `families.py`/`batches.py` ranking (research.md § Classes) | operational (F4) |
 | C4 | Automatic matching from patterns | `tools/tiny.py`, `structors.py`, `twins.py`, `copies.py`; `scripts/getters.py`, `forwarders.py`, `families.py`, `retarget.py`, `gen3.py` | operational (`refresh.py` runs the tools/ ones; scripts by hand or as runner steps) |
 | C5 | Propagation of verified matches | `twins.py --apply`, `copies.py --apply` (in `refresh.py` ALWAYS), `families.py`, `retarget.py`, cross-version via `config/or-v1.4/map.csv` + `report.py record --version` | operational |
 | C6 | Compiler experiments | `tools/local/permute.py` (bounded random edits; `--resume` from the closest attempt), `tools/local/ccsweep.py` (compiler builds) | operational for permute (runner step, results recorded); ccsweep implemented |
 | C7 | Verification | `tools/match.py` + `build/<v>/check_cache.sqlite` (identical text is never compiled twice), `honest.py`, `scripts/report.py record`, CI `Progress` (now with the header check)/`Contributor Pages` | operational |
-| C8 | Compiler-idiom knowledge | `docs/research.md` § Verified compiler idioms, `docs/tricks.md` (prose) | implemented: not machine-readable (F3) |
+| C8 | Compiler-idiom and strategy knowledge | `scripts/catalog.toml` (every generator, template, idiom and escalation: tier, where it applies, how to run it, how its outcomes are found, evidence), `scripts/strategies.py` (`list` with each one's record, `try` the templates); prose in `docs/research.md` § Verified compiler idioms, `docs/tricks.md` | operational (F3) |
 | C9 | Matching-outcome retention (successes and failures) | `tools/attempts.py`: every compiled check from any tool, per function: tool, strategy, result, words differing, the source by hash, and for a compile error its first line with local paths removed; `knowledge/` (local, git-ignored) | operational |
-| C10 | Research queue with claims | ORAS: prose claims in `docs/research.md`. eonRS: `tools/game_knowledge/research.py` (leased sqlite queue, dossiers, gatekeeper) | ORAS: missing (F4); eonRS: operational for its Atlas |
+| C10 | Research queue with claims | ORAS: `scripts/research_queue.py` with leases in the attempts store (`attempts.claim`), eonRS `research.py`'s lease design, not its code; prose claims for whole lanes in `docs/research.md`. eonRS: `tools/game_knowledge/research.py` (leased sqlite queue, dossiers, gatekeeper) | operational in both, separately |
 | C11 | AI escalation packets | `tools/local/packets.py`: sanitized by default (`--local` for the game's code, this machine only); per function its tier, the family's matched sources in the same slot, the class's header, destructor slots named, earlier attempts with the compiler's note and the closest source; `--class`/`--family` with a slot overview | operational |
 | C12 | Unattended local model matching | `scripts/local_match.py` (Ollama, CSV log) | implemented; not a runner step yet |
-| C13 | Resumable unattended batches | `scripts/runner.py run`: journaled steps, resumes by name; bounded (`--near`, `--most`, `--tries`); ends with the matches found in `build/` waiting for review | operational (validated: F5) |
-| C14 | Bytecode (AMX) discovery, structure recovery | eonRS Discovery Cycles 1–11: private archive `E:/Projects/docs/research/bytecode-archive` (patches on eonRS `467abdc`) | archived; integration needs eonRS owner approval |
+| C13 | Resumable unattended batches | `scripts/runner.py run`: journaled steps, resumes by name; build-only by default (strategies from the queue, permutation of near misses, tier-2 packets; `--apply` adds the generators that write `src/`); bounded; ends with the matches waiting for review | operational (validated: F5) |
+| C14 | Bytecode (AMX) discovery, structure recovery | eonRS Discovery Cycles 1–11: private archive `E:/Projects/docs/research/bytecode-archive` (patches on eonRS `467abdc`); `recover.sh` there rebuilds it without touching the eonRS repository | recovered and reproducible (16 Dec, § AMX); landing in eonRS needs its owner's approval |
 | C15 | Evidence-backed knowledge store, reviewed-definition loop | eonRS `game_knowledge` (`service.py`, `records/`, `auto_verify.py` clone propagation) | operational in eonRS; ORAS feeds only address-level native facts |
 | C16 | Runtime-assisted discovery | eonRS surface diagnostics, Bug Lab battle observations, `observation.py` wire contract (reads no guest memory) | deferred: no function-execution trace exists (F7) |
 | C17 | Function-inventory audit | `docs/research.md` § function boundaries; candidate lists (358 mode, 429, 296, 841, 206, 475, 530) in private research | archived evidence; dedup not done (F6) |
-| C18 | Remote/local split: remote agents work from the repository, synthetic fixtures, sanitized packets and verification results; the game, compilation against it, matching and gameplay instrumentation stay local | game-free: `tools/` tests (synthetic, 132), `scripts/` tests (26), CI, `headers_policy.py check`, sanitized packets, result files. Local only: `orig/`, `build/`, Ghidra projects, `--local` packets, `knowledge/` | operational for packets and results; remote branches not yet exercised |
-| C19 | Verification exchange | `scripts/runner.py verify` (game-free result file: status, words differing, size, source hash, tools commit, a compile error's note) and `import` (an untrusted answer's `// file:` cpp blocks into `build/runner/imports/`, verified, recorded) | operational (first browser round trip: F8) |
+| C18 | Remote/local split: remote agents work from the repository, synthetic fixtures, sanitized packets and verification results; the game, compilation against it, matching and gameplay instrumentation stay local | game-free: `tools/` tests (synthetic, 135), `scripts/` tests (39), CI, `headers_policy.py check`, sanitized packets, result files. Local only: `orig/`, `build/`, Ghidra projects, `--local` packets, `knowledge/` | operational for packets and results; remote branches not yet exercised |
+| C19 | Verification exchange | `scripts/runner.py verify` (game-free result file: status, words differing, size, source hash, tools commit, a compile error's note) and `import` (an untrusted answer's `// file:` source and header blocks into `build/runner/imports/<name>/`; proposed headers in its `_include/`, searched before `include/` for that check only; `accept.patch` for review) | operational (browser round trip, 4 rounds: F8) |
 
 ## Checklist, in dependency order
 
@@ -66,26 +68,37 @@ observations, decompiler output, near matches and similarity are leads.
   - [x] Packets show earlier attempts (identical text grouped), the compiler's note for one that did not compile, and the closest source cut to its own function.
   - [x] `permute.py --resume` starts from `attempts.best`; validated in an interrupted run (F5).
   - [x] Dedup of identical candidates: the check cache already returns a text checked before without compiling it, for every tool; `attempts.tried` is there for a generator that wants to skip even the lookup. No generator change needed.
-- [ ] **F3 Idiom catalog**: the verified idioms as data (shape, source form, evidence), used by generators and packets. First entry found by the round trip: "slot 0/1 of a family whose matched functions are D1/D0" (now in packets.py as code; move to the catalog).
-- [ ] **F4 Research queue for ORAS**: claimable targets (families, functions, inventory items), fed by `scan.py`/batch ranking, results from F2. Reuse eonRS `research.py`'s lease design, not its code. Until then `scripts/runner.py run` + packets `--family` cover unattended selection.
+  - [x] Each tool's checks under its own name: `refresh.py` set no name of its own, and the derive commands set `MATCH_TOOL=refresh.py`, so 165,000 recorded checks credit `refresh.py`, not tiny/structors/twins. `refresh.py` now names each step (tools `719ae7d`). The catalog credits the older matches by the files each generator writes (tiny 7,985, twins 457, structors 129). A derive served from the cache records nothing new; per-tool records start with the next compile.
+- [x] **F3 Idiom and strategy catalog** (`scripts/catalog.toml`, 16 entries: 8 generators, 1 template, 5 idioms, 2 escalations; 3 tests)
+  - [x] `scripts/strategies.py list`: each entry's checks, functions tried and matched (attempts store) and matches kept in its files (report.json).
+  - [x] First template from the browser round trip, `family-destructor`: where the family's matched functions in a slot are D1/D0 (from their symbols, or from the table's two `~Class` slots), write the base and class with virtual destructors, plain and with a destructible member (`Unk_DestructibleMember.h`, Cycle 19), and check both.
+  - [x] Validated on existing unresolved candidates, no AI: 797 open functions it applies to, 1,594 checks, **6 matches** (`0x003EB5A8`, `0x003B8314`, `0x004291F0`, `DllPokeList:0x000037E8`, `0x0000BFF4`, `0x0000D468`; `honest.py` clean), all in `build/` waiting for review. A rerun took seconds (check cache). 530 more came within 2 words: the next variant to study. `gfl::base::Thread`'s destructors do real work (up to 124 B): left to escalation, as they should be.
+  - [ ] The idioms (tier 2) as templates where a selector can find their shape without the game's code.
+- [x] **F4 Research queue** (`scripts/research_queue.py`; tools `attempts.claim`; 2 + 2 tests)
+  - [x] Every open function up to 128 B ranked by named reasons (near miss, untried strategy, matched sibling, size, attempts without progress), each with its next step: of 10,576, permute 1,200, strategy 408, packet (tier 2) 1,085, local (tier 3) 7,883 (16 Dec, before the strategy run).
+  - [x] Claims are leases in the attempts store: one holder, renewal, expiry, release. No second database.
+  - [x] The runner takes its strategy and packet lists from the queue; a strategy already tried at a function is not offered again (the val4 run: "nothing in the queue for it" after val3 tried all 797).
+  - [ ] Inventory items and families as tasks, not only functions; the export as task files for remote sessions (F8).
 - [x] **F5 Unattended batch runner** (operational)
   - [x] `scripts/runner.py run`: journal in `build/<v>/runner/<name>/`, finished steps skipped on a rerun.
   - [x] First unattended runs (15 Dec, a plan that writes only to `build/`: verify imports, `permute --resume` on near misses, tier-2 packets). `val1`: 8 near misses (≤ 1 word), one reached MATCH (`DllBattle:0x0007F5AC`, in `build/`, waiting for review). `val2`: stopped mid-permutation (process tree killed); the rerun skipped the finished step, permuted 16 near misses from their closest attempts (75 s) and wrote 40 tier-2 functions as packets; a third run skipped everything.
   - [x] A match found in `build/` leaves the open queue (it is matched in the store), so the runner lists what it found and is not in `src/` (`waiting.txt`), for review. Defects found by the runs, fixed: a tier with no function was an error; packet lists had no cap.
-  - [ ] Add `scripts/` generators (`getters.py`, `forwarders.py` are in the default plan; `families.py`, `retarget.py`, `gen3.py` batches, `local_match.py`) as steps once each is checked to write only matches. Not run now: they write to `src/`, which is matching, paused.
-- [ ] **F6 Inventory dedup**: one table of the 7 candidate lists by location, with corroboration counts; no table change without evidence.
+  - [x] Build-only by default: the generators that write `src/` run only with `--apply`. Known strategies run before anything is packed for an AI. `val4` (16 Dec): strategies skipped (all tried), 50 near misses permuted (121 s, none closer), 40 tier-2 functions packed (26 s).
+  - [ ] Add `families.py`, `retarget.py`, `gen3.py` batches and `local_match.py` as steps once each has a build-only mode. Not now: they write to `src/`, which is matching, paused.
+- [ ] **F6 Inventory dedup**: one table of the 7 candidate lists by location, with corroboration counts; no table change without evidence. New evidence (round 4): `0x003E9324` (`field::EventBattleReturn` slot 0) is a 4-byte tail call; the table's 16-byte entry also holds the next function, a 12-byte setter at `0x003E9328`. A candidate's only difference was this size.
 - [ ] **F7 Runtime evidence import**: blocked on an eonRS function/call trace; define the import format first.
 - [ ] **F8 Remote/local collaboration**
   - [x] Sanitized packets by default; `--local` for the game's code, this machine only; `--decompiler`/`--m2c` need it. Each packet is checked for instructions and fenced C before it is written.
   - [x] Verification exchange: `scripts/runner.py verify` and `import`; the import treats the answer as untrusted (paths, `--name`, includes outside the headers, sizes).
   - [x] **First browser round trip (Gemini, signed out, 15 Dec)**, 3 `GameEvent`-family functions, tier 2. Round 1: all 3 re-declared their class and did not compile; the packet named the header without showing it. Fixed: packets show the header once and the contract says to include it; attempts keep the compiler's error, which the next packet shows. Round 2, from that packet: all 3 compile, 1–2 words differ each. The family's matched functions in those slots are destructors (D1), which the header's `vfN` name hid; packets now say so, with the D1 symbol. Answers in `build/runner/answers/`, results in `build/as-v1.4/runner/imports/`.
-  - [ ] Header proposals in an answer (`// file: include/...h`): needed for round 3, since the generated header declares `vf0` where the source needs `virtual ~X()`. Import them under the import's folder and compile with that folder ahead of `include/`; never written to `include/`.
+  - [x] Header proposals in an answer (`// file: include/...h`): kept in the import's `_include/`, searched before `include/` for that import's sources only (the check cache keys on it), listed in the result file, and shown with the sources in `accept.patch`. Never written to `include/`. 5 tests.
+  - [x] Rounds 3 and 4 (16 Dec, the same chat). Round 3: Gemini proposed both class headers with `virtual ~X()`: all compile with them, 2 words differ each, because the base `GameEvent.h` still declares `vf0`. The packet had cut the matched sibling's source to its function and hidden its `virtual ~GameEvent();`; packets now show a short single-function source whole, and the destructor hint names the base. Round 4: Gemini proposed `GameEvent.h` too; `0x003E9324` then differs only by the table size above. Its `GameEvent.h` drops the real header's other members: `accept.patch` shows it, which is why a person reviews. `0x003E0650` destroys a member at `+0x5B0` (tier 3).
   - [x] Research packets: `--class`/`--family` with the slot overview and a request for findings, each with the functions it rests on. Findings come back as text and are reviewed by a local session before they go into `docs/research.md`.
   - [x] Each function's tier is in the packet; `--tier 2` keeps only what a browser AI can take.
   - [ ] A remote agent's branch verified end to end and its result posted on its PR.
   - [ ] Patches from outside (a unified diff for `tools/` or `scripts/`): applied on a topic branch with `git apply --check` first; its synthetic tests must pass before review. No new tool needed.
   - [ ] Research tasks as files in the repository (F4's queue exported), so remote and local sessions claim and close the same tasks.
-  - [x] Remote tool development: tool changes come with synthetic tests that run without `orig/` (132 tools, 26 scripts); CI runs the header-policy tests.
+  - [x] Remote tool development: tool changes come with synthetic tests that run without `orig/` (135 tools, 39 scripts); CI runs the header-policy tests.
 
 ## Who does what
 
@@ -110,10 +123,28 @@ sources show.
 - A tools change to `match.py` invalidates the whole check cache (`judge_stamp`): the next derive compiles everything once (about 15 minutes).
 - Codex's Windows compiler environment does not run armcc; matching checks run in Claude's. Tracked separately.
 
+## AMX research: recovered (16 Dec 2026)
+
+The archive's 235 files pass their checksums. `recover.sh` exports eonRS `467abdc`'s `docs/`
+and `tools/` with `git archive` (the eonRS repository is only read), applies the 12 patches, and
+compares with the archived final sources: 39 of 39 identical apart from line endings. Its tests:
+102 run, 100 pass, 1 skipped, 1 error (`test_scene_coverage` imports eonRS's `editor/`, outside
+the export), as the archive recorded. How its parts map to this foundation, with no duplicate:
+
+| AMX system (eonRS) | Here | Relation |
+|---|---|---|
+| `research.py`: leased queue, dossiers, gatekeeper | `research_queue.py` + `attempts.claim`; packets; `honest.py` + `match.py` | same lease design, separate store: bytecode targets stay in eonRS |
+| `bytecode_semantic_batch`, `bytecode_vm_semantics`, `bytecode_structure_recovery`, `bytecode_record_provenance` | native facts (addresses, layouts) into `docs/research.md` and headers (Cycles 9–12) | eonRS produces, ORAS consumes address-level facts only |
+| `auto_verify.py` clone propagation, `service.py` reviewed definitions | `twins.py`, `copies.py`, `families.py`, `retarget.py`; the ledger | the same idea for each side's evidence; never promoted from similarity |
+| "next batch" rankings (`next-batch-ranking.json`) | `research_queue.py next` | ranking by named reasons in both |
+
+Landing the patches in eonRS (a research branch) is the eonRS owner's decision; until then the
+archive is the copy, and `recover.sh` proves it complete.
+
 ## Next actions
 
-1. Maintainer: merge `lovinitvernon/matching-decomp-tools#7` (fast-forward of the fork's `master`), and review the `tools/foundation-2` PR.
-2. F8: header proposals in imports, then round 3 of the same packet.
-3. F3: the idiom catalog as data, starting with the destructor-slot idiom and research.md's table.
-4. F4: the ORAS research queue (leases, exported task files).
-5. Review `build/as-v1.4/runner/val1/waiting.txt`-style finds when matching resumes; reconcile `match/cycle24-gflnet-threads`.
+1. Maintainer: merge `lovinitvernon/matching-decomp-tools#7` and ORAS PR #8 (approved 16 Dec; needs a GitHub sign-in in the browser), then the `tools/foundation-3` PR.
+2. F3: the 530 two-word misses of `family-destructor` (one cause or several), and the tier-2 idioms as templates.
+3. F4/F8: families and inventory items as tasks; the queue exported as task files for remote sessions.
+4. eonRS owner: whether the 12 AMX patches land on an eonRS research branch.
+5. When matching resumes: review `build/as-v1.4/runner/*/waiting.txt` and the strategy matches; reconcile `match/cycle24-gflnet-threads`.
