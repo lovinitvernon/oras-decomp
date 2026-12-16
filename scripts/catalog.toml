@@ -103,6 +103,15 @@ evidence = "0x003EB5C4 (field::EventPssWifiProcCall D1, hand-written); the first
 source = "the base class declared with `virtual ~Base();`, the class with `virtual ~Class();` (and, when it keeps its own vtable store, a member with a destructor: include/Unk_DestructibleMember.h), then `Class::~Class() {}` under the D1 or D0 symbol"
 
 [[strategy]]
+id = "teardown-call"
+kind = "idiom"
+tier = 2
+applies = "a deleting destructor (D0) of a class with no base destructor call: it stores its own vtable, calls one function on `this` that does not return it, then deletes (11 families; scripts/nearmiss.py, 16 Dec 2026)"
+recorded = ["nearmiss.py"]
+evidence = "open: no model matches yet. Tried on 0x00360FC0, 0x0036FF3C, 0x003742C8: the call as a method, a free function, a virtual, returning a pointer, over an inline empty base, beside a destructible member (all 11 words, one `mov` and the vtable register differ); an empty base whose destructor is the call (5 words: the vtable store goes)"
+source = "not found. The game loads the vtable into r1 before the push and keeps `this` in r0 for the call; every model tried loads it into r0 after `mov r4, r0`"
+
+[[strategy]]
 id = "bit-index-flag"
 kind = "idiom"
 tier = 2
