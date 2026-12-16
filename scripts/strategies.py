@@ -26,7 +26,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools" / "local")]
+sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tools"), str(ROOT / "tools" / "local")]
 import config      # noqa: E402
 import attempts    # noqa: E402
 
@@ -134,7 +134,134 @@ def family_destructor(r, siblings, bases, structor_slot, every=()):
     return out
 
 
-TEMPLATES = {"family-destructor": family_destructor}
+def _ctor_classes():
+    """{(module, address): class} of the destructors ctors.csv names."""
+    import csv
+    out = {}
+    with open(config.CONFIG / "ctors.csv", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["kind"] == "dtor":
+                out[(r["module"], int(r["function"], 16))] = r["class"]
+    return out
+
+
+_DTORS = None
+
+
+def member_teardown(r, siblings, bases, structor_slot, every=()):
+    """a destructor written from its teardown plan (scripts/teardown.py): the members it
+    destroys, the pointers it owns, its base. Only plans every step of which has a C++ form."""
+    global _DTORS
+    import teardown
+    kind = structor_slot(siblings) or table_destructor(r, every)
+    cls = r["class"]
+    if kind not in ("D1", "D0") or not cls or not NAME.match(cls):
+        return []
+    where = f"0x{r['start']}" if r["module"] == "code.bin" else f"{r['module']}:0x{r['start']}"
+    steps, _ = teardown.plan(where)
+    if not steps or [s for s in steps if s[0] == "vptr"] != [("vptr", 0)]:
+        return []                       # unread, no own vtable, or a secondary base: not yet
+    if (("deleting",) in steps) != (kind == "D0"):
+        return []
+    _DTORS = _DTORS if _DTORS is not None else _ctor_classes()
+    base = (bases.get(cls) or [None])[0]
+    if base and not NAME.match(base):
+        return []
+    import match
+    image, _, _ = match.locate(where)
+    module = r["module"]
+    fields, members, body, protos = {}, [], [], []
+    seen_body_end = False
+    for s in steps:
+        if s[0] in ("vptr", "deleting"):
+            continue
+        if s[0] == "base":
+            continue
+        if s[0] == "call":
+            # a base destructor called, then this deleted: the base's D1 by ctors.csv
+            if _DTORS.get((module, s[1])) != base:
+                return []
+            continue
+        if s[0] == "member":
+            seen_body_end = True
+            members.append(s)
+            continue
+        if seen_body_end:
+            return []                   # explicit code after a member's destruction
+        off = s[1]
+        if off < 4:
+            return []
+        if s[0] == "free":
+            callee = s[2]
+            if match.symbol_address("_ZdlPv", image) and callee == match.symbol_address("_ZdlPv", image)[1]:
+                fields[off] = "u8*"
+                body.append(f"delete m_{off:X};")
+            else:
+                fields[off] = "void*"
+                name = f"sub_{callee:08X}" if module == "code.bin" else f"f_{module}_{callee:08X}"
+                protos.append(f"void {name}(void*);  // a guess: frees what it is given")
+                body.append(f"{name}(m_{off:X});")
+        elif s[0] == "delete":
+            fields[off] = "Unk_Owned*"
+            body.append(f"delete m_{off:X};")
+        elif s[0] == "clear":
+            fields.setdefault(off, "void*")
+            body.append(f"m_{off:X} = 0;")
+    offs = [m[1] for m in members]
+    if offs != sorted(offs, reverse=True) or any(o < 4 for o in offs):
+        return []                       # members are destroyed in reverse declaration order
+    for _, off, callee in members:
+        fields[off] = f"t_{callee:08X}" if module == "code.bin" else f"t_{module}_{callee:08X}"
+    if not fields:
+        return []
+    # the layout: each field at its offset, padding between
+    decl, at = [], 4
+    for off in sorted(fields):
+        if off < at:
+            return []
+        if off > at:
+            decl.append(f"    u8 pad_{at:X}[{off - at}];")
+        decl.append(f"    {fields[off]} m_{off:X};  // a guess: its type from the destructor")
+        at = off + (4 if fields[off].endswith("*") else 1)
+    short = cls.split("::")[-1]
+    symbol = "_ZN" + "".join(f"{len(p)}{p}" for p in cls.split("::")) + f"{kind}Ev"
+    head = ['#include "types.h"', ""]
+    for t_ in sorted({f for f in fields.values() if f.startswith("t_")}):
+        head.append(f"struct {t_} {{ ~{t_}(); }};  // a member type known by its destructor")
+    if "Unk_Owned*" in fields.values():
+        head.append("struct Unk_Owned { virtual ~Unk_Owned(); };  // a guess: an owned polymorphic object")
+    head += protos
+    has_base_call = any(s[0] in ("base", "call") for s in steps)
+    # GFL_SAFE_DELETE: a freed pointer cleared only when it was set
+    safe, i = [], 0
+    while i < len(body):
+        if i + 1 < len(body) and body[i + 1].endswith(" = 0;") and body[i + 1].split(" ")[0] in body[i]:
+            safe.append(f"if ({body[i + 1].split(' ')[0]}) {{ {body[i]} {body[i + 1]} }}")
+            i += 2
+        else:
+            safe.append(body[i])
+            i += 1
+    out = []
+    for variant, inline_base, lines_ in (("plain", False, body), ("inline-base", True, body),
+                                         ("safe", False, safe), ("safe-inline-base", True, safe)):
+        if inline_base and (not base or has_base_call):
+            continue
+        if variant.startswith("safe") and safe == body:
+            continue
+        lines = list(head) + [""]
+        if base:
+            b = base.split("::")[-1]
+            lines.append(nested(base, f"class {b} {{\npublic:\n    virtual ~{b}()" + (" {}" if inline_base else ";") + "\n};\n"))
+        text = (f"class {short}" + (f" : public ::{base}" if base else "") + " {\npublic:\n"
+                + "\n".join(decl) + f"\n    virtual ~{short}();\n}};\n"
+                + f"//! {where} {symbol}\n{short}::~{short}() {{\n"
+                + "".join(f"    {x}\n" for x in lines_) + "}\n")
+        lines.append(nested(cls, text))
+        out.append((variant, "\n".join(lines), symbol))
+    return out
+
+
+TEMPLATES = {"family-destructor": family_destructor, "member-teardown": member_teardown}
 
 
 def rows_for(args, every, matched):

@@ -44,13 +44,35 @@ def tried_strategies():
     return out
 
 
+def yields():
+    """{strategy id: (functions tried, functions matched)} from the attempts store: what each
+    strategy has been worth so far, so the queue offers the ones that work first."""
+    out = {}
+    for strategy, tried, matched in attempts.db().execute(
+            "SELECT strategy, COUNT(DISTINCT func), COUNT(DISTINCT CASE WHEN status = 'match' THEN func END) "
+            "FROM attempt WHERE version = ? AND strategy IS NOT NULL GROUP BY strategy", (config.VERSION,)):
+        sid = strategy.split(":")[0]
+        t, m = out.get(sid, (0, 0))
+        out[sid] = (t + tried, m + matched)
+    return out
+
+
+def worth(sid, ylds):
+    """a strategy's expected yield: its match rate, with a prior of 1 in 10 for a new one, so
+    that it is tried before an AI and a strategy that never works sinks as its record grows."""
+    tried, matched = ylds.get(sid, (0, 0))
+    return (matched + 1) / (tried + 10)
+
+
 def history():
     """{func: (attempts, fewest differing words or None)} of the functions never matched."""
     return {f: (n, fewest) for f, n, fewest, _ in attempts.open_functions(limit=1 << 30)}
 
 
-def rank(rows, matched_rows, every, hist, tried, applies, near=2):
-    """[(score, row, step, reasons)] best first. applies(row, siblings) -> [strategy ids]."""
+def rank(rows, matched_rows, every, hist, tried, applies, near=2, ylds=None):
+    """[(score, row, step, reasons)] best first. applies(row, siblings) -> [strategy ids].
+    ylds: yields(), to weigh each untried strategy by what it has matched so far."""
+    ylds = ylds or {}
     import packets
     out = []
     for r in rows:
@@ -63,10 +85,13 @@ def rank(rows, matched_rows, every, hist, tried, applies, near=2):
             score += 100 - 20 * fewest
             reasons.append(f"near miss ({fewest} words)")
             step = "permute"
-        untried = [s for s in applies(r, sibs) if s not in tried.get(func, set())]
+        untried = sorted((s for s in applies(r, sibs) if s not in tried.get(func, set())),
+                         key=lambda s: -worth(s, ylds))
         if untried:
-            score += 60
-            reasons.append("strategy " + ", ".join(untried))
+            best = worth(untried[0], ylds)
+            # scripts before any AI; a strategy that has matched more than the prior ranks higher
+            score += 60 + int(40 * max(0.0, best - 0.1) / 0.9)
+            reasons.append("strategy " + ", ".join(f"{s} ({worth(s, ylds):.0%})" for s in untried))
             step = step or "strategy"
         if sibs:
             score += 40
@@ -102,7 +127,7 @@ def build(family=None, most_bytes=128):
     def applies(r, sibs):
         return [s["id"] for s in templates
                 if strategies.TEMPLATES[s["selector"]](r, sibs, bases, packets.structor_slot, every)]
-    return rank(rows, matched_rows, every, history(), tried_strategies(), applies)
+    return rank(rows, matched_rows, every, history(), tried_strategies(), applies, ylds=yields())
 
 
 def where(r):

@@ -103,12 +103,23 @@ evidence = "0x003EB5C4 (field::EventPssWifiProcCall D1, hand-written); the first
 source = "the base class declared with `virtual ~Base();`, the class with `virtual ~Class();` (and, when it keeps its own vtable store, a member with a destructor: include/Unk_DestructibleMember.h), then `Class::~Class() {}` under the D1 or D0 symbol"
 
 [[strategy]]
+id = "member-teardown"
+kind = "template"
+tier = 1
+applies = "a destructor whose teardown scripts/teardown.py reads (the safe variants write GFL_SAFE_DELETE's `if (p) { delete p; p = 0; }`): member objects (each by its destructor's address), owned pointers deleted or freed, fields cleared, the base by RTTI; one own vtable"
+selector = "member-teardown"
+run = "python -I scripts/strategies.py try --list <file>"
+recorded = ["strategies.py"]
+evidence = "16 Dec 2026, no AI: 57 of the 530 near misses of family-destructor; over all 1,978 open destructors up to 256 B, 74 (plain 11, inline-base 22, safe 38, safe-inline-base 3) in 2 min, honest.py clean; in build/ for review"
+source = "members `t_<address> m_<off>;` (a type known by its destructor), `delete m_<off>;` for an owned object or a pointer freed by operator delete, `sub_<address>(m_<off>);` for another free function, `m_<off> = 0;`, padding to each offset; the base declared with `virtual ~Base();` (or inline when its destructor is not called)"
+
+[[strategy]]
 id = "teardown-call"
 kind = "idiom"
 tier = 2
 applies = "a deleting destructor (D0) of a class with no base destructor call: it stores its own vtable, calls one function on `this` that does not return it, then deletes (11 families; scripts/nearmiss.py, 16 Dec 2026)"
 recorded = ["nearmiss.py"]
-evidence = "open: no model matches yet. Tried on 0x00360FC0, 0x0036FF3C, 0x003742C8: the call as a method, a free function, a virtual, returning a pointer, over an inline empty base, beside a destructible member (all 11 words, one `mov` and the vtable register differ); an empty base whose destructor is the call (5 words: the vtable store goes)"
+evidence = "open: no model matches yet. Tried on 0x00360FC0, 0x0036FF3C, 0x003742C8: the call as a method, a free function, a virtual, returning a pointer, over an inline empty base, beside a destructible member (all 11 words, one `mov` and the vtable register differ); an empty base whose destructor is the call (5 words: the vtable store goes); the destructor defined in the class body (the same 11 words). The same difference is in member-teardown's deleting destructors with inline teardown (e.g. 0x00348FBC, 4 words), so it is a property of these D0s, not of the call"
 source = "not found. The game loads the vtable into r1 before the push and keeps `this` in r0 for the call; every model tried loads it into r0 after `mov r4, r0`"
 
 [[strategy]]
