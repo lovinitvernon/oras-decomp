@@ -1,0 +1,3 @@
+# one line ending in every checkout, whatever core.autocrlf says: the tools write LF, and a
+# regenerated file must compare equal to the one committed (docs/foundation.md, F1)
+* text=auto eol=lf
