@@ -3,6 +3,7 @@
   python -I scripts/runner.py verify <file or folder> ... [--out FILE] [--version V]
   python -I scripts/runner.py import <answer.md> [--name NAME]
   python -I scripts/runner.py run [--name NAME] [--plan FILE] [--near 4] [--list]
+  python -I scripts/runner.py status [--near 4] [--most 10]
 
 verify: checks every `//!` function of the given sources with tools/match.py (its cache, in
 parallel) and writes a result file: for each function the status (match, hack, match?,
@@ -406,6 +407,83 @@ def first_start(path):
     return None
 
 
+def status(near=4, most=10):
+    """what an owner needs between runs, from what is on disk: each run and its steps (done,
+    failed, interrupted, with the command that resumes it), the matches waiting for review,
+    the imported answers, and the open functions every script has tried without closing:
+    the ones that need a local AI (tier 3)."""
+    base = config.BUILD / "runner"
+    matched = set()
+    report = config.BUILD / "report.json"
+    if report.exists():
+        matched = {attempts.key(r["where"]) for r in json.loads(report.read_text(encoding="utf-8"))
+                   if r.get("status") == "match"}
+    runs = sorted((p for p in base.iterdir() if p.is_dir() and (p / "journal.jsonl").exists()),
+                  key=lambda p: (p / "journal.jsonl").stat().st_mtime) if base.exists() else []
+    print("Runs (oldest first):")
+    if not runs:
+        print("  none yet: python -I scripts/runner.py run")
+    resume = []
+    for p in runs:
+        ended, started = {}, []
+        for line in (p / "journal.jsonl").read_text(encoding="utf-8").splitlines():
+            e = json.loads(line)
+            if e.get("event") == "start":
+                started.append(e["step"])
+            elif e.get("event") == "end":
+                ended[e["step"]] = e["code"]
+        steps = []
+        for step in dict.fromkeys(started + list(ended)):
+            code = ended.get(step)
+            steps.append(f"{step} " + ("done" if code == 0 else "INTERRUPTED" if code is None else f"FAILED ({code})"))
+        waiting_n = review_n = 0
+        w = p / "waiting.txt"
+        if w.exists():
+            lines = [l for l in w.read_text(encoding="utf-8").splitlines() if l.strip()]
+            waiting_n = len(lines)
+            review_n = sum(1 for l in lines if attempts.key(l.split()[0]) not in matched)
+        bad = any(" done" not in x for x in steps)
+        if bad:
+            resume.append(p.name)
+        print(f"  {p.name:12} " + ", ".join(steps or ["no step started"])
+              + (f"; {review_n} of {waiting_n} found matches still to review" if waiting_n else ""))
+    for name in resume:
+        print(f"  resume {name}: python -I scripts/runner.py run --name {name}")
+    review = [p.name for p in runs if (p / "waiting.txt").exists()]
+    if review:
+        print("Review found matches (writes src/ only after checking each again in place):")
+        print(f"  python -I scripts/integrate.py plan build/{config.VERSION}/runner/{review[-1]}/waiting.txt")
+    imports = sorted((base / "imports").glob("*/results.json"), key=lambda p: p.stat().st_mtime) \
+        if (base / "imports").exists() else []
+    if imports:
+        print("Imported answers (latest 5):")
+        for r in imports[-5:]:
+            c = json.loads(r.read_text(encoding="utf-8")).get("counts", {})
+            print(f"  {r.parent.name:24} " + ", ".join(f"{k} {n}" for k, n in c.items() if n))
+    # stuck: permuted from their closest attempt and still open, or answered by an AI and still open
+    d = attempts.db()
+    q = """SELECT DISTINCT func FROM attempt WHERE version = ? AND (tool LIKE 'runner.py near%' OR tool = 'permute.py'
+           OR tool LIKE 'runner.py import%')"""
+    tried = {f for (f,) in d.execute(q, (config.VERSION,))}
+    stuck = [(fewest, f, n) for f, n, fewest, _ in attempts.open_functions(limit=1 << 30)
+             if f in tried and f not in matched and fewest is not None and fewest <= near]
+    stuck.sort()
+    print(f"Needs a local AI (tier 3): {len(stuck)} open functions every script has tried "
+          f"(permutation or a browser answer), still within {near} words")
+    wheres = {f: w for f, w in d.execute("SELECT func, where_ FROM attempt WHERE version = ? GROUP BY func",
+                                         (config.VERSION,))}
+    for fewest, f, n in stuck[:most]:
+        print(f"  {wheres.get(f, f):30} {fewest} words, {n} attempts")
+    if len(stuck) > most:
+        print(f"  ... {len(stuck) - most} more")
+    if stuck:
+        out = base / "needs-local-ai.txt"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text("".join(wheres.get(f, f) + "\n" for _, f, _ in stuck), encoding="utf-8", newline="\n")
+        print(f"  all of them: {out.relative_to(ROOT).as_posix()}; their evidence for a local session:")
+        print(f"  python -I tools/local/packets.py --local --list {out.relative_to(ROOT).as_posix()} --name needs-local-ai")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -415,6 +493,9 @@ def main():
     i = sub.add_parser("import")
     i.add_argument("answer")
     i.add_argument("--name", default=time.strftime("%Y%m%d-%H%M%S"))
+    st = sub.add_parser("status", help="runs, what waits for review, what needs a local AI")
+    st.add_argument("--near", type=int, default=4)
+    st.add_argument("--most", type=int, default=10)
     r = sub.add_parser("run")
     r.add_argument("--name", default=time.strftime("%Y%m%d"))
     r.add_argument("--plan")
@@ -434,6 +515,9 @@ def main():
         if not a.out:
             for r_ in doc["results"]:
                 print(f"{r_['status']:7} {r_['diffs']:3} {r_['where']} {r_['symbol']} {r_['source']}")
+        return
+    if a.cmd == "status":
+        status(a.near, a.most)
         return
     if a.cmd == "import":
         doc, written, refused = import_answer(a.answer, a.name)
