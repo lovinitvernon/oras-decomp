@@ -9,10 +9,9 @@ tests, not yet in the workflow), **implemented** (code exists, unvalidated), **a
 (kept, not integrated), **blocked** (waits on a named dependency), **deferred** (left out on
 purpose), **missing**.
 
-Last checked: 16 Dec 2026. `master` `3f16d83` (PR #10 merged; tools pinned at `aca590e`), AS
-14,334 / OR 14,330 of 48,561 functions; on `match/teardown-76` (after `foundation/teardown`)
-AS 14,410 / OR 14,406. Open for merge: `foundation/teardown`, then `match/teardown-76`; the
-tools fork's `oras/foundation-candidate` (fork PR #7). Commands for the maintainer, no AI session needed: [commands.md](commands.md).
+Last checked: 16 Dec 2026. `master` `f55881a` (PRs #12 and #13 merged; CI, site and history
+published; tools pinned at `aca590e`), AS 14,410 / OR 14,406 of 48,561 functions. Open for
+merge: the tools fork's `oras/foundation-candidate` (fork PR #7). Commands for the maintainer, no AI session needed: [commands.md](commands.md).
 Discretionary matching is paused; `match/cycle24-gflnet-threads` is kept as it is and its
 ledger is re-recorded against `master` when matching resumes.
 
@@ -82,7 +81,7 @@ observations, decompiler output, near matches and similarity are leads.
   - [x] **`member-teardown`, a tier-1 template** (16 Dec). `scripts/teardown.py` reads a destructor into a plan (own vtable stores, member objects by their destructors' addresses, owned pointers deleted through slot 1 or freed, fields cleared, base call, deleting tail), addresses and offsets only; anything it cannot read stops it, so no source is written from half a function. It reads 237 of the 530. `strategies.py`'s template writes the class with each field at its offset: `t_<address> m_<off>;` (a member type known by its destructor, which `match.py` resolves by the address in its name), `Unk_Owned*` with `delete`, `delete` or the free function on a pointer, `= 0`, and the RTTI base, out of line or inline. 4 synthetic tests.
     - Developed on representatives, each round on the whole group: round 1 matched 20 of the 530; the closest misses (`0x00349000`, `DllField:0x0000A058`, 1 word: a branch target) showed the null test also skips the clear, GFL_SAFE_DELETE's `if (p) { delete p; p = 0; }`; round 2 with that variant: **57 of the 530**.
     - Bounded propagation, every open destructor up to 256 B (1,978): **76 matched** (74 member-teardown, 2 family-destructor) in 2 min 4 s, no AI; `honest.py` clean on all 76.
-    - **Integrated (16 Dec, `match/teardown-76`)** by `scripts/integrate.py`: 69 files, 7 D1/D0 pairs sharing a definition, 2 member types named (`nn::nex::Message`, `nn::nex::Key`); all MATCH in place in AS and OR; ledgers 76 added, 0 lost, 0 re-keyed in both; +4,188 B.
+    - **Integrated (16 Dec, PR #13, `f55881a`)** by `scripts/integrate.py`: 69 files, 7 D1/D0 pairs sharing a definition, 2 member types named (`nn::nex::Message`, `nn::nex::Key`); all MATCH in place in AS and OR; ledgers 76 added, 0 lost, 0 re-keyed in both; +4,188 B.
     - What it does not do yet: secondary bases (a second vtable store, e.g. `netapp::battle_match::ProcBase`, 27 near misses), loops over arrays, calls it cannot attribute (293 of the 530 unread, reasons listed by `teardown.py cover`), and the member *types* from the constructor (a member's class from the constructor's calls at the same offset, `ctors.csv`): the next step, which would also name `t_<address>` types by their classes.
     - A recurring open difference, now on two shapes: deleting destructors (D0) whose teardown is inline keep `this` in `r0` and load the vtable early in the game, never in ours. Tried: 9 source models, the destructor in the class body included (`teardown-call` in the catalog). Escalation material: it needs an idea, not more variants.
   - [x] **`0x002FF2F8` validated as `operator delete[]` (`_ZdaPv`); bound (16 Dec, `b5d82b5`).** Independent evidence, not its behaviour alone: (1) armcc compiles `delete[] p` of a trivial type to a call of `_ZdaPv`; three already-matched destructors (`0x0035048C`, `0x0044E2AC`, `0x0044E0CC`) rewritten with `delete[]` are `MATCH?` unbound, `MATCH` with `_ZdaPv` at `0x002FF2F8`, `DIFFER` with it at operator delete (in-process binding, `config/` untouched; `build/probes/zdapv/judge.py`). (2) The allocation side: per class and field offset, a field its constructor fills from `0x00123574` is freed with `0x002FF2F8` in 16 of 19 pairings; fields from the twin allocator `0x001235A8` (identical body) are freed with plain `delete`. So `0x00123574`/`0x001235A8` are `new[]`/`new` with a heap, and `0x002FF2F8` is `delete[]`. The 3 exceptions are one class (`netapp::battle_match::NetSystem`) freeing array memory with a null-tested plain `delete`, a source-level mismatch, not a contradiction. Applied: `_ZdaPv = code.bin:0x002FF2F8` and the 32 module veneers, read from the CROs' `static.crs` imports in both versions (the same reading reproduces all 112 bound `_ZdlPv` veneers); a module check (`DllSangoZukan:0x00028530` with `delete[]`) is MATCH with it and `MATCH?` without; a full re-record leaves both ledgers byte-identical. `member-teardown` now writes `delete[] m_X;` for it (1 test). Open: the heap `new`s need their own names (`_ZnwjPN3gfl4heap8HeapBaseE`-style, the parameter type unverified) before they are bound.
@@ -193,11 +192,12 @@ static evidence or a MATCH confirms it (F7).
 
 ## Next actions
 
-1. Maintainer: merge `foundation/teardown`, then `match/teardown-76` (76 matches, `_ZdaPv`, `integrate.py`, `runner.py status`).
-2. P1/F3: member types from constructors; secondary bases in `teardown.py`; the tier-2 idioms as templates.
-3. F4/F8: families and inventory items as tasks; the queue exported as task files for remote sessions.
-4. P5: the AMX port into eonRS-Git on its own branch (§ AMX, "Approved"), once its current branch's work is committed.
-5. When matching resumes: reconcile `match/cycle24-gflnet-threads`.
+1. P1/F3: member types from constructors; secondary bases in `teardown.py`; the tier-2 idioms as templates.
+2. F4/F8: families and inventory items as tasks; the queue exported as task files for remote sessions.
+3. P5: the AMX port into eonRS-Git on its own branch (§ AMX, "Approved"), once its current branch's work is committed.
+4. When matching resumes: reconcile `match/cycle24-gflnet-threads`.
+
+**Integrated (16 Dec, PR #13, `f55881a`)**: the 76 template destructors, the `_ZdaPv` binding, `integrate.py`, `runner.py status`; both ledgers 76 added, 0 lost. PR #12 (`9f50a32`): `teardown.py` and the `member-teardown` template.
 
 **Integrated (16 Dec, PR #10, `3f16d83`)**: the 7 candidates found by the unattended runs (`0x003EB5A8`, `0x003B8314`, `0x004291F0`, `DllPokeList:0x000037E8`, `0x0000BFF4`, `0x0000D468`, `DllBattle:0x0007F5AC`); both ledgers 7 added, 0 lost.
 
@@ -205,7 +205,7 @@ static evidence or a MATCH confirms it (F7).
 
 | | |
 |---|---|
-| Work done without AI | 83 functions matched by scripts alone, all integrated (7 in PR #10, 76 on `match/teardown-76`), from 2 templates and the permuter |
+| Work done without AI | 83 functions matched by scripts alone, all integrated (7 in PR #10, 76 in PR #13), from 2 templates and the permuter |
 | Time | 1,978 destructors through both templates in 2 min 4 s; the 530-function group in 28–31 s a round |
 | Repeated work avoided | 5,727 checks asked, 1,694 compiled: the check cache answered 70 %; a strategy already tried at a function is never queued again; the queue's permute step fell from 1,200 to 239 functions once size gaps counted |
 | AI used | none in these runs; the open D0 scheduling difference is the one question left for it |
