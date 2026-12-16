@@ -58,7 +58,8 @@ observations, decompiler output, near matches and similarity are leads.
   - [x] One-time reconciliation commit (`f7b4341`, on master `6c8c5eb` with the boundary tables): 0 rows lost in either ledger, 162 added (generated), 91 symbols re-spelled, 3,960 re-keyed. AS 14,327 / 250,180 B, OR 14,323. committed structors predate the RTTI names (58 re-spelled to the canonical name at the same address; files regrouped). Commit the regenerated output once, with ledger symbols re-recorded.
   - [x] Second pass: structors stable (0 new, 77 again, 0 removed); 51 more alias headers pruned, which only the pre-RTTI structors included (the first pass rewrote those). Regeneration converges in two passes; the reconciliation commit takes the second pass's state.
   - [x] A second defect, found on master: `tiny.py` yields to `structors.py`, but structors counted tiny's files as another owner, so a destructor both matched was dropped and rewritten on alternate runs (a 2-cycle, not convergence). Fixed (`fix/derive-reproducible`, 2 tests); structors then took 34 more. Passes 5 and 6 identical.
-  - [ ] Decision (maintainer): the ~785 class headers `headers.py` writes that were never committed: commit them (generated sources are kept) or ignore them. Until then they are untracked noise after every derive.
+  - [x] Generated headers never committed (2,873; "~785" counted folders): the 128 that tracked sources reach are tracked; the 2,745 others are named one by one in `include/.gitignore` (`962e9d1`). `scripts/headers_policy.py` `write` rebuilds the list after a derive, `check` (in CI, game-free) fails when a tracked source reaches an untracked or ignored header. A derive after it: 0 tracked changes, 0 untracked files.
+  - [x] Import of untrusted answers hardened (`4bc6afe`): paths, `--name`, `#include` outside the headers, sizes; refused blocks listed. 8 tests.
   - [x] Tools branches published on the fork; pinned at `f91bbe1` (`c37b059`, branch `tools/foundation`). PR pending the maintainer's review.
 - [ ] **F2 Matching-outcome store**
   - [x] `tools/attempts.py`, recorded from `match.py`'s compile paths, so every tool writes it (tools `feat/attempts` `6082c08`, candidate `oras/foundation-candidate` `a2e155e`, 122 / 122 tests).
@@ -96,8 +97,7 @@ Every task goes to the cheapest tier that can do it with full verification. Pack
 | 4. Maintainer | decisions | the items marked "Decision" here; what may leave the machine | — |
 
 Decisions open:
-- May an outside AI (tier 2) see short excerpts of the game's instructions for one function? Until decided: no. Without them, tier 2 matching is limited to functions whose shape a matched sibling shows.
-- The ~785 never-committed class headers (F1): commit or ignore.
+- May an outside AI (tier 2) see short excerpts of the game's instructions for one function? Decided (maintainer, 15 Dec 2026): sanitized stays the default; nothing of the game is exported automatically; any wider mode must be explicit, bounded and approved on its own. Without them, tier 2 matching is limited to functions whose shape a matched sibling shows.
 
 ## Known limitations
 
