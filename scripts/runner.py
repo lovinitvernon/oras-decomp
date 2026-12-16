@@ -17,7 +17,11 @@ import: an answer to a sanitized packet (tools/local/packets.py --sanitized: a b
 a remote agent), as text. each fenced cpp block whose first line is `// file: <path>` is
 written under build/runner/imports/<name>/ (never to src/), then verified as above, the
 result file beside it. its checks are recorded (tools/attempts.py, tool `runner.py import`),
-so a later packet shows what came back and how close it was.
+so a later packet shows what came back and how close it was. The answer is untrusted: a
+block is refused (and listed) when its path is absolute, has a drive, a `..` or an odd
+character, is not a .c/.cpp file, comes twice, or #includes a path outside the project's
+headers; answers over 1 MiB, blocks over 200 KiB and more than 50 files are refused; --name
+is letters, digits, _ . - and never reused. Nothing is run but the compiler.
 
 run: the steps of a plan, one after another, each a command run from the project's root, with
 a journal (build/runner/<name>/journal.jsonl: each step's start, end, exit code). Run it again
@@ -65,26 +69,87 @@ BLOCK = re.compile(r"^```(?:cpp|c\+\+|c)?[ \t]*\n(.*?)^```", re.M | re.S)
 FILE = re.compile(r"^[ \t]*//[ \t]*file:[ \t]*(\S+)")
 
 
+NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$")
+PART = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.+-]*$")
+INCLUDE = re.compile(r"^[ \t]*#[ \t]*include[ \t]*([<\"])([^>\"]*)[>\"]", re.M)
+MAX_ANSWER = 1 << 20      # bytes of an answer file
+MAX_BLOCK = 200 << 10     # bytes of one block
+MAX_FILES = 50
+
+
+def safe_relative(text):
+    """the path a block names, made relative to its imports folder; None when it is not one:
+    absolute, a drive, a .., an odd character, or not a .c/.cpp file."""
+    parts = text.replace("\\", "/").split("/")
+    if not parts or parts[0] == "" or any(not PART.match(x) or x in (".", "..") for x in parts):
+        return None
+    if parts[0] == "src":
+        parts = parts[1:]
+    if not parts or Path(parts[-1]).suffix not in (".c", ".cpp"):
+        return None
+    return Path(*parts)
+
+
+def include_problem(body):
+    """why a block's #include could read outside the project's headers, or None."""
+    for _, name in INCLUDE.findall(body):
+        n = name.replace("\\", "/")
+        if not n or n.startswith("/") or ":" in n or ".." in n.split("/"):
+            return f"#include {name!r} reaches outside include/"
+    return None
+
+
 def import_answer(answer, name):
-    """the cpp blocks of an answer written under build/runner/imports/<name>/, then verified."""
+    """the cpp blocks of an answer written under build/runner/imports/<name>/, then verified.
+    The answer is untrusted text (a browser chat): it is only written under that folder and
+    compiled; it never reaches src/ or a ledger. Returns (result, written, refused)."""
     os.environ.setdefault("MATCH_TOOL", "runner.py import")
-    folder = config.BUILD / "runner" / "imports" / name
-    written = []
-    for n, m in enumerate(BLOCK.finditer(Path(answer).read_text(encoding="utf-8", errors="replace"))):
+    if not NAME.match(name):
+        raise SystemExit(f"--name {name!r}: letters, digits, _ . - only")
+    folder = (config.BUILD / "runner" / "imports" / name).resolve()
+    if folder.exists():
+        raise SystemExit(f"{folder} exists: give another --name")
+    raw = Path(answer).read_bytes()
+    if len(raw) > MAX_ANSWER:
+        raise SystemExit(f"{answer}: {len(raw)} bytes, more than {MAX_ANSWER}")
+    text = raw.decode("utf-8", errors="replace").replace("\r\n", "\n")
+    planned, refused, seen = [], [], set()
+    for m in BLOCK.finditer(text):
         body = m.group(1)
         f = FILE.match(body)
-        if not f or not LINE.search(body):
+        label = f.group(1) if f else body.split("\n", 1)[0][:60]
+        why = None
+        if not f:
+            why = "no `// file:` line"
+        elif not LINE.search(body):
+            why = "no `//!` line"
+        elif len(body.encode("utf-8")) > MAX_BLOCK:
+            why = "too large"
+        elif (rel := safe_relative(f.group(1))) is None:
+            why = "not a path under src/ to a .c or .cpp file"
+        elif rel.as_posix() in seen:
+            why = "the same file twice"
+        else:
+            why = include_problem(body)
+        if why:
+            refused.append((label, why))
             continue
-        rel = Path(f.group(1).replace("\\", "/"))
-        if rel.is_absolute() or ".." in rel.parts:
-            continue
-        path = folder / (rel.relative_to("src") if rel.parts[:1] == ("src",) else rel)
+        seen.add(rel.as_posix())
+        planned.append((folder / rel, body))
+    if len(planned) > MAX_FILES:
+        raise SystemExit(f"{len(planned)} files, more than {MAX_FILES}")
+    if not planned:
+        raise SystemExit(f"nothing to import from {answer}: "
+                         + ("; ".join(f"{l}: {w}" for l, w in refused) or "no fenced cpp block"))
+    written = []
+    for path, body in planned:
+        path = path.resolve()
+        path.relative_to(folder)  # raises if it is outside, which safe_relative already rules out
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(body, encoding="utf-8", newline="\n")
         written.append(path)
-    if not written:
-        raise SystemExit(f"no fenced cpp block with a `// file:` line and a `//!` line in {answer}")
-    return verify(written, folder / "results.json"), written
+    doc = verify(written, folder / "results.json")
+    return doc, written, refused
 
 
 def tools_commit():
@@ -240,9 +305,11 @@ def main():
                 print(f"{r_['status']:7} {r_['diffs']:3} {r_['where']} {r_['symbol']} {r_['source']}")
         return
     if a.cmd == "import":
-        doc, written = import_answer(a.answer, a.name)
+        doc, written, refused = import_answer(a.answer, a.name)
         print(f"{len(written)} files, {len(doc['results'])} functions: "
               + ", ".join(f"{k} {n}" for k, n in doc["counts"].items() if n))
+        for label, why in refused:
+            print(f"refused {label}: {why}")
         for r_ in doc["results"]:
             print(f"{r_['status']:7} {r_['diffs']:3} {r_['where']} {r_['source']}")
         return
