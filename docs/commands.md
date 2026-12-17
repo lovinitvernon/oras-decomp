@@ -17,9 +17,10 @@ Everything here runs from `E:\Projects\oras-decomp` in PowerShell, without an AI
 | make tasks for a browser AI | the run's `packets` step writes them (`build/as-v1.4/packets/runner-<name>/`) |
 | check a browser AI's answer | `python -I scripts/runner.py import <answer.md> --name <name>` |
 | know what really needs a local AI | the last part of `status` (`build/as-v1.4/runner/needs-local-ai.txt`) |
-| let the local Ollama model try what is left | `python -I scripts/runner.py run --local-model qwen3-coder:30b` (adds a last, build-only step) |
+| let the local Ollama model try what is left | `python -I scripts/runner.py run --local-model qwen3-coder:30b` (off by default; adds a last, build-only step; measured yield: functions ≤ 12 B only, `foundation.md` § Local model) |
 | refresh the task file remote sessions claim from | `python -I scripts/tasks.py export`, then `sync` after pulling their claims |
-| check a remote agent's branch | `python -I scripts/remote_verify.py origin/<branch> --fetch` (`--comment <PR>` posts the summary) |
+| check a remote agent's branch | `python -I scripts/remote_verify.py origin/<branch> --fetch` (`--comment <PR>` posts the summary on its pull request; needs `gh`, signed in) |
+| check everything before merging or after a tools bump | `python -I tools/refresh.py --derive`, then `python -I scripts/headers_policy.py write` and `check`, then `git status --short` (below, § Before review or a release) |
 | see the function-table candidates in one table | `python -I scripts/inventory.py` (`build/as-v1.4/inventory/`) |
 
 Nothing reaches `src/`, `include/` or a ledger without `integrate.py apply` or a person.
