@@ -36,6 +36,10 @@ where it stopped. The default plan:
      still open whose family has a match in the same slot: what a browser AI can take, with
      what was tried
 
+  4. with --local-model MODEL (opt-in, last): scripts/local_match.py --no-keep with that local
+     Ollama model on the open functions every script has tried, within --near words, the
+     closest --local-most first; its matches stay in build/local/ and are listed as waiting
+
 A plan file (--plan) is JSON: [{"name": "...", "argv": ["python", "-I", "scripts/x.py", ...]}].
 Every check a step makes is recorded by tools/attempts.py, tagged with the step's name.
 """
@@ -280,7 +284,16 @@ def open_list(folder, most=50):
     return path, len(wheres)
 
 
-def default_plan(name, near, tries=300, apply=False):
+def local_list(path, near, most):
+    """the open functions every script has tried, within `near` words, the closest first, at most
+    `most`, spelled Module:ADDR for scripts/local_match.py --list."""
+    found = sorted((fewest, f) for f, n, fewest, _ in attempts.open_functions(limit=100000)
+                   if fewest is not None and 0 < fewest <= near)[:most]
+    path.write_text("".join(f + "\n" for _, f in found), encoding="utf-8", newline="\n")
+    return len(found)
+
+
+def default_plan(name, near, tries=300, apply=False, local_model=None, local_most=10):
     """known strategies first (scripts/catalog.toml, from the queue), then permutation of near
     misses, then tier-2 packets for what is left. everything stays in build/; with apply, the
     generators that write their matches to src/ (getters, forwarders) run first."""
@@ -295,6 +308,12 @@ def default_plan(name, near, tries=300, apply=False):
                                                                "--list", str(work / "packet.txt"),
                                                                "--agents", "4", "--tier", "2", "--count", "40"]},
     ]
+    if local_model:
+        # opt-in, last: a local Ollama model on what every script left (tier 3). build-only:
+        # --no-keep leaves its matches in build/local/ for review, like every other step's
+        plan.append({"name": "local-model", "prepare": "local", "most": local_most,
+                     "argv": py + ["scripts/local_match.py", "--no-keep", "--model", local_model, "--tries", "1",
+                                   "--list", str(work / "local.txt"), "--csv", str(work / "local.csv")]})
     if apply:
         plan = [{"name": "getters", "argv": py + ["scripts/getters.py"]},
                 {"name": "forwarders", "argv": py + ["scripts/forwarders.py"]}] + plan
@@ -367,6 +386,11 @@ def run(name, plan, near, most=50, queue_most=2000):
             if not count:
                 log(event="end", step=step["name"], code=0, note="nothing open")
                 print(f"== {step['name']}: nothing open", flush=True)
+                continue
+        if step.get("prepare") == "local":
+            if not local_list(work / "local.txt", near, step.get("most", 10)):
+                log(event="end", step=step["name"], code=0, note="nothing within reach")
+                print(f"== {step['name']}: nothing within {near} words", flush=True)
                 continue
         if step.get("prepare") in ("strategy", "packet"):
             count = from_queue(step["prepare"], work / f"{step['prepare']}.txt",
@@ -506,6 +530,10 @@ def main():
     r.add_argument("--apply", action="store_true",
                    help="also run the generators that write their matches to src/ (getters, forwarders)")
     r.add_argument("--strategies", type=int, default=2000, help="functions the strategies step tries, best first")
+    r.add_argument("--local-model", metavar="MODEL",
+                   help="add a last step: a local Ollama model (scripts/local_match.py, build-only) on the "
+                        "open functions every script tried; e.g. qwen3-coder:30b")
+    r.add_argument("--local-most", type=int, default=10, help="functions the local model takes in one run")
     a = p.parse_args()
     if a.cmd == "verify":
         doc = verify(a.paths, a.out)
@@ -529,7 +557,8 @@ def main():
             print(f"{r_['status']:7} {r_['diffs']:3} {r_['where']} {r_['source']}"
                   + (f"\n        {r_['note']}" if r_.get("note") else ""))
         return
-    plan = json.loads(Path(a.plan).read_text(encoding="utf-8")) if a.plan else default_plan(a.name, a.near, a.tries, a.apply)
+    plan = json.loads(Path(a.plan).read_text(encoding="utf-8")) if a.plan else default_plan(a.name, a.near, a.tries, a.apply,
+                                                                                            a.local_model, a.local_most)
     if a.list:
         for s in plan:
             print(f"{s['name']}: {' '.join(s['argv'])}")

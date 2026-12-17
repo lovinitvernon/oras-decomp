@@ -7,7 +7,10 @@ plan holds offsets, sizes and the addresses of functions, never instructions or 
 
 A plan is a list of steps, in the order the destructor runs them:
 
-  ("vptr", off)              its own vtable stored at this+off (0: primary; >0: a secondary base)
+  ("vptr", off, vtable)      a vtable stored at this+off (0: primary; >0: a secondary base); the
+                             vtable's address, or None when the pool word cannot be read. a
+                             base's vtable stored after the class's own is that base's inline
+                             destructor: the steps after it are the base's
   ("member", off, callee)    a member object at this+off, destroyed by callee (non-virtual)
   ("delete", off)            the object at this+off is deleted through its virtual destructor
                              (slot 1, the deleting destructor), after a null test
@@ -64,6 +67,18 @@ def _delete_address(image):
     return found[1] if found else None
 
 
+def _pool(image, at):
+    """the address a pool word holds: in a module, where its relocation points."""
+    if image.name == "code.bin":
+        return image.word(at)
+    loaded = image.reloc(at)
+    return loaded[1] if loaded and loaded[0] == "here" else None
+
+
+def is_vtable(value):
+    return isinstance(value, tuple) and value[0] == "vtable"
+
+
 def plan(where):
     """(steps, reason): the teardown plan of a destructor, or (None, why it could not be read)."""
     image, addr, ins = _insns(where)
@@ -114,14 +129,14 @@ def plan(where):
         if m:
             d = m.group(1)
             this.discard(d); field.pop(d, None); member.pop(d, None)
-            field[d] = "vtable"
+            field[d] = ("vtable", _pool(image, addr + off + 8 + int(m.group(2), 0)))
             continue
         m = re.fullmatch(fr"{REG}, \[{REG}(?:, #(-?0x[0-9a-f]+|-?\d+))?\]", rest) if base_op in ("ldr", "str") else None
         if m:
             d, b, o = m.group(1), m.group(2), int(m.group(3) or "0", 0)
             if base_op == "str":
-                if b in this and field.get(d) == "vtable":
-                    steps.append(("vptr", o))
+                if b in this and is_vtable(field.get(d)):
+                    steps.append(("vptr", o, field[d][1]))
                 elif b in this and field.get(d, 1) is None:
                     steps.append(("clear", o))
                 elif b in this:
@@ -130,7 +145,7 @@ def plan(where):
             if b in this:
                 this.discard(d); member.pop(d, None)
                 field[d] = o
-            elif b in field and field[b] is not None and field[b] != "vtable":
+            elif b in field and isinstance(field[b], (int, tuple)) and not is_vtable(field[b]):
                 # a load through an owned pointer: its vtable, then a slot (virtual delete)
                 field[d] = ("vt", field[b]) if o == 0 else ("slot", field[b][1] if isinstance(field[b], tuple) else None, o)
                 this.discard(d)
@@ -140,8 +155,8 @@ def plan(where):
         m = re.fullmatch(fr"{REG}, \[{REG}\], #(0x[0-9a-f]+|\d+)", rest) if base_op == "str" else None
         if m:            # str rv, [this], #n: the vtable store, then this+n into the register
             d, b, n = m.group(1), m.group(2), int(m.group(3), 0)
-            if b in this and field.get(d) == "vtable":
-                steps.append(("vptr", 0))
+            if b in this and is_vtable(field.get(d)):
+                steps.append(("vptr", 0, field[d][1]))
                 this.discard(b); member[b] = n
                 continue
             return None, f"a post-indexed store at +{off:#x}"
@@ -188,8 +203,13 @@ def plan(where):
                 # the call clobbers r0-r3, ip
                 for r in ("r0", "r1", "r2", "r3", "ip"):
                     this.discard(r); field.pop(r, None); member.pop(r, None)
-                if steps[-1][0] in ("member", "call"):
+                if steps[-1][0] == "call":
                     this.add("r0")                   # destructors and these calls return this
+                elif steps[-1][0] == "member":
+                    if steps[-1][1] == 0:
+                        this.add("r0")
+                    else:
+                        member["r0"] = steps[-1][1]  # a member's destructor returns the member
             continue
         if base_op == "blx" and re.fullmatch(REG, rest):
             r = rest

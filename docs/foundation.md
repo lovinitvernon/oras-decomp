@@ -10,8 +10,10 @@ tests, not yet in the workflow), **implemented** (code exists, unvalidated), **a
 purpose), **missing**.
 
 Last checked: 16 Dec 2026. `master` `f55881a` (PRs #12 and #13 merged; CI, site and history
-published; tools pinned at `aca590e`), AS 14,410 / OR 14,406 of 48,561 functions. Open for
-merge: the tools fork's `oras/foundation-candidate` (fork PR #7). Commands for the maintainer, no AI session needed: [commands.md](commands.md).
+published; tools pinned at `aca590e`), AS 14,410 / OR 14,406 of 48,561 functions. The tools
+fork's PR #7 is merged (`19b83a1`) and the pin `aca590e` is on the fork's `master` (PR #8,
+`3a0d91b`). Open: the tools topic branch `fix/honest-include-paths` (`24b9fe3`, local, F8) and
+branch `foundation/ctor-members` (this round). Commands for the maintainer, no AI session needed: [commands.md](commands.md).
 Discretionary matching is paused; `match/cycle24-gflnet-threads` is kept as it is and its
 ledger is re-recorded against `master` when matching resumes.
 
@@ -44,14 +46,14 @@ observations, decompiler output, near matches and similarity are leads.
 | C9 | Matching-outcome retention (successes and failures) | `tools/attempts.py`: every compiled check from any tool, per function: tool, strategy, result, words differing, the source by hash, and for a compile error its first line with local paths removed; `knowledge/` (local, git-ignored) | operational |
 | C10 | Research queue with claims | ORAS: `scripts/research_queue.py` with leases in the attempts store (`attempts.claim`), eonRS `research.py`'s lease design, not its code; prose claims for whole lanes in `docs/research.md`. eonRS: `tools/game_knowledge/research.py` (leased sqlite queue, dossiers, gatekeeper) | operational in both, separately |
 | C11 | AI escalation packets | `tools/local/packets.py`: sanitized by default (`--local` for the game's code, this machine only); per function its tier, the family's matched sources in the same slot, the class's header, destructor slots named, earlier attempts with the compiler's note and the closest source; `--class`/`--family` with a slot overview | operational |
-| C12 | Unattended local model matching | `scripts/local_match.py` (Ollama, CSV log) | implemented; not a runner step yet |
+| C12 | Unattended local model matching | `scripts/local_match.py` (Ollama, CSV log); `runner.py run --local-model <model>`: an opt-in last step, `--no-keep` (build-only), on the open functions every script tried | operational as an opt-in, bounded step; measured: 11 of 20 on the bench (all ≤ 12 B), 0 of 37 on open functions (§ Local model) |
 | C13 | Resumable unattended batches | `scripts/runner.py run`: journaled steps, resumes by name; build-only by default (strategies from the queue, permutation of near misses, tier-2 packets; `--apply` adds the generators that write `src/`); bounded; ends with the matches waiting for review. `runner.py status`: each run's steps (done, failed, interrupted, with the resume command), what waits for review, imported answers, and the open functions every script has tried (`needs-local-ai.txt`) | operational (validated: F5); `status` tested on the real store |
 | C20 | Review into `src/` | `scripts/integrate.py plan|apply` on a `matches.txt` or a runner's `waiting.txt`: one file per class, D1/D0 under one definition, `t_<address>` member types named by their destructor's class when the source still matches, each file rechecked in place in both versions and removed again if not; never writes over a file; 6 synthetic tests | operational (76 integrated, 16 Dec) |
 | C14 | Bytecode (AMX) discovery, structure recovery | eonRS Discovery Cycles 1–11: private archive `E:/Projects/docs/research/bytecode-archive` (patches on eonRS `467abdc`); `recover.sh` there rebuilds it without touching the eonRS repository | recovered and reproducible (16 Dec, § AMX); landing in eonRS needs its owner's approval |
 | C15 | Evidence-backed knowledge store, reviewed-definition loop | eonRS `game_knowledge` (`service.py`, `records/`, `auto_verify.py` clone propagation) | operational in eonRS; ORAS feeds only address-level native facts |
 | C16 | Runtime-assisted discovery | eonRS surface diagnostics, Bug Lab battle observations, `observation.py` wire contract (reads no guest memory) | deferred: no function-execution trace exists (F7) |
-| C17 | Function-inventory audit | `docs/research.md` § function boundaries; candidate lists (358 mode, 429, 296, 841, 206, 475, 530) in private research | archived evidence; dedup not done (F6) |
-| C18 | Remote/local split: remote agents work from the repository, synthetic fixtures, sanitized packets and verification results; the game, compilation against it, matching and gameplay instrumentation stay local | game-free: `tools/` tests (synthetic, 135), `scripts/` tests (39), CI, `headers_policy.py check`, sanitized packets, result files. Local only: `orig/`, `build/`, Ghidra projects, `--local` packets, `knowledge/` | operational for packets and results; remote branches not yet exercised |
+| C17 | Function-inventory audit | `scripts/inventory.py`: the candidate lists merged by address with corroboration (Ghidra's independent analysis, `tailstarts.py`, `unreached.py`, the walk of each entry), proposals in `extra_starts`/`excluded_starts` form; `docs/research.md` § function boundaries | operational, read-only (F6); applying proposals is a reviewed table change |
+| C18 | Remote/local split: remote agents work from the repository, synthetic fixtures, sanitized packets and verification results; the game, compilation against it, matching and gameplay instrumentation stay local | game-free: `tools/` tests (synthetic, 138 with the topic branch), `scripts/` tests (65), CI, `headers_policy.py check`, sanitized packets, result files, `tasks/tasks.csv`. Local only: `orig/`, `build/`, Ghidra projects, `--local` packets, `knowledge/` | operational; a branch verified by `remote_verify.py` (F8) |
 | C19 | Verification exchange | `scripts/runner.py verify` (game-free result file: status, words differing, size, source hash, tools commit, a compile error's note) and `import` (an untrusted answer's `// file:` source and header blocks into `build/runner/imports/<name>/`; proposed headers in its `_include/`, searched before `include/` for that check only; `accept.patch` for review) | operational (browser round trip, 4 rounds: F8) |
 
 ## Checklist, in dependency order
@@ -62,7 +64,7 @@ observations, decompiler output, near matches and similarity are leads.
   - [x] Line endings: `.gitattributes` `* text=auto eol=lf`.
   - [x] Reconciliation (`f7b4341`): 0 rows lost in either ledger, 162 added (generated), 91 symbols re-spelled to canonical RTTI names, 3,960 re-keyed. Passes 5 and 6 identical; a derive on the final tree: 0 tracked changes, 0 untracked files.
   - [x] Generated headers: 2,873 never committed. The 128 tracked sources reach are tracked; the 2,745 others are named one by one in `include/.gitignore`. `scripts/headers_policy.py` `write` after a derive; `check` in CI.
-  - [ ] Tools fork `master` → `f91bbe1` and later: fast-forward, proposed as `lovinitvernon/matching-decomp-tools#7`; merge needs the maintainer (a direct push to the fork's master was not authorized).
+  - [x] Tools fork `master`: `lovinitvernon/matching-decomp-tools#7` merged (`19b83a1`); the pin `aca590e` followed in #8 (`3a0d91b`). Verified on GitHub, 16 Dec.
 - [x] **F2 Matching-outcome store** (operational)
   - [x] `tools/attempts.py`, written by every `match.py` check path; `knowledge/` git-ignored.
   - [x] Packets show earlier attempts (identical text grouped), the compiler's note for one that did not compile, and the closest source cut to its own function.
@@ -85,21 +87,28 @@ observations, decompiler output, near matches and similarity are leads.
     - What it does not do yet: secondary bases (a second vtable store, e.g. `netapp::battle_match::ProcBase`, 27 near misses), loops over arrays, calls it cannot attribute (293 of the 530 unread, reasons listed by `teardown.py cover`), and the member *types* from the constructor (a member's class from the constructor's calls at the same offset, `ctors.csv`): the next step, which would also name `t_<address>` types by their classes.
     - A recurring open difference, now on two shapes: deleting destructors (D0) whose teardown is inline keep `this` in `r0` and load the vtable early in the game, never in ours. Tried: 9 source models, the destructor in the class body included (`teardown-call` in the catalog). Escalation material: it needs an idea, not more variants.
   - [x] **`0x002FF2F8` validated as `operator delete[]` (`_ZdaPv`); bound (16 Dec, `b5d82b5`).** Independent evidence, not its behaviour alone: (1) armcc compiles `delete[] p` of a trivial type to a call of `_ZdaPv`; three already-matched destructors (`0x0035048C`, `0x0044E2AC`, `0x0044E0CC`) rewritten with `delete[]` are `MATCH?` unbound, `MATCH` with `_ZdaPv` at `0x002FF2F8`, `DIFFER` with it at operator delete (in-process binding, `config/` untouched; `build/probes/zdapv/judge.py`). (2) The allocation side: per class and field offset, a field its constructor fills from `0x00123574` is freed with `0x002FF2F8` in 16 of 19 pairings; fields from the twin allocator `0x001235A8` (identical body) are freed with plain `delete`. So `0x00123574`/`0x001235A8` are `new[]`/`new` with a heap, and `0x002FF2F8` is `delete[]`. The 3 exceptions are one class (`netapp::battle_match::NetSystem`) freeing array memory with a null-tested plain `delete`, a source-level mismatch, not a contradiction. Applied: `_ZdaPv = code.bin:0x002FF2F8` and the 32 module veneers, read from the CROs' `static.crs` imports in both versions (the same reading reproduces all 112 bound `_ZdlPv` veneers); a module check (`DllSangoZukan:0x00028530` with `delete[]`) is MATCH with it and `MATCH?` without; a full re-record leaves both ledgers byte-identical. `member-teardown` now writes `delete[] m_X;` for it (1 test). Open: the heap `new`s need their own names (`_ZnwjPN3gfl4heap8HeapBaseE`-style, the parameter type unverified) before they are bound.
+  - [x] **Secondary bases and inline base destructors: `inline-bases`, a tier-1 template** (16 Dec). Plans now carry each vtable's address (`("vptr", off, vtable)`); a base's vtable stored after the class's own starts that base's inline teardown. The template writes the chain from `classes.csv`'s bases and offsets: an out-of-line base padded to the secondary bases, each inline base with its share in `virtual ~B() { ... }`, each secondary base as an interface, calls on `this` as methods (`sub_<address>()`, a guess). 3 synthetic tests.
+    - A reader defect fixed on the way: after a member's destructor, `r0` is the member (destructors return their `this`), not `this`; plans read `this+off` chains as negative offsets and declined them. 199 of the 1,978 open destructors' plans changed; none of the 76 integrated ones depended on it.
+    - Propagation over the 1,978 open destructors up to 256 B (3 min 54 s, no AI): **49 matched**, all in `build/as-v1.4/strategies/ib2/` (`ib2_matches.txt`): 44 by `member-teardown` on the corrected plans (inline-base 31, plain 13), 5 by `inline-bases` (`0x00224A80`, `0x0049E810`, `0x0049E84C`, `0x004A5948`, `0x004A5984`); `honest.py` 0 of 49; `integrate.py plan`: 45 files. **Integrated (16 Dec) on `match/inline-bases-49` (`fc6c5bf`)**: 45 files, all MATCH in place in AS and OR; ledgers 49 added, 0 lost, 0 re-keyed in both (AS 14,459, OR 14,455); +2,036 B; `honest.py` 0 of 8,686, header policy 0 problems; `remote_verify.py` on the branch: 49 MATCH.
+    - Open: the 27 `netapp::battle_match::proc::*` destructors (`ProcBase` with `BattleMatchUIListener` at +0x54). The game keeps the class's own secondary vtable store at +0x54 before `ProcBase`'s inline member destruction; ours drops it (7 words). Tried: the interface with no destructor, a virtual inline one, a non-virtual inline one, an out-of-line virtual one (a call appears). Escalation material, with the D0 scheduling difference.
+  - [x] **Member types from constructors (P1)**: `scripts/ctor_members.py` reads each class's constructors for calls on `this+off` to another class's constructor (`ctors.csv`, import stubs resolved through `static.crs`) and joins them with the destructor plans at the same offset. 510 members typed in 207 classes; 35 meet a destructor plan: the destructor's own class agrees in 25, differs in 2 (a base's constructor called for a template member; a temporary), unnamed 8. Binding proposals: 0 (the one candidate, `0x00361208` for `app::util::Heap`, is a cleanup its owners call before the real destructor `0x003612C4`; the rule now refuses a class with a known destructor). `ctors.csv`'s `ctor` kind is not reliable for classes whose destructor is inlined into subclasses (`ProcBase` has 96 "ctor" rows, nearly all subclass destructors). 4 synthetic tests.
   - [ ] The idioms (tier 2) as templates where a selector can find their shape without the game's code.
 - [x] **F4 Research queue** (`scripts/research_queue.py`; tools `attempts.claim`; 2 + 2 tests)
   - [x] Every open function up to 128 B ranked by named reasons (near miss, untried strategy, matched sibling, size, attempts without progress), each with its next step: of 10,576, permute 1,200, strategy 408, packet (tier 2) 1,085, local (tier 3) 7,883 (16 Dec, before the strategy run).
   - [x] Claims are leases in the attempts store: one holder, renewal, expiry, release. No second database.
   - [x] The runner takes its strategy and packet lists from the queue; a strategy already tried at a function is not offered again (the val4 run: "nothing in the queue for it" after val3 tried all 797).
   - [x] Strategy selection from the record (16 Dec): each untried strategy is weighed by its yield in the attempts store (functions matched / tried, a prior of 1 in 10), so proven ones come first; a strategy still always ranks above a packet (scripts before AI). Today: `member-teardown` 74 of 315 (23 %), `family-destructor` 8 of 3,028. 2 tests.
-  - [ ] Inventory items and families as tasks, not only functions; the export as task files for remote sessions (F8).
+  - [x] Inventory items and families as tasks: `scripts/tasks.py` (16 Dec) writes `tasks/tasks.csv`: 179 family tasks, 200 function tasks, 2 inventory review tasks; claims in the file become attempts-store leases (`sync`), so there is still one claim store. 3 synthetic tests.
 - [x] **F5 Unattended batch runner** (operational)
   - [x] `scripts/runner.py run`: journal in `build/<v>/runner/<name>/`, finished steps skipped on a rerun.
   - [x] First unattended runs (15 Dec, a plan that writes only to `build/`: verify imports, `permute --resume` on near misses, tier-2 packets). `val1`: 8 near misses (≤ 1 word), one reached MATCH (`DllBattle:0x0007F5AC`, in `build/`, waiting for review). `val2`: stopped mid-permutation (process tree killed); the rerun skipped the finished step, permuted 16 near misses from their closest attempts (75 s) and wrote 40 tier-2 functions as packets; a third run skipped everything.
   - [x] A match found in `build/` leaves the open queue (it is matched in the store), so the runner lists what it found and is not in `src/` (`waiting.txt`), for review. Defects found by the runs, fixed: a tier with no function was an error; packet lists had no cap.
   - [x] Build-only by default: the generators that write `src/` run only with `--apply`. Known strategies run before anything is packed for an AI. `val4` (16 Dec): strategies skipped (all tried), 50 near misses permuted (121 s, none closer), 40 tier-2 functions packed (26 s).
-  - [ ] Add `families.py`, `retarget.py`, `gen3.py` batches and `local_match.py` as steps once each has a build-only mode. Not now: they write to `src/`, which is matching, paused.
-- [ ] **F6 Inventory dedup**: one table of the 7 candidate lists by location, with corroboration counts; no table change without evidence. New evidence (round 4): `0x003E9324` (`field::EventBattleReturn` slot 0) is a 4-byte tail call; the table's 16-byte entry also holds the next function, a 12-byte setter at `0x003E9328`. A candidate's only difference was this size.
-- [ ] **F7 Runtime evidence import**: blocked on an eonRS function/call trace; define the import format first.
+  - [x] `local_match.py` as a step: `--local-model <model>`, opt-in and last, with `--no-keep` (build-only); its matches are listed as waiting like any step's (§ Local model).
+  - [ ] `families.py`, `retarget.py`, `gen3.py` as steps: **deferred** — each writes straight to `src/` (`gen3.py` keeps MATCH in `src/`; `families.py`/`retarget.py` regenerate shared sources) and has no build-only mode; adding one is matching-tool work, resumed with matching.
+- [x] **F6 Inventory dedup** (`scripts/inventory.py`, 16 Dec; 2 tests): the lists recomputed on today's table and merged by address. Sources: Ghidra's independent analysis (the 15 Dec snapshot, 15,668 functions, exported with `ghidra_server.py table` from a copy) 373 starts it has and the table lacks, 582 table starts inside a Ghidra function's contiguous body, 3 mode disagreements; `tailstarts.py` 455, `unreached.py` 510 (475/530 before the 93 starts); the walk: 564 entries with no exit before the next start, 135 reading a pool word past it. **2,293 locations** from 2,778 entries: missing start with 2 sources 186 (Ghidra + tailstarts 102, Ghidra + unreached 84), false entry with 2 sources 142 (inside + runs past 97, inside + pool past 45), disputed 156 (a rule proposes a start Ghidra runs through), one source 1,809; 66 touch a matched function. Proposals for the 2-source, uncontested, unmatched ones: `build/as-v1.4/inventory/proposed_{extra,excluded}_starts.txt`. The archived 358 mode / 296 inside counts were not reproduced (3 / 582 on contiguous bodies): they were counted another way; the table and its method replace them.
+  - [ ] Apply the 2-source proposals: each read in the game for `functable.py`'s evidence line, then `functable.py --update` on its own branch with both ledgers unchanged (a table change: maintainer). New evidence (round 4): `0x003E9324` (`field::EventBattleReturn` slot 0) is a 4-byte tail call; the table's 16-byte entry also holds the next function, a 12-byte setter at `0x003E9328`.
+- [ ] **F7 Runtime evidence import**: blocked on an eonRS function/call trace (eonRS has surface diagnostics and battle observations, no function-execution trace); nothing is defined before eonRS can produce one.
 - [ ] **F8 Remote/local collaboration**
   - [x] Sanitized packets by default; `--local` for the game's code, this machine only; `--decompiler`/`--m2c` need it. Each packet is checked for instructions and fenced C before it is written.
   - [x] Verification exchange: `scripts/runner.py verify` and `import`; the import treats the answer as untrusted (paths, `--name`, includes outside the headers, sizes).
@@ -108,16 +117,16 @@ observations, decompiler output, near matches and similarity are leads.
   - [x] Rounds 3 and 4 (16 Dec, the same chat). Round 3: Gemini proposed both class headers with `virtual ~X()`: all compile with them, 2 words differ each, because the base `GameEvent.h` still declares `vf0`. The packet had cut the matched sibling's source to its function and hidden its `virtual ~GameEvent();`; packets now show a short single-function source whole, and the destructor hint names the base. Round 4: Gemini proposed `GameEvent.h` too; `0x003E9324` then differs only by the table size above. Its `GameEvent.h` drops the real header's other members: `accept.patch` shows it, which is why a person reviews. `0x003E0650` destroys a member at `+0x5B0` (tier 3).
   - [x] Research packets: `--class`/`--family` with the slot overview and a request for findings, each with the functions it rests on. Findings come back as text and are reviewed by a local session before they go into `docs/research.md`.
   - [x] Each function's tier is in the packet; `--tier 2` keeps only what a browser AI can take.
-  - [ ] A remote agent's branch verified end to end and its result posted on its PR.
+  - [x] A remote agent's branch verified end to end: `scripts/remote_verify.py <ref>` reads the branch's changed sources and headers from git (no checkout), imports them as an untrusted answer and writes a game-free `summary.md`; `--comment <PR>` posts it. Validated on `match/cycle24-gflnet-threads` (11 functions, header proposals for 4 classes): **all 11 were `hack`** — a tools defect: `honest.py` counted the import's `-I <proposals>` as a non-default flag. Fixed on the tools topic branch `fix/honest-include-paths` (`24b9fe3`, 3 tests, 138 pass); with it, **11 MATCH**. The branch is pushed to the fork (16 Dec; 136 tools tests pass at the pin, 138 on it). Open: its fork PR and merge (maintainer; `gh` is not installed on this machine, so the PR is opened from GitHub's compare page), then the pin bump in its own commit (a change to `honest.py` resets the check cache: one ~15 min derive); `--comment` also needs `gh`.
   - [ ] Patches from outside (a unified diff for `tools/` or `scripts/`): applied on a topic branch with `git apply --check` first; its synthetic tests must pass before review. No new tool needed.
-  - [ ] Research tasks as files in the repository (F4's queue exported), so remote and local sessions claim and close the same tasks.
+  - [x] Research tasks as files in the repository: `tasks/tasks.csv` (F4, `scripts/tasks.py`).
   - [x] Remote tool development: tool changes come with synthetic tests that run without `orig/` (135 tools, 39 scripts); CI runs the header-policy tests.
 
 ## Owner's priorities (16 Dec 2026), mapped to this checklist
 
 | # | Priority | State | Where / what is left |
 |---|---|---|---|
-| P1 | Constructor-derived structure and member recovery | started | member types named by their destructor's class at integration (C20); left: a member's class from the constructor's calls at the same offset (`ctors.csv`), for `t_<address>` types whose destructor has no class (`nn::nex` template members such as `t_0052E020`) and for `Unk_Owned*`/`void*` fields; secondary bases in `teardown.py` |
+| P1 | Constructor-derived structure and member recovery | operational (read-only) | `ctor_members.py`: members typed by constructors, joined with destructor plans; secondary bases and inline base destructors in `teardown.py` + `inline-bases`. Left: `Unk_Owned*`/`void*` fields typed by the `new` that fills them; the `ProcBase` secondary-store difference |
 | P2 | More reusable matching strategies from verified evidence | ongoing | `member-teardown` (tier 1, 74 kept) is the model: a reader of the game's shape into a plan, a writer from the plan, checked on representatives, then propagated. Next candidates: tier-2 idioms as templates (F3), the D0 scheduling difference (escalation) |
 | P3 | Strategy selection from recorded outcomes | operational | F4: yield-weighted (`research_queue.py`) |
 | P4 | Persistent compiler and game knowledge | operational for compiler outcomes | attempts store, catalog, check cache, `symbols.txt` bindings; game knowledge stays address-level here and in eonRS (P6) |
@@ -147,6 +156,47 @@ sources show.
 - Ghidra and the game's files are local to the maintainer's machine; CI checks only the ledgers and the header policy.
 - A tools change to `match.py` invalidates the whole check cache (`judge_stamp`): the next derive compiles everything once (about 15 minutes).
 - Codex's Windows compiler environment does not run armcc; matching checks run in Claude's. Tracked separately.
+
+## Local model (assessed 16 Dec 2026)
+
+`scripts/local_match.py` asks a local Ollama model for a source, checks it with `match.py`, and
+retries once with the compiler's answer. What it needed to run unattended, and what changed:
+
+- It copied every MATCH into `src/` itself: in the runner it now always runs with `--no-keep`, so
+  its matches stay in `build/local/` and are listed as waiting, like every other step's.
+- Its default model, `qwen2.5-coder:14b-instruct-q4_K_M`, is not installed here; `qwen3-coder:30b` is.
+  The runner takes the model by name (`--local-model`), so nothing depends on the default.
+- Its prompts hold the target's assembly. That stays on this machine (Ollama on `localhost`); the
+  step is local-only by design and never part of a sanitized export.
+- Its checks are recorded in the attempts store under the step's name (`runner.py local-model`),
+  so the queue and packets see what it tried.
+
+**Measured (16 Dec), `qwen3-coder:30b` (Q4_K_M), RTX 3060 12 GB, Ryzen 7 3700X, 48 GB RAM:**
+
+| | |
+|---|---|
+| Open functions (runner `lm1`, the 2 closest every script had tried) | 0 of 2: `DllBattle:0x0002E12C` (12 B) 3 words differ, `DllBattle:0x0007EBD4` (36 B) 6 of 8; 371 s for the step |
+| Earlier open runs (`build/local/results.json`, `qwen2.5-coder:14b`) | 0 of 35 (32 DIFFER, 3 did not compile) |
+| `--bench 20` (already matched functions spread over `src/`; writes only to `build/local/bench/`) | **11 of 20**, every one ≤ 12 B (4–12 B getters and setters, 1 try each); **0 of 9** at 16–136 B (2–3 tries each); `honest.py` clean on the 11 |
+| Time | the first reply after a cold start 301 s (loading the model); then 6–8 s a matching reply, 21–139 s a miss with its retries; bench 546 s in all |
+| Memory | 18.3 GiB loaded: 9.9 GiB on the GPU (11.8 of 12 GB in use), the rest in system RAM (`llama-server` 9.4 GB resident, 19.7 GB committed); context 8,192 |
+
+What this says: the model writes the shapes `tiny.py`, `twins.py` and `getters.py` already match
+without it; above 12 bytes it has matched nothing, here or before. The bench is an upper bound:
+its targets are matched, so twins of them in `src/` can reach the prompt as neighbours. The open
+functions the step is given are, by construction, the ones every script failed on, where the
+measured yield is 0 of 37. Its outputs also transcribe registers into locals (`u32 r0 = ...`, set
+and never used), which `honest.py` refuses even on a MATCH, and once wrote a `goto`.
+
+So it stays **optional and bounded**: never in the default plan, only with `--local-model`; at
+most `--local-most` (10) functions, `--tries` 1–2, one compile retry, 600 s per reply (worst case
+about 10 × 3 × 600 s; measured runs end far sooner); `--no-keep`, so a match waits for review like
+any other. Worth running only after a template or rule change leaves new small leftovers, or on a
+better model; the bench (`python -I scripts/local_match.py --bench 20 --model <m>`) is the test
+for a new model before it is used.
+
+Note: a run's `waiting.txt` lists every match recorded while it ran, including other tools'
+(the `lm1` run listed the 9 remote-verification matches made at the same time).
 
 ## AMX research: recovered (16 Dec 2026)
 
@@ -192,10 +242,12 @@ static evidence or a MATCH confirms it (F7).
 
 ## Next actions
 
-1. P1/F3: member types from constructors; secondary bases in `teardown.py`; the tier-2 idioms as templates.
-2. F4/F8: families and inventory items as tasks; the queue exported as task files for remote sessions.
-3. P5: the AMX port into eonRS-Git on its own branch (§ AMX, "Approved"), once its current branch's work is committed.
-4. When matching resumes: reconcile `match/cycle24-gflnet-threads`.
+1. Maintainer: open the fork PR for the pushed tools branch `fix/honest-include-paths` (`https://github.com/lovinitvernon/matching-decomp-tools/compare/master...fix/honest-include-paths`) and merge it; then the pin bump in its own commit (`tools: bump to <sha>`, a derive: ~15 min, both ledgers unchanged). Until then a remote branch with header changes verifies as `hack`.
+2. Maintainer: merge `foundation/ctor-members`, then `match/inline-bases-49` (stacked on it; the 49 integrated). The F6 2-source proposals (186 starts, 142 false entries) stay proposals in `build/as-v1.4/inventory/` for an evidence-backed review: one table change on its own branch, not applied here.
+3. P2: the two open structural differences as one escalation packet: the D0 `r0`/vtable scheduling, and `ProcBase`'s kept secondary vtable store (27 functions).
+4. P5: the AMX port into eonRS-Git, on its own branch, once `perf/threaded-renderer-dev-record`'s 46 uncommitted files there are committed by their owner (checked 16 Dec: still uncommitted). **Deferred** until then: the port must not start on top of another branch's unsaved work.
+5. F7 stays blocked on an eonRS function/call trace.
+6. When matching resumes: reconcile `match/cycle24-gflnet-threads` (its 11 sources verify MATCH with the tools fix: `remote_verify.py`).
 
 **Integrated (16 Dec, PR #13, `f55881a`)**: the 76 template destructors, the `_ZdaPv` binding, `integrate.py`, `runner.py status`; both ledgers 76 added, 0 lost. PR #12 (`9f50a32`): `teardown.py` and the `member-teardown` template.
 
@@ -209,3 +261,4 @@ static evidence or a MATCH confirms it (F7).
 | Time | 1,978 destructors through both templates in 2 min 4 s; the 530-function group in 28–31 s a round |
 | Repeated work avoided | 5,727 checks asked, 1,694 compiled: the check cache answered 70 %; a strategy already tried at a function is never queued again; the queue's permute step fell from 1,200 to 239 functions once size gaps counted |
 | AI used | none in these runs; the open D0 scheduling difference is the one question left for it |
+| Owner commands (16 Dec, `commands.md`) | run without an AI session and exit 0: `runner.py run --list`, `runner.py status`, `research_queue.py next`, `tasks.py export`/`sync`/`list` (export 54 s; a rerun differs only where the attempts store changed), `ctor_members.py scan` (3 s, figures reproduced), `integrate.py plan`/`apply`, `report.py record` (both versions), `remote_verify.py` (49 MATCH on `match/inline-bases-49`, 13 s from the cache), `local_match.py --bench`. Not available here: `remote_verify.py --comment` (needs `gh`, not installed) |

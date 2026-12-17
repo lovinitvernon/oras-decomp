@@ -114,6 +114,17 @@ evidence = "16 Dec 2026, no AI: 57 of the 530 near misses of family-destructor; 
 source = "members `t_<address> m_<off>;` (a type known by its destructor), `delete m_<off>;` for an owned object or a pointer freed by operator delete, `sub_<address>(m_<off>);` for another free function, `m_<off> = 0;`, padding to each offset; the base declared with `virtual ~Base();` (or inline when its destructor is not called)"
 
 [[strategy]]
+id = "inline-bases"
+kind = "template"
+tier = 1
+applies = "a destructor whose teardown plan (scripts/teardown.py) stores more than its own primary vtable: its own vtables at secondary-base offsets (bases that destroy nothing), and primary bases whose destructors are inline (a base's vtable stored after the class's, then the base's own teardown); the chain from classes.csv's bases and offsets"
+selector = "inline-bases"
+run = "python -I scripts/strategies.py try --list <file>"
+recorded = ["strategies.py"]
+evidence = "16 Dec 2026: written for the 98 open destructors up to 256 B whose plans store two or more vtables (netapp::battle_match::proc::* with BattleMatchUIListener at +0x54, 27 classes; Proc over gfl::proc::BaseProcess, 7)"
+source = "the class chain deepest first: the out-of-line base (`virtual ~B();`, padded to the secondary bases when there is no inline base), each inline base with its teardown in `virtual ~B() { ... }`, each secondary base as an interface `{ virtual void B_vf0(); }`, then the class with its own fields and the out-of-line destructor"
+
+[[strategy]]
 id = "teardown-call"
 kind = "idiom"
 tier = 2
