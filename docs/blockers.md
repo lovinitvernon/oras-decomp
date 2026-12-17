@@ -9,10 +9,7 @@ what resolved it. Never delete one. Re-checked against `master` `e7648b1` on 16 
 
 ## Open
 
-1. **eonRS-Git's unsaved branch** (foundation P5). The AMX port into eonRS-Git waits until
-   `perf/threaded-renderer-dev-record`'s uncommitted files there are committed by their owner.
-   The bytecode research itself stays unlanded in eonRS until its owner approves
-   ([decision 0007](decisions/0007-amx-patches-to-eonrs.md)).
+1. *(Resolved 17 Dec: eonRS-Git's unsaved branch is committed, see Resolved.)*
 2. **No runtime evidence** (foundation F7). No eonRS function or call trace exists, so every
    semantic in these docs is static.
 3. *(Resolved: the F6 function-table proposals, see Resolved.)*
@@ -20,8 +17,19 @@ what resolved it. Never delete one. Re-checked against `master` `e7648b1` on 16 
 5. *(Resolved: the NEX delete `0x001609E0`, see Resolved.)*
 6. *(Resolved: shared header ownership, see Resolved.)*
 7. *(Resolved: duplicate handwritten sources, see Resolved.)*
+8. **A twin recorded under its base class's name.** `tools/twins.py` wrote
+   `0x003EDACC` in `src/main/generated/units/unit_003EDACC.cpp` as `field::RailSystem`'s D0
+   (`5field10RailSystemD0Ev`). The table (vtable slot 1 of `field::RailSystemCameraBehind`) and
+   the bytes (the base destructor inlined, then `operator delete`) make it
+   `RailSystemCameraBehind`'s D0. The bytes match under either name, so the ledger counts it.
+   A fix belongs in the tools fork ([policy](findings/tools-fork-policy.md)).
 
 ## Resolved
+
+- **eonRS-Git's unsaved branch (was 1; foundation P5), 17 Dec 2026.** The uncommitted files
+  on `perf/threaded-renderer-dev-record` are committed there (`b83a40f`, Codex's work
+  reconciled), so the AMX port can start on top of saved work. Decision 0007 still governs
+  landing the bytecode research.
 
 Kept for provenance; the text is as it was when the item was open, from the old
 `docs/research.md` § Known blockers (in git: `15ffcc1:docs/research.md`).
