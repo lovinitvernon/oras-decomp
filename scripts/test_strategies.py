@@ -125,6 +125,26 @@ class TeardownTemplateTests(unittest.TestCase):
         # with the global delete, or with a member step, not this case
         self.assertEqual(self.make([("call", 0x200000), ("deleting",)], kind="D0", base="x::Base"), [])
 
+    def test_an_ancestor_through_class_template_instances(self):
+        from unittest import mock
+        import teardown
+        fake_match = mock.MagicMock()
+        fake_match.locate.return_value = (object(), 0x100000, 0x100000)
+        strategies._DTORS = {("code.bin", 0x200000): "nn::nex::DOClass"}
+        t1 = "N2nn3nex15DOClassTemplateINS0_10_DO_RootDOENS0_7DOClassEEE"
+        t2 = "N2nn3nex15DOClassTemplateINS0_11_DO_SessionENS0_11_DOC_RootDOEEE"
+        bases = {"nn::nex::_DOC_Session": [t2], t2: ["nn::nex::_DOC_RootDO"],
+                 "nn::nex::_DOC_RootDO": [t1], t1: ["nn::nex::DOClass"]}
+        with mock.patch.object(teardown, "plan", return_value=([("call", 0x200000), ("deleting", "nn::nex::RootObject")], None)), \
+                mock.patch.dict(sys.modules, {"match": fake_match}):
+            out = strategies.member_teardown(row("nn::nex::_DOC_Session", "1"), [], bases, slot_of("D0"))
+        text = out[0][1]
+        self.assertEqual(text.count("template <class T0, class T1>\nclass DOClassTemplate : public T1 {"), 1)
+        self.assertIn("class _DO_Session;  // a template argument", text)
+        self.assertIn("class _DOC_RootDO : public ::nn::nex::DOClassTemplate< ::nn::nex::_DO_RootDO, ::nn::nex::DOClass > {", text)
+        self.assertIn("class _DOC_Session : public ::nn::nex::DOClassTemplate< ::nn::nex::_DO_Session, ::nn::nex::_DOC_RootDO > {", text)
+        self.assertNotIn("<::", text)
+
     def test_a_destructor_known_from_a_vtable_slot_0_owned_by_one_class(self):
         from unittest import mock
         ctors = "module,function,kind,class\n"

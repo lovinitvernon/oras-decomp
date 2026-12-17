@@ -107,6 +107,29 @@ def nested(cls, body):
     return "".join(f"namespace {p} {{\n" for p in parts) + body + "}\n" * len(parts)
 
 
+def _template(name):
+    """(qualified template name, [argument class names]) of a class known by its mangled
+    template type (N2nn3nex15DOClassTemplateI...EE), read by tools/itanium.py; None for any
+    other, or one whose arguments are not plain class names."""
+    import itanium
+    if not itanium.is_mangled_class(name):
+        return None
+    text = itanium.demangle(name)
+    m = re.fullmatch(r"([A-Za-z_]\w*(?:::[A-Za-z_]\w*)*)<(.*)>", text or "")
+    if not m:
+        return None
+    args = [a.strip() for a in m.group(2).split(",")]
+    if not all(NAME.match(a) for a in args):
+        return None                     # nested templates, values, pointers: not written here
+    return m.group(1), args
+
+
+def _cxx(name):
+    """a class's name as C++: a template instance demangled, a plain name as it is."""
+    t = _template(name)
+    return f"{t[0]}< {', '.join('::' + a for a in t[1])} >" if t else name     # `<::` is the digraph `[:`
+
+
 def table_destructor(r, every):
     """D1 or D0 from the function table alone: a class's vtable has its destructors as two
     slots named ~Class (the method column); the lower is the complete one (D1), the higher
@@ -200,7 +223,7 @@ def member_teardown(r, siblings, bases, structor_slot, every=()):
         return []
     _DTORS = _DTORS if _DTORS is not None else _ctor_classes()
     base = (bases.get(cls) or [None])[0]
-    if base and not NAME.match(base):
+    if base and not NAME.match(base) and not (base_only and _template(base)):
         return []
     chain = []                          # the classes between base and the ancestor whose D1 is called
     import match
@@ -224,7 +247,8 @@ def member_teardown(r, siblings, bases, structor_slot, every=()):
                 while base_only and c and c != called and len(walk) < 8:
                     walk.append(c)
                     c = (bases.get(c) or [None])[0]
-                if not base_only or not called or c != called or not all(NAME.match(x) for x in walk):
+                if not base_only or not called or c != called \
+                        or not all(NAME.match(x) or _template(x) for x in walk):
                     return []
                 chain = walk + [called]     # base first, the ancestor last
             continue
@@ -303,11 +327,28 @@ def member_teardown(r, siblings, bases, structor_slot, every=()):
             lines.append(_root(owner))
         if chain:
             # the ancestor with its out-of-line destructor, then each class down to base with
-            # none declared (implicit)
-            prev = owner
+            # none declared (implicit); a template instance (a class template deriving from
+            # one of its arguments) by its primary template, written once
+            prev, done, done_base = owner, set(), {}
             for c in reversed(chain):
+                t = _template(c)
+                if t:
+                    tname, args = t
+                    if prev not in args or done_base.setdefault(tname, args.index(prev)) != args.index(prev):
+                        return []           # the template must derive from the same argument each time
+                    if tname not in done:
+                        params = ", ".join(f"class T{i}" for i in range(len(args)))
+                        lines.append(nested(tname, f"template <{params}>\nclass {tname.split('::')[-1]}"
+                                            f" : public T{args.index(prev)} {{\n}};\n"))
+                        done.add(tname)
+                    for a in args:
+                        if a not in chain and a != owner and a not in done:
+                            lines.append(nested(a, f"class {a.split('::')[-1]};  // a template argument\n"))
+                            done.add(a)
+                    prev = c
+                    continue
                 n = c.split("::")[-1]
-                top = f" : public ::{prev}" if prev and prev != c else ""
+                top = f" : public ::{_cxx(prev)}" if prev and prev != c else ""
                 dtor = f"    virtual ~{n}();\n" if c == chain[-1] else ""
                 if c != owner:
                     lines.append(nested(c, f"class {n}{top} {{\npublic:\n{dtor}}};\n"))
@@ -316,7 +357,7 @@ def member_teardown(r, siblings, bases, structor_slot, every=()):
             b = base.split("::")[-1]
             top = f" : public ::{owner}" if owner else ""
             lines.append(nested(base, f"class {b}{top} {{\npublic:\n    virtual ~{b}()" + (" {}" if inline_base else ";") + "\n};\n"))
-        parent = base or owner
+        parent = _cxx(base) if base else owner
         text = (f"class {short}" + (f" : public ::{parent}" if parent else "") + " {\npublic:\n"
                 + "\n".join(decl) + f"\n    virtual ~{short}();\n}};\n"
                 + f"//! {where} {symbol}\n{short}::~{short}() {{\n"
@@ -457,7 +498,7 @@ def inline_bases(r, siblings, bases, structor_slot, every=()):
     vps = [s for s in steps if s[0] == "vptr"]
     if not vps or [s[:2] for s in vps] == [("vptr", 0)] or any(len(s) < 3 or s[2] is None for s in vps):
         return []                       # member-teardown's, or a vtable not read
-    deleting, owner = _deleting(steps)
+    deleting, del_owner = _deleting(steps)   # (owner: a vtable's class, below)
     if deleting != (kind == "D0") or (deleting and steps[-1][0] != "deleting"):
         return []
     _DTORS = _DTORS if _DTORS is not None else _ctor_classes()
@@ -555,11 +596,11 @@ def inline_bases(r, siblings, bases, structor_slot, every=()):
         if variant == "safe" and bodies == [p[1] for p in parts]:
             continue
         text = list(head) + [""]
-        if owner:
-            text.append(_root(owner))
-        if tail and tail != owner:
+        if del_owner:
+            text.append(_root(del_owner))
+        if tail and tail != del_owner:
             t = tail.split("::")[-1]
-            top = f" : public ::{owner}" if owner else ""
+            top = f" : public ::{del_owner}" if del_owner else ""
             pad = f"    u8 pad_4[{pad_tail - 4}];  // to the next base\n" if pad_tail and pad_tail > 4 else ""
             text.append(nested(tail, f"class {t}{top} {{\npublic:\n" + pad + f"    virtual ~{t}()"
                                + (";" if called else " {}") + "\n};\n"))
@@ -572,8 +613,8 @@ def inline_bases(r, siblings, bases, structor_slot, every=()):
             parents = []
             if i + 1 < len(segs):
                 parents.append(segs[i + 1][0])
-            elif tail or owner:
-                parents.append(tail or owner)
+            elif tail or del_owner:
+                parents.append(tail or del_owner)
             if i == 0:
                 parents += [b for _, b in secondary]
             inherit = (" : " + ", ".join(f"public ::{p}" for p in parents)) if parents else ""
