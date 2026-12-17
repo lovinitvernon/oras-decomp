@@ -16,10 +16,7 @@ what resolved it. Never delete one. Re-checked against `master` `15ffcc1` on 16 
 2. **No runtime evidence** (foundation F7). No eonRS function or call trace exists, so every
    semantic in these docs is static.
 3. *(Resolved: the F6 function-table proposals, see Resolved.)*
-4. **Template-class functions classified as `game`** (814 functions, 63,606 B): the fix is on
-   tools `fix/classify-template-library`, not in the pin `ea5a403`; it needs a reviewed
-   `functions.csv` regeneration announced with the game-only denominator change
-   ([decision 0008](decisions/0008-template-classification-regen.md)).
+4. *(Resolved: template-class functions classified as `game`, see Resolved.)*
 5. **NEX delete `0x001609E0`** is unbound (not in `config/as-v1.4/symbols.txt` on 16 Dec), so
    the deleting destructors that use it (first: `0x0052D16C`) cannot match. Evidence (15 Dec):
    472 code.bin functions branch to it (456 tail calls), almost all of `nn::nex` classes (a few
@@ -62,3 +59,11 @@ Kept for provenance; the text is as it was when the item was open, from the old
   approval (117 starts, 3 false entries; both ledgers lose nothing); 4 verified starts held back
   because Ghidra cannot body them; the contradicted and uncertain stay out
   ([findings/function-boundaries.md](findings/function-boundaries.md#f6-review-16-dec-2026)).
+- **Template-class functions classified as `game`** (814 functions, 63,606 B): the fix was on
+  tools `fix/classify-template-library`. Resolved (16 Dec, decision 0008): fork PR #10, pin
+  `10731f6`, `classify.py` rerun. 814 functions relabelled (635 `sdk`, 150 `armlib`, 29 `nw`;
+  63,238 B on the F6 table) and 1,183 neighbours re-inferred by the classifier's existing
+  placement rules (a `?` label holds only between functions of one library). Only `library`
+  changed; both ledgers 0 lost, 0 re-keyed. Headline unchanged (AS 14,459 of 48,675, 256,572 of
+  9,307,212 B). Game's own code (game, unknown): AS 221,648 of 7,651,174 B (2.8969 %) →
+  214,328 of 7,433,698 B (2.8832 %); OR 221,608 → 214,288 of the same.

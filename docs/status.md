@@ -24,7 +24,6 @@ Where the unmatched bytes are (Alpha Sapphire v1.4, by function size):
 
 | Owner | Scope | Branch | Since | Now | File |
 |---|---|---|---|---|---|
-| Claude (Foundation implementation completion) | config/as-v1.4 and or-v1.4 function tables (F6 corrections), then decision 0008 (template-class library relabel) | tables/f6-verified | 2026-12-16 | F6 PR open for review; then decision 0008 | [claude-f6-tables.md](claims/claude-f6-tables.md) |
 | Gemini | 21 open DIFFER sources (MoveModel, AnimBlendOp*, field::Event…, bics/IsMaskOn) | wip/open-record-anim-dllfield | 2026-12-15 | (not recorded; carried over from docs/research.md when it was split) | [gemini-lane-a-wip.md](claims/gemini-lane-a-wip.md) |
 
 ## Open decisions

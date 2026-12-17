@@ -247,7 +247,7 @@ static evidence or a MATCH confirms it (F7).
 
 Nothing waits for integration. What is left, by who can do it:
 
-1. Decision 0008: the template-class library relabel (814 functions), a separate change.
+1. Decision 0008 is applied (blockers.md § Resolved).
 2. Escalation (tier 3, one packet): the two open structural differences, the D0 `r0`/vtable
    scheduling and `ProcBase`'s kept secondary vtable store (27 functions). Not discretionary
    matching: it is the one question the scripts cannot answer.
