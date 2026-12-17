@@ -17,19 +17,7 @@ what resolved it. Never delete one. Re-checked against `master` `e7648b1` on 16 
    semantic in these docs is static.
 3. *(Resolved: the F6 function-table proposals, see Resolved.)*
 4. *(Resolved: template-class functions classified as `game`, see Resolved.)*
-5. **NEX delete `0x001609E0`** is unbound (not in `config/as-v1.4/symbols.txt` on 16 Dec), so
-   the deleting destructors that use it (first: `0x0052D16C`) cannot match. Evidence (15 Dec):
-   472 code.bin functions branch to it (456 tail calls), almost all of `nn::nex` classes (a few
-   `gflnet::nex`, `nn::pia`); it returns on null, steps back 8 bytes to a block header and
-   tail-calls the free hook stored there, else `0x0030182C`. Consistent with a class-specific
-   `operator delete` of NEX's object root (`nn::nex::RootObject`, a guess, as in Cycle 20's
-   tricks); no symbol or export names it. Cycle 20's `sub_0026B2F0`-style sources call it by
-   address name, which is not a destructor. Measured 16 Dec on the F6 table: 456 functions
-   tail-call it, 455 of them a class's deleting-destructor slot; 112 are matched (generated
-   sources calling it by address), 343 are not (19,824 B; 338 `sdk`, 5 `game`). Not resolved
-   from existing evidence: the name is a guess, and a NEX class's complete destructor often
-   shares its address with its base's (identical code folded, e.g. `RendezVous` and
-   `BackEndServices` at `0x00237658`/`0x0023765C`), so a test source needs that settled first.
+5. *(Resolved: the NEX delete `0x001609E0`, see Resolved.)*
 6. *(Resolved: shared header ownership, see Resolved.)*
 7. *(Resolved: duplicate handwritten sources, see Resolved.)*
 
@@ -77,3 +65,4 @@ Kept for provenance; the text is as it was when the item was open, from the old
 - **Duplicate handwritten sources** (20 functions, a `code.bin` address and its copy). Resolved
   (checked 16 Dec on `e7648b1`): no address is written (`//!`) in more than one source file, and
   every ledger row has one source.
+- **NEX delete `0x001609E0`** unbound (the text when open: 472 callers, deleting destructors of `nn::nex` classes; a guessed name). Resolved (16 Dec): it is `nn::nex::RootObject::operator delete(void*)`, verified from its matched body, its callers (RTTI), its 177 inlined copies and a binding test; bound with 4 module veneers; 25 deleting destructors matched with it. The rest need either D1 first or a flag decision ([findings/nex-root-object-delete.md](findings/nex-root-object-delete.md)).

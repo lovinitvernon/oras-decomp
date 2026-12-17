@@ -67,6 +67,43 @@ def _delete_address(image):
     return found[1] if found else None
 
 
+def class_delete(mangled):
+    """the class of a class-level `operator delete(void*)`, from its mangled name
+    (`_ZN2nn3nex10RootObjectdlEPv` -> `nn::nex::RootObject`), or None."""
+    m = re.fullmatch(r"_ZN((?:\d+[A-Za-z_]\w*?)+)dlEPv", mangled)
+    if not m:
+        return None
+    parts, rest = [], m.group(1)
+    while rest:
+        n = re.match(r"\d+", rest)
+        if not n:
+            return None
+        k = int(n.group(0))
+        parts.append(rest[len(n.group(0)):len(n.group(0)) + k])
+        rest = rest[len(n.group(0)) + k:]
+    return "::".join(parts)
+
+
+def _deleters(image):
+    """{address: owner}: the global operator delete (owner None), and each class-level
+    `operator delete(void*)` bound in symbols.txt (owner its class), as this image sees them."""
+    import match
+    out = {}
+    glob = _delete_address(image)
+    if glob is not None:
+        out[glob] = None
+    path = config.CONFIG / "symbols.txt"
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"\s*([^#\s=]+)\s*=", line)
+            owner = class_delete(m.group(1)) if m else None
+            if owner:
+                found = match.symbol_address(m.group(1), image)
+                if found:
+                    out.setdefault(found[1], owner)
+    return out
+
+
 def _pool(image, at):
     """the address a pool word holds: in a module, where its relocation points."""
     if image.name == "code.bin":
@@ -84,7 +121,7 @@ def plan(where):
     image, addr, ins = _insns(where)
     if ins is None:
         return None, "not ARM code in the table"
-    dele = _delete_address(image)
+    deleters = _deleters(image)
     this = {"r0"}            # registers holding `this`
     field = {}               # register -> offset loaded from this+off
     member = {}              # register -> this+off (an address inside the object)
@@ -187,8 +224,9 @@ def plan(where):
             if base_op == "b" and cond and cond.group(2):
                 continue                             # a conditional branch past a null pointer
             if "r0" in this:
-                if dele is not None and target == dele:
-                    steps.append(("deleting",))
+                if target in deleters:
+                    owner = deleters[target]
+                    steps.append(("deleting",) if owner is None else ("deleting", owner))
                 elif tail:
                     steps.append(("base", target))
                 else:

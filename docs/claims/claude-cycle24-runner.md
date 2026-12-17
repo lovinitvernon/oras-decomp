@@ -4,7 +4,7 @@ branch: match/cycle24-rerecord
 worktree: oras-decomp
 since: 2026-12-16
 scope: re-record the cycle24 gflnet/GameEvent destructors at the current table; then the internal blockers the evidence allows; then scripts/runner.py runs
-next: PR for the 9; then blocker 5 (NEX delete binding), then runner runs
+next: PR match/nex-root-object-delete (binding, strategy support, 26 matches); then family packets for the near-miss groups
 ---
 # Cycle 24 re-record, internal blockers, runner
 
