@@ -16,7 +16,7 @@ old baselines in [log/](log/). The rules for evidence: [evidence.md](evidence.md
 | Class families and batches: `ICommand`, `MoveCodeBase`, `SaveDataInterface`, `gfl::base::Thread` | [findings/class-backlog.md](findings/class-backlog.md) |
 | Record collection (Cycle 12) | [cycle12_record_decomp.md](cycle12_record_decomp.md) |
 | Open `DIFFER` sources: lane A (anim blend, `field::Event…`, bit masks) | [findings/open-lane-a.md](findings/open-lane-a.md); claim [claims/gemini-lane-a-wip.md](claims/gemini-lane-a-wip.md) |
-| NEX / `gflnet` network deletes and threads | [blockers.md](blockers.md) item 5; branch `match/cycle24-gflnet-threads` ([foundation.md § Next actions](foundation.md#next-actions)) |
+| NEX memory: `RootObject::operator delete`, the kept-store destructors | [findings/nex-root-object-delete.md](findings/nex-root-object-delete.md) |
 | Script bytecode (AMX), eonRS | [log/cycles.md](log/cycles.md) (Cycles 1–11); [foundation.md § AMX research](foundation.md#amx-research-recovered-16-dec-2026); [decisions/0007](decisions/0007-amx-patches-to-eonrs.md) |
 
 ## By topic
@@ -25,6 +25,7 @@ old baselines in [log/](log/). The rules for evidence: [evidence.md](evidence.md
 |---|---|
 | Compiler idioms (`IsOn`, `IsMaskOn`, relative offsets, the open `bics` pattern) | [findings/compiler-idioms.md](findings/compiler-idioms.md); techniques with examples: [tricks.md](tricks.md) |
 | Functions given up on | [skipped.md](skipped.md) |
+| Near misses every script tried, by group | [findings/near-misses.md](findings/near-misses.md) |
 | RTTI: what the tools missed and recover | [findings/rtti.md](findings/rtti.md); the migration: [log/2026-12-15-rtti-migration.md](log/2026-12-15-rtti-migration.md) |
 | Class names and aliases (plan; carried out in `152fa68`) | [findings/class-name-migration.md](findings/class-name-migration.md) |
 | Function boundaries, Ghidra, the inventory audit | [findings/function-boundaries.md](findings/function-boundaries.md) |

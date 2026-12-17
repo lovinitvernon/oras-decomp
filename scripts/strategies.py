@@ -88,6 +88,19 @@ def list_(strategies):
 
 # -- template strategies: each returns [(variant, source text, symbol)] for a function, or []
 
+def _deleting(steps):
+    """(is a deleting destructor, the class whose `operator delete` it uses or None)."""
+    d = [s for s in steps if s[0] == "deleting"]
+    return bool(d), (d[0][1] if d and len(d[0]) > 1 else None)
+
+
+def _root(owner):
+    """the declaration of a class-level operator delete's class (bound in symbols.txt)."""
+    n = owner.split("::")[-1]
+    return nested(owner, f"class {n} {{\npublic:\n    static void operator delete(void* p);"
+                         f"  // bound in symbols.txt\n}};\n")
+
+
 def nested(cls, body):
     """body inside cls's namespaces; (the namespaces' opening, closing)."""
     parts = cls.split("::")[:-1]
@@ -155,13 +168,20 @@ def member_teardown(r, siblings, bases, structor_slot, every=()):
     import teardown
     kind = structor_slot(siblings) or table_destructor(r, every)
     cls = r["class"]
+    where = f"0x{r['start']}" if r["module"] == "code.bin" else f"{r['module']}:0x{r['start']}"
+    if kind is None and r["slot"] == "1" and cls and NAME.match(cls):
+        # an unnamed slot 1 that frees `this` through a class's operator delete is the
+        # deleting destructor (only D0 does that); the global delete alone does not say so
+        steps, _ = teardown.plan(where)
+        if steps and steps[-1][0] == "deleting" and len(steps[-1]) > 1:
+            kind = "D0"
     if kind not in ("D1", "D0") or not cls or not NAME.match(cls):
         return []
-    where = f"0x{r['start']}" if r["module"] == "code.bin" else f"{r['module']}:0x{r['start']}"
     steps, _ = teardown.plan(where)
     if not steps or [s[:2] for s in steps if s[0] == "vptr"] != [("vptr", 0)]:
         return []                       # unread, no own vtable, or a secondary base: not yet
-    if (("deleting",) in steps) != (kind == "D0"):
+    deleting, owner = _deleting(steps)
+    if deleting != (kind == "D0"):
         return []
     _DTORS = _DTORS if _DTORS is not None else _ctor_classes()
     base = (bases.get(cls) or [None])[0]
@@ -216,8 +236,8 @@ def member_teardown(r, siblings, bases, structor_slot, every=()):
         return []                       # members are destroyed in reverse declaration order
     for _, off, callee in members:
         fields[off] = f"t_{callee:08X}" if module == "code.bin" else f"t_{module}_{callee:08X}"
-    if not fields:
-        return []
+    if not fields and not (owner and kind == "D0" and not body):
+        return []                       # (a class with nothing to destroy, freed by its root's delete: kept)
     # the layout: each field at its offset, padding between
     decl, at = [], 4
     for off in sorted(fields):
@@ -253,10 +273,14 @@ def member_teardown(r, siblings, bases, structor_slot, every=()):
         if variant.startswith("safe") and safe == body:
             continue
         lines = list(head) + [""]
-        if base:
+        if owner:
+            lines.append(_root(owner))
+        if base and base != owner:
             b = base.split("::")[-1]
-            lines.append(nested(base, f"class {b} {{\npublic:\n    virtual ~{b}()" + (" {}" if inline_base else ";") + "\n};\n"))
-        text = (f"class {short}" + (f" : public ::{base}" if base else "") + " {\npublic:\n"
+            top = f" : public ::{owner}" if owner else ""
+            lines.append(nested(base, f"class {b}{top} {{\npublic:\n    virtual ~{b}()" + (" {}" if inline_base else ";") + "\n};\n"))
+        parent = base or owner
+        text = (f"class {short}" + (f" : public ::{parent}" if parent else "") + " {\npublic:\n"
                 + "\n".join(decl) + f"\n    virtual ~{short}();\n}};\n"
                 + f"//! {where} {symbol}\n{short}::~{short}() {{\n"
                 + "".join(f"    {x}\n" for x in lines_) + "}\n")
@@ -396,8 +420,8 @@ def inline_bases(r, siblings, bases, structor_slot, every=()):
     vps = [s for s in steps if s[0] == "vptr"]
     if not vps or [s[:2] for s in vps] == [("vptr", 0)] or any(len(s) < 3 or s[2] is None for s in vps):
         return []                       # member-teardown's, or a vtable not read
-    deleting = ("deleting",) in steps
-    if deleting != (kind == "D0") or (deleting and steps[-1] != ("deleting",)):
+    deleting, owner = _deleting(steps)
+    if deleting != (kind == "D0") or (deleting and steps[-1][0] != "deleting"):
         return []
     _DTORS = _DTORS if _DTORS is not None else _ctor_classes()
     _VTABLES = _VTABLES if _VTABLES is not None else _vtable_classes()
@@ -405,7 +429,7 @@ def inline_bases(r, siblings, bases, structor_slot, every=()):
     # segments: each class's vtable stores, then its share of the teardown
     segs = []
     for s in steps:
-        if s == ("deleting",):
+        if s[0] == "deleting":
             continue
         if s[0] == "vptr":
             owner, top = _VTABLES.get((module, s[2]), (None, None))
@@ -494,10 +518,13 @@ def inline_bases(r, siblings, bases, structor_slot, every=()):
         if variant == "safe" and bodies == [p[1] for p in parts]:
             continue
         text = list(head) + [""]
-        if tail:
+        if owner:
+            text.append(_root(owner))
+        if tail and tail != owner:
             t = tail.split("::")[-1]
+            top = f" : public ::{owner}" if owner else ""
             pad = f"    u8 pad_4[{pad_tail - 4}];  // to the next base\n" if pad_tail and pad_tail > 4 else ""
-            text.append(nested(tail, f"class {t} {{\npublic:\n" + pad + f"    virtual ~{t}()"
+            text.append(nested(tail, f"class {t}{top} {{\npublic:\n" + pad + f"    virtual ~{t}()"
                                + (";" if called else " {}") + "\n};\n"))
         for o, b in secondary:
             n = b.split("::")[-1]
@@ -508,8 +535,8 @@ def inline_bases(r, siblings, bases, structor_slot, every=()):
             parents = []
             if i + 1 < len(segs):
                 parents.append(segs[i + 1][0])
-            elif tail:
-                parents.append(tail)
+            elif tail or owner:
+                parents.append(tail or owner)
             if i == 0:
                 parents += [b for _, b in secondary]
             inherit = (" : " + ", ".join(f"public ::{p}" for p in parents)) if parents else ""

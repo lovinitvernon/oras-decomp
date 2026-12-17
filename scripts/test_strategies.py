@@ -65,6 +65,49 @@ class TeardownTemplateTests(unittest.TestCase):
         out = self.make([("vptr", 0), ("delete", 4), ("base", 0x200000)], base="x::Base")
         self.assertEqual([v for v, _, _ in out], ["plain"])
 
+    def test_a_class_level_operator_delete(self):
+        # a deleting destructor that frees through its root class's operator delete (bound in
+        # symbols.txt): the root declared with it, the base derived from it
+        out = self.make([("vptr", 0), ("delete", 4), ("call", 0x200000), ("deleting", "nn::nex::RootObject")],
+                        kind="D0", base="x::Base")
+        text = out[0][1]
+        self.assertIn("namespace nn {\nnamespace nex {\nclass RootObject {\npublic:\n"
+                      "    static void operator delete(void* p);", text)
+        self.assertIn("class Base : public ::nn::nex::RootObject {", text)
+        self.assertIn("class C : public ::x::Base {", text)
+        # its base is the root itself: the class derives from it, no destructor declared for it
+        out = self.make([("vptr", 0), ("delete", 4), ("deleting", "x::Base")], kind="D0", base="x::Base")
+        text = out[0][1]
+        self.assertIn("class C : public ::x::Base {", text)
+        self.assertNotIn("~Base", text)
+        self.assertEqual(text.count("class Base"), 1)
+
+    def test_an_empty_class_freed_by_its_roots_delete(self):
+        out = self.make([("vptr", 0), ("deleting", "nn::nex::RootObject")], kind="D0")
+        self.assertEqual([v for v, _, _ in out], ["plain"])
+        self.assertIn("class C : public ::nn::nex::RootObject {\npublic:\n\n    virtual ~C();", out[0][1])
+        self.assertEqual(self.make([("vptr", 0), ("deleting",)], kind="D0"), [])   # the global delete: not this case
+
+    def test_an_unnamed_slot_1_freed_by_a_class_delete_is_d0(self):
+        from unittest import mock
+        import teardown
+        fake_match = mock.MagicMock()
+        fake_match.locate.return_value = (object(), 0x100000, 0x100000)
+        fake_match.symbol_address.side_effect = lambda name, image: None
+        strategies._DTORS = {}
+        for steps, want in (([("vptr", 0), ("deleting", "nn::nex::RootObject")], ["plain"]),
+                            ([("vptr", 0), ("deleting",)], [])):
+            with mock.patch.object(teardown, "plan", return_value=(steps, None)), \
+                    mock.patch.dict(sys.modules, {"match": fake_match}):
+                out = strategies.member_teardown(row("a::C", "1", method="vf1"), [], {}, slot_of(None))
+            self.assertEqual([v for v, _, _ in out], want)
+
+    def test_teardown_reads_a_class_level_delete_name(self):
+        import teardown
+        self.assertEqual(teardown.class_delete("_ZN2nn3nex10RootObjectdlEPv"), "nn::nex::RootObject")
+        self.assertIsNone(teardown.class_delete("_ZdlPv"))
+        self.assertIsNone(teardown.class_delete("_ZN2nn3nex10RootObjectD0Ev"))
+
     def test_what_it_cannot_write_is_declined(self):
         self.assertEqual(self.make([("vptr", 0x54), ("vptr", 0), ("member", 0x40, 0x300000)]), [])  # secondary base
         self.assertEqual(self.make([("vptr", 0), ("member", 8, 0x300000), ("member", 0x10, 0x300004)]), [])  # order
