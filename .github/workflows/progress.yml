@@ -33,6 +33,18 @@ jobs:
           python -I -m unittest discover -s scripts -p 'test_headers_policy.py'
           python -I scripts/headers_policy.py check
 
+      - name: docs/status.md up to date (a warning, never a failure)
+        if: matrix.version == 'as-v1.4'
+        run: |
+          python -I -m unittest discover -s scripts -p 'test_status.py'
+          python -I scripts/status.py --check || echo "::warning::docs/status.md is out of date: run python -I scripts/status.py and commit it"
+
+      - name: Startup and note sizes of docs (a warning, never a failure)
+        if: matrix.version == 'as-v1.4'
+        run: |
+          python -I -m unittest discover -s scripts -p 'test_docs_budget.py'
+          python -I scripts/docs_budget.py || echo "::warning::a document is over its size budget: see docs/README.md"
+
       - name: Generate progress report
         run: python -I scripts/report.py --github --version ${VERSION} --out build/${VERSION}/objdiff/report.json
 

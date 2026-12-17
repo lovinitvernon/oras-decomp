@@ -4,7 +4,11 @@ Adapted from [Solstice](https://github.com/ShiromiyaG/Solstice)'s `AGENTS.md` (C
 
 You are given functions of Alpha Sapphire v1.4 (addresses) and must write C++ that the game's
 compiler turns into the same bytes. The compiler is the judge, not you. These rules are for
-people too.
+people too, and every quality, honesty, licensing and proprietary-data rule here applies to
+every agent. Agents the maintainer has explicitly authorized for development, research,
+tooling or integration also follow [docs/maintainer-workflow.md](docs/maintainer-workflow.md)
+(the authoritative workspace and resource rules). Access to the repository is not that
+authorization.
 
 Setting up comes first (`CONTRIBUTING.md`): without the person's own copy of the game in
 `orig/as-v1.4/` and the compiler in `toolchain/`, nothing can be checked; say so and stop.
@@ -12,18 +16,35 @@ Setting up comes first (`CONTRIBUTING.md`): without the person's own copy of the
 ## Research
 
 Before research, or claiming a target outside `scripts/scan.py`'s list, read
-[docs/research.md](docs/research.md): the current baseline, who holds what, what is matched
-and waiting, and the evidence a finding needs.
-A defect in `tools/` is not fixed here: see the tools fork policy there
-([docs/research.md § Tools fork](docs/research.md#tools-fork-policy-lane-r-proposal-decisions-marked-are-the-maintainers)).
+[docs/README.md](docs/README.md) (short) and [docs/status.md](docs/status.md): who holds what,
+the open decisions, where findings are, and the evidence a finding needs.
+A defect in `tools/` is not fixed here: see the
+[tools fork policy](docs/findings/tools-fork-policy.md).
+
+Coordination is in files (claims, decisions, findings, the generated `docs/status.md`);
+[docs/README.md](docs/README.md) says where each goes. Read only the notes your task touches.
 
 ## What you may use
 
-- Run `tools/match.py` (`show`, `check`). Other tools rewrite files every contributor shares.
-- Read `include/`, `src/`, and `config/as-v1.4/` (`functions.csv`, `symbols.txt`).
-- Omega Ruby (`MATCH_VERSION=or-v1.4`, needs `orig/or-v1.4/`): `config/or-v1.4/map.csv` says
-  whether a function is `same`, `moved` or `differs`. Use `GAME_VERSION` only inside a
-  `differs` function, around what really differs (`CONTRIBUTING.md`).
+For ordinary matching work:
+
+- Run `tools/match.py` (`show`, `check`).
+- Read `include/`, `src/`, and `config/<version>/`.
+- Run `scripts/scan.py` to identify matching candidates.
+- Use existing read-only candidate discovery and analysis tools.
+- Use `tools/local/packets.py` to collect function evidence and class context.
+- Use `tools/local/permute.py` for bounded source-variation experiments in `build/`.
+- Use existing matching caches and parallel checking facilities.
+
+The output of a decompiler, generator or permuter is a reference or candidate, not automatically acceptable source. Review its semantics and require `RESULT: MATCH` and the project's honesty checks before accepting it.
+
+Tools that regenerate shared headers, sources, configuration or progression tables require maintainer authorization. This includes applying automatic matching generators, broad refresh operations and function-table regeneration.
+
+Maintainer-authorized development agents may perform explicitly assigned tooling development, research automation, configuration migrations and integration work under the [tools fork policy](docs/findings/tools-fork-policy.md).
+
+Prefer existing tools over implementing duplicate automation.
+
+Omega Ruby (`MATCH_VERSION=or-v1.4`, needs `orig/or-v1.4/`): `config/or-v1.4/map.csv` says whether a function is `same`, `moved` or `differs`. Use `GAME_VERSION` only inside a `differs` function, around what really differs (`CONTRIBUTING.md`).
 
 ## The loop
 
@@ -96,27 +117,22 @@ No game bytes, tables or assembly in any file.
 
 ## Git workflow for agents
 
-Maintain one authoritative project history on `master` rather than indefinitely diverging
-agent branches:
+Maintain one authoritative project history on `master` rather than indefinitely diverging agent branches.
 
-1. **Fetch and inspect first.** Before starting any cycle, run `git fetch --all` and check
-   `git branch -a`, `git worktree list`, and `docs/research.md` (active claims and owners)
-   so you do not duplicate existing branches or work.
-2. **Use one descriptive branch per task.** Branch from the latest `origin/master` (or the
-   active integration branch when explicitly assigned) using a clear, scoped name (e.g.
-   `match/<family-or-module>`, `tools/<topic>`, `integrate/<milestone>`). Do not create
-   duplicate or generic branches.
-3. **Document ownership and purpose.** Record your active branch, worktree, and target
-   scope in `docs/research.md` when starting work, and remove the claim when integrated
-   or dropped.
-4. **Commit only independently validated changes.** Every matching commit must pass
-   `tools/match.py check` (`RESULT: MATCH`), `tools/honest.py src include` (0 tricks), and
-   `scripts/report.py record` (for both `as-v1.4` and `or-v1.4` when `orig/or-v1.4` is
-   present), with **0 previously recorded matches lost**. Keep nonmatching WIP sources on
-   a separate WIP branch or commit so they never block integration into `master`.
-5. **Integrate regularly and avoid stale branches.** Consolidate completed work into an
-   integration PR against `master` regularly so CI (`Progress` and `Contributor Pages`)
-   publishes updated progression automatically. Do not leave long-lived unmerged branches.
-6. **Obtain explicit approval for destructive or authoritative Git actions.** Never merge
-   into `master`, push to `master`, delete local or remote branches, rewrite history, reset
-   existing branches, or discard uncommitted work without the maintainer's explicit approval.
+1. **Inspect before starting.** Check the current branch, working tree, remote baseline, existing worktrees and active claims in [docs/status.md](docs/status.md). Use `git branch -a` and `git worktree list` to confirm the local layout. Fetch remote references when needed. Do not repeat a complete repository audit for every small task.
+
+2. **Reuse the primary workspace and existing branches.** Continue an existing relevant branch when possible. Create a new descriptive branch only when starting a genuinely separate matching batch, feature, migration or tooling investigation. A new conversation does not require a new branch, clone or worktree.
+
+3. **Document ownership and purpose.** Record active claims and target scope in [docs/claims/](docs/claims/). Keep claims concise and remove them when integrated or dropped.
+
+4. **Validate incrementally.** Use `tools/match.py check` to verify newly written functions. Reuse existing check caches. Group related validated implementations into coherent commits. Do not repeatedly rebuild the entire project after each individual function.
+
+5. **Validate at integration checkpoints.** Before integrating a matching batch, run the required honesty checks, progression recording and Alpha Sapphire/Omega Ruby validation when their original inputs are available. Require zero unexplained losses of previously recorded matches.
+
+6. **Keep unfinished work separate.** Preserve nonmatching implementations and compiler experiments in a suitable WIP branch or private local research location. Do not include them in authoritative matching progression.
+
+7. **Integrate regularly.** Consolidate completed work into reviewed pull requests against `master` so CI publishes updated progression automatically. Avoid accumulating unnecessary long-lived branches.
+
+8. **Report concise results.** Report newly matched functions, newly matched bytes, meaningful research discoveries, remaining blockers and the exact continuation point. Do not repeat information already recorded in project documentation.
+
+9. **Obtain maintainer approval for authoritative or destructive actions.** Never merge into `master`, push to `master`, delete branches, rewrite history, reset existing branches or discard uncommitted work without explicit maintainer approval. Never force-push.

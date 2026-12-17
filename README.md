@@ -3,7 +3,7 @@
 
 [discord](https://discord.gg/ZtCZ435WhP)
 
-A work-in-progress **matching decompilation** of Pokémon Alpha Sapphire (Nintendo 3DS), with Omega Ruby planned.
+A work-in-progress **matching decompilation** of Pokémon Alpha Sapphire and Omega Ruby v1.4 (Nintendo 3DS).
 The goal is C++ source that the game's original compiler turns back into the game's exact bytes, one function at a time.
 
 Part of the **eonRS** project (RS = Ruby/Sapphire).
@@ -15,9 +15,11 @@ Part of the **eonRS** project (RS = Ruby/Sapphire).
 | Version | Target | Status |
 |---|---|---|
 | `as-v1.4` | Alpha Sapphire v1.4 | in progress |
-| `or-v1.4` | Omega Ruby v1.4 | planned |
+| `or-v1.4` | Omega Ruby v1.4 | in progress: the same sources, checked against Omega Ruby and recorded in its own ledger |
 
-Live progress: see the badge above or [ByteMatch](https://bytematch.dev/lovinitvernon/oras-decomp).
+Live progress: the badge above, [ByteMatch](https://bytematch.dev/lovinitvernon/oras-decomp), the
+[contributor site](https://lovinitvernon.github.io/oras-decomp/), and [docs/status.md](docs/status.md) (both versions,
+written from the ledgers).
 
 ## Toolchain
 
@@ -38,7 +40,7 @@ The compiler comes from the `compilers` release of [decompme/compilers](https://
 - **Code:** `code.bin` plus 145 CRO modules (`DllBattle`, `DllField`, ...).
 - **Matching:** a function counts only when `tools/match.py check` reports `MATCH`, and `tools/honest.py` finds no tricks.
 - **Names:** class and field names are placeholders (`Unk_...`, `m_...`) until their purpose is understood. Only offsets come from the game.
-- **Tools:** [matching-decomp-tools](https://github.com/Graine25/matching-decomp-tools) as the `tools/` submodule. Layout follows [Solstice](https://github.com/ShiromiyaG/Solstice).
+- **Tools:** the `tools/` submodule, this project's fork ([lovinitvernon/matching-decomp-tools](https://github.com/lovinitvernon/matching-decomp-tools)) of [matching-decomp-tools](https://github.com/Graine25/matching-decomp-tools), pinned to one commit. Tool fixes are made in the fork and arrive here as a pin change, never as edits in `tools/`. Layout follows [Solstice](https://github.com/ShiromiyaG/Solstice).
 
 ## Setup
 
@@ -48,6 +50,8 @@ Requirements: Windows, Python 3.10+, `pip install capstone`, Git.
 git clone --recurse-submodules https://github.com/lovinitvernon/oras-decomp.git
 cd oras-decomp
 ```
+
+After every pull, `git submodule update` keeps `tools/` at the commit this repository pins.
 
 1. **Game files (not included):** from your own dump of Alpha Sapphire v1.4, place
    `exheader.bin`, `exefs/code.bin` and `romfs/*.cro` plus `romfs/static.crs` in `orig/as-v1.4/`.
@@ -63,11 +67,14 @@ python -I tools/match.py show DllBattle:0x0003C1BC        # view a function
 python -I tools/match.py check src/DllBattle/unsorted/f_DllBattle_0003C1BC.cpp DllBattle:0x0003C1BC --sym f_DllBattle_0003C1BC
 python -I tools/honest.py src                              # check for tricks
 python -I tools/progress.py                                # overall progress
+python -I scripts/report.py record                         # record your matches in the ledger
 ```
 
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Using an AI coding agent? Point it at [AGENTS.md](AGENTS.md) first.
+Current progress, who is working on what and open questions are on [docs/status.md](docs/status.md);
+research notes by subsystem are indexed in [docs/research.md](docs/research.md).
 Functions that could not be matched yet, and why, are listed in [docs/skipped.md](docs/skipped.md).
 Working source-level techniques and the bounded constructor/destructor pass are recorded in
 [docs/tricks.md](docs/tricks.md).
