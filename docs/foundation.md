@@ -46,7 +46,7 @@ observations, decompiler output, near matches and similarity are leads.
 | C9 | Matching-outcome retention (successes and failures) | `tools/attempts.py`: every compiled check from any tool, per function: tool, strategy, result, words differing, the source by hash, and for a compile error its first line with local paths removed; `knowledge/` (local, git-ignored) | operational |
 | C10 | Research queue with claims | ORAS: `scripts/research_queue.py` with leases in the attempts store (`attempts.claim`), eonRS `research.py`'s lease design, not its code; prose claims for whole lanes in `docs/research.md`. eonRS: `tools/game_knowledge/research.py` (leased sqlite queue, dossiers, gatekeeper) | operational in both, separately |
 | C11 | AI escalation packets | `tools/local/packets.py`: sanitized by default (`--local` for the game's code, this machine only); per function its tier, the family's matched sources in the same slot, the class's header, destructor slots named, earlier attempts with the compiler's note and the closest source; `--class`/`--family` with a slot overview | operational |
-| C12 | Unattended local model matching | `scripts/local_match.py` (Ollama, CSV log); `runner.py run --local-model <model>`: an opt-in last step, `--no-keep` (build-only), on the open functions every script tried | operational as an opt-in step; yield unmeasured (§ Local model) |
+| C12 | Unattended local model matching | `scripts/local_match.py` (Ollama, CSV log); `runner.py run --local-model <model>`: an opt-in last step, `--no-keep` (build-only), on the open functions every script tried | operational as an opt-in, bounded step; measured: 11 of 20 on the bench (all ≤ 12 B), 0 of 37 on open functions (§ Local model) |
 | C13 | Resumable unattended batches | `scripts/runner.py run`: journaled steps, resumes by name; build-only by default (strategies from the queue, permutation of near misses, tier-2 packets; `--apply` adds the generators that write `src/`); bounded; ends with the matches waiting for review. `runner.py status`: each run's steps (done, failed, interrupted, with the resume command), what waits for review, imported answers, and the open functions every script has tried (`needs-local-ai.txt`) | operational (validated: F5); `status` tested on the real store |
 | C20 | Review into `src/` | `scripts/integrate.py plan|apply` on a `matches.txt` or a runner's `waiting.txt`: one file per class, D1/D0 under one definition, `t_<address>` member types named by their destructor's class when the source still matches, each file rechecked in place in both versions and removed again if not; never writes over a file; 6 synthetic tests | operational (76 integrated, 16 Dec) |
 | C14 | Bytecode (AMX) discovery, structure recovery | eonRS Discovery Cycles 1–11: private archive `E:/Projects/docs/research/bytecode-archive` (patches on eonRS `467abdc`); `recover.sh` there rebuilds it without touching the eonRS repository | recovered and reproducible (16 Dec, § AMX); landing in eonRS needs its owner's approval |
@@ -117,7 +117,7 @@ observations, decompiler output, near matches and similarity are leads.
   - [x] Rounds 3 and 4 (16 Dec, the same chat). Round 3: Gemini proposed both class headers with `virtual ~X()`: all compile with them, 2 words differ each, because the base `GameEvent.h` still declares `vf0`. The packet had cut the matched sibling's source to its function and hidden its `virtual ~GameEvent();`; packets now show a short single-function source whole, and the destructor hint names the base. Round 4: Gemini proposed `GameEvent.h` too; `0x003E9324` then differs only by the table size above. Its `GameEvent.h` drops the real header's other members: `accept.patch` shows it, which is why a person reviews. `0x003E0650` destroys a member at `+0x5B0` (tier 3).
   - [x] Research packets: `--class`/`--family` with the slot overview and a request for findings, each with the functions it rests on. Findings come back as text and are reviewed by a local session before they go into `docs/research.md`.
   - [x] Each function's tier is in the packet; `--tier 2` keeps only what a browser AI can take.
-  - [x] A remote agent's branch verified end to end: `scripts/remote_verify.py <ref>` reads the branch's changed sources and headers from git (no checkout), imports them as an untrusted answer and writes a game-free `summary.md`; `--comment <PR>` posts it. Validated on `match/cycle24-gflnet-threads` (11 functions, header proposals for 4 classes): **all 11 were `hack`** — a tools defect: `honest.py` counted the import's `-I <proposals>` as a non-default flag. Fixed on the tools topic branch `fix/honest-include-paths` (`24b9fe3`, 3 tests, 138 pass); with it, **11 MATCH**. Open: push that branch, PR it into the fork, bump the pin in its own commit (a change to `honest.py` resets the check cache: one ~15 min derive); posting on a PR waits for a remote branch that has one.
+  - [x] A remote agent's branch verified end to end: `scripts/remote_verify.py <ref>` reads the branch's changed sources and headers from git (no checkout), imports them as an untrusted answer and writes a game-free `summary.md`; `--comment <PR>` posts it. Validated on `match/cycle24-gflnet-threads` (11 functions, header proposals for 4 classes): **all 11 were `hack`** — a tools defect: `honest.py` counted the import's `-I <proposals>` as a non-default flag. Fixed on the tools topic branch `fix/honest-include-paths` (`24b9fe3`, 3 tests, 138 pass); with it, **11 MATCH**. The branch is pushed to the fork (16 Dec; 136 tools tests pass at the pin, 138 on it). Open: its fork PR and merge (maintainer; `gh` is not installed on this machine, so the PR is opened from GitHub's compare page), then the pin bump in its own commit (a change to `honest.py` resets the check cache: one ~15 min derive); `--comment` also needs `gh`.
   - [ ] Patches from outside (a unified diff for `tools/` or `scripts/`): applied on a topic branch with `git apply --check` first; its synthetic tests must pass before review. No new tool needed.
   - [x] Research tasks as files in the repository: `tasks/tasks.csv` (F4, `scripts/tasks.py`).
   - [x] Remote tool development: tool changes come with synthetic tests that run without `orig/` (135 tools, 39 scripts); CI runs the header-policy tests.
@@ -171,11 +171,29 @@ retries once with the compiler's answer. What it needed to run unattended, and w
 - Its checks are recorded in the attempts store under the step's name (`runner.py local-model`),
   so the queue and packets see what it tried.
 
-Validation run `lm1` (one step, the 2 closest open functions): `DllBattle:0x0002E12C` (12 B) and
-`DllBattle:0x0007EBD4` (36 B) both DIFFER by 1 word; 310 s, of which 301 s is one reply at the
-model's time limit; nothing written to `src/`. So it runs unattended and resumes like any step,
-but its yield is unmeasured: before it runs by default, a `--bench 20` on already matched
-functions (it writes only to `build/local/bench/`) should show it matches some.
+**Measured (16 Dec), `qwen3-coder:30b` (Q4_K_M), RTX 3060 12 GB, Ryzen 7 3700X, 48 GB RAM:**
+
+| | |
+|---|---|
+| Open functions (runner `lm1`, the 2 closest every script had tried) | 0 of 2: `DllBattle:0x0002E12C` (12 B) 3 words differ, `DllBattle:0x0007EBD4` (36 B) 6 of 8; 371 s for the step |
+| Earlier open runs (`build/local/results.json`, `qwen2.5-coder:14b`) | 0 of 35 (32 DIFFER, 3 did not compile) |
+| `--bench 20` (already matched functions spread over `src/`; writes only to `build/local/bench/`) | **11 of 20**, every one ≤ 12 B (4–12 B getters and setters, 1 try each); **0 of 9** at 16–136 B (2–3 tries each); `honest.py` clean on the 11 |
+| Time | the first reply after a cold start 301 s (loading the model); then 6–8 s a matching reply, 21–139 s a miss with its retries; bench 546 s in all |
+| Memory | 18.3 GiB loaded: 9.9 GiB on the GPU (11.8 of 12 GB in use), the rest in system RAM (`llama-server` 9.4 GB resident, 19.7 GB committed); context 8,192 |
+
+What this says: the model writes the shapes `tiny.py`, `twins.py` and `getters.py` already match
+without it; above 12 bytes it has matched nothing, here or before. The bench is an upper bound:
+its targets are matched, so twins of them in `src/` can reach the prompt as neighbours. The open
+functions the step is given are, by construction, the ones every script failed on, where the
+measured yield is 0 of 37. Its outputs also transcribe registers into locals (`u32 r0 = ...`, set
+and never used), which `honest.py` refuses even on a MATCH, and once wrote a `goto`.
+
+So it stays **optional and bounded**: never in the default plan, only with `--local-model`; at
+most `--local-most` (10) functions, `--tries` 1–2, one compile retry, 600 s per reply (worst case
+about 10 × 3 × 600 s; measured runs end far sooner); `--no-keep`, so a match waits for review like
+any other. Worth running only after a template or rule change leaves new small leftovers, or on a
+better model; the bench (`python -I scripts/local_match.py --bench 20 --model <m>`) is the test
+for a new model before it is used.
 
 Note: a run's `waiting.txt` lists every match recorded while it ran, including other tools'
 (the `lm1` run listed the 9 remote-verification matches made at the same time).
@@ -224,7 +242,7 @@ static evidence or a MATCH confirms it (F7).
 
 ## Next actions
 
-1. Maintainer: push the tools branch `fix/honest-include-paths` and merge it into the fork; then the pin bump in its own commit (`tools: bump to <sha>`, a derive: ~15 min, both ledgers unchanged). Until then a remote branch with header changes verifies as `hack`.
+1. Maintainer: open the fork PR for the pushed tools branch `fix/honest-include-paths` (`https://github.com/lovinitvernon/matching-decomp-tools/compare/master...fix/honest-include-paths`) and merge it; then the pin bump in its own commit (`tools: bump to <sha>`, a derive: ~15 min, both ledgers unchanged). Until then a remote branch with header changes verifies as `hack`.
 2. Review the 49 template matches waiting in `build/as-v1.4/strategies/ib2_matches.txt` (`integrate.py plan` → `apply`), when matching resumes; and the F6 2-source proposals (186 starts, 142 false entries), one reviewed table change.
 3. P2: the two open structural differences as one escalation packet: the D0 `r0`/vtable scheduling, and `ProcBase`'s kept secondary vtable store (27 functions).
 4. P5: the AMX port into eonRS-Git, on its own branch, once `perf/threaded-renderer-dev-record`'s 46 uncommitted files there are committed by their owner (checked 16 Dec: still uncommitted). **Deferred** until then: the port must not start on top of another branch's unsaved work.
