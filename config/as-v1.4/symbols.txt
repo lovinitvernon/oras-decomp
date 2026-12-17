@@ -122,7 +122,7 @@ _ZdlPv = DllVSDemo:0x000001F8
 _ZdlPv = DllWazaOboe:0x00000438
 _ZdlPv = DllWazaOmoidashi:0x00000208
 
-# Global operator delete[] (_ZdaPv): code.bin body + CRO import veneers (docs/foundation.md F3:
+# Global operator delete[] (_ZdaPv): code.bin body + CRO import veneers (scripts/foundation.md F3:
 # delete[] of 3 matched destructors matches only with this address; 16 of 19 fields allocated
 # by new[] 0x00123574 are freed here; the 32 veneers read from the CROs' static.crs imports)
 _ZdaPv = code.bin:0x002FF2F8

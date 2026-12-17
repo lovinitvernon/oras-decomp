@@ -1314,6 +1314,7 @@ code.bin,0012CB50,0012CB50,same
 code.bin,0012CC14,0012CC14,same
 code.bin,0012CC5C,0012CC5C,moved
 code.bin,0012CD18,0012CD18,same
+code.bin,0012CF94,0012CF94,same
 code.bin,0012D090,0012D090,same
 code.bin,0012D250,0012D250,same
 code.bin,0012D264,0012D264,same
@@ -1331,6 +1332,8 @@ code.bin,0012EBF4,0012EBF4,same
 code.bin,0012EDB0,0012EDB0,same
 code.bin,0012EDBC,0012EDBC,same
 code.bin,0012EDC8,0012EDC8,same
+code.bin,0012F098,0012F098,same
+code.bin,0012F348,0012F348,same
 code.bin,0012F9CC,0012F9CC,same
 code.bin,0012F9EC,0012F9EC,same
 code.bin,0012FA94,0012FA94,same
@@ -2543,6 +2546,7 @@ code.bin,0016C020,0016C020,same
 code.bin,0016C250,0016C250,same
 code.bin,0016C410,0016C410,same
 code.bin,0016C414,0016C414,same
+code.bin,0016C418,0016C418,same
 code.bin,0016CCF4,0016CCF4,same
 code.bin,0016CE38,0016CE38,same
 code.bin,0016CE44,0016CE44,same
@@ -5494,6 +5498,8 @@ code.bin,001ED8AC,001ED8AC,same
 code.bin,001ED96C,001ED96C,same
 code.bin,001EDA28,001EDA28,moved
 code.bin,001EDBEC,001EDBEC,moved
+code.bin,001EDD18,001EDD18,same
+code.bin,001EDE68,001EDE68,moved
 code.bin,001EE02C,001EE02C,same
 code.bin,001EE3D0,001EE3D0,same
 code.bin,001EE434,001EE434,same
@@ -11529,6 +11535,8 @@ code.bin,00310A88,00310A88,same
 code.bin,00310BC0,00310BC0,same
 code.bin,00310C04,00310C04,same
 code.bin,00310C80,00310C80,same
+code.bin,00310E64,00310E64,same
+code.bin,00310FC0,00310FC0,same
 code.bin,00311268,00311268,same
 code.bin,0031126C,0031126C,same
 code.bin,0031135C,0031135C,same
@@ -12921,6 +12929,7 @@ code.bin,0034BABC,0034BABC,same
 code.bin,0034BAC0,0034BAC0,same
 code.bin,0034BBC8,0034BBC8,same
 code.bin,0034BC08,0034BC08,moved
+code.bin,0034BCC0,0034BCC0,moved
 code.bin,0034BD78,0034BD78,same
 code.bin,0034BDB4,0034BDB4,same
 code.bin,0034BE98,0034BE98,moved
@@ -14774,11 +14783,15 @@ code.bin,003A4E7C,003A4E7C,same
 code.bin,003A4F74,003A4F74,same
 code.bin,003A4FAC,003A4FAC,same
 code.bin,003A503C,003A503C,same
+code.bin,003A505C,003A505C,same
 code.bin,003A5080,003A5080,same
 code.bin,003A50F4,003A50F4,same
 code.bin,003A510C,003A510C,same
 code.bin,003A5168,003A5168,same
 code.bin,003A518C,003A518C,same
+code.bin,003A5250,003A5250,same
+code.bin,003A5270,003A5270,same
+code.bin,003A5290,003A5290,same
 code.bin,003A531C,003A531C,same
 code.bin,003A5538,003A5538,same
 code.bin,003A5594,003A5594,same
@@ -15141,6 +15154,7 @@ code.bin,003B0830,003B0830,same
 code.bin,003B085C,003B085C,same
 code.bin,003B08AC,003B08AC,same
 code.bin,003B08F8,003B08F8,same
+code.bin,003B0948,003B0948,same
 code.bin,003B0980,003B0980,same
 code.bin,003B09A8,003B09A8,same
 code.bin,003B0AD0,003B0AD0,same
@@ -17352,6 +17366,7 @@ code.bin,00411000,00411008,moved
 code.bin,00411080,00411088,moved
 code.bin,00411090,00411098,moved
 code.bin,004110BC,004110C4,moved
+code.bin,004110E4,004110EC,moved
 code.bin,00411190,00411198,moved
 code.bin,004111BC,004111C4,moved
 code.bin,00411218,00411220,moved
@@ -25006,6 +25021,7 @@ code.bin,0051C678,0051C680,moved
 code.bin,0051C68C,0051C694,moved
 code.bin,0051C708,0051C710,moved
 code.bin,0051C720,0051C728,moved
+code.bin,0051C77C,0051C784,moved
 code.bin,0051C7E8,0051C7F0,moved
 code.bin,0051C85C,0051C864,moved
 code.bin,0051C8E0,0051C8E8,moved

@@ -119,3 +119,21 @@ code.bin 0051B748  # 0051B718 ends before it; 3 references from outside (b at 00
 code.bin 0051C294  # 0051C1E0 ends before it; 3 references from outside (b at 0051D1B0, b at 0051DBB8, bl at 0051E198); it walks to its own exit
 code.bin 0051C720  # 0051C708 ends before it; 1 reference from outside (bl at 0051E208); it walks to its own exit
 code.bin 0052B5C8  # 0052B4F8 ends before it; 1 reference from outside (b at 003B7FC4); it walks to its own exit
+
+# Verified native lift compatibility batch (see docs/findings/function-boundaries.md).
+code.bin 0012CF94  # 0012CD18 ends before it; 1 reference from outside (b at 00114954); it walks to its own exit
+code.bin 0012F098  # 0012EDC8 ends before it; 7 references from outside (bl at 00123254, bl at 00496B64, bl at 004A0084, ...); it walks to its own exit
+code.bin 0012F348  # B at 0011CF18; reachable ARM through 0012F9B8; inline pool at 0012F6B8..0012F6D0
+code.bin 0016C418  # 0016C414 ends before it; 1 reference from outside (b at 00153B58); it walks to its own exit
+code.bin 001EDD18  # 001EDBEC ends before it; 1 reference from outside (b at 001EE29C); it walks to its own exit
+code.bin 001EDE68  # 001EDD18 ends before it; 1 reference from outside (b at 001EE08C); it walks to its own exit
+code.bin 00310E64  # 00310C80 ends before it; 2 references from outside (b at 0030F15C, bl at 003117E4); it walks to its own exit
+code.bin 00310FC0  # 00310E64 ends before it; 2 references from outside (b at 0030F154, bl at 003117BC); it walks to its own exit
+code.bin 0034BCC0  # 0034BC08 ends before it; 1 reference from outside (b at 0033CC8C); it walks to its own exit
+code.bin 003A505C  # 003A503C ends before it; 2 references from outside (bl at 0044CF18, b at 0044DF18); it walks to its own exit
+code.bin 003A5250  # 003A518C ends before it; 2 references from outside (bl at 0044CD90, b at 0044E684); it walks to its own exit
+code.bin 003A5270  # 003A5250 ends before it; 2 references from outside (bl at 0044CD50, b at 0044E8FC); it walks to its own exit
+code.bin 003A5290  # 003A5270 ends before it; 1 reference from outside (b at 0044ED10); it walks to its own exit
+code.bin 003B0948  # 003B08F8 ends before it; 1 reference from outside (b at 003B1744); it walks to its own exit
+code.bin 004110E4  # 004110BC ends before it; 1 reference from outside (b at 004166F0); it walks to its own exit
+code.bin 0051C77C  # 0051C720 ends before it; 2 references from outside (b at 0051DBE8, b at 0051DC2C); it walks to its own exit

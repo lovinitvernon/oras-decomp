@@ -50,10 +50,10 @@ CLAIM = {"ghidra": "missing", "tailstarts": "missing", "unreached": "missing",
 OPPOSITE = {"missing": "false", "false": "missing", "mode": None}
 
 
-def table():
+def table(path=None):
     """{module: {start: row}} of functions.csv."""
     out = defaultdict(dict)
-    with open(config.CONFIG / "functions.csv", encoding="utf-8", newline="") as f:
+    with open(path or config.CONFIG / "functions.csv", encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
             out[r["module"]][int(r["start"], 16)] = r
     return out
@@ -121,6 +121,8 @@ def walk(module, lo, limit, thumb, readers=None):
     from capstone import arm as A
     im, md = _image(module), _cs(thumb)
     at, far, pool, last_cmp, jt = lo, lo, set(), None, []
+    forward = set()
+    falls_through = True
     al = (A.ARM_CC_AL, A.ARM_CC_INVALID)
     while at < limit:
         skip = [e for (s, e) in jt if s <= at < e]
@@ -128,7 +130,17 @@ def walk(module, lo, limit, thumb, readers=None):
             at = skip[0]
             continue
         if at in pool:
-            break
+            # An inline pool can follow an unconditional exit from this block.
+            # Resume at the earliest pending branch target beyond that pool.
+            if falls_through:
+                break
+            resume = at
+            while resume in pool and resume not in forward:
+                resume += 4
+            if resume >= limit or resume in pool or resume not in forward:
+                break
+            at = resume
+            continue
         try:
             got = list(md.disasm(im.bytes(at, 4), at, count=1))
         except Exception:
@@ -144,6 +156,8 @@ def walk(module, lo, limit, thumb, readers=None):
                 t = im.word(table_at + 4 * k)
                 if lo <= t < limit:
                     far = max(far, t)
+                    if t > at:
+                        forward.add(t)
             jt.append((table_at, table_at + 4 * count))
         if i.mnemonic == "cmp" and len(i.operands) == 2 and i.operands[1].type == A.ARM_OP_IMM:
             last_cmp = i.operands[1].imm
@@ -163,6 +177,8 @@ def walk(module, lo, limit, thumb, readers=None):
         if target is not None:
             if lo <= target < limit:
                 far = max(far, target)
+                if target > at:
+                    forward.add(target)
                 out = mn == "b" and cond          # an unconditional jump inside
             elif cond and mn == "b":
                 out = True                        # a tail branch out
@@ -175,6 +191,7 @@ def walk(module, lo, limit, thumb, readers=None):
         if i.bytes == NOP[False] and not thumb and at + i.size == limit and at + i.size > far:
             out = True                            # armlink --branchnop: a branch to the next start
         at += i.size
+        falls_through = not out
         if out and at > far:
             return "exit", sorted(p for p in pool if p >= limit)
     return "limit", sorted(p for p in pool if p >= limit)

@@ -1346,14 +1346,12 @@
 /gflnet/nex/NexCommunityListener.h
 /gflnet/nex/NexDataStoreClient.h
 /gflnet/nex/NexDataStoreClientListener.h
-/gflnet/nex/NexDispatchThreadListener.h
 /gflnet/nex/NexErrorListener.h
 /gflnet/nex/NexGameServerListener.h
 /gflnet/nex/NexMatchMakingClient.h
 /gflnet/nex/NexMatchMakingNotificationListener.h
 /gflnet/nex/NexMatchmakeListener.h
 /gflnet/nex/NexMessageClient.h
-/gflnet/nex/NexMessageClientListener.h
 /gflnet/nex/NexP2pStationManager.h
 /gflnet/nex/NexRankingClientListener.h
 /gflnet/nex/NexUtilityListener.h
@@ -1608,7 +1606,6 @@
 /netapp/rating/NexRatingClientListener.h
 /netapp/sbqr/SecretBaseQRProc.h
 /netapp/sbqr/SecretBaseQRView.h
-/netapp/subscription/SubscriptionManager.h
 /netapp/subscription/SubscriptionNotificationListener.h
 /netapp/subscription/SubscriptionPacketListener.h
 /netapp/tradelist/CommSystem.h
@@ -2205,9 +2202,7 @@
 /nn/nex/_Proto_NotificationProtocolServer.h
 /nn/ngc/CTR/ProfanityFilter.h
 /nn/ngc/CTR/ProfanityFilterBase.h
-/nn/nwm/BeaconDescriptionReader.h
 /nn/nwm/BeaconScanResultReader.h
-/nn/nwm/BssDescriptionReaderBase.h
 /nn/nwm/CTR/BeaconReader.h
 /nn/nwm/CTR/BssReader.h
 /nn/nwm/ScanResultReaderBase.h
@@ -2247,7 +2242,6 @@
 /nn/srv/NotificationHandler.h
 /nn/ssl/detail/LibManager.h
 /nn/uds/CTR/NetworkDescriptionReader.h
-/nn/uds/CTR/NetworkDescriptionReaderInternal.h
 /nn/uds/CTR/ScanResultReader.h
 /nn/uds/CTR/ScanResultReaderInternal.h
 /nw/anim/AnimBlendOp.h
@@ -2402,12 +2396,8 @@
 /pead/BinaryStreamFormat.h
 /pead/CriticalSection.h
 /pead/Event.h
-/pead/ExpHeap.h
 /pead/GlobalRandom/SingletonDisposer_.h
-/pead/Heap.h
 /pead/HeapMgr.h
-/pead/IDisposer.h
-/pead/INamable.h
 /pead/MainThread.h
 /pead/Mutex.h
 /pead/PrintStreamSrc.h
@@ -2418,11 +2408,7 @@
 /pead/TextStreamFormat.h
 /pead/Thread.h
 /pead/ThreadMgr.h
-/pead/hostio/LifeCheckable.h
 /pead/hostio/Node.h
-/pead/hostio/NodeEventListener.h
-/pead/hostio/PropertyEventListener.h
-/pead/hostio/Reflexible.h
 /pml/Library.h
 /pml/personal/EvolutionTableCache.h
 /pml/personal/GrowTable.h

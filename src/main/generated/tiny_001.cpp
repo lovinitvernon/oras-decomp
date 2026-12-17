@@ -13,12 +13,19 @@ u32 sub_00124330(u32);
 u32 sub_0016CE44(u8 *, u32);
 u32 sub_0017957C(u32);
 u32 sub_00190BA0(u32, u32);
+extern "C" u8 data_005BC180[];
+extern "C" u8 data_005BC1CC[];
 extern "C" u8 data_00687B20[];
 u32 sub_001D1FF8();
 u32 sub_001C7058(u32);
 extern "C" u8 data_005F66C0[];
 u32 sub_0014EA9C(u32, u32, u32);
 extern "C" u8 data_0061E464[];
+extern "C" u8 data_0059D2BC[];
+u32 sub_001788F4(u8 *, u32, u32, u32);
+u32 sub_0020BA9C();
+u32 sub_0020BB34();
+u32 sub_0024FB14();
 u32 sub_0016114C(u32, u32);
 u32 sub_00179058(u32, u32);
 u32 sub_001609E0();
@@ -26,9 +33,7 @@ u32 sub_00214B80(u8 *);
 u32 sub_004AAA68(u32);
 u32 sub_0029F768();
 u32 sub_00217A20(u32, u32);
-u32 sub_0024FB14();
 u32 sub_002A4DBC();
-u32 sub_0020BB34();
 u32 sub_00219848(u32, u32, u32);
 u32 sub_00219C30();
 u32 sub_0024D8FC();
@@ -95,11 +100,6 @@ u32 sub_004ACBD8();
 u32 sub_0020B920(u32, u32);
 u32 sub_002B08B4();
 u32 sub_002B2AA8();
-u32 sub_002BA82C();
-u32 sub_002C47A8(u32, u32);
-extern "C" u8 data_0061E0B0[];
-extern "C" u8 data_0061E0B8[];
-u32 sub_002C2298();
 
 //! 0x00115958 sub_00115958
 void sub_00115958()
@@ -207,6 +207,11 @@ u32 sub_00165AF4(u32 a0)
     return ((a0 + (a0 << 1)) << 2);
 }
 
+//! 0x0016C414 sub_0016C414
+void sub_0016C414()
+{
+}
+
 //! 0x0016CE38 sub_0016CE38
 void sub_0016CE38(u8 *a0)
 {
@@ -251,6 +256,18 @@ u32 sub_0018C9F0(u8 *a0, u32 a1, u32 a2, u32 a3)
     return v0;
 }
 
+//! 0x001CE5AC sub_001CE5AC
+u8 *sub_001CE5AC()
+{
+    return data_005BC180;
+}
+
+//! 0x001CE5F0 sub_001CE5F0
+u8 *sub_001CE5F0()
+{
+    return data_005BC1CC;
+}
+
 //! 0x001D2040 sub_001D2040
 u32 sub_001D2040()
 {
@@ -281,6 +298,80 @@ u32 sub_001E70B0(u8 *a0, u32 a1)
 s8 sub_001FF37C()
 {
     return *(s8 *)data_0061E464;
+}
+
+//! 0x0020B434 sub_0020B434
+void sub_0020B434()
+{
+}
+
+//! 0x0020B774 sub_0020B774
+void sub_0020B774()
+{
+    sub_001788F4(data_0059D2BC, (u32)0x133, (u32)0, (u32)0);
+}
+
+//! 0x0020BA98 sub_0020BA98
+void sub_0020BA98()
+{
+    sub_0020BA9C();
+}
+
+//! 0x0020BB30 sub_0020BB30
+void sub_0020BB30()
+{
+    sub_0020BB34();
+}
+
+//! 0x0020BD04 sub_0020BD04
+u32 sub_0020BD04(u32 a0, u8 *a1, u32 a2)
+{
+    u32 v0 = ((u32 (*)(u32, u32))(*(u32 *)((u8 *)*(u32 *)a1 + 20)))((u32)a1, a2);
+    return v0;
+}
+
+//! 0x0020BD18 sub_0020BD18
+void sub_0020BD18()
+{
+}
+
+//! 0x0020BD24 sub_0020BD24
+void sub_0020BD24()
+{
+}
+
+//! 0x0020BD28 sub_0020BD28
+u32 sub_0020BD28(u32 a0, u8 *a1)
+{
+    u32 v0 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)a1 + 16)))((u32)a1);
+    return v0;
+}
+
+//! 0x0020BD38 sub_0020BD38
+u32 sub_0020BD38(u32 a0, u8 *a1)
+{
+    u32 v0 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)a1 + 52)))((u32)a1);
+    return v0;
+}
+
+//! 0x0020FCDC sub_0020FCDC
+u32 sub_0020FCDC(u8 *a0)
+{
+    u32 v0 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)a0 + 12)))((u32)a0);
+    return v0;
+}
+
+//! 0x0020FD00 sub_0020FD00
+u32 sub_0020FD00(u32 a0, u8 *a1)
+{
+    u32 v0 = ((u32 (*)(u32))(*(u32 *)((u8 *)*(u32 *)a1 + 64)))((u32)a1);
+    return v0;
+}
+
+//! 0x0020FD20 sub_0020FD20
+void sub_0020FD20()
+{
+    sub_0024FB14();
 }
 
 //! 0x00210CE8 sub_00210CE8
@@ -3661,12 +3752,6 @@ void sub_002BA790()
 {
 }
 
-//! 0x002BA828 sub_002BA828
-void sub_002BA828()
-{
-    sub_002BA82C();
-}
-
 //! 0x002BA858 sub_002BA858
 void sub_002BA858()
 {
@@ -3681,91 +3766,5 @@ void sub_002BA85C()
 //! 0x002BB22C sub_002BB22C
 void sub_002BB22C()
 {
-}
-
-//! 0x002BBF58 sub_002BBF58
-u32 sub_002BBF58(u32 a0, u32 a1, u32 a2)
-{
-    if (a1 == 0) {
-        return 0xE0E14826;
-    }
-    return sub_002C47A8(a1, a2);
-}
-
-//! 0x002BC8D4 sub_002BC8D4
-s8 sub_002BC8D4()
-{
-    return *(s8 *)(data_0061E0B0 + 1);
-}
-
-//! 0x002BC8E4 sub_002BC8E4
-s8 sub_002BC8E4()
-{
-    return *(s8 *)data_0061E0B0;
-}
-
-//! 0x002BCC54 sub_002BCC54
-u32 sub_002BCC54()
-{
-    return (*(u32 *)data_0061E0B8 != 0 ? *(u16 *)((u8 *)(*(u32 *)data_0061E0B8 != 0 ? (u32)((u8 *)*(u32 *)data_0061E0B8 + 4352) : *(u32 *)data_0061E0B8) + 148) : (*(u32 *)data_0061E0B8 != 0 ? (u32)((u8 *)*(u32 *)data_0061E0B8 + 4352) : *(u32 *)data_0061E0B8));
-}
-
-//! 0x002BCE60 sub_002BCE60
-u32 sub_002BCE60()
-{
-    if (*(u32 *)data_0061E0B8 == 0) {
-        return *(u32 *)data_0061E0B8;
-    }
-    return (*(u16 *)((u8 *)*(u32 *)data_0061E0B8 + 4) > 1);
-}
-
-//! 0x002BE3A0 sub_002BE3A0
-void sub_002BE3A0()
-{
-    sub_002C2298();
-}
-
-//! 0x002BE3A4 sub_002BE3A4
-void sub_002BE3A4()
-{
-}
-
-//! 0x002BE3EC sub_002BE3EC
-void sub_002BE3EC()
-{
-    sub_002C2298();
-}
-
-//! 0x002BE3F0 sub_002BE3F0
-void sub_002BE3F0()
-{
-}
-
-//! 0x002BE438 sub_002BE438
-void sub_002BE438()
-{
-    sub_002C2298();
-}
-
-//! 0x002BE43C sub_002BE43C
-void sub_002BE43C()
-{
-}
-
-//! 0x002BEDB8 sub_002BEDB8
-void sub_002BEDB8()
-{
-    sub_002C2298();
-}
-
-//! 0x002BEDBC sub_002BEDBC
-void sub_002BEDBC()
-{
-}
-
-//! 0x002BEDC0 sub_002BEDC0
-void sub_002BEDC0()
-{
-    sub_002C2298();
 }
 

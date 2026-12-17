@@ -126,3 +126,117 @@ that measures a body's contiguous part (tools fork policy).
 **Research leads (not an inventory restart):** those 4, and `0x00335B90`, verified by the first
 review and uncertain after the fix (the start after it is an unverified exclusion, so the walk
 reaches no exit before it). Each needs one boundary settled, not a new survey.
+
+## Alpha Sapphire v1.4 consumer follow-up
+
+eonRS reproduced missing native dispatch targets with the updated function
+table. These are static boundary candidates, with consumer replay evidence
+recorded in the adjacent eonRS Git checkout.
+
+| Candidate | Static evidence | Table coverage |
+| --- | --- | --- |
+| `0x0016C418` | ARM branch at `0x00153B58`, stack-frame prologue at target, direct control-flow walk ends at `0x0016CC14` | The previous row starts at `0x0016C414` and has a four-byte body. Its range ends at `0x0016CCF4`. |
+| `0x0012F098` | ARM branch at `0x00123254` and stack-frame prologue at target | The current row at `0x0012EDC8` has a 712-byte body and ends its range at `0x0012F9CC`. The target is beyond that body. |
+
+An isolated consumer lift registered `0x0016C418`; the scratch house replay
+then stopped at VBlank 1 on `0x0012F098`. Check exact executable extents and
+literal-pool ownership via the boundary workflow before adding these starts
+to the authoritative inputs. No matching progression is claimed.
+
+`python -I scripts/lift_compat.py ea1a791` compares the December 7 table with
+the Alpha Sapphire checkout. Against `3f6dfa9`, 210 starts were added, 7,234
+removed, and 1,183 retained starts changed body length. The union of declared
+bodies lost 12,438 bytes (12,434 in `code.bin`) and gained none. Counts include
+all rows, including entries outside the matching denominator. The preflight
+reports 16 formerly covered direct ARM destinations and exits with status 1.
+It scans declared ARM bodies and includes B targets with a stack-saving
+prologue. It can pick up literal data and does not cover Thumb or indirect
+calls, or model the lifter's derived entries.
+
+| Start | External ARM witness | Inventory review |
+| --- | --- | --- |
+| `0x0012CF94` | B at `0x00114954` | Static start verified |
+| `0x0012F098` | BL at `0x00123254` | Static start verified, independent Ghidra body ends at `0x0012F340` |
+| `0x0012F348` | B at `0x0011CF18` | Held for table integration. The inventory's linear walk stops at an inline pool. A targeted control-flow walk reaches the return at `0x0012F9B8`. |
+| `0x0016C418` | B at `0x00153B58` | Static start verified, prior row ends at this address |
+| `0x001EDD18` | B at `0x001EE29C` | Static start verified |
+| `0x001EDE68` | B at `0x001EE08C` | Static start verified, also checked with `0x001EDD18` as predecessor |
+| `0x00310FC0` | BL at `0x003117BC` | Static start verified, independent Ghidra body ends at `0x00311250` |
+| `0x0034BCC0` | B at `0x0033CC8C` | Static start verified |
+| `0x003A5290` | B at `0x0044ED10` | Static start verified, independent Ghidra body ends at `0x003A531C` |
+| `0x003B0948` | B at `0x003B1744` | Static start verified |
+| `0x004110E4` | B at `0x004166F0` | Static start verified, independent Ghidra body ends at `0x0041118C` |
+| `0x0051C77C` | B at `0x0051DBE8` | Static start verified |
+
+The 11 absent scratch-lift destinations plus the provisional `0x0016C418`
+were reviewed using `inventory.py`'s predecessor exit, own exit, outside
+reference and literal checks. The preflight additionally found `0x00310E64`,
+`0x003A505C`, `0x003A5250` and `0x003A5270`. Those four passed the same
+static checks and are ARM starts in the independent Ghidra snapshot. They
+were absent from the consumer's prologue-filtered list. Check body extents
+and both version tables before applying a batch with `functable.py`.
+
+For `0x0012F348`, the targeted walk followed conditional and unconditional
+successors and reached 407 ARM instructions with no unresolved exits. It
+skipped the literal words starting at `0x0012F6B8` across the branch at
+`0x0012F3E0` to `0x0012F6D0`. The reachable span ends at `0x0012F9BC` and
+contains an embedded pool. Confirm its representation in the inventory and
+lifter before adding it to the 15 entries produced by the standard review.
+The review and formatted candidates are in the ignored Alpha Sapphire build
+directory under `lift-compat-835pfla6/inventory/`.
+
+### Cross-version branch and literal-pool checks
+
+The December 7 preflight still reports 16 uncovered Alpha Sapphire destinations.
+All 16 have a decoded direct ARM branch witness in Alpha Sapphire. Checking the
+same call sites in Omega Ruby reproduced 10 witnesses. The other six callers
+move with their containing functions, as mapped by `config/or-v1.4/map.csv`.
+Four moved callers still target the same addresses: `0x0044CF20` to
+`0x003A505C`, `0x0044CD98` to `0x003A5250`, `0x0044CD58` to
+`0x003A5270`, and `0x0044ED18` to `0x003A5290`. The remaining targets
+also move: `0x004166F8` branches to `0x004110EC`, and `0x0051DBF0`
+and `0x0051DC34` branch to `0x0051C784`. All 16 version-specific
+destinations fall outside the current declared bodies in each version.
+
+An independent reachable-instruction walk in both original images confirmed
+`0x0011CF18` branches to `0x0012F348` and that 407 instructions reach
+the sole return at `0x0012F9B8`. All six words in the inline pool
+`[0x0012F6B8, 0x0012F6D0)` have reachable PC-relative readers. No reachable
+instruction overlaps the pool. The branch at `0x0012F3E0` lands at
+`0x0012F6D0`; the branch immediately before the pool, `0x0012F6B4`,
+lands at `0x0012F894`. The candidate contiguous body span is 1,652 bytes,
+ending at `0x0012F9BC` and including the 24-byte inline pool. Four
+additional referenced pool words occupy `[0x0012F9BC, 0x0012F9CC)`,
+outside the body and before the next entry.
+
+### Inventory integration
+
+Both v1.4 tables now include all 16 verified starts and 11 shortened predecessor
+ranges. The local Ghidra server socket was unavailable in the managed session,
+so the existing table updater used an offline extent export from the inventory
+walk and the verified reachable span for `0x0012F348`. The Omega Ruby map
+adds the 16 corresponding starts, including the two shifted addresses above.
+The version table generator reported zero problems.
+
+The inventory walk now resumes at a known forward branch target after an
+inline pool when the preceding instruction has no fallthrough. The emitted
+row in each version spans `[0x0012F348, 0x0012F9CC)`. Its 1,652-byte body
+ends at `0x0012F9BC` and includes the six inline words. The four trailing
+words remain inside the row's range, beyond its body.
+
+Report validation preserved all 14,576 Alpha Sapphire and 14,572 Omega Ruby
+recorded matches. Omega Ruby's four pre-existing unrecorded sources still
+fail the strict report. Alpha Sapphire's December 7 lift preflight now reports
+zero formerly covered destinations needing review. The isolated VBlank 12700
+consumer replay passed in eonRS (its roadmap records it).
+
+**Compiler revalidation (17 Dec 2026).** A full `tools/refresh.py --derive`
+on the corrected tables (1,617 s, then a settling pass of 137 s with no
+change) followed by `scripts/report.py record` for both versions: Alpha
+Sapphire 14,577 → 14,630 recorded functions, Omega Ruby 14,573 → 14,625;
+no row lost in either. The gain is 53 functions the derive regenerated and
+matched (5 new structors among them); the repacked `dtors_*` files carry
+their 23 moved ledger paths. `honest.py`: 0 of 8,798 files use a trick.
+eonRS's Thumb atlas corrections were regenerated against this table
+(`scripts/audit_thumb_atlas.py`: 637 rows; 0x00310030 now a 12-byte ARM
+correction, 13 rows redundant).

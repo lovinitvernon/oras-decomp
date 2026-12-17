@@ -1,6 +1,6 @@
 // written by tools/structors.py: destructors and constructors from the headers; each matches
 
-#include "nn/nex/Data.h"
+#include "netapp/subscription/SubscriptionManager.h"
 
-//! 0x002A0B0C 2nn3nex4DataD1Ev
-nn::nex::Data::~Data() {}
+//! 0x00439BF8 6netapp12subscription19SubscriptionManagerD1Ev
+netapp::subscription::SubscriptionManager::~SubscriptionManager() {}
