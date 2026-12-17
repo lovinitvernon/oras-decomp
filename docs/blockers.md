@@ -5,7 +5,7 @@ kept in [foundation.md § Next actions](foundation.md#next-actions); this page d
 them, it lists them by number so other notes can link one place.
 
 Edit an item when it changes; when it is resolved, move it to **Resolved** with the date and
-what resolved it. Never delete one. Re-checked against `master` `15ffcc1` on 16 Dec 2026.
+what resolved it. Never delete one. Re-checked against `master` `e7648b1` on 16 Dec 2026.
 
 ## Open
 
@@ -24,11 +24,14 @@ what resolved it. Never delete one. Re-checked against `master` `15ffcc1` on 16 
    tail-calls the free hook stored there, else `0x0030182C`. Consistent with a class-specific
    `operator delete` of NEX's object root (`nn::nex::RootObject`, a guess, as in Cycle 20's
    tricks); no symbol or export names it. Cycle 20's `sub_0026B2F0`-style sources call it by
-   address name, which is not a destructor.
-6. **Shared header ownership** (lane A) before any rename.
-7. **Duplicate handwritten sources** (20 functions, a `code.bin` address and its copy): counted
-   once everywhere; deleting the redundant `src/main/unsorted/sub_*.cpp` copies is a separate
-   cleanup on `master`. Not re-verified on 16 Dec.
+   address name, which is not a destructor. Measured 16 Dec on the F6 table: 456 functions
+   tail-call it, 455 of them a class's deleting-destructor slot; 112 are matched (generated
+   sources calling it by address), 343 are not (19,824 B; 338 `sdk`, 5 `game`). Not resolved
+   from existing evidence: the name is a guess, and a NEX class's complete destructor often
+   shares its address with its base's (identical code folded, e.g. `RendezVous` and
+   `BackEndServices` at `0x00237658`/`0x0023765C`), so a test source needs that settled first.
+6. *(Resolved: shared header ownership, see Resolved.)*
+7. *(Resolved: duplicate handwritten sources, see Resolved.)*
 
 ## Resolved
 
@@ -67,3 +70,10 @@ Kept for provenance; the text is as it was when the item was open, from the old
   changed; both ledgers 0 lost, 0 re-keyed. Headline unchanged (AS 14,459 of 48,675, 256,572 of
   9,307,212 B). Game's own code (game, unknown): AS 221,648 of 7,651,174 B (2.8969 %) →
   214,328 of 7,433,698 B (2.8832 %); OR 221,608 → 214,288 of the same.
+- **Shared header ownership** (lane A) before any rename. Resolved (16 Dec): only Claude
+  sessions work here now, and a session that renames or reshapes a shared header names it in
+  its claim file first ([claims/README.md](claims/README.md)); the lane A claim's open sources
+  stay on `wip/open-record-anim-dllfield`.
+- **Duplicate handwritten sources** (20 functions, a `code.bin` address and its copy). Resolved
+  (checked 16 Dec on `e7648b1`): no address is written (`//!`) in more than one source file, and
+  every ledger row has one source.

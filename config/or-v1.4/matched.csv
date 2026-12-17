@@ -10076,6 +10076,7 @@ code.bin:0x002FEF64,sub_002FEF64,src/main/unsorted/sub_002FEF64.cpp,95455f296769
 0x002FF2F8,sub_002FF2F8,src/main/generated/tiny_003.cpp,c804244ed5fadf0f
 code.bin:0x002FF2FC,sub_002FF2FC,src/main/unsorted/sub_002FF2FC.cpp,6c14530130a4e6b7
 code.bin:0x002FF9D8,sub_002FF9D8,src/main/unsorted/sub_002FF9D8.cpp,32c6501c5eedacf0
+0x002FFA9C,_ZN10battleinst22EventBattleInstConnectD0Ev,src/main/battleinst/EventBattleInstConnect.cpp,99f970813695aebc
 0x002FFF80,sub_002FFF80,src/main/generated/tiny_002.cpp,0778eae8b5ae963e
 code.bin:0x002FFF84,sub_002FFF84,src/main/unsorted/sub_002FFF84.cpp,3e2310ffb0462a1f
 0x00300CD0,sub_00300CD0,src/main/generated/tiny_002.cpp,3f3b83cf3605c177
@@ -11699,6 +11700,8 @@ code.bin:0x0042288C,sub_0042288C,src/main/unsorted/sub_0042288C.cpp,e7c1bdb807f5
 0x00423B78,sub_00423B78,src/main/generated/tiny_003.cpp,2244d8ffc4c1ad7d
 0x00423D30,sub_00423D30,src/main/generated/tiny_003.cpp,d1653ead5e601a21
 0x00423D34,sub_00423D34,src/main/generated/tiny_003.cpp,6598851983c9a218
+0x00423D38,_ZN6gflnet3nex17NexDispatchThreadD0Ev,src/main/gflnet/nex/NexDispatchThread.cpp,8212651fdaaed31a
+0x00423D5C,_ZN6gflnet3nex17NexDispatchThreadD1Ev,src/main/gflnet/nex/NexDispatchThread.cpp,88f5905b5d7a2b42
 0x00424218,sub_00424218,src/main/gflnet/P2pMisc.cpp,7ee512e2134d70e6
 code.bin:0x004246B8,sub_004246B8,src/main/unsorted/sub_004246B8.cpp,bf8bd8dd863fcb35
 0x004252F8,sub_004252F8,src/main/gflnet/P2pMisc.cpp,edbe2934eddc21ec
@@ -11798,6 +11801,8 @@ code.bin:0x0042D780,Unk_main_vtable_005DFE10D0Ev,src/main/unsorted/DeletingDtors
 0x0042FA8C,sub_0042FA8C,src/main/generated/tiny_004.cpp,57ea88c1b7039833
 0x0042FDD0,sub_0042FDD0,src/main/generated/tiny_004.cpp,5d409901cc50f34e
 0x0042FDD4,sub_0042FDD4,src/main/generated/tiny_004.cpp,e0c71e7a1f048eac
+0x0042FDD8,_ZN6gflnet4wifi17WifiConnectThreadD0Ev,src/main/gflnet/wifi/WifiConnectThread.cpp,dea56a947fd1fcd7
+0x0042FDFC,_ZN6gflnet4wifi17WifiConnectThreadD1Ev,src/main/gflnet/wifi/WifiConnectThread.cpp,964691b531a417ae
 0x00430108,sub_00430108,src/main/gflnet/Manager.cpp,8bb3da1786fb8501
 0x00430134,_ZN6gflnet7ManagerD0Ev,src/main/gflnet/Manager_dtor.cpp,e2187b113840db56
 0x00430160,sub_00430160,src/main/generated/tiny_004.cpp,c8380667f51287e7
@@ -11809,9 +11814,13 @@ code.bin:0x0042D780,Unk_main_vtable_005DFE10D0Ev,src/main/unsorted/DeletingDtors
 0x00430BCC,sub_00430BCC,src/main/generated/tiny_004.cpp,b2b840ffd5efc217
 0x00430C94,sub_00430C94,src/main/generated/tiny_004.cpp,36f80f6057bfe198
 0x00430C98,sub_00430C98,src/main/generated/tiny_004.cpp,5574f3ff34719bb4
+0x00430C9C,_ZN6gflnet7friends15FriendAddThreadD0Ev,src/main/gflnet/friends/FriendAddThread.cpp,118dbc8e0ef4e51d
+0x00430CC0,_ZN6gflnet7friends15FriendAddThreadD1Ev,src/main/gflnet/friends/FriendAddThread.cpp,6bae5b91be7b031c
 0x00430CD8,sub_00430CD8,src/main/generated/tiny_004.cpp,c1567e3c9e695bcc
 0x00430DA0,sub_00430DA0,src/main/generated/tiny_004.cpp,20faf17df713a16b
 0x00430DA4,sub_00430DA4,src/main/generated/tiny_004.cpp,bb99a3a2c435aee6
+0x00430DA8,_ZN6gflnet7friends17FriendLoginThreadD0Ev,src/main/gflnet/friends/FriendLoginThread.cpp,34ceffce246f6849
+0x00430DCC,_ZN6gflnet7friends17FriendLoginThreadD1Ev,src/main/gflnet/friends/FriendLoginThread.cpp,5d6d1dc4b4747456
 code.bin:0x00430DE4,sub_00430DE4,src/main/unsorted/sub_00430DE4.cpp,cb4294313679cfa7
 0x00430E10,sub_00430E10,src/main/generated/twins_001.cpp,257bddc11f97c36c
 0x00430E20,sub_00430E20,src/main/gflnet/Wireless.cpp,0a869efd10710cab
