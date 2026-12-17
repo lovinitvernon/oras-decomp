@@ -1340,15 +1340,12 @@
 /gflnet/err/ErrTimeout.h
 /gflnet/err/ErrTrgInterface.h
 /gflnet/friends/FriendAddListener.h
-/gflnet/friends/FriendAddThread.h
 /gflnet/friends/FriendLoginListener.h
-/gflnet/friends/FriendLoginThread.h
 /gflnet/friends/FriendManager.h
 /gflnet/ndm/NdmManager.h
 /gflnet/nex/NexCommunityListener.h
 /gflnet/nex/NexDataStoreClient.h
 /gflnet/nex/NexDataStoreClientListener.h
-/gflnet/nex/NexDispatchThread.h
 /gflnet/nex/NexDispatchThreadListener.h
 /gflnet/nex/NexErrorListener.h
 /gflnet/nex/NexGameServerListener.h
@@ -1369,7 +1366,6 @@
 /gflnet/p2p/P2pWirelessProc.h
 /gflnet/p2p/RecvDataListener.h
 /gflnet/wifi/WifiConnectListener.h
-/gflnet/wifi/WifiConnectThread.h
 /gflnet/wifi/WifiDisconnectListener.h
 /gflnet/wifi/WifiSystem.h
 /gflnet/wireless/PiaBeaconSender.h
