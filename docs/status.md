@@ -24,20 +24,13 @@ Where the unmatched bytes are (Alpha Sapphire v1.4, by function size):
 
 | Owner | Scope | Branch | Since | Now | File |
 |---|---|---|---|---|---|
-| Claude | docs/ layout only (research.md split into claims/, decisions/, findings/, log/, status.md; startup docs budget); no sources, headers, config or tools | docs/layout | 2026-12-16 | waiting for the maintainer's review; delete this file when merged | [claude-docs-layout.md](claims/claude-docs-layout.md) |
 | Gemini | 21 open DIFFER sources (MoveModel, AnimBlendOp*, field::Event…, bics/IsMaskOn) | wip/open-record-anim-dllfield | 2026-12-15 | (not recorded; carried over from docs/research.md when it was split) | [gemini-lane-a-wip.md](claims/gemini-lane-a-wip.md) |
 
 ## Open decisions
 
-| Question | Who decides | Raised | File |
-|---|---|---|---|
-| Where are ORAS tool defects tracked? | maintainer | 2026-12-14 | [0002-where-tool-defects-are-tracked.md](decisions/0002-where-tool-defects-are-tracked.md) |
-| File the CRO `.bss` overlap defect upstream? | maintainer | 2026-12-14 | [0003-bss-defect-upstream.md](decisions/0003-bss-defect-upstream.md) |
-| Adopt the proposed branch strategy for the tools fork? | maintainer | 2026-12-14 | [0004-tools-fork-branch-strategy.md](decisions/0004-tools-fork-branch-strategy.md) |
-| Regenerate `functions.csv` with `fix/classify-template-library`? | maintainer | 2026-12-15 | [0008-template-classification-regen.md](decisions/0008-template-classification-regen.md) |
-| Resume discretionary matching? | maintainer | 2026-12-16 | [0009-resume-matching.md](decisions/0009-resume-matching.md) |
+None.
 
-4 decided or dropped: see [decisions/](decisions/).
+9 decided or dropped: see [decisions/](decisions/).
 
 ## Blockers and next steps
 

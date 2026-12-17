@@ -1,9 +1,9 @@
 ---
-status: open
+status: decided
 decider: maintainer
 raised: 2026-12-14
 raised_by: Claude (lane R)
-decided:
+decided: 2026-12-16
 ---
 # File the CRO `.bss` overlap defect upstream?
 
@@ -24,3 +24,5 @@ contain no game data. If you prefer not to post anything public, option 2 is als
 work is unaffected either way.
 
 ## Decision
+Option 1, approved by the user on 16 Dec 2026: file it upstream with the synthetic tests,
+at low priority; it must not delay development.

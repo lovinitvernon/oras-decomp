@@ -1,9 +1,9 @@
 ---
-status: open
+status: decided
 decider: maintainer
 raised: 2026-12-16
 raised_by: Claude
-decided:
+decided: 2026-12-16
 ---
 # Resume discretionary matching?
 
@@ -27,3 +27,7 @@ Most of what is left (about 85 % of the bytes) is in big functions that only car
 family work can match. Starting that once the table is correct avoids redoing work.
 
 ## Decision
+Option 2, approved by the user on 16 Dec 2026, in this order: the F6 table correction, the
+library relabel (0008), re-recording `match/cycle24-gflnet-threads`, the internal blockers the
+evidence allows, then ongoing progress through `scripts/runner.py run` (deterministic
+automation first; large hand batches later).

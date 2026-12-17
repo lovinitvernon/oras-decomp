@@ -1,9 +1,9 @@
 ---
-status: open
+status: decided
 decider: maintainer
 raised: 2026-12-14
 raised_by: Claude (lane R)
-decided:
+decided: 2026-12-16
 ---
 # Where are ORAS tool defects tracked?
 
@@ -25,3 +25,5 @@ what happens: issues are switched on there and the six known problems are filed 
 (checked 16 Dec). Saying yes just records it, so agents stop asking. Nothing else changes.
 
 ## Decision
+Option 1, approved by the user on 16 Dec 2026: tool defects are tracked as issues on
+`lovinitvernon/matching-decomp-tools`.

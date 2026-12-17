@@ -20,4 +20,4 @@ owner, so nothing is built on top of unsaved work ([../blockers.md](../blockers.
 
 ## Decision
 Approved by the user on 16 Dec 2026: complete the AMX integration into eonRS-Git once eonRS-Git
-is ready (its unsaved branch committed). Not started.
+is ready (its unsaved branch committed). Not started. Recommendation confirmed by the user on 16 Dec 2026; a pending eonRS dependency.

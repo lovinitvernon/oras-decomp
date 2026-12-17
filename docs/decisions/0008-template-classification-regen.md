@@ -1,9 +1,9 @@
 ---
-status: open
+status: decided
 decider: maintainer
 raised: 2026-12-15
 raised_by: Claude
-decided:
+decided: 2026-12-16
 ---
 # Regenerate `functions.csv` with `fix/classify-template-library`?
 
@@ -22,3 +22,5 @@ rewrite the same table, so doing them one after the other avoids conflicts. It a
 fix moved into the pinned tools version first (a small, separate step).
 
 ## Decision
+Approved by the user on 16 Dec 2026: regenerate the classification as its own validated
+change, after the F6 table correction; no recorded match may be lost.
