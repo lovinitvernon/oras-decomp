@@ -173,3 +173,14 @@ _ZN2nn3nex10RootObjectdlEPv = DllBattleMatch:0x00000184
 _ZN2nn3nex10RootObjectdlEPv = DllBattleVideoPlayer:0x00000188
 _ZN2nn3nex10RootObjectdlEPv = DllField:0x00000190
 _ZN2nn3nex10RootObjectdlEPv = DllGts:0x00000184
+
+# NEX base complete destructors: slot 0 of the class's own primary vtable, no other class's
+# (vtables.csv); called by derived classes' deleting destructors
+_ZN2nn3nex11UserMessageD1Ev = 0x0020BAF4
+_ZN2nn3nex15BackEndServicesD1Ev = 0x0023765C
+_ZN2nn3nex15StepSequenceJobD1Ev = 0x00240CC4
+_ZN2nn3nex17NATRelayInterfaceD1Ev = 0x00257DE0
+_ZN2nn3nex24ConnectionOrientedStreamD1Ev = 0x0028A1D4
+_ZN2nn3nex30ProtocolRequestBrokerInterfaceD1Ev = 0x002995FC
+_ZN2nn3nex9GatheringD1Ev = 0x002B0268
+_ZN2nn3nex9SelectionD1Ev = 0x002B2AA8
