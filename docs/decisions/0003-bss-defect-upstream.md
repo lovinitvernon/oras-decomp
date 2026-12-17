@@ -16,4 +16,11 @@ because it needs authorization ([../findings/tools-defects.md](../findings/tools
 1. File it on `ShiromiyaG/matching-decomp-tools` with the synthetic tests.
 2. Keep it in our fork only.
 
+## Recommendation (plain language)
+**Yes, file it upstream (option 1), but it is not urgent.** The problem is already fixed in our
+own copy of the tools, so nothing in this project waits on it. Filing it only helps the people
+who maintain the original tools, and it costs one short public issue with test cases that
+contain no game data. If you prefer not to post anything public, option 2 is also safe: our
+work is unaffected either way.
+
 ## Decision

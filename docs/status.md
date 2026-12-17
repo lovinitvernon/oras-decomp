@@ -34,11 +34,10 @@ Where the unmatched bytes are (Alpha Sapphire v1.4, by function size):
 | Where are ORAS tool defects tracked? | maintainer | 2026-12-14 | [0002-where-tool-defects-are-tracked.md](decisions/0002-where-tool-defects-are-tracked.md) |
 | File the CRO `.bss` overlap defect upstream? | maintainer | 2026-12-14 | [0003-bss-defect-upstream.md](decisions/0003-bss-defect-upstream.md) |
 | Adopt the proposed branch strategy for the tools fork? | maintainer | 2026-12-14 | [0004-tools-fork-branch-strategy.md](decisions/0004-tools-fork-branch-strategy.md) |
-| Land the 12 AMX research patches on an eonRS research branch? | eonRS owner | 2026-12-14 | [0007-amx-patches-to-eonrs.md](decisions/0007-amx-patches-to-eonrs.md) |
 | Regenerate `functions.csv` with `fix/classify-template-library`? | maintainer | 2026-12-15 | [0008-template-classification-regen.md](decisions/0008-template-classification-regen.md) |
 | Resume discretionary matching? | maintainer | 2026-12-16 | [0009-resume-matching.md](decisions/0009-resume-matching.md) |
 
-3 decided or dropped: see [decisions/](decisions/).
+4 decided or dropped: see [decisions/](decisions/).
 
 ## Blockers and next steps
 

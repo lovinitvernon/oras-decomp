@@ -17,4 +17,10 @@ followed it since, without a recorded approval.
 1. Approve as written.
 2. Approve with changes.
 
+## Recommendation (plain language)
+**Approve as written (option 1).** It is the set of rules every tools change has followed since
+14 Dec, and it worked: each fix sits on its own branch, the project moves to a new tools version
+in a separate step, and no recorded match has been lost. Approving it changes nothing in
+practice; it only makes the rule official.
+
 ## Decision
