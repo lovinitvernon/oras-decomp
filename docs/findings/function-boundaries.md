@@ -122,3 +122,7 @@ the function before ends in a tail call into the middle of another table functio
 counts that code in its body and `functable.py` refuses a body that runs past the next start.
 They wait for the tail-call targets' boundaries (themselves unverified starts) or a tools change
 that measures a body's contiguous part (tools fork policy).
+
+**Research leads (not an inventory restart):** those 4, and `0x00335B90`, verified by the first
+review and uncertain after the fix (the start after it is an unverified exclusion, so the walk
+reaches no exit before it). Each needs one boundary settled, not a new survey.

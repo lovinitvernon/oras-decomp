@@ -24,3 +24,8 @@ fix moved into the pinned tools version first (a small, separate step).
 ## Decision
 Approved by the user on 16 Dec 2026: regenerate the classification as its own validated
 change, after the F6 table correction; no recorded match may be lost.
+
+## Done (16 Dec 2026)
+Fork PR #10 merged, pin `10731f6`, `classify.py` and the Omega Ruby table rerun: 814 relabelled
+(+1,183 neighbours re-inferred), both ledgers 0 lost. Figures: [../blockers.md](../blockers.md)
+§ Resolved.
