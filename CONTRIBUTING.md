@@ -125,6 +125,18 @@ it by hand.
 - The rules for honest matches, and what is forbidden, are in [AGENTS.md](AGENTS.md) and apply
   to people too.
 
+## Project notes
+
+- [docs/status.md](docs/status.md): progress for both versions, active work and open
+  questions, generated from the repository (never edited by hand).
+- [docs/research.md](docs/research.md): research notes by subsystem and topic. Open only what
+  your function or class touches.
+- [docs/blockers.md](docs/blockers.md): what currently stops work.
+- [docs/evidence.md](docs/evidence.md): what a finding must show before it is written down.
+
+AI agents follow [AGENTS.md](AGENTS.md) and [docs/README.md](docs/README.md); you do not need
+to read those to contribute.
+
 ## What not to bring
 
 - Bytes, assembly, data tables, text or assets of the game.

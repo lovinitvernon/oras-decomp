@@ -20,3 +20,6 @@ objdiff.json
 
 __pycache__/
 *.o
+
+# Obsidian opens a folder as a vault and keeps its own settings in it
+.obsidian/

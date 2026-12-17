@@ -138,7 +138,7 @@ id = "bit-index-flag"
 kind = "idiom"
 tier = 2
 applies = "`mov rX,#(1<<bit); bics rY,rX,flags`"
-evidence = "Cycle 13, 6 functions, 288 B (docs/research.md, Verified compiler idioms)"
+evidence = "Cycle 13, 6 functions, 288 B (docs/findings/compiler-idioms.md)"
 source = "Unk_BitFlag::IsOn(u32 bit) { u32 mask = 1u << bit; return (bits & mask) == mask; } (include/Unk_BitFlag.h)"
 
 [[strategy]]

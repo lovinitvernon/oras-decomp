@@ -68,6 +68,8 @@ python -I tools/progress.py                                # overall progress
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Using an AI coding agent? Point it at [AGENTS.md](AGENTS.md) first.
+Current progress, who is working on what and open questions are on [docs/status.md](docs/status.md);
+research notes by subsystem are indexed in [docs/research.md](docs/research.md).
 Functions that could not be matched yet, and why, are listed in [docs/skipped.md](docs/skipped.md).
 Working source-level techniques and the bounded constructor/destructor pass are recorded in
 [docs/tricks.md](docs/tricks.md).

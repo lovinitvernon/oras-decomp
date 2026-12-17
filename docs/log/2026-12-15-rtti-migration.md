@@ -1,0 +1,31 @@
+# RTTI configuration migration (`migrate/rtti-tables`, merged PR #5)
+
+Moved from `docs/research.md` (16 Dec 2026), text unchanged but for links.
+
+Completed on isolated branch `migrate/rtti-tables` (worktree `oras-decomp-rtti`) from `master` (`f8dc5f3`):
+
+1. **Header generator fix (`lovinitvernon/matching-decomp-tools` `8888ead`, `fix/headers-missing-base`)**:
+   - `tools/headers.py` previously crashed with `FileNotFoundError` in `person_slots(c, any_header=True)` when a derived class was visited before its base class header had been generated.
+   - Fixed by emitting base classes before derived classes (`order_bases_first`), guarding `person_slots` when a header has not yet been written, and evicting cached `declared_slots` on header emission.
+   - Added 5 synthetic tests (`test_headers_missing_base.py`); all **55 / 55** tools regression tests pass.
+   - Split hand-written `include/field/mmodel/MoveModelBase.h` and `include/nn/pia/local/UdsMigrationNodeInfo.h` out of `MoveModel.h` and `UdsMigrationManager.h`; repeat `tools/headers.py` runs deterministically with **0 errors** (2,889 headers written, 9 edited kept, 9,478 offset-checked members).
+2. **Recovered RTTI tables & compatibility aliases (`scripts/rtti_aliases.py`)**:
+   - `classes.csv`: **3,695** type_infos (**2,828** with recovered inheritance).
+   - `vtables.csv`: **3,431** canonical vtables (**26,698** canonical slots) + **295** legacy `Unk_*vtable*` compatibility aliases (**590** alias rows) appended after canonical rows.
+   - `ctors.csv`: **8,511** constructor/destructor references (**3,750** ctor, **2,516** dtor, **3,042** associated vtables); `fields.csv`: **13,482** fields; `config/or-v1.4/functions.csv` synced via `scripts/version_table.py or-v1.4`.
+3. **Classification & denominator impact**:
+   - Public website / `scripts/site.py` / `scripts/report.py --github` denominator is **unchanged**: **48,503** functions, **9,307,212** bytes (AS) / **9,307,260** bytes (OR).
+   - `tools/progress.py` game-only (`game, unknown`) denominator changes from **48,503 / 9,307,212 B** to **39,659 / 7,651,766 B** (`-8,844` functions, `-1,655,446 B`) as RTTI classifies `6,876` `nn::` (`sdk`/`sdk?`), `1,962` `nw::` (`nw`/`nw?`), and `6` `armlib` functions accurately.
+4. **Priority structor recovery (14 / 14 recovered)**:
+   - Reconstructed 13 of the 14 tiny functions removed for hand-stored `[vtable]` addresses as genuine C++ constructors/destructors (316 B preserved, 7 verified base structor bindings added to `config/as-v1.4/symbols.txt`): `0x00163B9C`, `0x002294D4`, `0x00242354`, `0x0024CCB4`, `0x00257DA0`, `0x002741A4`, `0x0028A49C`, `0x0028D374`, `0x00374F48`, `0x00389468`, `0x003B8330`, `0x003EB5C4`, `0x0042920C`.
+   - `0x0052D188` (16 B, `nn::nex::MethodCallJob<nn::nex::CallRegister, nn::nex::DOHandle, nn::nex::Job>::~MethodCallJob()`, vtable `0x005D5BC8`), matched by Claude in `src/main/nn/nex/MethodCallJob.cpp`. The blocker was not that `mangle_class()` returned `None`: `vtables.csv` keeps a template class as its mangled RTTI type name, which is also a C++ identifier, so it was mangled again as one (`65N2nn...`). Fixed in the tools (`itanium.py`, `fix/template-class-mangling`); the source is an explicitly instantiated out-of-line template destructor whose vtable store comes from the `DOHandle` argument member ([tricks](../tricks.md)). Its deleting destructor `0x0052D16C` stays open: it deletes through `0x001609E0` (NEX's own delete, not identified).
+5. **Additional automatic structor recovery**:
+   - Preserved all existing `src/*/generated/dtors_*.cpp` matches and extracted **8** newly matched RTTI destructors (**+232 B**: 6 in `code.bin` = 200 B, 2 in `DllPokeList` = 32 B) into `src/main/unsorted/RttiStructors.cpp` and `src/DllPokeList/unsorted/RttiStructors.cpp`.
+   - Net progression vs `master`: **+7 functions, +216 bytes** on both Alpha Sapphire (**14,164 / 247,368 B**) and Omega Ruby (**14,160 / 247,328 B**), `0` tricks (`honest.py` clean across 5,724 files), `0` duplicate ledger entries, `9/9` `test_site.py` passing.
+6. **Deferred function-start discovery (separate future milestone)**:
+   - `tools/starts.py --check` reports **92** missing function starts (**79** vtable slots + **13** `.init_array` entries `0x005EB898..0x005EBC24`) splitting **81** host entries, with **0** currently matched entries affected. Authoritative `functions.csv` boundary regeneration is kept separate from this migration.
+
+7. **Tooling and accounting findings (Claude takeover, 15 Dec 2026)**:
+   - **Structor generator.** On the migrated tables, a plain `tools/structors.py` run would have deleted 57 of the 93 functions committed in `src/*/generated/dtors_*.cpp`: 36 of `sdk`/`nw` classes (no longer eligible by library) and 21 constructors whose class is now named by RTTI while its header exists only under the legacy `Unk_*` alias. `fix/structors-preserve`: `[structors] libraries` (eligibility apart from classification), alias-aware constructors, earlier files kept unless all they match is matched again, no function written twice, `build/<version>/structors_changes.txt` (new / again / kept / moved / removed / duplicate / stale). With `libraries = game, sdk, nw`: 69 regenerated, 10 kept, 14 moved, 0 new, 0 removed.
+   - **Double count.** 34 functions (560 B) were each matched by two sources, one naming it `0x...` and the other `code.bin:0x...`. The ledger (`report.py`, the site) counted them once; `tools/progress.py` counted them twice (14,198 vs 14,164 on this branch before; the same 34 are on `master`). Fixed in `fix/progress-where-spelling`; the regeneration removed 14 of the generated copies. **20 remain**, all handwritten pairs (`src/main/unsorted/sub_*.cpp` beside a namespaced file such as `src/main/netapp/BattleMatchNetSystem.cpp`): a cleanup for `master`, not this migration.
+   - **Classification.** 814 functions (63,606 B) of template classes are `game` in `functions.csv` although they are `nn::` (635, `sdk`), `std::` (150, `armlib`) or `nw::` (29): `classify.py` did not read a mangled class's namespace. Fix published as `fix/classify-template-library` (not merged into `oras/candidate`); it takes effect with a `functions.csv` regeneration and moves only the game-only denominator (`7,651,766 B` → about `7,588,160 B`), not the published one.
