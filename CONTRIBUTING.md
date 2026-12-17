@@ -9,6 +9,9 @@
    # or, in a clone made without it: git submodule update --init
    ```
 
+   After every pull, run `git submodule update`: `tools/` must be at the commit this
+   repository pins, or checks and caches disagree with CI.
+
 1. **The game.** Your own copy of Alpha Sapphire with update v1.4, decrypted and extracted, in
    `orig/as-v1.4/`:
 
@@ -38,15 +41,17 @@ Nothing under `orig/`, `toolchain/` or `build/` is ever committed.
 
 ## The function table
 
-`config/as-v1.4/functions.csv` comes from the eonRS Progress Atlas:
+`config/as-v1.4/functions.csv` holds addresses, modes, sizes and a classification only;
+`body` includes the literal pool. It was first taken from the eonRS Progress Atlas
+(`scripts/atlas_functions.py`) and is now the tools' own table: a Ghidra pass
+(`tools/functable.py`), classified by `tools/classify.py`, with the starts added and false
+entries excluded by evidence listed in `config/as-v1.4/` (see
+[docs/findings/function-boundaries.md](docs/findings/function-boundaries.md)). Classes, vtables
+and constructors come from the game's RTTI.
 
-```sh
-python -I scripts/atlas_functions.py <eonRS>/.cache/game-knowledge/atlas.sqlite3
-```
-
-It holds addresses, modes and sizes only. `body` includes the literal pool and names are empty
-(the Atlas's names are placeholders). A Ghidra pass (`tools/functable.py`, then
-`tools/classify.py`) replaces it with the tools' own table when one is set up.
+Contributors never regenerate it: a table change moves every contributor's progress and is
+made only by the maintainer, on its own reviewed branch. Write sources against the table as it
+is; an entry that is not a real function is skipped (`AGENTS.md`).
 
 ## Omega Ruby v1.4
 

@@ -22,6 +22,17 @@ Reuse existing:
 - Research archives.
 - Unfinished development work.
 
+## Documentation and context
+
+Every agent (Claude and Gemini through `CLAUDE.md`/`GEMINI.md`, Codex and DeepSeek through
+`AGENTS.md`) starts from `AGENTS.md` and [README.md](README.md) only. Then read
+[status.md](status.md) and, from the [research index](research.md), only the notes the task
+touches; do not load `log/`, the whole `findings/` folder or `foundation.md` to start.
+
+Record results where [README.md](README.md) says (claims, findings, decisions, blockers, log),
+regenerate `status.md` with `python -I scripts/status.py`, and keep
+`python -I scripts/docs_budget.py` passing: split a growing note by topic, never trim evidence.
+
 ## Development Permissions
 
 Within the scope authorized by the maintainer, agents may:
