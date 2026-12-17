@@ -15,9 +15,7 @@ what resolved it. Never delete one. Re-checked against `master` `15ffcc1` on 16 
    ([decision 0007](decisions/0007-amx-patches-to-eonrs.md)).
 2. **No runtime evidence** (foundation F7). No eonRS function or call trace exists, so every
    semantic in these docs is static.
-3. **Function-table proposals need the maintainer's review** (foundation F6): 186 starts and
-   142 false entries in `build/as-v1.4/inventory/`, each read in the game before
-   `functable.py --update` ([findings/function-boundaries.md](findings/function-boundaries.md)).
+3. *(Resolved: the F6 function-table proposals, see Resolved.)*
 4. **Template-class functions classified as `game`** (814 functions, 63,606 B): the fix is on
    tools `fix/classify-template-library`, not in the pin `ea5a403`; it needs a reviewed
    `functions.csv` regeneration announced with the game-only denominator change
@@ -58,3 +56,9 @@ Kept for provenance; the text is as it was when the item was open, from the old
   `>128 B`: 338).
 - **The bytecode research is not landed in eonRS.** Merged into open item 1.
 - **Runtime evidence: none.** Now open item 2.
+- **Function-table proposals need the maintainer's review** (foundation F6): 186 starts and
+  142 false entries. Resolved (16 Dec): `inventory.py review` checked the 326 two-source
+  proposals: 124 verified, 99 contradicted, 103 uncertain. 120 applied with the maintainer's
+  approval (117 starts, 3 false entries; both ledgers lose nothing); 4 verified starts held back
+  because Ghidra cannot body them; the contradicted and uncertain stay out
+  ([findings/function-boundaries.md](findings/function-boundaries.md#f6-review-16-dec-2026)).

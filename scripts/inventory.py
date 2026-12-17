@@ -366,14 +366,15 @@ def review():
     out = []
     for module in sorted(wanted):
         entries = rows.get(module, {})
-        excl = {a for (m, a), (k, _, _) in prop.items() if m == module and k == "excluded"}
-        starts = sorted(set(entries) | {a for (m, a), (k, _, _) in prop.items() if m == module and k == "extra"})
-        kept = [s for s in starts if s not in excl]
+        # the table with every proposed start: a proposed exclusion leaves it only once verified
+        # (in address order, so a run of them is checked one after another), never on the
+        # strength of another proposal
+        kept = sorted(set(entries) | {a for (m, a), (k, _, _) in prop.items() if m == module and k == "extra"})
         import bisect
         for a in sorted(wanted[module]):
             kind, thumb, sources = prop[(module, a)]
             k = bisect.bisect_left(kept, a)
-            before = kept[k - 1] if k > 0 and kept[k - 1] < a else None
+            before = kept[k - 1] if k > 0 else None
             after = next((s for s in kept[k:] if s > a), None)
             if before is None or after is None:
                 out.append((module, a, kind, UNCERTAIN, "", "no function before or after it", sources, thumb))
@@ -396,6 +397,8 @@ def review():
                 res, how, why = verdict_false(stop == "exit", readers.get(a), ext,
                                               any(a <= w < after for w in readers))
                 ok = res == VERIFIED
+                if ok:
+                    kept.remove(a)
                 if ok and how == "data":
                     ev = f"data: a literal word of {before:08X} (read at {readers[a]:08X}); nothing outside references it"
                 elif ok:

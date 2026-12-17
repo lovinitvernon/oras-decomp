@@ -36,3 +36,7 @@ code.bin 002E006A  # inside 002E0058: the virtual function 002E0058 (ARM, a slot
 code.bin 002E0074  # inside 002E0058: the virtual function 002E0058 (ARM, a slot of nn::crypto::Sha1Context) runs on to its return at 002E00B8
 code.bin 002E007C  # inside 002E0058: the virtual function 002E0058 (ARM, a slot of nn::crypto::Sha1Context) runs on to its return at 002E00B8
 code.bin 002E0080  # inside 002E0058: the virtual function 002E0058 (ARM, a slot of nn::crypto::Sha1Context) runs on to its return at 002E00B8
+# 3 verified by scripts/inventory.py review (F6, 16 Dec 2026)
+code.bin 00310034  # inside 00310030: 00310030 runs through it to an exit before 0031003C; nothing outside branches to or points at it
+code.bin 0042FB94  # inside 0042FA90: 0042FA90 runs through it to an exit before 0042FC48; nothing outside branches to or points at it
+code.bin 0054F3E0  # inside 0054F384: 0054F384 runs through it to an exit before 0054FB20; nothing outside branches to or points at it

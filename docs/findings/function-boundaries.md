@@ -58,7 +58,7 @@ map keeps master's rows with only this delta applied (35 dropped, 93 added, 4 re
 
 | | Alpha Sapphire | Omega Ruby |
 |---|---|---|
-| functions (counted) | 48,503 → **48,561** (+93 −35) | 48,503 → **48,561** |
+| functions (counted) | 48,503 → 48,561 (+93 −35) → **48,675** (+117 −3, F6) | 48,503 → 48,561 → **48,675** |
 | bytes | 9,307,212 (unchanged) | 9,307,260 (unchanged) |
 | game-only (`game, unknown`) | 39,659 / 7,651,766 B → **39,702 / 7,651,290 B** | same shift |
 | matched | 14,165 / 247,384 B (unchanged; ledger identical) | 14,161 / 247,344 B (unchanged) |
@@ -84,27 +84,41 @@ separate work too.
 
 | | proposed | verified | contradicted | uncertain |
 |---|---:|---:|---:|---:|
-| missing starts | 186 | 122 | 1 | 63 |
+| missing starts | 186 | 121 | 1 | 64 |
 | false entries | 140 | 3 (`inside`) | 98 | 39 |
 
 - **Verified missing start**: the function before it ends before it; walked from it, the code
   reaches an exit of its own before the next start; the function before does not read it as a
-  literal; and something outside both references it. In the 122: 140 `bl`, 105 `b` (tail calls),
-  2 stored pointers.
+  literal; and something outside both references it (ARM `bl`, `b` tail calls, or a stored
+  pointer).
 - **Verified false entry**: nothing outside references it, and the function before runs through
-  it to an exit after it (`inside <start>:`, the start before it once the exclusions apply).
+  it to an exit after it (`inside <start>:`). The start before is the table's, with only
+  exclusions already verified taken out (in address order), never another proposal's: a first
+  version took them all out, and `functable.py` refused `0x00310034` because the contradicted
+  `0x00310030` lies between it and the host it named.
 - **Contradicted**: 98 proposed false entries are targets of a stored pointer, which is what a
   function start has; the table is right and Ghidra merged them into the function before. 1
   proposed start (`0x00483B4C`) is one the function before runs into.
 - **Uncertain**: 61 starts that nothing references by an ARM branch or a stored pointer (Thumb
-  calls, relative tables or dead code would explain it), 2 that reach no exit, 39 false entries
+  calls, relative tables or dead code would explain it), 3 that reach no exit, 39 false entries
   with conflicting evidence (a stored pointer, yet the function before reads a literal past it).
 
 **Controls** (in the review, seeded): a stored pointer is at 1 of 500 random mid-function
 addresses of game code and at 197 of 500 real starts; the missing-start test verifies 1 of 500
 mid-function addresses (its error rate on known non-starts).
 
-**Applying it** is one table change for the maintainer: append the verified lines to
-`config/as-v1.4/extra_starts.txt` / `excluded_starts.txt` on their own branch, then
-`tools/functable.py --update` (it takes each new body from the Ghidra project, so the project
-must have the starts analysed), `classify.py`, the Omega Ruby map, and both ledgers unchanged.
+**Applied (16 Dec, maintainer-approved, branch `tables/f6-verified`):** 120 of the 124: 117
+starts in `extra_starts.txt`, the 3 false entries in `excluded_starts.txt`, each line with its
+evidence. Ghidra already had all 117 as functions (it is one of the two sources) and removed the
+3 (`ghidra_server.py unstarts`); `functable.py --update` added 117 rows (all ARM, every one with
+a body), dropped 3 and re-ended 119 neighbours (`end`/`body` only); `classify.py` filled only
+the new rows. Omega Ruby: master's `map.csv` with this delta (3 dropped, 117 added: 61 `same`,
+53 `moved`, 3 `differs`; 15 re-ended hosts remapped), `version_table.py or-v1.4` 0 problems.
+Functions **48,561 → 48,675** in both versions. No matched function's extent changes: none of
+the 117 hosts and none of the 3 exclusion hosts is in a ledger.
+
+**Held back: 4 verified starts** (`0x0011E1DC`, `0x001242E0`, `0x001487F0`, `0x0014FE54`): it or
+the function before ends in a tail call into the middle of another table function, so Ghidra
+counts that code in its body and `functable.py` refuses a body that runs past the next start.
+They wait for the tail-call targets' boundaries (themselves unverified starts) or a tools change
+that measures a body's contiguous part (tools fork policy).

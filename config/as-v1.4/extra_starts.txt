@@ -1,2 +1,121 @@
 # starts no tool finds (tools/functable.py merges them).
 code.bin 0010493C thumb  # after the init_array function 0010492C (returns at 00104936, pool at 00104938): a Thumb function of its own that saves its registers first, in Ghidra and in the code
+# 117 verified by scripts/inventory.py review (F6, 16 Dec 2026): two sources and independent checks on each.
+# Held back: 0011E1DC 001242E0 001487F0 0014FE54 (it or the function before tail-calls into the middle of another table function, so Ghidra cannot give it a body that ends at the next start)
+code.bin 0010D2F0  # 0010D1D4 ends before it; 2 references from outside (b at 00107B6C, b at 0044FEF4); it walks to its own exit
+code.bin 0011B8F8  # 0011B86C ends before it; 3 references from outside (b at 0010FE5C, bl at 0011A960, b at 001260A8); it walks to its own exit
+code.bin 0011BF64  # 0011BF44 ends before it; 1 reference from outside (bl at 0032DC0C); it walks to its own exit
+code.bin 0011BFFC  # 0011BFE4 ends before it; 5 references from outside (bl at 001079BC, bl at 00107AB8, bl at 00107B78, ...); it walks to its own exit
+code.bin 0011F5FC  # 0011F560 ends before it; 10 references from outside (bl at 00113464, bl at 003B2960, bl at 003B55F8, ...); it walks to its own exit
+code.bin 001236D0  # 001236CC ends before it; 2 references from outside (b at 00109880, bl at 001320F0); it walks to its own exit
+code.bin 001265A4  # 00126580 ends before it; 34 references from outside (bl at 0010657C, bl at 0010727C, bl at 001072D4, ...); it walks to its own exit
+code.bin 00128B7C  # 00128B34 ends before it; 13 references from outside (bl at 00112C9C, bl at 00113534, bl at 0011CA04, ...); it walks to its own exit
+code.bin 0012CD18  # 0012CC5C ends before it; 9 references from outside (bl at 001146F4, bl at 00114790, bl at 0012D244, ...); it walks to its own exit
+code.bin 0012DC58  # 0012DB70 ends before it; 1 reference from outside (b at 00121670); it walks to its own exit
+code.bin 0012EDC8  # 0012EDBC ends before it; 7 references from outside (bl at 00123054, bl at 004930DC, bl at 00499B44, ...); it walks to its own exit
+code.bin 00145B5C  # 0014582C ends before it; 2 references from outside (b at 0013B3D8, bl at 0042FC90); it walks to its own exit
+code.bin 00149E64  # 00149E58 ends before it; 1 reference from outside (bl at 00321CD0); it walks to its own exit
+code.bin 00149EFC  # 00149EF4 ends before it; 1 reference from outside (bl at 00321C28); it walks to its own exit
+code.bin 0014A15C  # 0014A134 ends before it; 1 reference from outside (bl at 0032AA54); it walks to its own exit
+code.bin 0014D7C4  # 0014D650 ends before it; 4 references from outside (bl at 0012AC80, bl at 0012AD30, bl at 0014D114, ...); it walks to its own exit
+code.bin 00154270  # 00154124 ends before it; 10 references from outside (bl at 00134E24, bl at 00134E48, bl at 00134E58, ...); it walks to its own exit
+code.bin 0015D864  # 0015D860 ends before it; 4 references from outside (b at 00142D04, b at 00142D98, b at 00142D9C, ...); it walks to its own exit
+code.bin 0015EC54  # 0015EC24 ends before it; 1 reference from outside (b at 0015E134); it walks to its own exit
+code.bin 00164A38  # 00164A34 ends before it; 1 reference from outside (b at 001776D0); it walks to its own exit
+code.bin 0016A3CC  # 0016A394 ends before it; 4 references from outside (b at 00151FF0, b at 0015207C, b at 00152130, ...); it walks to its own exit
+code.bin 0016C414  # 0016C410 ends before it; 1 reference from outside (b at 0015EC20); it walks to its own exit
+code.bin 0016FAD0  # 0016FACC ends before it; 22 references from outside (bl at 001215A0, bl at 00132150, bl at 001338D4, ...); it walks to its own exit
+code.bin 0018C808  # 0018C700 ends before it; 4 references from outside (bl at 001818DC, b at 00187D18, b at 003344A4, ...); it walks to its own exit
+code.bin 0019CB94  # 0019CB0C ends before it; 2 references from outside (b at 00516BD8, bl at 00516CC8); it walks to its own exit
+code.bin 0019CBDC  # 0019CBBC ends before it; 8 references from outside (bl at 001CDB88, bl at 00516A48, bl at 00516B34, ...); it walks to its own exit
+code.bin 001CDB04  # 001CDA18 ends before it; 1 reference from outside (b at 001CAB3C); it walks to its own exit
+code.bin 001CE5AC  # 001CE5A8 ends before it; 1 reference from outside (bl at 001CE5C0); it walks to its own exit
+code.bin 001CE5F0  # 001CE5EC ends before it; 1 reference from outside (bl at 001CE604); it walks to its own exit
+code.bin 001E52B0  # 001E5244 ends before it; 1 reference from outside (b at 001E39F8); it walks to its own exit
+code.bin 001EDBEC  # 001EDA28 ends before it; 2 references from outside (b at 001EE3A8, bl at 003E3208); it walks to its own exit
+code.bin 001EECC8  # 001EEC0C ends before it; 2 references from outside (b at 001EEE70, bl at 003D5790); it walks to its own exit
+code.bin 002C6F50  # 002C6F48 ends before it; 1 reference from outside (bl at 0042F4A0); it walks to its own exit
+code.bin 0030093C  # 00300938 ends before it; 143 references from outside (bl at 0017BAE4, bl at 0018EF74, bl at 0018EFA4, ...); it walks to its own exit
+code.bin 00310C80  # 00310C04 ends before it; 2 references from outside (b at 0030F164, bl at 003117F8); it walks to its own exit
+code.bin 00311A38  # 00311A28 ends before it; 2 references from outside (bl at 00311948, word at 00617304); it walks to its own exit
+code.bin 00315F18  # 00315E68 ends before it; 1 reference from outside (b at 0039357C); it walks to its own exit
+code.bin 00322DD8  # 00322DD4 ends before it; 5 references from outside (b at 00324EC8, bl at 003265BC, bl at 00326C00, ...); it walks to its own exit
+code.bin 0032506C  # 00325054 ends before it; 4 references from outside (b at 0016684C, bl at 00327170, bl at 003277F4, ...); it walks to its own exit
+code.bin 0032AAD4  # 0032AA6C ends before it; 4 references from outside (b at 00333DF0, bl at 00334670, b at 003356DC, ...); it walks to its own exit
+code.bin 0032AB34  # 0032AB08 ends before it; 1 reference from outside (b at 003A5314); it walks to its own exit
+code.bin 0032FA34  # 0032F9F4 ends before it; 2 references from outside (b at 00332330, bl at 00334EC0); it walks to its own exit
+code.bin 003318BC  # 00331858 ends before it; 6 references from outside (bl at 00333204, b at 003342F4, bl at 00334B9C, ...); it walks to its own exit
+code.bin 0033430C  # 00334308 ends before it; 1 reference from outside (b at 004F1BF4); it walks to its own exit
+code.bin 00334950  # 0033494C ends before it; 1 reference from outside (b at 004F1AA8); it walks to its own exit
+code.bin 003350F4  # 003350F0 ends before it; 1 reference from outside (b at 004F1AA0); it walks to its own exit
+code.bin 00335AA0  # 00335A94 ends before it; 1 reference from outside (b at 004C17B0); it walks to its own exit
+code.bin 00339B20  # 00339B00 ends before it; 2 references from outside (b at 00320BF0, bl at 00320CEC); it walks to its own exit
+code.bin 0033DD4C  # 0033DCB4 ends before it; 40 references from outside (bl at 0033E628, bl at 0033EA1C, bl at 0033EAB4, ...); it walks to its own exit
+code.bin 0033E970  # 0033E93C ends before it; 1 reference from outside (b at 0033F1FC); it walks to its own exit
+code.bin 00343C94  # 00343AD8 ends before it; 2 references from outside (bl at 003437F0, b at 00343FF0); it walks to its own exit
+code.bin 00344898  # 00344838 ends before it; 5 references from outside (b at 0033F7B4, bl at 00341F98, bl at 003447F8, ...); it walks to its own exit
+code.bin 0034BC08  # 0034BBC8 ends before it; 1 reference from outside (b at 0033CC84); it walks to its own exit
+code.bin 003505D8  # 003504B0 ends before it; 8 references from outside (b at 0034AB64, b at 0034AD04, b at 0034AD4C, ...); it walks to its own exit
+code.bin 003573F8  # 003573BC ends before it; 16 references from outside (bl at 0035665C, bl at 00356694, bl at 003566CC, ...); it walks to its own exit
+code.bin 00362AA4  # 00362A9C ends before it; 3 references from outside (b at 0033DDD0, bl at 003E5DF0, bl at 003E659C); it walks to its own exit
+code.bin 00362B00  # 00362AEC ends before it; 10 references from outside (b at 0033C838, bl at 0033CABC, b at 0033CC54, ...); it walks to its own exit
+code.bin 0036C84C  # 0036C7A0 ends before it; 5 references from outside (bl at 0036C9A4, b at 0036C9F0, bl at 0036CF18, ...); it walks to its own exit
+code.bin 0036CB00  # 0036CAC8 ends before it; 2 references from outside (b at 0036CC08, bl at 0036CDF4); it walks to its own exit
+code.bin 0036D3EC  # 0036D2F8 ends before it; 2 references from outside (b at 0036CAF8, bl at 0036CE20); it walks to its own exit
+code.bin 0037A988  # 0037A964 ends before it; 3 references from outside (b at 0037AC30, bl at 0037E9E0, bl at 0037EB94); it walks to its own exit
+code.bin 0037DD78  # 0037DD28 ends before it; 2 references from outside (b at 0037EBF0, bl at 0037F2B4); it walks to its own exit
+code.bin 0039679C  # 0039678C ends before it; 2 references from outside (b at 00397528, bl at 0039AD64); it walks to its own exit
+code.bin 00398A90  # 00398A0C ends before it; 9 references from outside (bl at 00492CA0, bl at 00492CAC, b at 00492CBC, ...); it walks to its own exit
+code.bin 0039DBC4  # 0039DAAC ends before it; 30 references from outside (bl at 003735A4, bl at 00373BDC, bl at 00373C28, ...); it walks to its own exit
+code.bin 003A1E5C  # 003A1DDC ends before it; 1 reference from outside (b at 003719D4); it walks to its own exit
+code.bin 003A503C  # 003A4FAC ends before it; 2 references from outside (bl at 0044CDC8, b at 0044DEFC); it walks to its own exit
+code.bin 003A510C  # 003A50F4 ends before it; 1 reference from outside (b at 0044E10C); it walks to its own exit
+code.bin 003A518C  # 003A5168 ends before it; 1 reference from outside (b at 0044F0DC); it walks to its own exit
+code.bin 003AC050  # 003AC04C ends before it; 3 references from outside (bl at 003AC240, b at 003AC304, bl at 003AC30C); it walks to its own exit
+code.bin 003AC0E0  # 003AC050 ends before it; 2 references from outside (bl at 003AC2CC, b at 003AC34C); it walks to its own exit
+code.bin 003B08F8  # 003B08AC ends before it; 7 references from outside (bl at 0036595C, bl at 003659B0, bl at 003B225C, ...); it walks to its own exit
+code.bin 003B2E14  # 003B2DAC ends before it; 2 references from outside (b at 003B4298, bl at 003B5520); it walks to its own exit
+code.bin 003B38E4  # 003B38A0 ends before it; 1 reference from outside (bl at 003B552C); it walks to its own exit
+code.bin 003B5F54  # 003B5F3C ends before it; 1 reference from outside (b at 003B5F20); it walks to its own exit
+code.bin 003B81B8  # 003B81B4 ends before it; 18 references from outside (bl at 002C1AC4, bl at 002C1AF0, bl at 002C1B1C, ...); it walks to its own exit
+code.bin 003BACB8  # 003BAC9C ends before it; 9 references from outside (bl at 002BEEA0, bl at 002BEEF4, bl at 002BEF48, ...); it walks to its own exit
+code.bin 003E5BFC  # 003E5BF0 ends before it; 10 references from outside (bl at 003E6E14, bl at 003E6EF8, b at 003E7134, ...); it walks to its own exit
+code.bin 003E6F98  # 003E6F94 ends before it; 1 reference from outside (b at 003E675C); it walks to its own exit
+code.bin 003E76BC  # 003E76B8 ends before it; 1 reference from outside (b at 003E674C); it walks to its own exit
+code.bin 003EA2C8  # 003EA288 ends before it; 4 references from outside (bl at 003D5588, b at 003EA56C, bl at 003EA6A4, ...); it walks to its own exit
+code.bin 003FC424  # 003FC3B4 ends before it; 2 references from outside (b at 003FEE70, b at 003FF460); it walks to its own exit
+code.bin 003FCB64  # 003FCAF8 ends before it; 5 references from outside (b at 003FC500, bl at 003FF4EC, bl at 003FF4F8, ...); it walks to its own exit
+code.bin 004110BC  # 00411090 ends before it; 1 reference from outside (b at 00416580); it walks to its own exit
+code.bin 00415F34  # 00415F28 ends before it; 12 references from outside (bl at 00411EEC, bl at 00411F34, bl at 00411F60, ...); it walks to its own exit
+code.bin 00417EF0  # 00417EE8 ends before it; 2 references from outside (bl at 00411710, bl at 00411798); it walks to its own exit
+code.bin 00421984  # 00421938 ends before it; 1 reference from outside (b at 004439DC); it walks to its own exit
+code.bin 0042C130  # 0042C12C ends before it; 3 references from outside (bl at 0042C438, bl at 0042C488, b at 0042C508); it walks to its own exit
+code.bin 004343F0  # 004343E4 ends before it; 1 reference from outside (b at 004343A4); it walks to its own exit
+code.bin 0043743C  # 004373F0 ends before it; 1 reference from outside (b at 0043678C); it walks to its own exit
+code.bin 00439AF0  # 00439AD8 ends before it; 1 reference from outside (b at 004404AC); it walks to its own exit
+code.bin 00439BFC  # 00439BF8 ends before it; 1 reference from outside (b at 0043F290); it walks to its own exit
+code.bin 00440E4C  # 00440DE8 ends before it; 2 references from outside (b at 004413E4, b at 004413F4); it walks to its own exit
+code.bin 0044AD00  # 0044ACD0 ends before it; 4 references from outside (b at 0044AF3C, b at 0044AF5C, b at 004F1708, ...); it walks to its own exit
+code.bin 0044DB2C  # 0044DA28 ends before it; 1 reference from outside (b at 0044F2AC); it walks to its own exit
+code.bin 00451788  # 0045170C ends before it; 1 reference from outside (b at 003CBF2C); it walks to its own exit
+code.bin 0045AAC8  # 0045AAB8 ends before it; 1 reference from outside (b at 003CC11C); it walks to its own exit
+code.bin 004606C0  # 004606A0 ends before it; 2 references from outside (bl at 00448AD4, bl at 004F24FC); it walks to its own exit
+code.bin 0046850C  # 004684BC ends before it; 1 reference from outside (b at 001F1134); it walks to its own exit
+code.bin 0047EEB8  # 0047EBD4 ends before it; 1 reference from outside (bl at 0047EABC); it walks to its own exit
+code.bin 004932B8  # 00493288 ends before it; 3 references from outside (b at 00493174, b at 0049318C, bl at 00493B5C); it walks to its own exit
+code.bin 00496D40  # 00496D10 ends before it; 3 references from outside (b at 00496BFC, b at 00496C14, bl at 004975F8); it walks to its own exit
+code.bin 0049A588  # 0049A4B8 ends before it; 2 references from outside (b at 0049C858, bl at 0049C9F0); it walks to its own exit
+code.bin 004A116C  # 004A109C ends before it; 2 references from outside (b at 004A36D4, bl at 004A38DC); it walks to its own exit
+code.bin 004A5A70  # 004A5A64 ends before it; 16 references from outside (bl at 0041DDC8, bl at 0041DDE8, bl at 00464B68, ...); it walks to its own exit
+code.bin 004BFB3C  # 004BFB14 ends before it; 1 reference from outside (b at 004C0910); it walks to its own exit
+code.bin 004C5890  # 004C5840 ends before it; 5 references from outside (bl at 0034B500, bl at 0034B844, bl at 0034C068, ...); it walks to its own exit
+code.bin 004C8E88  # 004C8E40 ends before it; 2 references from outside (b at 004C6B74, b at 004C6C18); it walks to its own exit
+code.bin 004CF07C  # 004CF058 ends before it; 1 reference from outside (b at 0044D774); it walks to its own exit
+code.bin 004D19C0  # 004D19B8 ends before it; 1 reference from outside (bl at 003B2DBC); it walks to its own exit
+code.bin 004F2E10  # 004F2DE0 ends before it; 1 reference from outside (bl at 002BDEFC); it walks to its own exit
+code.bin 0050B2A8  # 0050B0CC ends before it; 6 references from outside (bl at 00320BB0, bl at 00320BBC, bl at 00320CB0, ...); it walks to its own exit
+code.bin 0050C140  # 0050C130 ends before it; 6 references from outside (bl at 0032A180, bl at 0032A1FC, bl at 0032A5CC, ...); it walks to its own exit
+code.bin 0051B748  # 0051B718 ends before it; 3 references from outside (b at 0051D948, b at 0051E26C, word at 0062B7A4); it walks to its own exit
+code.bin 0051C294  # 0051C1E0 ends before it; 3 references from outside (b at 0051D1B0, b at 0051DBB8, bl at 0051E198); it walks to its own exit
+code.bin 0051C720  # 0051C708 ends before it; 1 reference from outside (bl at 0051E208); it walks to its own exit
+code.bin 0052B5C8  # 0052B4F8 ends before it; 1 reference from outside (b at 003B7FC4); it walks to its own exit
