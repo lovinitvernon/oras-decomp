@@ -11495,6 +11495,7 @@ code.bin:0x003ECF38,sub_003ECF38,src/main/unsorted/sub_003ECF38.cpp,36c0085c41d4
 0x003ED984,sub_003ED984,src/main/generated/tiny_003.cpp,9de24d1da021d94e
 0x003EDA20,sub_003EDA20,src/main/generated/tiny_003.cpp,3f8c3032851ba078
 0x003EDACC,5field10RailSystemD0Ev,src/main/generated/units/unit_003EDACC.cpp,616ae9b5d795a7e4
+0x003EDB08,5field22RailSystemCameraBehindD1Ev,src/main/field/RailSystemCameraBehind.cpp,263cd306d6dba46e
 0x003EE074,sub_003EE074,src/main/unsorted/sub_003EE074.cpp,f36119cede3c1756
 0x003EE084,sub_003EE084,src/main/generated/tiny_003.cpp,e6545b7d024bd1c0
 0x003EE088,sub_003EE088,src/main/generated/tiny_003.cpp,6add8f3948701d7b

@@ -11500,6 +11500,7 @@ code.bin:0x003ECF38,sub_003ECF38,src/main/unsorted/sub_003ECF38.cpp,7c557d926970
 0x003ED984,sub_003ED984,src/main/generated/tiny_003.cpp,ad89128296b8da63
 0x003EDA20,sub_003EDA20,src/main/generated/tiny_003.cpp,ec3bfffef53cbd05
 0x003EDACC,5field10RailSystemD0Ev,src/main/generated/units/unit_003EDACC.cpp,65a9388bb2f3de8c
+0x003EDB08,5field22RailSystemCameraBehindD1Ev,src/main/field/RailSystemCameraBehind.cpp,bedc420531a5c53a
 0x003EE074,sub_003EE074,src/main/unsorted/sub_003EE074.cpp,aff4c2f79e6e9c2c
 0x003EE084,sub_003EE084,src/main/generated/tiny_003.cpp,c5f7cc719dbe2217
 0x003EE088,sub_003EE088,src/main/generated/tiny_003.cpp,bc264b9f7329e6e0
