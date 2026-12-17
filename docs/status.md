@@ -24,7 +24,6 @@ Where the unmatched bytes are (Alpha Sapphire v1.4, by function size):
 
 | Owner | Scope | Branch | Since | Now | File |
 |---|---|---|---|---|---|
-| Claude | re-record the cycle24 gflnet/GameEvent destructors at the current table; then the internal blockers the evidence allows; then scripts/runner.py runs | match/cycle24-rerecord | 2026-12-16 | PR match/nex-root-object-delete (binding, strategy support, 26 matches); then family packets for the near-miss groups | [claude-cycle24-runner.md](claims/claude-cycle24-runner.md) |
 | Gemini | 21 open DIFFER sources (MoveModel, AnimBlendOp*, field::Event…, bics/IsMaskOn) | wip/open-record-anim-dllfield | 2026-12-15 | (not recorded; carried over from docs/research.md when it was split) | [gemini-lane-a-wip.md](claims/gemini-lane-a-wip.md) |
 
 ## Open decisions
