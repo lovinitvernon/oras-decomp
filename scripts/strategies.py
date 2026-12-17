@@ -155,6 +155,18 @@ def _ctor_classes():
         for r in csv.DictReader(f):
             if r["kind"] == "dtor":
                 out[(r["module"], int(r["function"], 16))] = r["class"]
+    # and, where ctors.csv has none, slot 0 of a class's primary vtable (RTTI) when no other
+    # class's primary vtable has the same function there: a destructor is each class's own,
+    # a shared slot 0 is an inherited method, not a destructor
+    owners = {}
+    with open(config.CONFIG / "vtables.csv", encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if r["top"] == "0" and r["slot"] == "0" and ":" in r["target"]:
+                m, a = r["target"].split(":")
+                owners.setdefault((m, int(a, 16)), set()).add(r["class"])
+    for key, classes in owners.items():
+        if key not in out and len(classes) == 1:
+            out[key] = next(iter(classes))
     return out
 
 
@@ -178,15 +190,19 @@ def member_teardown(r, siblings, bases, structor_slot, every=()):
     if kind not in ("D1", "D0") or not cls or not NAME.match(cls):
         return []
     steps, _ = teardown.plan(where)
-    if not steps or [s[:2] for s in steps if s[0] == "vptr"] != [("vptr", 0)]:
+    deleting, owner = _deleting(steps or [])
+    # a class with nothing of its own to destroy, freed by its root's delete: its D0 is only
+    # its base's (or an ancestor's) out-of-line D1 called, then the delete; no vtable store
+    base_only = bool(owner) and kind == "D0" and [s[0] for s in steps] == ["call", "deleting"]
+    if not steps or (not base_only and [s[:2] for s in steps if s[0] == "vptr"] != [("vptr", 0)]):
         return []                       # unread, no own vtable, or a secondary base: not yet
-    deleting, owner = _deleting(steps)
     if deleting != (kind == "D0"):
         return []
     _DTORS = _DTORS if _DTORS is not None else _ctor_classes()
     base = (bases.get(cls) or [None])[0]
     if base and not NAME.match(base):
         return []
+    chain = []                          # the classes between base and the ancestor whose D1 is called
     import match
     image, _, _ = match.locate(where)
     module = r["module"]
@@ -199,8 +215,18 @@ def member_teardown(r, siblings, bases, structor_slot, every=()):
             continue
         if s[0] == "call":
             # a base destructor called, then this deleted: the base's D1 by ctors.csv
-            if _DTORS.get((module, s[1])) != base:
-                return []
+            called = _DTORS.get((module, s[1]))
+            if called != base:
+                # an ancestor's D1 through classes without a destructor of their own (only for
+                # base_only: with a vtable store of its own the game keeps a store ours drops,
+                # FlushJob 0x002294B8, docs/findings/nex-root-object-delete.md)
+                walk, c = [], base
+                while base_only and c and c != called and len(walk) < 8:
+                    walk.append(c)
+                    c = (bases.get(c) or [None])[0]
+                if not base_only or not called or c != called or not all(NAME.match(x) for x in walk):
+                    return []
+                chain = walk + [called]     # base first, the ancestor last
             continue
         if s[0] == "member":
             seen_body_end = True
@@ -275,7 +301,18 @@ def member_teardown(r, siblings, bases, structor_slot, every=()):
         lines = list(head) + [""]
         if owner:
             lines.append(_root(owner))
-        if base and base != owner:
+        if chain:
+            # the ancestor with its out-of-line destructor, then each class down to base with
+            # none declared (implicit)
+            prev = owner
+            for c in reversed(chain):
+                n = c.split("::")[-1]
+                top = f" : public ::{prev}" if prev and prev != c else ""
+                dtor = f"    virtual ~{n}();\n" if c == chain[-1] else ""
+                if c != owner:
+                    lines.append(nested(c, f"class {n}{top} {{\npublic:\n{dtor}}};\n"))
+                prev = c
+        elif base and base != owner:
             b = base.split("::")[-1]
             top = f" : public ::{owner}" if owner else ""
             lines.append(nested(base, f"class {b}{top} {{\npublic:\n    virtual ~{b}()" + (" {}" if inline_base else ";") + "\n};\n"))

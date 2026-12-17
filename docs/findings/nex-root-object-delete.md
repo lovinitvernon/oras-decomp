@@ -43,7 +43,35 @@ that class with its `operator delete` and derives the top class from it. An unna
 (`vf1`) that frees `this` that way is taken as the deleting destructor. On the 358 open NEX
 deleting destructors: 25 MATCH (integrated), and `0x001609E0` itself.
 
+## Deleting destructors that call another destructor (16 Dec, second pass)
+
+Of the open NEX deleting destructors, 107 were only a call and the delete. 53 call their own
+class's complete destructor (D1), which must be written in the same source, so they wait on it.
+54 call a base's or an ancestor's D1, the derived class having no destructor of its own: the
+`member-teardown` template now writes these (base declared with an out-of-line destructor,
+classes between with none). The callee's class comes from `ctors.csv`, else from slot 0 of
+the one primary vtable that has it (`vtables.csv`; a function in slot 0 of several classes'
+tables is an inherited method, not a destructor). 8 such base D1s are bound in `symbols.txt`
+for the checks to verify the call. 55 matched, 5 of them near misses.
+
+What is left (88 D0s, 70 distinct D1s, `build/nex-delete/d1-remaining.json`):
+
+| Callee | D0s | Why not yet |
+|---|---:|---|
+| `DOClass` D1 `0x002A4DBC` | 9 | callers are `DOClassTemplate<…>` instances: mangled template bases the template does not write |
+| `Job` `0x0029F768`, `RefCountedObject` `0x0024FB14` | 11 | callers keep a vtable store the compiler drops (below); the D1s are the `stm` case |
+| 50 classes' own D1s | 1–2 each | the D1 first: 22 stop the reader at a `sub` (an array or a secondary base), 12 at `ldrd`, 8 at `ldrb` |
+
 ## Negative findings (do not repeat)
+
+- **`stm` merging in the base destructors.** `Job` (`0x0029F768`), `RefCountedObject`
+  (`0x0024FB14`) and `StepSequenceJob` (`0x00240CC4`) are `vt; m_4 = 0` with two `str`s; armcc
+  merges them into `stm {vt, 0}`. Already rejected in [../tricks.md](../tricks.md) § 7 (base
+  class, member, field types, extra slots); `RootObject` without a virtual destructor (16 Dec)
+  does not change it either. Same family as the kept store below.
+- **A store kept before an ancestor's D1.** `BundlingPolicy::FlushJob` (`0x002294B8`) stores its
+  own vtable and calls `Job`'s D1 directly past `PeriodicJob`; written with `PeriodicJob`
+  having no destructor, ours drops the store.
 
 - **The kept vtable store.** Most of the rest store their own or a base's vtable and then
   tail-call the delete (`str r1, [r0]; b delete`), and the base's own D0 has the same shape

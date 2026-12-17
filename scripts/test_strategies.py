@@ -102,6 +102,43 @@ class TeardownTemplateTests(unittest.TestCase):
                 out = strategies.member_teardown(row("a::C", "1", method="vf1"), [], {}, slot_of(None))
             self.assertEqual([v for v, _, _ in out], want)
 
+    def test_only_a_base_destructor_then_the_class_delete(self):
+        # D0 = the base's out-of-line D1, then RootObject's delete: no vtable store of its own
+        out = self.make([("call", 0x200000), ("deleting", "nn::nex::RootObject")], kind="D0", base="x::Base")
+        self.assertEqual([v for v, _, _ in out], ["plain"])
+        text = out[0][1]
+        self.assertIn("class Base : public ::nn::nex::RootObject {\npublic:\n    virtual ~Base();", text)
+        self.assertIn("class C : public ::x::Base {", text)
+        # an ancestor's D1 through a class with no destructor of its own
+        from unittest import mock
+        import teardown
+        fake_match = mock.MagicMock()
+        fake_match.locate.return_value = (object(), 0x100000, 0x100000)
+        strategies._DTORS = {("code.bin", 0x200000): "x::Top"}
+        with mock.patch.object(teardown, "plan", return_value=([("call", 0x200000), ("deleting", "nn::nex::RootObject")], None)), \
+                mock.patch.dict(sys.modules, {"match": fake_match}):
+            out = strategies.member_teardown(row("a::C", "0"), [], {"a::C": ["x::Mid"], "x::Mid": ["x::Top"]}, slot_of("D0"))
+        text = out[0][1]
+        self.assertIn("class Top : public ::nn::nex::RootObject {\npublic:\n    virtual ~Top();", text)
+        self.assertIn("class Mid : public ::x::Top {\npublic:\n};", text)
+        self.assertIn("class C : public ::x::Mid {", text)
+        # with the global delete, or with a member step, not this case
+        self.assertEqual(self.make([("call", 0x200000), ("deleting",)], kind="D0", base="x::Base"), [])
+
+    def test_a_destructor_known_from_a_vtable_slot_0_owned_by_one_class(self):
+        from unittest import mock
+        ctors = "module,function,kind,class\n"
+        vt = ("module,vtable,top,class,slot,target,name\n"
+              "code.bin,00500000,0,x::A,0,code.bin:00200000,\n"
+              "code.bin,00500100,0,x::B,0,code.bin:00200100,\n"
+              "code.bin,00500200,0,x::C,0,code.bin:00200100,\n")
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "ctors.csv").write_text(ctors)
+            Path(d, "vtables.csv").write_text(vt)
+            with mock.patch.object(strategies.config, "CONFIG", Path(d)):
+                got = strategies._ctor_classes()
+        self.assertEqual(got, {("code.bin", 0x200000): "x::A"})      # 0x200100 is shared: not a destructor
+
     def test_teardown_reads_a_class_level_delete_name(self):
         import teardown
         self.assertEqual(teardown.class_delete("_ZN2nn3nex10RootObjectdlEPv"), "nn::nex::RootObject")
