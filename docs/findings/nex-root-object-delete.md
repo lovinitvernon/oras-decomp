@@ -58,11 +58,33 @@ What is left (88 D0s, 70 distinct D1s, `build/nex-delete/d1-remaining.json`):
 
 | Callee | D0s | Why not yet |
 |---|---:|---|
-| `DOClass` D1 `0x002A4DBC` | 9 | callers are `DOClassTemplate<…>` instances: mangled template bases the template does not write |
+| `DOClass` D1 `0x002A4DBC` | 1 | 8 matched (below); `DOClass`'s own D0 waits on its D1 |
 | `Job` `0x0029F768`, `RefCountedObject` `0x0024FB14` | 11 | callers keep a vtable store the compiler drops (below); the D1s are the `stm` case |
 | 50 classes' own D1s | 1–2 each | the D1 first: 22 stop the reader at a `sub` (an array or a secondary base), 12 at `ldrd`, 8 at `ldrb` |
 
+**Class templates (16 Dec, third pass).** The `DOClass` callers derive through
+`DOClassTemplate<_DO_X, Base>` instances (RTTI names them mangled). The template reads them with
+`tools/itanium.py` and writes the primary template once (`template <class T0, class T1> class
+DOClassTemplate : public T1 {};`, the base the argument RTTI gives) with the arguments declared;
+the `DOClass` D1 bound (one vtable's slot 0). 8 matched. Write `< ::ns::A >`, never `<::`
+(the digraph `<:`).
+
+**Outside NEX.** The same strategies over every open slot 0/1 function of the game (2,333):
+18 more, with 5 base D1s bound by the vtable rule (`ResourceAccessor`'s table is listed twice,
+once unnamed: one table). With a D1 matched, its D0 matched from the same source once
+(`nw::lyt::ArcResourceAccessor`).
+
 ## Negative findings (do not repeat)
+
+- **No base D1 to bind.** `OrDOFilter`, `AndDOFilter`, `IsADOFilter` (`DOFilter` has no
+  destructor: their D1 calls `RefCountedObject`'s) and `_Proto_NATTraversalProtocolServer`
+  (calls `ServerProtocol`'s): `match?` with a `DOFilter` D1; written with no destructor in
+  between, the kept-store case. Not bound: `DOFilter::~DOFilter` does not exist.
+- **D1 inlined into D0.** With the D1 matched, 8 NEX D0s (`SecureStream`, `SecureEndPoint`,
+  `JobTerminateDOCore`, `_DDL_PersistentGathering`, `_DDL_MatchmakeSession`,
+  `_DDL_SubscriptionData`, `_DDL_AuthenticationInfo`, pia `UdsEventThread`) still differ: armcc
+  inlines the D1 into the D0, the game calls it. With the kept stores and the unmerged `stm`, a
+  third sign that NEX (and pia) were built with other settings; deferred with them.
 
 - **`stm` merging in the base destructors.** `Job` (`0x0029F768`), `RefCountedObject`
   (`0x0024FB14`) and `StepSequenceJob` (`0x00240CC4`) are `vt; m_4 = 0` with two `str`s; armcc

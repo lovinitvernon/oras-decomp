@@ -176,6 +176,7 @@ _ZN2nn3nex10RootObjectdlEPv = DllGts:0x00000184
 
 # NEX base complete destructors: slot 0 of the class's own primary vtable, no other class's
 # (vtables.csv); called by derived classes' deleting destructors
+_ZN2nn3nex7DOClassD1Ev = 0x002A4DBC
 _ZN2nn3nex11UserMessageD1Ev = 0x0020BAF4
 _ZN2nn3nex15BackEndServicesD1Ev = 0x0023765C
 _ZN2nn3nex15StepSequenceJobD1Ev = 0x00240CC4
@@ -184,3 +185,11 @@ _ZN2nn3nex24ConnectionOrientedStreamD1Ev = 0x0028A1D4
 _ZN2nn3nex30ProtocolRequestBrokerInterfaceD1Ev = 0x002995FC
 _ZN2nn3nex9GatheringD1Ev = 0x002B0268
 _ZN2nn3nex9SelectionD1Ev = 0x002B2AA8
+
+# base complete destructors by the same rule (one class's primary vtable slot 0), outside NEX too
+_ZN2nn3nex20_DO_PromotionRefereeD1Ev = 0x00271D50
+_ZN2nn3nex4DataD1Ev = 0x002A0B0C
+_ZN2nn3nex8EndPointD1Ev = 0x002AE328
+_ZN2nn3pia6common6ThreadD1Ev = 0x003BBDD8
+# (vtable 0x005DBDAC is listed twice, once unnamed: one table, one class)
+_ZN2nw3lyt16ResourceAccessorD1Ev = 0x00320E58
