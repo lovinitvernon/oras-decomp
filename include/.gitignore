@@ -338,10 +338,6 @@
 /app/shinka_demo/ShinkaDemo.h
 /app/shinka_demo/Viewer.h
 /app/skyTrip/BMEncount.h
-/app/skyTrip/BMHikyo.h
-/app/skyTrip/BMLegendPoint.h
-/app/skyTrip/BMShip.h
-/app/skyTrip/BuildModel.h
 /app/skyTrip/Camera.h
 /app/skyTrip/MainProc.h
 /app/sparring/Proc.h
@@ -2554,7 +2550,6 @@
 /xy_system/dress_up/DressUpBattleHeroine.h
 /xy_system/dress_up/DressUpBattleHeroineResource.h
 /xy_system/dress_up/DressUpDataCacheManager.h
-/xy_system/dress_up/DressUpFieldHeroCore.h
 /xy_system/dress_up/DressUpFieldHeroResource.h
 /xy_system/dress_up/DressUpFieldHeroineResource.h
 /xy_system/dress_up/DressUpIHero.h

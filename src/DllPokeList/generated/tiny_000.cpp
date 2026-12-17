@@ -79,12 +79,6 @@ void f_DllPokeList_0000C004()
     f_DllPokeList_00007E60();
 }
 
-//! DllPokeList:0x0000C5C8 f_DllPokeList_0000C5C8
-void f_DllPokeList_0000C5C8()
-{
-    f_DllPokeList_00007E60();
-}
-
 //! DllPokeList:0x0000D478 f_DllPokeList_0000D478
 void f_DllPokeList_0000D478()
 {

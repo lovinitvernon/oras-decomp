@@ -4,7 +4,6 @@
 
 u32 sub_004BF748(u32);
 u32 sub_004C9140(u32);
-u32 sub_0027FBCC(u8 *);
 u32 sub_002FFAAC(u32, u32);
 u32 sub_002FFAAC();
 u32 sub_002FE12C();
@@ -53,6 +52,7 @@ u32 sub_002A146C();
 u32 sub_0024DD10();
 u32 sub_0029F768();
 u32 sub_001609E0();
+u32 sub_0027FBCC(u8 *);
 u32 sub_00170414(u32);
 u32 sub_00540150(u8 *);
 u32 sub_0057963C();
@@ -152,18 +152,6 @@ u32 sub_004C8FC4(u8 *a0, u32 a1)
 void sub_004C9138(u8 *a0)
 {
     sub_004C9140(*(u32 *)(a0 + 4));
-}
-
-//! 0x004F264C sub_004F264C
-void sub_004F264C(u8 *a0)
-{
-    sub_0027FBCC((a0 - 68));
-}
-
-//! 0x004F2B40 sub_004F2B40
-void sub_004F2B40(u8 *a0)
-{
-    sub_002FFAAC(((u32)a0 + *(u32 *)((u8 *)*(u32 *)a0 - 12)), *(u32 *)((u8 *)*(u32 *)a0 - 12));
 }
 
 //! 0x004F2B50 sub_004F2B50
