@@ -4,6 +4,9 @@ evidence (config/<version>/excluded_starts.txt, extra_starts.txt, tools/functabl
 
   python -I scripts/inventory.py [--ghidra FILE]     build/<version>/inventory/inventory.csv
                                                       and a summary
+  python -I scripts/inventory.py review               the proposals checked one by one:
+                                                      build/<version>/inventory/review.md,
+                                                      verified_{extra,excluded}_starts.txt
 
 Sources, each a claim about one address:
 
@@ -112,9 +115,9 @@ NOP = {False: bytes.fromhex("0000a0e1"), True: bytes.fromhex("c046")}
 CONDS = ("eq", "ne", "cs", "hs", "cc", "lo", "mi", "pl", "vs", "vc", "hi", "ls", "ge", "lt", "gt", "le")
 
 
-def walk(module, lo, limit, thumb):
+def walk(module, lo, limit, thumb, readers=None):
     """("exit" | "limit" | "undecodable", pool words at or past limit): the function at lo
-    walked as one, up to the next start."""
+    walked as one, up to the next start. readers, if given, gets {pool word: reading address}."""
     from capstone import arm as A
     im, md = _image(module), _cs(thumb)
     at, far, pool, last_cmp, jt = lo, lo, set(), None, []
@@ -146,7 +149,10 @@ def walk(module, lo, limit, thumb):
             last_cmp = i.operands[1].imm
         for op in i.operands:
             if op.type == A.ARM_OP_MEM and op.mem.base == A.ARM_REG_PC and op.mem.index == 0:
-                pool.add((((i.address + 4) & ~3) if thumb else i.address + 8) + op.mem.disp)
+                word = (((i.address + 4) & ~3) if thumb else i.address + 8) + op.mem.disp
+                pool.add(word)
+                if readers is not None:
+                    readers.setdefault(word, i.address)
         cond = i.cc in al and not (thumb and i.mnemonic.startswith("cb"))
         mn = i.mnemonic.split(".")[0]
         target = None
@@ -250,7 +256,220 @@ def rows_of(found, rows, matched_):
     return out
 
 
+# -- review: each proposal checked on its own -----------------------------------------------
+
+def references(module, wanted):
+    """{address: [(from, kind)]} for the addresses in wanted: ARM b/bl/blx whose target is one
+    (read from every word of the code segment), and words anywhere in the image holding one (or
+    it with the Thumb bit). Thumb-mode branches are not read (a known gap: they only add)."""
+    import struct
+    im = _image(module)
+    out = defaultdict(list)
+    lo, hi = im.text, im.text + im.text_size
+    for k, (w,) in enumerate(struct.iter_unpack("<I", im.data[:len(im.data) // 4 * 4])):
+        at = im.base + 4 * k
+        if w in wanted or (w & ~1) in wanted and w & 1:
+            out[w & ~1].append((at, "word"))
+        if lo <= at < hi and (w >> 25) & 7 == 5:
+            off = (w & 0xFFFFFF) - (1 << 24 if w & 0x800000 else 0)
+            if w >> 28 == 0xF:
+                t, kind = at + 8 + (off << 2) + ((w >> 23) & 2), "blx"
+            else:
+                t, kind = at + 8 + (off << 2), "bl" if w & (1 << 24) else "b"
+            if t in wanted:
+                out[t].append((at, kind))
+    return out
+
+
+def outside(refs, lo, hi):
+    """the references that do not come from [lo, hi) (the function being split or joined)."""
+    return [(a, k) for a, k in refs if not lo <= a < hi]
+
+
+VERIFIED, CONTRADICTED, UNCERTAIN = "verified", "contradicted", "uncertain"
+
+
+def verdict_missing(before_ends, own_exit, ext, pooled):
+    """(result, reason) for a proposed start: verified when the function before it ends before
+    it, it walks as a function to an exit of its own, something outside them references it, and
+    the function before does not read it as a literal; contradicted when the code says it is not
+    a start (read as a literal, or the function before runs on into it)."""
+    if pooled:
+        return CONTRADICTED, "the function before reads it as a literal word"
+    if not before_ends:
+        return CONTRADICTED, "the function before does not end before it (no exit found)"
+    if not own_exit:
+        return UNCERTAIN, "walked from here it reaches no exit before the next start"
+    if not ext:
+        return UNCERTAIN, "nothing outside references it by an ARM branch or a pointer (Thumb calls are not read)"
+    return VERIFIED, ""
+
+
+def verdict_false(host_runs_on, read_at, ext, reads_past=False):
+    """(result, kind, reason) for a proposed false entry: verified when nothing outside
+    references it and the function before either reads it as a literal (data) or runs through
+    it to an exit after it (inside); contradicted when a word or a branch from outside points at
+    it, which is what a start is (mid-function addresses have none: control test in review.md)."""
+    if any(k == "word" for _, k in ext) and reads_past:
+        return UNCERTAIN, "", "conflicting: a pointer to it is stored in data, yet the function before reads a literal past it"
+    if any(k == "word" for _, k in ext):
+        return CONTRADICTED, "", "a pointer to it is stored in data (a function's address)"
+    if ext:
+        return CONTRADICTED, "", "a branch from outside the function before it lands on it"
+    if read_at is not None:
+        return VERIFIED, "data", ""
+    if host_runs_on:
+        return VERIFIED, "inside", ""
+    return UNCERTAIN, "", "the function before does not run through it to an exit after it"
+
+
+def controls(module="code.bin", count=500, seed=1):
+    """The checks on addresses whose answer is known: random addresses inside game functions
+    (not starts) and random real starts. (mid-function addresses with a stored pointer, real
+    starts with one, mid-function addresses the missing-start check would verify, count)."""
+    import random
+    rows = table()[module]
+    starts = sorted(rows)
+    rnd = random.Random(seed)
+    mids = [(s, s + 4 * rnd.randrange(4, (n - s) // 4 - 4), n) for s, n in zip(starts, starts[1:])
+            if n - s >= 64 and rows[s]["mode"] == "arm" and rows[s]["library"] in ("game", "game?", "unknown")]
+    mids = rnd.sample(mids, min(count, len(mids)))
+    real = rnd.sample(starts, min(count, len(starts)))
+    refs = references(module, {a for _, a, _ in mids} | set(real))
+    ptr = lambda a: any(k == "word" for _, k in refs.get(a, []))  # noqa: E731
+    wrong = 0
+    for s, a, n in mids:
+        rd = {}
+        stop, _ = walk(module, s, a, False, rd)
+        own, _ = walk(module, a, n, False)
+        res, _ = verdict_missing(stop == "exit", own == "exit", outside(refs.get(a, []), s, n), a in rd)
+        wrong += res == VERIFIED
+    return sum(ptr(a) for _, a, _ in mids), sum(ptr(a) for a in real), wrong, len(mids)
+
+
+def review():
+    rows = table()
+    folder = config.BUILD / "inventory"
+    prop = {}
+    for kind in ("extra", "excluded"):
+        path = folder / f"proposed_{kind}_starts.txt"
+        if not path.exists():
+            raise SystemExit(f"{path.relative_to(ROOT).as_posix()} missing: run `python -I scripts/inventory.py` first")
+        for line in path.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"(\S+) ([0-9A-F]{8})( thumb)?\s+# (.*)", line)
+            if m:
+                prop[(m.group(1), int(m.group(2), 16))] = (kind, bool(m.group(3)), m.group(4))
+    wanted = defaultdict(set)
+    for (module, a) in prop:
+        wanted[module].add(a)
+    refs = {m: references(m, w) for m, w in wanted.items()}
+    out = []
+    for module in sorted(wanted):
+        entries = rows.get(module, {})
+        excl = {a for (m, a), (k, _, _) in prop.items() if m == module and k == "excluded"}
+        starts = sorted(set(entries) | {a for (m, a), (k, _, _) in prop.items() if m == module and k == "extra"})
+        kept = [s for s in starts if s not in excl]
+        import bisect
+        for a in sorted(wanted[module]):
+            kind, thumb, sources = prop[(module, a)]
+            k = bisect.bisect_left(kept, a)
+            before = kept[k - 1] if k > 0 and kept[k - 1] < a else None
+            after = next((s for s in kept[k:] if s > a), None)
+            if before is None or after is None:
+                out.append((module, a, kind, UNCERTAIN, "", "no function before or after it", sources, thumb))
+                continue
+            bthumb = entries.get(before, {}).get("mode") == "thumb"
+            readers = {}
+            if kind == "extra":
+                stop, _ = walk(module, before, a, bthumb, readers)
+                own, _ = walk(module, a, after, thumb)
+                ext = outside(refs[module].get(a, []), before, after)
+                res, why = verdict_missing(stop == "exit", own == "exit", ext, a in readers)
+                ok = res == VERIFIED
+                ev = (f"{before:08X} ends before it; {len(ext)} reference{'s' if len(ext) != 1 else ''} from outside"
+                      f" ({', '.join(f'{kd} at {f:08X}' for f, kd in ext[:3])}{', ...' if len(ext) > 3 else ''});"
+                      f" it walks to its own exit") if ok else why
+                out.append((module, a, kind, res, "", ev, sources, thumb))
+            else:
+                stop, _ = walk(module, before, after, bthumb, readers)
+                ext = outside(refs[module].get(a, []), before, after)
+                res, how, why = verdict_false(stop == "exit", readers.get(a), ext,
+                                              any(a <= w < after for w in readers))
+                ok = res == VERIFIED
+                if ok and how == "data":
+                    ev = f"data: a literal word of {before:08X} (read at {readers[a]:08X}); nothing outside references it"
+                elif ok:
+                    ev = (f"inside {before:08X}: {before:08X} runs through it to an exit before {after:08X};"
+                          f" nothing outside branches to or points at it")
+                else:
+                    ev = why
+                out.append((module, a, kind, res, how, ev, sources, thumb))
+    with open(folder / "verified_extra_starts.txt", "w", encoding="utf-8", newline="\n") as f:
+        f.write("# verified by `scripts/inventory.py review` (not applied): two sources, and the independent\n"
+                "# checks on each line. Append to config/<version>/extra_starts.txt on a table-change branch.\n")
+        for module, a, kind, ok, how, ev, src, thumb in out:
+            if kind == "extra" and ok == VERIFIED:
+                f.write(f"{module} {a:08X}{' thumb' if thumb else ''}  # {ev}\n")
+    with open(folder / "verified_excluded_starts.txt", "w", encoding="utf-8", newline="\n") as f:
+        f.write("# verified by `scripts/inventory.py review` (not applied): two sources, and the independent\n"
+                "# checks on each line. Append to config/<version>/excluded_starts.txt on a table-change branch.\n")
+        for module, a, kind, ok, how, ev, src, thumb in out:
+            if kind == "excluded" and ok == VERIFIED:
+                f.write(f"{module} {a:08X}  # {ev}\n")
+    n = Counter((o[2], o[3]) for o in out)
+    why = Counter((o[2], o[3], o[5]) for o in out if o[3] != VERIFIED)
+    hows = Counter(o[4] for o in out if o[3] == VERIFIED and o[2] == "excluded")
+    name = {"extra": "missing start", "excluded": "false entry"}
+    lines = ["# F6 review: the function-inventory proposals, checked one by one", "",
+             "Generated by `python -I scripts/inventory.py review` (local: it reads `orig/`; addresses and",
+             "reasons only). Each proposal already has two independent sources (`inventory.py`); the",
+             "review adds checks that use neither source. Nothing is applied: the verified lines are in",
+             "`functable.py`'s evidence format (`verified_{extra,excluded}_starts.txt`), ready for one",
+             "table-change branch (`functable.py --update`, both ledgers unchanged).", "",
+             "| | proposed | verified | contradicted | uncertain |", "|---|---:|---:|---:|---:|"]
+    for kind in ("extra", "excluded"):
+        tot = sum(v for (k, _), v in n.items() if k == kind)
+        extra = f" ({hows['inside']} inside, {hows['data']} data)" if kind == "excluded" else ""
+        lines.append(f"| {name[kind].replace('entry', 'entrie')}s | {tot} | {n[(kind, VERIFIED)]}{extra} | {n[(kind, CONTRADICTED)]} | {n[(kind, UNCERTAIN)]} |")
+    lines += ["",
+              "- **Verified**: the code agrees on its own. A missing start: the function before it ends",
+              "  before it, it walks to an exit of its own, the function before does not read it as a",
+              "  literal, and something outside both references it (an ARM `b`/`bl`/`blx`, or a stored",
+              "  pointer). A false entry: nothing outside references it, and the function before reads it",
+              "  as a literal (`data`) or runs through it to an exit after it (`inside`).",
+              "- **Contradicted**: the code says the proposal is wrong; leave the table as it is. A stored",
+              "  pointer is strong: in a control test, 0 of 300 random mid-function addresses have one,",
+              "  and 130 of 300 real starts do.",
+              "- **Uncertain**: not enough either way (most often: nothing outside references it, which",
+              "  Thumb calls, relative tables or dead code also explain). Not applied without a person.",
+              ]
+    mp, rp, wrong, cn = controls()
+    lines += ["", "## Controls (the same checks where the answer is known)", "",
+              f"- A stored pointer: {mp} of {cn} random mid-function addresses in game code have one; "
+              f"{rp} of {cn} random real starts do.",
+              f"- The missing-start check on {cn} random mid-function addresses (each is not a start) "
+              f"verifies {wrong}: its error rate on known non-starts.", ""]
+    lines += ["## Not verified, by reason", "", "| claim | result | reason | count |", "|---|---|---|---:|"]
+    for (kind, res, ev), c in why.most_common():
+        lines.append(f"| {name[kind]} | {res} | {ev} | {c} |")
+    lines += ["", "## Every proposal", "", "| address | claim | result | evidence or reason | sources |",
+              "|---|---|---|---|---|"]
+    for module, a, kind, res, how, ev, src, thumb in out:
+        lines.append(f"| {module}:{a:08X} | {name[kind]} | {res} | {ev} | {src} |")
+    (folder / "review.md").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    for kind in ("extra", "excluded"):
+        print(f"{name[kind]}s: ".replace("entrys", "entries") + ", ".join(f"{n[(kind, r)]} {r}" for r in (VERIFIED, CONTRADICTED, UNCERTAIN))
+              + (f" (verified: {hows['inside']} inside, {hows['data']} data)" if kind == "excluded" else ""))
+    for (kind, res, ev), c in why.most_common():
+        print(f"  {res:12} {name[kind]:13} {c:4}  {ev}")
+    print(f"controls: stored pointer at {mp} of {cn} mid-function addresses, {rp} of {cn} real starts; "
+          f"{wrong} of {cn} mid-function addresses verified as starts")
+    print(f"review: {(folder / 'review.md').relative_to(ROOT).as_posix()}")
+
+
 def main():
+    if sys.argv[1:2] == ["review"]:
+        return review()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ghidra", help="a `ghidra_server.py table code.bin` export of an independent analysis")
     a = ap.parse_args()

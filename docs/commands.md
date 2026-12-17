@@ -22,6 +22,7 @@ Everything here runs from `E:\Projects\oras-decomp` in PowerShell, without an AI
 | check a remote agent's branch | `python -I scripts/remote_verify.py origin/<branch> --fetch` (`--comment <PR>` posts the summary on its pull request; needs `gh`, signed in) |
 | check everything before merging or after a tools bump | `python -I tools/refresh.py --derive`, then `python -I scripts/headers_policy.py write` and `check`, then `git status --short` (below, § Before review or a release) |
 | see the function-table candidates in one table | `python -I scripts/inventory.py` (`build/as-v1.4/inventory/`) |
+| check those candidates one by one, for the table change | `python -I scripts/inventory.py review` (`review.md`, `verified_*_starts.txt`) |
 
 Nothing reaches `src/`, `include/` or a ledger without `integrate.py apply` or a person.
 
