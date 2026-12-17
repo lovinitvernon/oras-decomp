@@ -30,6 +30,26 @@ class InventoryTests(unittest.TestCase):
             self.assertEqual(inventory.ghidra(p), [(0x100000, 0x100010, "arm", True),
                                                    (0x100010, 0x100030, "thumb", False)])
 
+    def test_review_verdicts(self):
+        V, C, U = inventory.VERIFIED, inventory.CONTRADICTED, inventory.UNCERTAIN
+        call = [(0x200000, "bl")]
+        self.assertEqual(inventory.verdict_missing(True, True, call, False)[0], V)
+        self.assertEqual(inventory.verdict_missing(True, True, [], False)[0], U)      # nothing points at it
+        self.assertEqual(inventory.verdict_missing(False, True, call, False)[0], C)   # the one before runs on
+        self.assertEqual(inventory.verdict_missing(True, True, call, True)[0], C)    # read as a literal
+        self.assertEqual(inventory.verdict_missing(True, False, call, False)[0], U)
+        ptr = [(0x600000, "word")]
+        self.assertEqual(inventory.verdict_false(True, None, [])[:2], (V, "inside"))
+        self.assertEqual(inventory.verdict_false(False, 0x100010, [])[:2], (V, "data"))
+        self.assertEqual(inventory.verdict_false(True, None, ptr)[0], C)            # a stored pointer
+        self.assertEqual(inventory.verdict_false(True, None, ptr, reads_past=True)[0], U)  # conflicting
+        self.assertEqual(inventory.verdict_false(True, None, call)[0], C)
+        self.assertEqual(inventory.verdict_false(False, None, [])[0], U)
+
+    def test_outside_drops_the_functions_own_branches(self):
+        refs = [(0x100004, "b"), (0x100100, "bl"), (0x600000, "word")]
+        self.assertEqual(inventory.outside(refs, 0x100000, 0x100040), [(0x100100, "bl"), (0x600000, "word")])
+
 
 if __name__ == "__main__":
     unittest.main()

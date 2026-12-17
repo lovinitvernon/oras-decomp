@@ -74,3 +74,37 @@ pool past their end, and the 475 + 530 starts `tailstarts.py` and `unreached.py`
 Importing the other 289 modules, and making `refresh.py --derive` reproducible again
 (on master it deletes ~20 `Unk_*_vtable` headers and rewrites generated sources), are
 separate work too.
+
+## F6 review (16 Dec 2026)
+
+`python -I scripts/inventory.py review` checks each two-source proposal of `inventory.py`
+(`proposed_{extra,excluded}_starts.txt`) with tests that use neither of its sources, and writes
+`build/as-v1.4/inventory/review.md` (every proposal with its result and reason) and
+`verified_{extra,excluded}_starts.txt` in `functable.py`'s evidence format. Nothing is applied.
+
+| | proposed | verified | contradicted | uncertain |
+|---|---:|---:|---:|---:|
+| missing starts | 186 | 122 | 1 | 63 |
+| false entries | 140 | 3 (`inside`) | 98 | 39 |
+
+- **Verified missing start**: the function before it ends before it; walked from it, the code
+  reaches an exit of its own before the next start; the function before does not read it as a
+  literal; and something outside both references it. In the 122: 140 `bl`, 105 `b` (tail calls),
+  2 stored pointers.
+- **Verified false entry**: nothing outside references it, and the function before runs through
+  it to an exit after it (`inside <start>:`, the start before it once the exclusions apply).
+- **Contradicted**: 98 proposed false entries are targets of a stored pointer, which is what a
+  function start has; the table is right and Ghidra merged them into the function before. 1
+  proposed start (`0x00483B4C`) is one the function before runs into.
+- **Uncertain**: 61 starts that nothing references by an ARM branch or a stored pointer (Thumb
+  calls, relative tables or dead code would explain it), 2 that reach no exit, 39 false entries
+  with conflicting evidence (a stored pointer, yet the function before reads a literal past it).
+
+**Controls** (in the review, seeded): a stored pointer is at 1 of 500 random mid-function
+addresses of game code and at 197 of 500 real starts; the missing-start test verifies 1 of 500
+mid-function addresses (its error rate on known non-starts).
+
+**Applying it** is one table change for the maintainer: append the verified lines to
+`config/as-v1.4/extra_starts.txt` / `excluded_starts.txt` on their own branch, then
+`tools/functable.py --update` (it takes each new body from the Ghidra project, so the project
+must have the starts analysed), `classify.py`, the Omega Ruby map, and both ledgers unchanged.

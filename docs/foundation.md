@@ -107,7 +107,8 @@ observations, decompiler output, near matches and similarity are leads.
   - [x] `local_match.py` as a step: `--local-model <model>`, opt-in and last, with `--no-keep` (build-only); its matches are listed as waiting like any step's (§ Local model).
   - [ ] `families.py`, `retarget.py`, `gen3.py` as steps: **deferred** — each writes straight to `src/` (`gen3.py` keeps MATCH in `src/`; `families.py`/`retarget.py` regenerate shared sources) and has no build-only mode; adding one is matching-tool work, resumed with matching.
 - [x] **F6 Inventory dedup** (`scripts/inventory.py`, 16 Dec; 2 tests): the lists recomputed on today's table and merged by address. Sources: Ghidra's independent analysis (the 15 Dec snapshot, 15,668 functions, exported with `ghidra_server.py table` from a copy) 373 starts it has and the table lacks, 582 table starts inside a Ghidra function's contiguous body, 3 mode disagreements; `tailstarts.py` 455, `unreached.py` 510 (475/530 before the 93 starts); the walk: 564 entries with no exit before the next start, 135 reading a pool word past it. **2,293 locations** from 2,778 entries: missing start with 2 sources 186 (Ghidra + tailstarts 102, Ghidra + unreached 84), false entry with 2 sources 142 (inside + runs past 97, inside + pool past 45), disputed 156 (a rule proposes a start Ghidra runs through), one source 1,809; 66 touch a matched function. Proposals for the 2-source, uncontested, unmatched ones: `build/as-v1.4/inventory/proposed_{extra,excluded}_starts.txt`. The archived 358 mode / 296 inside counts were not reproduced (3 / 582 on contiguous bodies): they were counted another way; the table and its method replace them.
-  - [ ] Apply the 2-source proposals: each read in the game for `functable.py`'s evidence line, then `functable.py --update` on its own branch with both ledgers unchanged (a table change: maintainer). New evidence (round 4): `0x003E9324` (`field::EventBattleReturn` slot 0) is a 4-byte tail call; the table's 16-byte entry also holds the next function, a 12-byte setter at `0x003E9328`.
+  - [x] Review of the 2-source proposals (`inventory.py review`, 16 Dec): of 326, 125 verified with evidence lines ready (122 starts, 3 false entries), 99 contradicted, 102 uncertain; controls and method in [findings/function-boundaries.md](findings/function-boundaries.md#f6-review-16-dec-2026).
+  - [ ] Apply the verified lines: `functable.py --update` on its own branch with both ledgers unchanged (a table change: maintainer). New evidence (round 4): `0x003E9324` (`field::EventBattleReturn` slot 0) is a 4-byte tail call; the table's 16-byte entry also holds the next function, a 12-byte setter at `0x003E9328`.
 - [ ] **F7 Runtime evidence import**: blocked on an eonRS function/call trace (eonRS has surface diagnostics and battle observations, no function-execution trace); nothing is defined before eonRS can produce one.
 - [ ] **F8 Remote/local collaboration**
   - [x] Sanitized packets by default; `--local` for the game's code, this machine only; `--decompiler`/`--m2c` need it. Each packet is checked for instructions and fenced C before it is written.
@@ -246,9 +247,9 @@ static evidence or a MATCH confirms it (F7).
 
 Nothing waits for integration. What is left, by who can do it:
 
-1. Maintainer (a reviewed table change, its own branch): the F6 2-source proposals (186
-   starts, 142 false entries) in `build/as-v1.4/inventory/`, each read in the game for
-   `functable.py`'s evidence line before `--update`.
+1. Maintainer (a table change, its own branch): apply the F6 review's 125 verified lines
+   (`build/as-v1.4/inventory/verified_*_starts.txt`); the 99 contradicted stay out, the 102
+   uncertain wait for better evidence.
 2. Escalation (tier 3, one packet): the two open structural differences, the D0 `r0`/vtable
    scheduling and `ProcBase`'s kept secondary vtable store (27 functions). Not discretionary
    matching: it is the one question the scripts cannot answer.
@@ -260,8 +261,8 @@ Nothing waits for integration. What is left, by who can do it:
    steps (`families.py`, `retarget.py`, `gen3.py` need a build-only mode first).
 
 **Genuine blockers** (nothing in this repository can close them): eonRS-Git's unsaved branch
-(P5), the missing eonRS function trace (F7), and the maintainer's review of the function-table
-proposals (F6). Everything else in the checklist is done or deliberately deferred.
+(P5), the missing eonRS function trace (F7), and the maintainer's table change (F6). Everything
+else is done or deliberately deferred. Checkpoint: [log/2026-12-16-foundation-checkpoint.md](log/2026-12-16-foundation-checkpoint.md).
 
 **Integrated (16 Dec, PRs #15, #16, #17)**: the foundation round (`ctor_members.py`,
 `inline-bases`, `inventory.py`, `tasks.py`, `remote_verify.py`, the local-model step); the 49
@@ -270,9 +271,7 @@ validation at the pin: a full derive (19 min), settled on the third pass; 6 func
 had matched anonymously are now named destructors; both ledgers 0 lost, 0 added; `honest.py` 0 of
 8,687; header policy 0 problems; scripts 65 and tools 138 tests pass.
 
-**Integrated (16 Dec, PR #13, `f55881a`)**: the 76 template destructors, the `_ZdaPv` binding, `integrate.py`, `runner.py status`; both ledgers 76 added, 0 lost. PR #12 (`9f50a32`): `teardown.py` and the `member-teardown` template.
-
-**Integrated (16 Dec, PR #10, `3f16d83`)**: the 7 candidates found by the unattended runs (`0x003EB5A8`, `0x003B8314`, `0x004291F0`, `DllPokeList:0x000037E8`, `0x0000BFF4`, `0x0000D468`, `DllBattle:0x0007F5AC`); both ledgers 7 added, 0 lost.
+Earlier integrations of this round (PRs #10, #12, #13): [the checkpoint log](log/2026-12-16-foundation-checkpoint.md).
 
 ## Measured (16 Dec)
 
