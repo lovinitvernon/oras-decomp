@@ -8,7 +8,7 @@ decided: 2026-12-15
 # What may leave the maintainer's machine for remote and browser AIs?
 
 ## Context
-Packets for tier-2 agents ([../foundation.md](../foundation.md) § Who does what, F8).
+Packets for tier-2 agents ([../foundation.md](../../scripts/foundation.md) § Who does what, F8).
 
 ## Decision
 Sanitized stays the default; nothing of the game is exported automatically; a wider

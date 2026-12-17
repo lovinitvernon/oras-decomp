@@ -2,7 +2,7 @@
 
 Every command runs from the project's root (`E:\Projects\oras-decomp`), needs nothing but this
 checkout, `orig/` and `toolchain/`, and writes only to `build/` and `knowledge/` (both local,
-outside git), unless the command says otherwise. What the system is and why: `docs/foundation.md`.
+outside git), unless the command says otherwise. What the system is and why: `scripts/foundation.md`.
 
 ## The owner's loop, start to finish
 

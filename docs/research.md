@@ -6,7 +6,7 @@ reading. When you add a note, add its row; do not write findings into this file.
 **Kinds of note**: active work is in [claims/](claims/) (listed in [status.md](status.md));
 verified facts in [findings/](findings/); questions for the maintainer in
 [decisions/](decisions/); what stops work in [blockers.md](blockers.md); finished reports and
-old baselines in [log/](log/). The rules for evidence: [evidence.md](evidence.md).
+old baselines in [log/](log/). The rules for evidence: [evidence.md](findings/evidence.md).
 
 ## By subsystem
 
@@ -14,24 +14,24 @@ old baselines in [log/](log/). The rules for evidence: [evidence.md](evidence.md
 |---|---|
 | Field movement models: `MoveModel`, `MoveModelBase`, `DrawCodeBase` (DllField) | [findings/movemodel.md](findings/movemodel.md) |
 | Class families and batches: `ICommand`, `MoveCodeBase`, `SaveDataInterface`, `gfl::base::Thread` | [findings/class-backlog.md](findings/class-backlog.md) |
-| Record collection (Cycle 12) | [cycle12_record_decomp.md](cycle12_record_decomp.md) |
+| Record collection (Cycle 12) | [cycle12_record_decomp.md](log/cycle12_record_decomp.md) |
 | Open `DIFFER` sources: lane A (anim blend, `field::Event…`, bit masks) | [findings/open-lane-a.md](findings/open-lane-a.md); claim [claims/gemini-lane-a-wip.md](claims/gemini-lane-a-wip.md) |
 | NEX memory: `RootObject::operator delete`, the kept-store destructors | [findings/nex-root-object-delete.md](findings/nex-root-object-delete.md) |
-| Script bytecode (AMX), eonRS | [log/cycles.md](log/cycles.md) (Cycles 1–11); [foundation.md § AMX research](foundation.md#amx-research-recovered-16-dec-2026); [decisions/0007](decisions/0007-amx-patches-to-eonrs.md) |
+| Script bytecode (AMX), eonRS | [log/cycles.md](log/cycles.md) (Cycles 1–11); [foundation.md § AMX research](../scripts/foundation.md#amx-research-recovered-16-dec-2026); [decisions/0007](decisions/0007-amx-patches-to-eonrs.md) |
 
 ## By topic
 
 | Topic | Notes |
 |---|---|
-| Compiler idioms (`IsOn`, `IsMaskOn`, relative offsets, the open `bics` pattern) | [findings/compiler-idioms.md](findings/compiler-idioms.md); techniques with examples: [tricks.md](tricks.md) |
-| Functions given up on | [skipped.md](skipped.md) |
+| Compiler idioms (`IsOn`, `IsMaskOn`, relative offsets, the open `bics` pattern) | [findings/compiler-idioms.md](findings/compiler-idioms.md); techniques with examples: [tricks.md](findings/tricks.md) |
+| Functions given up on | [skipped.md](findings/skipped.md) |
 | Near misses every script tried, by group | [findings/near-misses.md](findings/near-misses.md) |
 | RTTI: what the tools missed and recover | [findings/rtti.md](findings/rtti.md); the migration: [log/2026-12-15-rtti-migration.md](log/2026-12-15-rtti-migration.md) |
 | Class names and aliases (plan; carried out in `152fa68`) | [findings/class-name-migration.md](findings/class-name-migration.md) |
 | Function boundaries, Ghidra, the inventory audit | [findings/function-boundaries.md](findings/function-boundaries.md) |
 | Tool defects and the tools fork | [findings/tools-defects.md](findings/tools-defects.md), [findings/tools-fork-policy.md](findings/tools-fork-policy.md); its questions: [decisions/](decisions/) |
-| Automation roadmap (capabilities C1–C19, checklist, next actions) | [foundation.md](foundation.md) (large: jump to the section you need) |
-| Maintainer commands; the contributor site | [commands.md](commands.md); [CONTRIBUTOR_SITE.md](CONTRIBUTOR_SITE.md) |
+| Automation roadmap (capabilities C1–C19, checklist, next actions) | [foundation.md](../scripts/foundation.md) (large: jump to the section you need) |
+| Maintainer commands; the contributor site | [commands.md](../scripts/commands.md); [CONTRIBUTOR_SITE.md](../.github/CONTRIBUTOR_SITE.md) |
 | History: every cycle in order; old baselines and plans | [log/cycles.md](log/cycles.md), [log/](log/) |
 
 ## Provenance
@@ -42,7 +42,7 @@ is in git as `15ffcc1:docs/research.md`.
 
 | Old section | Now |
 |---|---|
-| Scope; Progress is counted in steps; Evidence a finding needs | [evidence.md](evidence.md) |
+| Scope; Progress is counted in steps; Evidence a finding needs | [evidence.md](findings/evidence.md) |
 | Latest verified baseline | [status.md](status.md); the 15 Dec table: [log/2026-12-15-baseline.md](log/2026-12-15-baseline.md) |
 | Cycles | [log/cycles.md](log/cycles.md) |
 | Claims and owners | [claims/](claims/) |
@@ -54,7 +54,7 @@ is in git as `15ffcc1:docs/research.md`.
 | Classes: MoveModel; a class-oriented matching backlog | [findings/movemodel.md](findings/movemodel.md); [findings/class-backlog.md](findings/class-backlog.md) |
 | Class-name migration | [findings/class-name-migration.md](findings/class-name-migration.md) |
 | Tools fork: policy | [findings/tools-fork-policy.md](findings/tools-fork-policy.md) |
-| Next, in order | [log/2026-12-15-next.md](log/2026-12-15-next.md); current: [foundation.md § Next actions](foundation.md#next-actions) |
+| Next, in order | [log/2026-12-15-next.md](log/2026-12-15-next.md); current: [foundation.md § Next actions](../scripts/foundation.md#next-actions) |
 | Known blockers | [blockers.md](blockers.md) (re-checked 16 Dec; resolved items kept) |
 | RTTI Configuration Migration | [log/2026-12-15-rtti-migration.md](log/2026-12-15-rtti-migration.md) |
 | Function-boundary recovery | [findings/function-boundaries.md](findings/function-boundaries.md) |

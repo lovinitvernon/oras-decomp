@@ -9,7 +9,7 @@ decided: 2026-12-16
 
 ## Context
 Cycles 1–11 live in the private archive; `recover.sh` rebuilds them
-([../foundation.md](../foundation.md) § AMX research, [../blockers.md](../blockers.md) item 1).
+([../foundation.md](../../scripts/foundation.md) § AMX research, [../blockers.md](../blockers.md) item 1).
 Bytecode claims wait for this.
 
 ## Recommendation (plain language)

@@ -1,7 +1,7 @@
 # Blockers
 
 What stops work now. The automation roadmap's own next steps and its genuine blockers are
-kept in [foundation.md § Next actions](foundation.md#next-actions); this page does not repeat
+kept in [foundation.md § Next actions](../scripts/foundation.md#next-actions); this page does not repeat
 them, it lists them by number so other notes can link one place.
 
 Edit an item when it changes; when it is resolved, move it to **Resolved** with the date and

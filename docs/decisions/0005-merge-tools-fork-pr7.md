@@ -8,7 +8,7 @@ decided: 2026-12-16
 # Merge `lovinitvernon/matching-decomp-tools#7` (fork `master` fast-forward)?
 
 ## Context
-[../foundation.md](../foundation.md) F1 and § Next actions: the fork's `master` should move to
+[../foundation.md](../../scripts/foundation.md) F1 and § Next actions: the fork's `master` should move to
 the pinned foundation commits; a direct push was not authorized. ORAS PRs #8 and #9 have since
 merged, so check whether #7 is still open before acting.
 

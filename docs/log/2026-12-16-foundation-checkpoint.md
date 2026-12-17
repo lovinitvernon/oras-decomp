@@ -1,8 +1,8 @@
 # Foundation checkpoint (16 Dec 2026)
 
 The automation foundation in a stable state: everything below runs on `master` without an AI
-session. What each part is: [foundation.md](../foundation.md); every command with its options:
-[commands.md](../commands.md).
+session. What each part is: [foundation.md](../../scripts/foundation.md); every command with its options:
+[commands.md](../../scripts/commands.md).
 
 ## State
 
@@ -60,10 +60,10 @@ work, paused.
 
 | Item | Waits on | Where |
 |---|---|---|
-| P5: the AMX port into eonRS-Git | eonRS-Git's `perf/threaded-renderer-dev-record` committed by its owner (49 uncommitted files, 16 Dec) | [foundation.md § AMX](../foundation.md), [decisions/0007](../decisions/0007-amx-patches-to-eonrs.md) |
+| P5: the AMX port into eonRS-Git | eonRS-Git's `perf/threaded-renderer-dev-record` committed by its owner (49 uncommitted files, 16 Dec) | [foundation.md § AMX](../../scripts/foundation.md), [decisions/0007](../decisions/0007-amx-patches-to-eonrs.md) |
 | F7: runtime evidence import | an eonRS function/call trace (none exists) | [blockers.md](../blockers.md) |
 | F6: the function-table change | the maintainer's review of `verified_*_starts.txt` (below) | [findings/function-boundaries.md](../findings/function-boundaries.md) |
-| The D0 / `ProcBase` structural differences | one tier-3 escalation | [foundation.md § Next actions](../foundation.md#next-actions) |
+| The D0 / `ProcBase` structural differences | one tier-3 escalation | [foundation.md § Next actions](../../scripts/foundation.md#next-actions) |
 
 ## F6 review, in short
 

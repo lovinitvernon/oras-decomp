@@ -8,7 +8,7 @@ decided: 2026-12-16
 # Resume discretionary matching?
 
 ## Context
-[../foundation.md](../foundation.md) says discretionary matching is paused while the
+[../foundation.md](../../scripts/foundation.md) says discretionary matching is paused while the
 foundation is built. The seven reviewed matches that waited in `build/` were merged (PR #10); nothing else waits for
 integration (foundation § Next actions). `match/cycle24-gflnet-threads` waits to be re-recorded. Of the remaining bytes, about 85 % are
 in functions over 128 B, which no generator reaches (measured 16 Dec from `functions.csv` and

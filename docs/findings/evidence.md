@@ -42,4 +42,4 @@ measures, never decomp progress.
 
 Cycle reports, tooling, tests, generated evidence and reproduction steps of the bytecode
 research are in the local archive beside this repository (`../docs/research/`), never
-published: its evidence is derived from the game ([log/cycles.md](log/cycles.md)).
+published: its evidence is derived from the game ([log/cycles.md](../log/cycles.md)).

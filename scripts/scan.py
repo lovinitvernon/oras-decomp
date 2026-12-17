@@ -21,7 +21,7 @@ at most --max bytes:
 - gives it a shape: its instructions with every immediate written as N, so getters of
   different offsets share one shape.
 
-It leaves out functions already matched (a //! line in src/), the ones in docs/skipped.md,
+It leaves out functions already matched (a //! line in src/), the ones in docs/findings/skipped.md,
 and, unless --all-shapes, every shape a matched function already has. By default it keeps
 only kind func, and the smallest function of each shape (smallest first, then by module
 and address).
@@ -62,8 +62,8 @@ def matched():
 
 
 def skipped():
-    """{(module, address)} of the rows of docs/skipped.md."""
-    path = ROOT / "docs" / "skipped.md"
+    """{(module, address)} of the rows of docs/findings/skipped.md."""
+    path = ROOT / "docs" / "findings" / "skipped.md"
     if not path.exists():
         return set()
     out = set()

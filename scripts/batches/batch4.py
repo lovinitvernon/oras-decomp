@@ -1,7 +1,7 @@
 """Batch 4: DllBattle and DllField functions up to 96 bytes, smallest first, one per code shape
 (scripts/scan.py --max 96), with members added to the shared classes of classes.py and five
 functions of batch 3 moved into them. Only the MATCH ones are kept; the others are in
-docs/skipped.md. The batch stops at 100 new shapes, the last at DllField 0xD8E40 (28 bytes);
+docs/findings/skipped.md. The batch stops at 100 new shapes, the last at DllField 0xD8E40 (28 bytes);
 the next batch starts after it.
 
   python -I scripts/gen3.py scripts/batches/batch4.py

@@ -99,7 +99,7 @@ for one module or half-open address range and check all open `[Claim]` issues fo
 Wait for a maintainer's **Confirmed** comment; an issue alone is not a reservation.
 Update at least weekly, link your PR, then comment **Released** and close the issue when done
 or stepping away. After seven days without updates, a maintainer may explicitly release and
-close it before reassignment. See the [claim lifecycle](docs/CONTRIBUTOR_SITE.md#claim-lifecycle).
+close it before reassignment. See the [claim lifecycle](.github/CONTRIBUTOR_SITE.md#claim-lifecycle).
 
 ```sh
 python -I tools/match.py show 0x00100000
@@ -137,7 +137,7 @@ it by hand.
 - [docs/research.md](docs/research.md): research notes by subsystem and topic. Open only what
   your function or class touches.
 - [docs/blockers.md](docs/blockers.md): what currently stops work.
-- [docs/evidence.md](docs/evidence.md): what a finding must show before it is written down.
+- [docs/findings/evidence.md](docs/findings/evidence.md): what a finding must show before it is written down.
 
 AI agents follow [AGENTS.md](AGENTS.md) and [docs/README.md](docs/README.md); you do not need
 to read those to contribute.

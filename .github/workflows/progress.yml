@@ -28,7 +28,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Headers kept for the tracked sources (docs/foundation.md, F1)
+      - name: Headers kept for the tracked sources (scripts/foundation.md, F1)
         run: |
           python -I -m unittest discover -s scripts -p 'test_headers_policy.py'
           python -I scripts/headers_policy.py check

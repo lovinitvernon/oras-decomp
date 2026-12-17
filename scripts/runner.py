@@ -10,7 +10,7 @@ parallel) and writes a result file: for each function the status (match, hack, m
 differ, error), the words that differ, the open relocations, the size and the hash of the
 source's text, with the tools' commit and the compiler. Nothing of the game is in it, so it
 can be committed or posted on a pull request: this is how a candidate written without the
-game (a remote agent, docs/foundation.md F8) becomes a checked result. It writes no source
+game (a remote agent, scripts/foundation.md F8) becomes a checked result. It writes no source
 and no ledger; a source that matches goes to src/ by a person or an agent, and
 `scripts/report.py record` then counts it.
 

@@ -25,11 +25,11 @@ Reuse existing:
 ## Documentation and context
 
 Every agent (Claude and Gemini through `CLAUDE.md`/`GEMINI.md`, Codex and DeepSeek through
-`AGENTS.md`) starts from `AGENTS.md` and [README.md](README.md) only. Then read
-[status.md](status.md) and, from the [research index](research.md), only the notes the task
+`AGENTS.md`) starts from `AGENTS.md` and [README.md](../docs/README.md) only. Then read
+[status.md](../docs/status.md) and, from the [research index](../docs/research.md), only the notes the task
 touches; do not load `log/`, the whole `findings/` folder or `foundation.md` to start.
 
-Record results where [README.md](README.md) says (claims, findings, decisions, blockers, log),
+Record results where [README.md](../docs/README.md) says (claims, findings, decisions, blockers, log),
 regenerate `status.md` with `python -I scripts/status.py`, and keep
 `python -I scripts/docs_budget.py` passing: split a growing note by topic, never trim evidence.
 
@@ -86,7 +86,7 @@ Maintainer authorization does not permit fabricated matches, compiler workaround
 
 These rules primarily define the workflow for external contributors and agents acting on their behalf.
 
-Agents explicitly authorized by the repository maintainer to perform project development, research, tooling maintenance or integration should additionally follow `docs/maintainer-workflow.md`.
+Agents explicitly authorized by the repository maintainer to perform project development, research, tooling maintenance or integration should additionally follow `.github/maintainer-workflow.md`.
 
 Maintainer-authorized agents may use broader development workflows when explicitly permitted, including shared tooling, configuration migrations, automated matching, local repository management and research coordination.
 

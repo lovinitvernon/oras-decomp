@@ -42,7 +42,7 @@ from its pool:
   u64update    updates *self in place using an 8-byte out-param call
   fieldcleanup24 releases m_obj24 (slot 4), calls helper on m_obj20, and returns 1
 
-A copy that is matched already, listed in docs/skipped.md, has a file, or is not a whole
+A copy that is matched already, listed in docs/findings/skipped.md, has a file, or is not a whole
 function (scripts/scan.py) is left out. Each source goes to src/<program>/unsorted/<name>.cpp
 (the file's name is the function's, a destructor's its class's: a static initializer is
 named after its file). Nothing is

@@ -6,7 +6,7 @@ You are given functions of Alpha Sapphire v1.4 (addresses) and must write C++ th
 compiler turns into the same bytes. The compiler is the judge, not you. These rules are for
 people too, and every quality, honesty, licensing and proprietary-data rule here applies to
 every agent. Agents the maintainer has explicitly authorized for development, research,
-tooling or integration also follow [docs/maintainer-workflow.md](docs/maintainer-workflow.md)
+tooling or integration also follow [.github/maintainer-workflow.md](.github/maintainer-workflow.md)
 (the authoritative workspace and resource rules). Access to the repository is not that
 authorization.
 
@@ -69,7 +69,7 @@ middle of another function; do not write a source for it.
 entries sorted out) and `scripts/gen3.py` checks a batch of sources written for them
 (`scripts/batches/`), keeping only MATCH. Shared class headers (one layout, several functions)
 are defined once in `scripts/batches/classes.py`, which every batch imports. Entries given up on
-go in `docs/skipped.md` with the reason, which scan.py then leaves out.
+go in `docs/findings/skipped.md` with the reason, which scan.py then leaves out.
 
 ## Writing
 
