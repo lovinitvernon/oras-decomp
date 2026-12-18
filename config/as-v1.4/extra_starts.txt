@@ -137,3 +137,7 @@ code.bin 003A5290  # 003A5270 ends before it; 1 reference from outside (b at 004
 code.bin 003B0948  # 003B08F8 ends before it; 1 reference from outside (b at 003B1744); it walks to its own exit
 code.bin 004110E4  # 004110BC ends before it; 1 reference from outside (b at 004166F0); it walks to its own exit
 code.bin 0051C77C  # 0051C720 ends before it; 2 references from outside (b at 0051DBE8, b at 0051DC2C); it walks to its own exit
+
+# Pointer-reached starts (17 Dec 2026): eonRS Play stopped on an unregistered call target; scripts/inventory.py source `referenced`.
+code.bin 001BB000  # a B to 001BC6E4 at the start of a page-aligned block; 001BAF5C returns at 001BAFB8 and 001BAFBC is a word and 0xFF padding; the one reference is a stored pointer (word at 001C15BC, the thread trampoline at 001C15C0 calls it with bx r1); Ghidra has a thunk here. eonRS Launcher Play stopped on a call to it (VBlank 2731)
+code.bin 001BC6E4  # PUSH {r4-r11,ip,lr} prologue after 001BC6B0's computed jump (add pc, r5, r6 at 001BC6E0); referenced by the b at 001BB000; Ghidra has a function here to 001BC8C4

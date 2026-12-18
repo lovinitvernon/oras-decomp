@@ -15,6 +15,10 @@ Sources, each a claim about one address:
                  code.bin` of an independent project, never one seeded from the table)
     tailstarts   tools/tailstarts.py: a tail call the linker made a NOP ends the function before
     unreached    tools/unreached.py: code after a function's end that nothing in it reaches
+    referenced   (against another source's missing start) an ARM b/bl/blx from outside the
+                 entry it falls in, or a word anywhere in the image holding its address: a
+                 function reached only through a pointer (a thread entry, a callback) has no
+                 other trace. Thumb branches are not read (a known gap: they only add)
   false start (the table has an entry here that is not a function's start)
     inside       Ghidra's function containing it starts earlier and runs past it
     runs_past    the entry before, walked as a function, has no exit before this start
@@ -44,7 +48,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools")]
 import config  # noqa: E402
 
-CLAIM = {"ghidra": "missing", "tailstarts": "missing", "unreached": "missing",
+CLAIM = {"ghidra": "missing", "tailstarts": "missing", "unreached": "missing", "referenced": "missing",
          "inside": "false", "runs_past": "false", "pool_past": "false", "mode": "mode",
          "through": "false"}
 OPPOSITE = {"missing": "false", "false": "missing", "mode": None}
@@ -70,14 +74,15 @@ def matched():
     return out
 
 
-def ghidra(path):
-    """[(entry, end, mode, contiguous)] of a `ghidra_server.py table` export, thunks left out.
+def ghidra(path, thunks=False):
+    """[(entry, end, mode, contiguous)] of a `ghidra_server.py table` export, thunks left out
+    (but with thunks=True: a thunk reached only through a pointer is a function of its own).
     contiguous: the body is every byte from entry to end (a jump table's words, which Ghidra
     keeps out of a body, make it not), so an address before end is inside its code."""
     out = []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         p = line.split()
-        if len(p) >= 5 and re.fullmatch(r"[0-9A-Fa-f]+", p[0]) and p[4] != "thunk":
+        if len(p) >= 5 and re.fullmatch(r"[0-9A-Fa-f]+", p[0]) and (thunks or p[4] != "thunk"):
             e, end = int(p[0], 16), int(p[1], 16)
             out.append((e, end, p[3], end - e == int(p[2])))
     return out
@@ -234,6 +239,27 @@ def collect(rows, ghidra_path=None, lists=None):
                 host = ghidra_inside(a) if ghidra_inside and module == "code.bin" else None
                 if host is not None:
                     found[(module, a)]["through"] = f"Ghidra's {host:08X} runs through it"
+    # referenced: a missing start some other source claims, which something outside the entry it
+    # falls in branches to or points at (the evidence review() asks for, read here as a source)
+    if ghidra_path:
+        for e, end, mode, _ in ghidra(ghidra_path, thunks=True):
+            if e not in code and ("code.bin", e) not in found:
+                found[("code.bin", e)]["ghidra"] = f"Ghidra {mode} thunk, to {end:08X}"
+    claimed = defaultdict(set)
+    for (module, a), src in found.items():
+        if any(CLAIM[s] == "missing" for s in src) and a not in rows.get(module, {}):
+            claimed[module].add(a)
+    for module, wanted in claimed.items():
+        entries = rows.get(module, {})
+        starts = sorted(entries)
+        import bisect
+        for a, refs in references(module, wanted).items():
+            k = bisect.bisect_right(starts, a) - 1
+            lo = starts[k] if k >= 0 else a
+            hi = starts[k + 1] if k + 1 < len(starts) else a + 1
+            ext = outside(refs, lo, hi)
+            if ext:
+                found[(module, a)]["referenced"] = ", ".join(f"{kd} at {f:08X}" for f, kd in ext[:3]) + (", ..." if len(ext) > 3 else "")
     for module, entries in rows.items():
         starts = sorted(entries)
         for a, nxt in zip(starts, starts[1:]):
