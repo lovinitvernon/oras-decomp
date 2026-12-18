@@ -123,6 +123,20 @@ counts that code in its body and `functable.py` refuses a body that runs past th
 They wait for the tail-call targets' boundaries (themselves unverified starts) or a tools change
 that measures a body's contiguous part (tools fork policy).
 
+**`referenced` and `runtime` sources (17 Dec).** `inventory.py` gained the source `referenced`
+(an outside ARM branch or a stored pointer at another source's missing start). The next review
+reported 574 verified missing starts, but 569 of them had `referenced` as one of their two
+sources: the review's outside-reference test is that same evidence, so it counted twice. The
+review now calls such a proposal uncertain unless two other sources agree: **5 verified, 3
+contradicted, 642 uncertain** (650 proposed, after the two starts of `3b486ff`). Nothing was
+applied. Most are in CRO modules, which the independent Ghidra export (code.bin only) does not
+cover: an independent per-module export is the third source they need.
+`inventory.py runtime <boot_report.json>...` collects eonRS's `unregistered_targets` (calls the
+lifted game made where the table has no start) into the `runtime` source, and
+`research_queue.py` ranks such functions higher once they are in the table. A runtime target
+can also be a computed jump inside a function (`0x001BDA48`), so it is a claim for the review,
+never applied alone.
+
 **Research leads (not an inventory restart):** those 4, and `0x00335B90`, verified by the first
 review and uncertain after the fix (the start after it is an unverified exclusion, so the walk
 reaches no exit before it). Each needs one boundary settled, not a new survey.

@@ -7,6 +7,9 @@ evidence (config/<version>/excluded_starts.txt, extra_starts.txt, tools/functabl
   python -I scripts/inventory.py review               the proposals checked one by one:
                                                       build/<version>/inventory/review.md,
                                                       verified_{extra,excluded}_starts.txt
+  python -I scripts/inventory.py runtime <boot_report.json>...
+                                                      add eonRS's interpreted call targets to
+                                                      build/<version>/runtime.txt (the runtime source)
 
 Sources, each a claim about one address:
 
@@ -19,6 +22,9 @@ Sources, each a claim about one address:
                  entry it falls in, or a word anywhere in the image holding its address: a
                  function reached only through a pointer (a thread entry, a callback) has no
                  other trace. Thumb branches are not read (a known gap: they only add)
+    runtime      eonRS ran the game and something called or jumped here, where the table has no
+                 start (its boot report's `unregistered_targets`, collected by `runtime`). A
+                 computed jump inside a function lands here too, so it is a claim, not a proof
   false start (the table has an entry here that is not a function's start)
     inside       Ghidra's function containing it starts earlier and runs past it
     runs_past    the entry before, walked as a function, has no exit before this start
@@ -49,6 +55,7 @@ sys.path[:0] = [str(ROOT / "tools")]
 import config  # noqa: E402
 
 CLAIM = {"ghidra": "missing", "tailstarts": "missing", "unreached": "missing", "referenced": "missing",
+         "runtime": "missing",
          "inside": "false", "runs_past": "false", "pool_past": "false", "mode": "mode",
          "through": "false"}
 OPPOSITE = {"missing": "false", "false": "missing", "mode": None}
@@ -232,10 +239,10 @@ def collect(rows, ghidra_path=None, lists=None):
         ghidra_inside = inside
     else:
         ghidra_inside = None
-    for name in ("tailstarts", "unreached"):
+    for name in ("tailstarts", "unreached", "runtime"):
         for module, a in (lists or {}).get(name, listed(config.BUILD / f"{name}.txt")):
             if a not in rows.get(module, {}):
-                found[(module, a)][name] = "proposed"
+                found[(module, a)][name] = "called at run time (eonRS)" if name == "runtime" else "proposed"
                 host = ghidra_inside(a) if ghidra_inside and module == "code.bin" else None
                 if host is not None:
                     found[(module, a)]["through"] = f"Ghidra's {host:08X} runs through it"
@@ -330,6 +337,38 @@ def outside(refs, lo, hi):
 
 
 VERIFIED, CONTRADICTED, UNCERTAIN = "verified", "contradicted", "uncertain"
+
+
+def independent(sources):
+    """whether a proposal's sources leave the review's outside-reference check independent:
+    `referenced` is that same check read as a source, so it needs two other sources beside it."""
+    names = set(re.findall(r"\b(\w+): ", sources))
+    return "referenced" not in names or len(names - {"referenced"}) >= 2
+
+
+def runtime(reports):
+    """merge eonRS boot reports' `unregistered_targets` into build/<version>/runtime.txt."""
+    import json
+    path = config.BUILD / "runtime.txt"
+    seen = {}
+    for module, a in listed(path):
+        seen[(module, a)] = None
+    added = 0
+    for report in reports:
+        data = json.loads(Path(report).read_text(encoding="utf-8"))
+        for t in data.get("unregistered_targets", []):
+            ref = t["target"]
+            module = "code.bin" if ref["module"] == "main" else ref["module"]
+            if not ref["offset"].startswith("0x"):
+                continue                      # outside every module: nothing to place
+            key = (module, int(ref["offset"], 16))
+            if key not in seen:
+                seen[key] = t["calls"]
+                added += 1
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("# eonRS call targets with no table start (scripts/inventory.py runtime)\n"
+                    + "".join(f"{m} {a:08X}\n" for m, a in sorted(seen)), encoding="utf-8", newline="\n")
+    print(f"{path.relative_to(ROOT).as_posix()}: {len(seen)} targets ({added} new)")
 
 
 def verdict_missing(before_ends, own_exit, ext, pooled):
@@ -429,6 +468,9 @@ def review():
                 own, _ = walk(module, a, after, thumb)
                 ext = outside(refs[module].get(a, []), before, after)
                 res, why = verdict_missing(stop == "exit", own == "exit", ext, a in readers)
+                if res == VERIFIED and not independent(sources):
+                    res, why = UNCERTAIN, ("its outside reference is also one of its two sources, so the review "
+                                           "has no check of its own: needs a third source (Ghidra, runtime)")
                 ok = res == VERIFIED
                 ev = (f"{before:08X} ends before it; {len(ext)} reference{'s' if len(ext) != 1 else ''} from outside"
                       f" ({', '.join(f'{kd} at {f:08X}' for f, kd in ext[:3])}{', ...' if len(ext) > 3 else ''});"
@@ -488,6 +530,9 @@ def review():
               "  and 130 of 300 real starts do.",
               "- **Uncertain**: not enough either way (most often: nothing outside references it, which",
               "  Thumb calls, relative tables or dead code also explain). Not applied without a person.",
+              "  A missing start whose two sources include `referenced` is uncertain too: that source is",
+              "  the review's own outside-reference check, so the review adds nothing independent to it",
+              "  until a third source (an independent Ghidra export, eonRS's `runtime`) agrees.",
               ]
     mp, rp, wrong, cn = controls()
     lines += ["", "## Controls (the same checks where the answer is known)", "",
@@ -516,6 +561,8 @@ def review():
 def main():
     if sys.argv[1:2] == ["review"]:
         return review()
+    if sys.argv[1:2] == ["runtime"]:
+        return runtime(sys.argv[2:])
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--ghidra", help="a `ghidra_server.py table code.bin` export of an independent analysis")
     a = ap.parse_args()
