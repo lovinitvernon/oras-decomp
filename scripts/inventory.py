@@ -212,22 +212,24 @@ def walk(module, lo, limit, thumb, readers=None):
 # -- the table --------------------------------------------------------------------------
 
 def collect(rows, ghidra_path=None, lists=None):
-    """{(module, address): {source: note}}."""
+    """{(module, address): {source: note}}. ghidra_path: one export (code.bin's), or
+    {module: export} of an independent analysis, one `ghidra_server.py table` per program."""
+    import bisect
     found = defaultdict(dict)
-    code = rows.get("code.bin", {})
-    if ghidra_path:
-        funcs = ghidra(ghidra_path)
-        entries = {e: (end, mode, whole) for e, end, mode, whole in funcs}
+    exports = ghidra_path if isinstance(ghidra_path, dict) else ({"code.bin": ghidra_path} if ghidra_path else {})
+    insides = {}
+    for module, path in exports.items():
+        code = rows.get(module, {})
+        entries = {e: (end, mode, whole) for e, end, mode, whole in ghidra(path)}
         for e, (end, mode, _) in entries.items():
             r = code.get(e)
             if r is None:
-                found[("code.bin", e)]["ghidra"] = f"Ghidra {mode}, to {end:08X}"
+                found[(module, e)]["ghidra"] = f"Ghidra {mode}, to {end:08X}"
             elif r["mode"] != mode:
-                found[("code.bin", e)]["mode"] = f"table {r['mode']}, Ghidra {mode}"
+                found[(module, e)]["mode"] = f"table {r['mode']}, Ghidra {mode}"
         starts = sorted(entries)
-        import bisect
 
-        def inside(a):
+        def inside(a, starts=starts, entries=entries):
             k = bisect.bisect_right(starts, a) - 1
             if k >= 0 and starts[k] != a and entries[starts[k]][2] and entries[starts[k]][0] > a:
                 return starts[k]
@@ -235,23 +237,22 @@ def collect(rows, ghidra_path=None, lists=None):
         for a in code:
             host = inside(a)
             if host is not None:
-                found[("code.bin", a)]["inside"] = f"inside Ghidra's {host:08X}"
-        ghidra_inside = inside
-    else:
-        ghidra_inside = None
+                found[(module, a)]["inside"] = f"inside Ghidra's {host:08X}"
+        insides[module] = inside
     for name in ("tailstarts", "unreached", "runtime"):
         for module, a in (lists or {}).get(name, listed(config.BUILD / f"{name}.txt")):
             if a not in rows.get(module, {}):
                 found[(module, a)][name] = "called at run time (eonRS)" if name == "runtime" else "proposed"
-                host = ghidra_inside(a) if ghidra_inside and module == "code.bin" else None
+                host = insides[module](a) if module in insides else None
                 if host is not None:
                     found[(module, a)]["through"] = f"Ghidra's {host:08X} runs through it"
     # referenced: a missing start some other source claims, which something outside the entry it
     # falls in branches to or points at (the evidence review() asks for, read here as a source)
-    if ghidra_path:
-        for e, end, mode, _ in ghidra(ghidra_path, thunks=True):
-            if e not in code and ("code.bin", e) not in found:
-                found[("code.bin", e)]["ghidra"] = f"Ghidra {mode} thunk, to {end:08X}"
+    for module, path in exports.items():
+        code = rows.get(module, {})
+        for e, end, mode, _ in ghidra(path, thunks=True):
+            if e not in code and (module, e) not in found:
+                found[(module, e)]["ghidra"] = f"Ghidra {mode} thunk, to {end:08X}"
     claimed = defaultdict(set)
     for (module, a), src in found.items():
         if any(CLAIM[s] == "missing" for s in src) and a not in rows.get(module, {}):
@@ -564,12 +565,14 @@ def main():
     if sys.argv[1:2] == ["runtime"]:
         return runtime(sys.argv[2:])
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--ghidra", help="a `ghidra_server.py table code.bin` export of an independent analysis")
+    ap.add_argument("--ghidra", help="a `ghidra_server.py table code.bin` export of an independent analysis "
+                    "(default: build/<version>/inventory/ghidra_independent_<module>.txt, each program's)")
     a = ap.parse_args()
-    ghidra_path = a.ghidra
-    default = config.BUILD / "inventory" / "ghidra_independent_code.bin.txt"
-    if ghidra_path is None and default.exists():
-        ghidra_path = default
+    # one export per program: ghidra_independent_<module>.txt (code.bin, DllBattle, ...)
+    ghidra_path = {p.name[len("ghidra_independent_"):-len(".txt")]: p
+                   for p in sorted((config.BUILD / "inventory").glob("ghidra_independent_*.txt"))}
+    if a.ghidra:
+        ghidra_path["code.bin"] = Path(a.ghidra)
     rows = table()
     found = collect(rows, ghidra_path)
     out = rows_of(found, rows, matched())
