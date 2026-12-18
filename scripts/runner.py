@@ -300,6 +300,8 @@ def default_plan(name, near, tries=300, apply=False, local_model=None, local_mos
     py = [sys.executable, "-I"]
     work = config.BUILD / "runner" / name
     plan = [
+        # the hand-matched families (scripts/families.py): copies of a matched function, build-only
+        {"name": "families", "argv": py + ["scripts/families.py", "--all", "--build"]},
         {"name": "strategies", "prepare": "strategy", "argv": py + ["scripts/strategies.py", "try", "--list",
                                                                     str(work / "strategy.txt"), "--name", f"runner-{name}"]},
         {"name": "near-misses", "prepare": "near", "argv": py + ["tools/local/permute.py", "--resume", "--tries",
