@@ -129,8 +129,19 @@ reported 574 verified missing starts, but 569 of them had `referenced` as one of
 sources: the review's outside-reference test is that same evidence, so it counted twice. The
 review now calls such a proposal uncertain unless two other sources agree: **5 verified, 3
 contradicted, 642 uncertain** (650 proposed, after the two starts of `3b486ff`). Nothing was
-applied. Most are in CRO modules, which the independent Ghidra export (code.bin only) does not
-cover: an independent per-module export is the third source they need.
+applied. (409 of the 650 are in code.bin, 242 in modules; an earlier note here said most were
+in modules.)
+
+**Per-module Ghidra exports (17 Dec).** A fresh Ghidra 12.2 project of code.bin and all 145
+modules, made by `tools/local/ghidra_import.py --all-modules --analyze` with
+`MATCH_GHIDRA_PROJECT` pointed at a scratch folder and never seeded from the table, was exported
+per program with `ghidra_server.py table` to `build/as-v1.4/inventory/ghidra_independent_<module>.txt`
+(the code.bin export stays the 15 Dec snapshot); `inventory.py` reads them all. The review then
+gave **141 verified, 9 contradicted, 618 uncertain** of 768 proposed missing starts (136 newly
+verified, all but 5 in modules: DllBattle 32, DllField 26, DllBox 11, DllBag 7, ...); its
+control still verifies 1 of 500 known mid-function addresses. 497 stay uncertain for want of
+a third source: Ghidra itself does not start a function there. Nothing was applied: the
+verified list (`verified_extra_starts.txt`) is the candidate for a reviewed table change.
 `inventory.py runtime <boot_report.json>...` collects eonRS's `unregistered_targets` (calls the
 lifted game made where the table has no start) into the `runtime` source, and
 `research_queue.py` ranks such functions higher once they are in the table. A runtime target
