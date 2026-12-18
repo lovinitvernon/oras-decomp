@@ -141,3 +141,137 @@ code.bin 0051C77C  # 0051C720 ends before it; 2 references from outside (b at 00
 # Pointer-reached starts (17 Dec 2026): eonRS Play stopped on an unregistered call target; scripts/inventory.py source `referenced`.
 code.bin 001BB000  # a B to 001BC6E4 at the start of a page-aligned block; 001BAF5C returns at 001BAFB8 and 001BAFBC is a word and 0xFF padding; the one reference is a stored pointer (word at 001C15BC, the thread trampoline at 001C15C0 calls it with bx r1); Ghidra has a thunk here. eonRS Launcher Play stopped on a call to it (VBlank 2731)
 code.bin 001BC6E4  # PUSH {r4-r11,ip,lr} prologue after 001BC6B0's computed jump (add pc, r5, r6 at 001BC6E0); referenced by the b at 001BB000; Ghidra has a function here to 001BC8C4
+# 132 of 136 verified by scripts/inventory.py review with the per-module independent Ghidra exports (F6, 18 Dec 2026): two sources and independent checks on each.
+# Held back: code.bin 0011E1DC 001242E0 001487F0 0014FE54 (as above) and 00483B4C (needs the shared project's analysis of its host; the module bodies come from the independent project); DllBag 00004798 (Ghidra's body runs to 000057B0, past the next start 00004964); DllField 00021B20, DllPssIconSelect 000018B8, DllUSAreaFriendShip 00001F20 (the function before would keep more body bytes than its new extent: it runs on elsewhere)
+DllBag 00002560  # 0000255C ends before it; 2 references from outside (b at 0000389C, b at 000039F4); it walks to its own exit
+DllBag 00002A80  # 00002A40 ends before it; 3 references from outside (b at 00002470, b at 00004928, word at 000198F8); it walks to its own exit
+DllBag 00002B48  # 00002B38 ends before it; 2 references from outside (bl at 000073B4, b at 0000F284); it walks to its own exit
+DllBag 0000628C  # 0000618C ends before it; 2 references from outside (b at 0000779C, b at 00010CAC); it walks to its own exit
+DllBag 000072BC  # 000072A8 ends before it; 2 references from outside (b at 0000249C, b at 00004958); it walks to its own exit
+DllBag 0000EA18  # 0000E788 ends before it; 2 references from outside (b at 000100D0, b at 0001178C); it walks to its own exit
+DllBattle 0000B6B0  # 0000B664 ends before it; 1 reference from outside (b at 00005110); it walks to its own exit
+DllBattle 00013610  # 0001360C ends before it; 1 reference from outside (b at 0001393C); it walks to its own exit
+DllBattle 00035338  # 000351D8 ends before it; 1 reference from outside (b at 00036150); it walks to its own exit
+DllBattle 0004DE0C  # 0004DCB4 ends before it; 2 references from outside (bl at 0003F6A4, b at 0004276C); it walks to its own exit
+DllBattle 0004EAC4  # 0004EAB4 ends before it; 3 references from outside (b at 000CAB28, b at 000CC4D4, b at 000CC9B4); it walks to its own exit
+DllBattle 0004F204  # 0004F1F0 ends before it; 2 references from outside (b at 000C304C, b at 000C3914); it walks to its own exit
+DllBattle 0004F39C  # 0004F388 ends before it; 2 references from outside (b at 000C1A14, b at 000C24D0); it walks to its own exit
+DllBattle 000503FC  # 000503F4 ends before it; 8 references from outside (b at 000B04BC, b at 000B095C, b at 000B0EC8, ...); it walks to its own exit
+DllBattle 00050B84  # 00050B7C ends before it; 6 references from outside (b at 000AEFF0, b at 000AF3CC, b at 000AF634, ...); it walks to its own exit
+DllBattle 00059570  # 000593F8 ends before it; 3 references from outside (b at 0004E4E8, bl at 000AC2A8, bl at 000AC334); it walks to its own exit
+DllBattle 0006302C  # 00063028 ends before it; 5 references from outside (b at 0002C6B8, bl at 0002DA40, bl at 00048D20, ...); it walks to its own exit
+DllBattle 00063610  # 000634A8 ends before it; 6 references from outside (bl at 0002C4CC, bl at 0002C69C, bl at 0005CBA0, ...); it walks to its own exit
+DllBattle 0006A73C  # 0006A408 ends before it; 2 references from outside (b at 000259D4, bl at 0006C338); it walks to its own exit
+DllBattle 0006C034  # 0006BF0C ends before it; 5 references from outside (bl at 00020D2C, b at 00024288, bl at 00066DF4, ...); it walks to its own exit
+DllBattle 0006D7CC  # 0006D748 ends before it; 4 references from outside (b at 000CE2FC, b at 000CEEEC, b at 000CF014, ...); it walks to its own exit
+DllBattle 0006DDDC  # 0006DBB8 ends before it; 2 references from outside (bl at 0006C78C, b at 00070DD4); it walks to its own exit
+DllBattle 00072D10  # 00072C7C ends before it; 3 references from outside (bl at 000178EC, bl at 00073910, b at 00073920); it walks to its own exit
+DllBattle 000739EC  # 0007399C ends before it; 8 references from outside (b at 000153DC, bl at 00015D28, bl at 00016530, ...); it walks to its own exit
+DllBattle 0007559C  # 00075594 ends before it; 1 reference from outside (b at 000111CC); it walks to its own exit
+DllBattle 000938A8  # 00093880 ends before it; 1 reference from outside (b at 00093AE4); it walks to its own exit
+DllBattle 00094278  # 00094250 ends before it; 1 reference from outside (b at 00094508); it walks to its own exit
+DllBattle 000956C4  # 000956B0 ends before it; 1 reference from outside (b at 00095350); it walks to its own exit
+DllBattle 000960E0  # 000960B8 ends before it; 1 reference from outside (b at 00095F88); it walks to its own exit
+DllBattle 00096DFC  # 00096DD4 ends before it; 1 reference from outside (b at 000969D0); it walks to its own exit
+DllBattle 000977B4  # 0009778C ends before it; 1 reference from outside (b at 000974AC); it walks to its own exit
+DllBattle 000A1BA4  # 000A1A24 ends before it; 1 reference from outside (b at 000A1844); it walks to its own exit
+DllBattle 000A34B8  # 000A3398 ends before it; 1 reference from outside (b at 000A2DA4); it walks to its own exit
+DllBattle 000A4164  # 000A3EFC ends before it; 1 reference from outside (b at 000A3C3C); it walks to its own exit
+DllBattle 000C0E28  # 000C0DC8 ends before it; 2 references from outside (b at 0004F1E8, b at 000C4BDC); it walks to its own exit
+DllBattle 000C1DFC  # 000C1DF8 ends before it; 1 reference from outside (b at 000BE9D8); it walks to its own exit
+DllBattle 000D1410  # 000D13E4 ends before it; 1 reference from outside (b at 000D2DE0); it walks to its own exit
+DllBattle 000D1E08  # 000D1DDC ends before it; 1 reference from outside (b at 000D2EE0); it walks to its own exit
+DllBattleMatch 0000C36C  # 0000C2C0 ends before it; 1 reference from outside (b at 0001B2A8); it walks to its own exit
+DllBattleVideoPlayer 0000C338  # 0000C2B8 ends before it; 2 references from outside (b at 00005978, b at 0000A630); it walks to its own exit
+DllBattleVideoSave 00001200  # 000011F0 ends before it; 17 references from outside (bl at 00000EB0, bl at 00000FD4, bl at 00001004, ...); it walks to its own exit
+DllBox 000015D8  # 000015CC ends before it; 2 references from outside (b at 00001DC0, b at 00001EE0); it walks to its own exit
+DllBox 00001F8C  # 00001EF8 ends before it; 1 reference from outside (b at 000101E8); it walks to its own exit
+DllBox 00002154  # 00002148 ends before it; 1 reference from outside (b at 00009834); it walks to its own exit
+DllBox 0000D168  # 0000D15C ends before it; 3 references from outside (b at 00015D9C, b at 00015DAC, b at 00015DD8); it walks to its own exit
+DllBox 0000D3CC  # 0000D3C0 ends before it; 5 references from outside (b at 00015434, b at 00015444, b at 00015454, ...); it walks to its own exit
+DllBox 0000D78C  # 0000D780 ends before it; 5 references from outside (b at 0000BBEC, b at 0000BBFC, b at 0000BC0C, ...); it walks to its own exit
+DllBox 0000DA70  # 0000DA64 ends before it; 6 references from outside (b at 0000B078, b at 0000B08C, b at 0000B0A0, ...); it walks to its own exit
+DllBox 0000E314  # 0000E308 ends before it; 3 references from outside (b at 0000909C, b at 000090AC, b at 000090BC); it walks to its own exit
+DllBox 000100C4  # 000100B8 ends before it; 4 references from outside (b at 00002F90, b at 00002FA0, b at 00002FB0, ...); it walks to its own exit
+DllBox 0001114C  # 00010FFC ends before it; 16 references from outside (b at 00001E70, b at 00001EA0, b at 00003074, ...); it walks to its own exit
+DllBox 000122D0  # 00012230 ends before it; 129 references from outside (bl at 00001158, bl at 000019EC, bl at 00001B34, ...); it walks to its own exit
+DllColosseum 00001E54  # 00001E4C ends before it; 2 references from outside (b at 00000EF4, bl at 00001D20); it walks to its own exit
+DllColosseum 00003790  # 00003670 ends before it; 2 references from outside (b at 00000EE4, b at 00000FD8); it walks to its own exit
+DllDendouDemo 000025E4  # 00002480 ends before it; 1 reference from outside (b at 00003600); it walks to its own exit
+DllDendouPC 000011AC  # 0000116C ends before it; 1 reference from outside (b at 00001094); it walks to its own exit
+DllDendouPC 000015D8  # 000013A0 ends before it; 2 references from outside (b at 00000A14, b at 00000A2C); it walks to its own exit
+DllDendouPC 00002088  # 00001F64 ends before it; 1 reference from outside (b at 00002DD0); it walks to its own exit
+DllField 0003B74C  # 0003B6A8 ends before it; 1 reference from outside (b at 0002B408); it walks to its own exit
+DllField 00041BF4  # 00041BE0 ends before it; 1 reference from outside (b at 00043990); it walks to its own exit
+DllField 000657F4  # 000657E4 ends before it; 1 reference from outside (b at 000E4B80); it walks to its own exit
+DllField 00065D44  # 00065D24 ends before it; 1 reference from outside (b at 000E353C); it walks to its own exit
+DllField 000662F4  # 000662E4 ends before it; 3 references from outside (b at 000E2018, b at 000E3220, b at 000E33EC); it walks to its own exit
+DllField 000665F4  # 000665EC ends before it; 1 reference from outside (b at 000DF6C8); it walks to its own exit
+DllField 00066958  # 00066950 ends before it; 1 reference from outside (b at 000DE178); it walks to its own exit
+DllField 00066A0C  # 00066A04 ends before it; 10 references from outside (b at 000DEED8, b at 000DEF34, b at 000DEF90, ...); it walks to its own exit
+DllField 00066C70  # 00066C64 ends before it; 1 reference from outside (b at 000DF68C); it walks to its own exit
+DllField 0006832C  # 00068320 ends before it; 3 references from outside (b at 000DBB34, b at 000DBB5C, b at 000DCE3C); it walks to its own exit
+DllField 0006A8D8  # 0006A754 ends before it; 4 references from outside (b at 000CD130, b at 000CE774, b at 000E97FC, ...); it walks to its own exit
+DllField 000751B0  # 000751A4 ends before it; 2 references from outside (b at 000A61DC, b at 000A6BBC); it walks to its own exit
+DllField 00075324  # 000751B0 ends before it; 2 references from outside (b at 000A56C4, b at 000A5A98); it walks to its own exit
+DllField 00075CA0  # 00075C1C ends before it; 2 references from outside (b at 000A2B20, b at 000A3374); it walks to its own exit
+DllField 000771D4  # 00077120 ends before it; 1 reference from outside (b at 000A2240); it walks to its own exit
+DllField 00081DA4  # 00081D9C ends before it; 1 reference from outside (b at 00040850); it walks to its own exit
+DllField 000830D8  # 000830D0 ends before it; 4 references from outside (b at 00046708, b at 00046A48, b at 0004A194, ...); it walks to its own exit
+DllField 00084930  # 00084848 ends before it; 8 references from outside (b at 00084D38, bl at 000854C0, bl at 00085530, ...); it walks to its own exit
+DllField 00092970  # 00092888 ends before it; 6 references from outside (bl at 0000DA44, bl at 0000E844, bl at 0000E980, ...); it walks to its own exit
+DllField 000A6C08  # 000A6BC0 ends before it; 1 reference from outside (b at 000A6404); it walks to its own exit
+DllField 000ABBC4  # 000AB988 ends before it; 1 reference from outside (b at 000A7F88); it walks to its own exit
+DllField 000B3FAC  # 000B3F4C ends before it; 1 reference from outside (b at 000B459C); it walks to its own exit
+DllField 000B8328  # 000B8324 ends before it; 2 references from outside (b at 000B831C, b at 000E9BD4); it walks to its own exit
+DllField 000CCE78  # 000CCE74 ends before it; 1 reference from outside (b at 000CAF60); it walks to its own exit
+DllField 000CF2B4  # 000CF234 ends before it; 1 reference from outside (b at 000CAF78); it walks to its own exit
+DllFieldDemo 000012EC  # 00001134 ends before it; 2 references from outside (bl at 00001F04, b at 00001F54); it walks to its own exit
+DllFieldEventSlopeSlip 00000488  # 0000045C ends before it; 1 reference from outside (b at 00000834); it walks to its own exit
+DllGameSync 000031D0  # 00003178 ends before it; 3 references from outside (bl at 00001B4C, bl at 00001C08, b at 00002874); it walks to its own exit
+DllGameSync 000034E8  # 0000345C ends before it; 1 reference from outside (b at 0000262C); it walks to its own exit
+DllGts 00007E00  # 00007DDC ends before it; 3 references from outside (b at 0000849C, word at 00021678, word at 00025660); it walks to its own exit
+DllHeading 000059C0  # 000058FC ends before it; 2 references from outside (bl at 000057C8, b at 00005840); it walks to its own exit
+DllHologramMail 00007504  # 00007458 ends before it; 2 references from outside (bl at 000058C8, b at 0000CE14); it walks to its own exit
+DllHologramMail 0000A9D4  # 0000A950 ends before it; 1 reference from outside (b at 00006410); it walks to its own exit
+DllKawaigari 000416C4  # 000416A8 ends before it; 1 reference from outside (b at 00042DDC); it walks to its own exit
+DllKawaigari 00043060  # 00042F30 ends before it; 1 reference from outside (b at 00042E78); it walks to its own exit
+DllKawaigariArrange 000018DC  # 000017C8 ends before it; 2 references from outside (b at 000057B0, b at 000057C4); it walks to its own exit
+DllKawaigariArrange 00002C80  # 00002740 ends before it; 2 references from outside (b at 00000F7C, b at 000026CC); it walks to its own exit
+DllPCMenu 000005E4  # 000005E0 ends before it; 1 reference from outside (b at 00000C1C); it walks to its own exit
+DllPCMenu 0000158C  # 00001568 ends before it; 3 references from outside (b at 00001324, b at 00001EAC, b at 000022B0); it walks to its own exit
+DllPoke3Select 00002B4C  # 00002B44 ends before it; 1 reference from outside (b at 000047B8); it walks to its own exit
+DllPokeList 0000EC90  # 0000EC28 ends before it; 1 reference from outside (b at 0000E1C0); it walks to its own exit
+DllPokeList 00010124  # 00010070 ends before it; 1 reference from outside (b at 00010308); it walks to its own exit
+DllPorocCase 000035B0  # 000035A0 ends before it; 1 reference from outside (b at 000094BC); it walks to its own exit
+DllPorocCase 000037B0  # 000036EC ends before it; 1 reference from outside (b at 000094C4); it walks to its own exit
+DllPssIconSelect 00000598  # 0000055C ends before it; 1 reference from outside (b at 00000E24); it walks to its own exit
+DllReport 00001D2C  # 00001B58 ends before it; 2 references from outside (b at 00000F94, b at 000014C0); it walks to its own exit
+DllSangoStaffroll 00002BCC  # 00002BC4 ends before it; 4 references from outside (b at 00004028, b at 00004040, b at 00004098, ...); it walks to its own exit
+DllSangoStaffroll 0000305C  # 00002E4C ends before it; 2 references from outside (b at 00000A24, bl at 0000267C); it walks to its own exit
+DllSangoZukan 00011C70  # 00011C60 ends before it; 2 references from outside (bl at 00012634, b at 000222AC); it walks to its own exit
+DllSangoZukan 00012F28  # 00012EAC ends before it; 18 references from outside (bl at 000122FC, bl at 000123B8, bl at 00012490, ...); it walks to its own exit
+DllSangoZukan 0001FAE8  # 0001F908 ends before it; 1 reference from outside (b at 0001F344); it walks to its own exit
+DllSangoZukan 00028C88  # 00028C4C ends before it; 1 reference from outside (b at 00029914); it walks to its own exit
+DllSangoZukan 00029BC4  # 00029B34 ends before it; 1 reference from outside (b at 000298A8); it walks to its own exit
+DllShinkaDemo 00001058  # 00001044 ends before it; 1 reference from outside (b at 00000964); it walks to its own exit
+DllSkyTrip 0000751C  # 00007130 ends before it; 7 references from outside (b at 00004210, b at 000043A4, bl at 000050C4, ...); it walks to its own exit
+DllStatus 000032D4  # 000031D0 ends before it; 1 reference from outside (b at 0000E008); it walks to its own exit
+DllStatus 00005F70  # 00005E6C ends before it; 1 reference from outside (b at 00004FC0); it walks to its own exit
+DllTitle 0001C434  # 0001C42C ends before it; 1 reference from outside (word at 00021F30); it walks to its own exit
+DllTownmap 0000622C  # 000060E4 ends before it; 3 references from outside (b at 00001F0C, bl at 00002D6C, b at 0000C704); it walks to its own exit
+DllTownmap 0000720C  # 00007204 ends before it; 3 references from outside (bl at 000014B0, bl at 000069E0, b at 0000CF80); it walks to its own exit
+DllTownmap 00009960  # 000098D8 ends before it; 1 reference from outside (b at 0000A760); it walks to its own exit
+DllTradeDemo 0000119C  # 00001030 ends before it; 1 reference from outside (b at 000018C0); it walks to its own exit
+DllTradelist 000065C8  # 00006500 ends before it; 5 references from outside (b at 00002F94, b at 00004B94, b at 00004C40, ...); it walks to its own exit
+DllTradelist 0000966C  # 0000954C ends before it; 1 reference from outside (b at 00008374); it walks to its own exit
+DllTrainerCase 000020F4  # 000020EC ends before it; 4 references from outside (bl at 000009E4, b at 000039DC, bl at 00003A34, ...); it walks to its own exit
+DllTrialDownload 00004780  # 00004520 ends before it; 13 references from outside (bl at 00001708, bl at 00001734, bl at 00002504, ...); it walks to its own exit
+DllTrialDownload 00006264  # 000061A0 ends before it; 3 references from outside (bl at 00004194, bl at 00004290, b at 000044BC); it walks to its own exit
+DllUSAreaFriendShip 00001550  # 0000154C ends before it; 1 reference from outside (b at 000011D4); it walks to its own exit
+DllUSGymElec 0000262C  # 00002550 ends before it; 2 references from outside (b at 00000B3C, bl at 00000B44); it walks to its own exit
+DllUSPassage 0000153C  # 00001538 ends before it; 1 reference from outside (b at 00001B6C); it walks to its own exit
+DllUSSecretBase 000075EC  # 000075C8 ends before it; 3 references from outside (b at 00005AA0, b at 00005AB8, b at 00005ADC); it walks to its own exit
+DllUSSecretBase 0000769C  # 00007678 ends before it; 4 references from outside (b at 000056A4, b at 000056D8, b at 000056F0, ...); it walks to its own exit
+DllUSSecretBase 0000DF98  # 0000DDB4 ends before it; 1 reference from outside (b at 0000B4D0); it walks to its own exit
+DllWazaOmoidashi 00003254  # 00002EE8 ends before it; 3 references from outside (bl at 00002ED4, b at 00005248, bl at 000058E4); it walks to its own exit

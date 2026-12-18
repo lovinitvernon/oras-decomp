@@ -142,6 +142,19 @@ verified, all but 5 in modules: DllBattle 32, DllField 26, DllBox 11, DllBag 7, 
 control still verifies 1 of 500 known mid-function addresses. 497 stay uncertain for want of
 a third source: Ghidra itself does not start a function there. Nothing was applied: the
 verified list (`verified_extra_starts.txt`) is the candidate for a reviewed table change.
+
+**Applied (18 Dec, owner-requested, branch `tables/f6-module-starts`): 132 of the 141.** The
+module bodies come from the independent project (the shared one holds only code.bin and
+DllTitle), after `ghidra_server.py starts` there with every table start of the 40 affected
+modules, so its bodies end where the table's functions do. `functable.py --update`: 132 rows
+added (ARM, every one with a body), 131 neighbours re-ended (`end`/`body` only), nothing else;
+`classify.py` filled only the new rows' library. Omega Ruby: `tools/versions.py` maps all 132
+and their hosts `same`; master's `map.csv` takes only those rows; `version_table.py or-v1.4` 0
+problems. No host is in a ledger. Held back 9: the five code.bin ones (four are the 16 Dec
+held-back starts; 0x00483B4C needs the shared project's body for its host), DllBag 0x00004798
+(Ghidra's body runs past the next start) and DllField 0x00021B20, DllPssIconSelect 0x000018B8,
+DllUSAreaFriendShip 0x00001F20 (the function before would keep more body bytes than its new
+extent).
 `inventory.py runtime <boot_report.json>...` collects eonRS's `unregistered_targets` (calls the
 lifted game made where the table has no start) into the `runtime` source, and
 `research_queue.py` ranks such functions higher once they are in the table. A runtime target
