@@ -771,7 +771,6 @@
 /field/PositionRail.h
 /field/PositionVector.h
 /field/PseudoLightingListener.h
-/field/RailSystemCameraBehind.h
 /field/SubWindowProc.h
 /field/mmodel/ActionCmdActionSitEx.h
 /field/mmodel/ActionCmdActionSitStandEx.h
