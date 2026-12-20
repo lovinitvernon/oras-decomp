@@ -74,8 +74,11 @@ in the fork's working tree, not yet on a branch or pinned.
 
 - Use `fpreg` only where the default set cannot give the game's float copies, and say so
   in the source. It is one set for a whole function, never a way to try flags.
-- Not covered yet: `scripts/runner.py verify` and `import`, `tools/local/permute.py` and the
-  generators check with the default set only, so a `set=fpreg` source shows as `differ` there.
+- `scripts/runner.py verify` and `import` read `set=` too: each function is checked with the
+  set its `//!` line names, the result row says which, and a name `flagsets.txt` does not
+  have is an `error` of that function (an outsider's answer cannot bring its own flags).
+- Not covered yet: `tools/local/permute.py` and the generators check with the default set
+  only.
 
 ## Tried, not matched
 

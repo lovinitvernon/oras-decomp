@@ -56,9 +56,10 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import attempts
 import config
+import honest
 import match
 
-LINE = re.compile(r"^[ \t]*(?://|/\*)![ \t]*(\S+)(?:[ \t]+(?!\w+=)(\S+))?", re.M)
+LINE = re.compile(r"^[ \t]*(?://|/\*)![ \t]*(\S+)(?:[ \t]+(?!\w+=)(\S+))?((?:[ \t]+\w+=\S+)*)", re.M)
 SCHEMA = 1
 
 
@@ -220,28 +221,50 @@ def tools_commit():
     return r.stdout.strip() or None
 
 
+def flagset_names():
+    """{name: (compiler, flags)} of the named lines of config/<version>/flagsets.txt."""
+    path = config.CONFIG / "flagsets.txt"
+    return honest.parse_flagsets(path.read_text(encoding="utf-8"))[1] if path.exists() else {}
+
+
 def verify(paths, out=None, overlay=None, headers=None):
     """{"results": [...]} for every //! function of the sources; written to out when given.
     overlay: a folder of proposed headers searched before include/ (an import's); the cache
     keys on it, so a result with a proposal is never taken for one without."""
     os.environ.setdefault("MATCH_TOOL", "runner.py verify")
-    jobs, rows = [], []
+    jobs, rows, results = [], [], []
+    named = flagset_names()
     for src in sources(paths):
         text = src.read_text(encoding="utf-8", errors="replace")
-        items = [(w, s or None) for w, s in LINE.findall(text)]
-        if items:
-            jobs.append((src, items, text))
-    flags = config.DEFAULT_FLAGS + (f" -I {overlay}" if overlay else "")
-    results = match.check_parallel([(str(s), items) for s, items, _ in jobs], flags=flags) if jobs else []
+        by_set = {}
+        for w, s, extra in LINE.findall(text):
+            by_set.setdefault(dict(o.split("=", 1) for o in extra.split()).get("set"), []).append((w, s or None))
+        for name, items in by_set.items():
+            jobs.append((src, items, text, name))
+    include = f" -I {overlay}" if overlay else ""
+    # one run for each flag set: the default, and the named lines of flagsets.txt a //! line
+    # asks for with set=<name>. a name the file does not have is an error of its functions,
+    # never a reason to stop: the source may be an outsider's answer
+    done = {}
+    for name in dict.fromkeys(j[3] for j in jobs):
+        mine = [n for n, j in enumerate(jobs) if j[3] == name]
+        if name is not None and name not in named:
+            for n in mine:
+                done[n] = ([("error", 0, 0, 0)] * len(jobs[n][1]), [f"no flag set '{name}' in flagsets.txt"])
+            continue
+        cc, flags = named[name] if name else (None, config.DEFAULT_FLAGS)
+        got = match.check_parallel([(str(jobs[n][0]), jobs[n][1]) for n in mine], cc=cc, flags=flags + include)
+        done.update(zip(mine, got))
+    results = [done[n] for n in range(len(jobs))]
     import hashlib
-    for (src, items, text), (res, tricks) in zip(jobs, results):
+    for (src, items, text, name), (res, tricks) in zip(jobs, results):
         try:
             rel = src.resolve().relative_to(ROOT).as_posix()
         except ValueError:
             rel = src.as_posix()
         for (where, sym), (status, diffs, opens, size) in zip(items, res):
             rows.append({"where": where, "symbol": sym, "source": rel, "status": status, "diffs": diffs,
-                         "opens": opens, "size": size,
+                         "opens": opens, "size": size, "set": name,
                          "note": attempts.note(tricks[0]) if status == "error" and tricks else None,
                          "tricks": [] if status == "error" else list(tricks),
                          "text": hashlib.sha256(text.encode("utf-8")).hexdigest()[:20]})
