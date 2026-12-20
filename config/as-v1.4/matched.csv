@@ -12304,6 +12304,7 @@ code.bin:0x0045C3C0,sub_0045C3C0,src/main/unsorted/sub_0045C3C0.cpp,8277b4c88394
 0x0045C3C8,sub_0045C3C8,src/main/generated/tiny_004.cpp,40d1d805d1547324
 0x0045C3D4,sub_0045C3D4,src/main/generated/tiny_004.cpp,03b321b49347f703
 0x0045C3D8,sub_0045C3D8,src/main/generated/tiny_004.cpp,7d429b6a39933de4
+code.bin:0x0045C498,sub_0045C498,src/main/unsorted/sub_0045C498.cpp,0320db6839ad1b68
 code.bin:0x0045C4C8,sub_0045C4C8,src/main/unsorted/sub_0045C4C8.cpp,52f8cb0ac30d28c9
 code.bin:0x0045C874,sub_0045C874,src/main/unsorted/sub_0045C874.cpp,bc372c22f145e7da
 code.bin:0x0045C8A4,sub_0045C8A4,src/main/unsorted/sub_0045C8A4.cpp,ac7665a9d56dd4bd
