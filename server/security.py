@@ -10,6 +10,9 @@ what it checks (each a row: requirement, ok, evidence):
   server's state or the maintainer's profile; no write outside the job; no other process; no
   connection to this host or the internet; the wall-clock limit stops a run
 - the source guard (server/guard.py) refuses the include tricks it is for
+- compiles run in an isolated worker that sees no host drive: not built yet, so this row
+  fails and public deployment stays refused (docs/findings/compiler-worker.md); the
+  restricted token reads whatever every user may read outside the protected folders
 - the contributor terms are final (TERMS_VERSION is not a draft) and GitHub joining is set up
 - simulated external contributors (server/simulate.py) ran against this code and every hostile
   one was refused, rate-limited or kept from the game, while the honest one got through
@@ -67,6 +70,9 @@ def run(root=ROOT, cc=None, simulate=False):
         why = guard.source_problems(text)
         rows.append((f"guard: {'refuses' if refuse else 'accepts'} {text.splitlines()[0][:50]!r}",
                      bool(why) == refuse, why or "accepted"))
+    rows.append(("isolation: compiles run in a worker that sees no host drive", False,
+                 "not built: outside the protected folders the sandbox reads what every user may read "
+                 "(docs/findings/compiler-worker.md)"))
     rows.append(("terms: final, not a draft", not TERMS_VERSION.startswith("draft"), TERMS_VERSION))
     rows.append(("joining: GitHub OAuth app configured", bool(os.environ.get("ORAS_GITHUB_CLIENT_ID")),
                  "ORAS_GITHUB_CLIENT_ID " + ("set" if os.environ.get("ORAS_GITHUB_CLIENT_ID") else "not set")))
