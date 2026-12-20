@@ -5,6 +5,8 @@
     python -m server block <login> | unblock <login>
     python -m server flags                                  open flags and messages
     python -m server accepted                               verified submissions: waiting, held, integrated
+    python -m server blockers [--limit N]                   what stops several functions from compiling
+    python -m server routes                                 the open functions by route and size band
     python -m server integrate [--limit N] [--commit] [--push] [--retry]
                                                             move the waiting ones into src/ and the ledgers
 
@@ -37,6 +39,8 @@ def main():
         sub.add_parser(name).add_argument("login")
     sub.add_parser("flags")
     sub.add_parser("accepted")
+    sub.add_parser("blockers").add_argument("--limit", type=int, default=40)
+    sub.add_parser("routes")
     s = sub.add_parser("integrate", help="see server/integrate.py")
     s.add_argument("--limit", type=int)
     s.add_argument("--commit", action="store_true")
@@ -73,6 +77,17 @@ def main():
     elif a.cmd == "integrate":
         from .integrate import Integrator
         Integrator(ROOT, store, git=os.environ.get("ORAS_GIT", "git")).integrate(a.limit, a.retry, a.commit or a.push, a.push)
+    elif a.cmd in ("blockers", "routes"):
+        core = build(store, verifier=None, derived=True)
+        if a.cmd == "blockers":
+            for r in core.blockers()[:a.limit]:
+                print(f"{r['open_bytes']:7} B open in {r['open_functions']:4} of {r['functions']:4} functions "
+                      f"({r['attempts']:5} attempts)  {r['kind']:21} {r['entity']}"
+                      + (f"   open: {', '.join(r['open_examples'])}" if r["open_examples"] else ""))
+        else:
+            for r in core.router.breakdown():
+                print(f"{r['route']:11} {r['band']:9} {r['functions']:6} functions {r['bytes']:9} B  "
+                      f"{r['with_lead']:5} with a lead")
     else:
         from .github import GitHub, Join
         from .web import make_server
@@ -82,14 +97,12 @@ def main():
         if a.no_verify:
             def verifier(sid, where, answer):
                 raise Refused("this server runs without a verify host")
+            verifier.refuses = True
         else:
             from .verify import RunnerVerifier
             verifier = RunnerVerifier()
         client = os.environ.get("ORAS_GITHUB_CLIENT_ID")
-        from .context import Context
-        derived = not a.no_derived and config.ORIG.is_dir()
-        context = Context(ROOT, config.CONFIG, config.Image if derived else None, ROOT / "build" / "dupes.json")
-        core = Core(store, Work(config.CONFIG), verifier, context=context)
+        core = build(store, verifier, derived=not a.no_derived)
         srv = make_server(core, Join(store, GitHub(client) if client else None), a.host, a.port,
                           Path(__file__).with_name("TERMS.md"))
         print(f"claim server on http://{a.host}:{a.port}  ({len(core.work.open)} open functions, "
@@ -98,6 +111,34 @@ def main():
             srv.serve_forever()
         except KeyboardInterrupt:
             pass
+
+
+def build(store, verifier, derived):
+    """the Core of this host: packet context, routing, and, where the attempts store is, its
+    leases, near misses and compiler notes (server/leases.py)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import config
+    from .context import Context
+    from .core import Core
+    from .route import Router
+    from .work import Work
+    derived = derived and config.ORIG.is_dir()
+    context = Context(ROOT, config.CONFIG, config.Image if derived else None, ROOT / "build" / "dupes.json")
+    work = Work(config.CONFIG)
+    kw = {}
+    attempts = Path(config.PATHS.get("knowledge", ROOT / "knowledge")) / "attempts.sqlite"    # as tools/attempts.py
+    if attempts.is_file():
+        from . import leases
+        v = config.VERSION
+        kw = {"leases": leases.LocalLeases(attempts, v), "tried": lambda w: leases.tried(attempts, v, w),
+              "notes": lambda: leases.error_notes(attempts, v)}
+        near = leases.near_misses(attempts, v)
+    else:
+        near = {}
+    router = Router(work, context.leads, near)
+    return Core(store, work, verifier, context=context, router=router,
+                service={"verify_host": verifier is not None and not getattr(verifier, "refuses", False),
+                         "derived_context": derived, "attempts_store": attempts.is_file()}, **kw)
 
 
 if __name__ == "__main__":

@@ -91,6 +91,17 @@ class SiteTests(unittest.TestCase):
         self.assertIn("cd decomp", pages["join.html"])
         self.assertIn("read AGENTS.md and set yourself up to contribute", pages["join.html"])
 
+    def test_live_page_reads_only_a_configured_https_server(self):
+        pages = site.render(self.progress, "example/decomp")
+        self.assertIn('data-server=""', pages["live.html"])          # no server: the page says not public
+        self.assertIn('src="live.js"', pages["live.html"])
+        self.assertNotIn('src="live.js"', pages["index.html"])
+        pages = site.render(self.progress, "example/decomp", "https://claims.example/")
+        self.assertIn('data-server="https://claims.example"', pages["live.html"])
+        for bad in ("http://claims.example", "https://x\"onload=1", "javascript:alert(1)"):
+            with self.assertRaises(ValueError):
+                site.render(self.progress, "example/decomp", bad)
+
     def test_size_breakdown_accounts_for_every_module(self):
         self.progress["modules"] = [{"name": f"module{i}", "bytes": i} for i in range(1, 15)]
         self.progress["totals"]["bytes"] = 105

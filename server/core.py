@@ -15,9 +15,12 @@ paths of public sources. the disassembly a contributor reads comes from their ow
 (`python -I tools/match.py show <where>`).
 """
 import random
+import re
 import time
 import traceback
 
+from .context import problems
+from .route import ROUTES, Router
 from .work import BANDS, PRACTICE
 
 TERMS_VERSION = "draft-2026-12-20"      # server/TERMS.md; a new version asks everyone again
@@ -36,15 +39,29 @@ PRACTICE_TO_PROMOTE = 5                 # verified practice matches: tier 0 -> 1
 MATCHES_FOR = {2: 25, 3: 200}           # verified matches that count: tier 1 -> 2 -> 3
 
 
+PATH = re.compile(r'"[^"]*",\s*line \d+:\s*')     # a compiler note's file and line: this machine's, not theirs
+
+
 class Refused(Exception):
     """the caller asked for something they may not have; the message is for their agent."""
 
 
 class Core:
-    def __init__(self, store, work, verifier, clock=time.time, rng=None, context=None):
+    def __init__(self, store, work, verifier, clock=time.time, rng=None, context=None,
+                 router=None, leases=None, tried=None, notes=None, service=None):
         self.store, self.work, self.verifier, self.clock = store, work, verifier, clock
         self.context = context          # server/context.py, or None: packets are then facts only
         self.rng = rng or random.Random()
+        self.router = router or Router(work)        # server/route.py: sizes only when nothing else is known
+        self.leases = leases            # server/leases.py LocalLeases on the verify host, or None
+        self.tried = tried              # where -> numbers of the local attempts at it, or None
+        self.notes = notes              # () -> (where, compiler note) of local attempts, for blockers
+        self.service = dict(service or {}, started=self.clock())
+        self._blockers = (0, [])
+
+    def _local(self):
+        """{where: agent} of the attempts store's live leases (none without one)."""
+        return self.leases.held() if self.leases else {}
 
     # helpers
 
@@ -106,7 +123,7 @@ class Core:
                 "note": "practice functions are matched already: they prove your checker and promote "
                         f"you after {PRACTICE_TO_PROMOTE}; they do not count as progress"}
 
-    def claim(self, user, band=None, where=None, count=1):
+    def claim(self, user, band=None, where=None, count=1, route=None):
         now = self.clock()
         if user["terms"] != TERMS_VERSION:
             raise Refused("the contributor terms changed: join again to accept them")
@@ -114,26 +131,49 @@ class Core:
         room = self._tier(user)["claims"] - held
         if room <= 0:
             raise Refused(f"you hold {held} claims, your tier's limit: submit or give one up first")
+        if route is not None and route not in ROUTES:
+            raise Refused(f"no route {route!r}: one of {', '.join(ROUTES)}")
+        local = self._local()
         if where:
             rows = [self._row(where)]
             if not self._may(user, rows[0]["band"]):
                 raise Refused(f"{rows[0]['where']} is in band {rows[0]['band']}, which your tier may not claim yet")
+            if rows[0]["where"] in local:
+                raise Refused(f"{rows[0]['where']}: the maintainers' tools are working on it now; pick another")
         else:
-            if band is None:
-                raise Refused("give a band (see list_bands) or a where")
-            if band != PRACTICE and band not in [b for b, _ in BANDS]:
+            if band is None and self._tier(user)["bands"] == [PRACTICE]:
+                band = PRACTICE             # a new contributor's automatic choice is practice
+            if band is not None and band != PRACTICE and band not in [b for b, _ in BANDS]:
                 raise Refused(f"no band {band!r}: see list_bands")
-            if not self._may(user, band):
+            if band is not None and not self._may(user, band):
                 raise Refused(f"your tier may not claim band {band} yet: {self._next_tier(user)}")
-            taken = self.store.taken(now)
-            rows = [r for r in self.work.in_band(band) if r["where"] not in taken]
-            self.rng.shuffle(rows)      # strangers' agents should not all walk the same list
+            taken = self.store.taken(now) | set(local)
+            if band == PRACTICE:
+                rows = [r for r in self.work.in_band(band) if r["where"] not in taken]
+                self.rng.shuffle(rows)  # strangers' agents should not all walk the same list
+            else:
+                # automatic choice: the router's order (identical code, same slot, the class's
+                # matches first), never the open twin of a function someone else works on
+                busy = {r[0] for r in self.store.all("SELECT place FROM claims WHERE login != ?", user["login"])}
+                pool = [w for w, r in self.work.open.items()
+                        if w not in taken and (band is None or r["band"] == band)]
+                order = self.router.pick(pool, route, self.router.failures(self.store),
+                                         self.router.rates(self.store), busy | set(local))
+                rows = [self.work.open[w] for w in order]
         got = []
         for row in rows:
             if len(got) >= min(max(1, int(count)), room):
                 break
-            if self.store.claim(row["where"], user["login"], now, CLAIM_SECONDS):
-                got.append({"where": row["where"], "size": row["size"], "band": row["band"]})
+            if not self.store.claim(row["where"], user["login"], now, CLAIM_SECONDS):
+                continue
+            if self.leases and row["band"] != PRACTICE and \
+                    not self.leases.lease(row["where"], user["login"], now + CLAIM_SECONDS):
+                self.store.release(row["where"], user["login"])     # a local agent took it meanwhile
+                continue
+            item = {"where": row["where"], "size": row["size"], "band": row["band"]}
+            if row["band"] != PRACTICE:
+                item["route"] = self.router.route(row["where"])[0]
+            got.append(item)
         if not got:
             raise Refused("nothing free there now: someone holds it, or it is verified already")
         return {"claimed": got, "minutes": CLAIM_SECONDS // 60}
@@ -153,12 +193,50 @@ class Core:
                          "second block `// file: include/...h`, and makes the match wait for a maintainer. "
                          "submit only what your checker calls MATCH")
         out["never"] = "no game bytes, disassembly or tables in an answer, a flag or a message"
+        if row["band"] != PRACTICE:
+            out["route"] = self.router.explain(row["where"], self.router.failures(self.store),
+                                               self.router.rates(self.store))
+            history = self.history(row["where"])
+            if history:
+                out["history"] = history
         if self.context is not None:
             ctx = self.context.of(row["where"])
             if "withheld" in ctx:
                 self.store.run("INSERT INTO flags (login, place, kind, text, time) VALUES (?, ?, 'server', ?, ?)",
                                "server", row["where"], "packet context withheld: it looked like instruction text", self.clock())
             out["context"] = ctx
+        return out
+
+    def history(self, where):
+        """what was tried at a function before, so nobody repeats it: earlier submissions' results
+        (no logins), the reasons people gave up, and the verify host's own attempts as numbers.
+        contributor-written text that looks like instructions is left out."""
+        out, dropped = {}, 0
+        subs = []
+        for r in self.store.all("SELECT time, status, diffs, model, note FROM submissions WHERE place = ? "
+                                "AND status NOT IN ('queued', 'match') ORDER BY time DESC LIMIT 10", where):
+            note = PATH.sub("", r["note"] or "") or None
+            if note and problems(note):
+                note, dropped = None, dropped + 1
+            subs.append({"day": time.strftime("%Y-%m-%d", time.gmtime(r["time"])), "status": r["status"],
+                         "words_differing": r["diffs"], "model": r["model"], "note": note})
+        if subs:
+            out["submissions"] = subs
+        notes = []
+        for r in self.store.all("SELECT time, text FROM flags WHERE place = ? AND kind = 'flag' "
+                                "ORDER BY time DESC LIMIT 10", where):
+            if problems(r["text"]):
+                dropped += 1
+                continue
+            notes.append({"day": time.strftime("%Y-%m-%d", time.gmtime(r["time"])), "text": r["text"][:1000]})
+        if notes:
+            out["notes"] = notes
+        if self.tried:
+            local = self.tried(where)
+            if local:
+                out["verify_host"] = local
+        if dropped:
+            out["left_out"] = f"{dropped} entries that looked like instruction text"
         return out
 
     @staticmethod
@@ -181,9 +259,11 @@ class Core:
             raise Refused("too many submissions that did not verify today: check locally and submit only MATCH")
         practice = row["band"] == PRACTICE
         now = self.clock()
+        route = None if practice else self.router.route(row["where"], self.router.failures(self.store))[0]
         sid = self.store.run(
-            "INSERT INTO submissions (place, login, time, status, model, practice) VALUES (?, ?, ?, 'queued', ?, ?)",
-            row["where"], user["login"], now, (model or "")[:80] or None, int(practice)).lastrowid
+            "INSERT INTO submissions (place, login, time, status, model, practice, route, band) "
+            "VALUES (?, ?, ?, 'queued', ?, ?, ?, ?)",
+            row["where"], user["login"], now, (model or "")[:80] or None, int(practice), route, row["band"]).lastrowid
         try:
             result = self.verifier(sid, row["where"], answer)
         except Exception as e:       # the verifier's own failure is never the contributor's strike
@@ -203,6 +283,8 @@ class Core:
             out["claim"] = "kept: fix it and submit again, or give it up"
             return out
         self.store.release(row["where"], user["login"])
+        if self.leases and not practice:
+            self.leases.drop(row["where"], user["login"])
         if practice:
             # each practice function promotes once: the same one again proves nothing new
             again = self.store.one("SELECT COUNT(*) FROM submissions WHERE login = ? AND place = ? AND status = 'match'",
@@ -234,6 +316,8 @@ class Core:
         row = self._row(where)
         if not self.store.release(row["where"], user["login"]):
             raise Refused(f"{row['where']}: you do not hold its claim")
+        if self.leases:
+            self.leases.drop(row["where"], user["login"])
         if reason:
             self._note(user, row["where"], "flag", "gave up: " + reason)
         return {"released": row["where"]}
@@ -279,3 +363,53 @@ class Core:
             "attempts": {r["status"]: r["n"] for r in s.all(
                 "SELECT status, COUNT(*) AS n FROM submissions GROUP BY status")},
         }
+
+    # the dashboard's numbers: only what the store and the ledger hold, nothing estimated
+
+    def blockers(self, ttl=600):
+        """shared blockers (server/route.py blockers()) from the verify host's attempts and the
+        server's own submissions that did not compile; recomputed at most every ttl seconds."""
+        at, rows = self._blockers
+        if self.clock() - at < ttl and at:
+            return rows
+        from .route import blockers
+        notes = list(self.notes()) if self.notes else []
+        notes += [(r[0], r[1]) for r in self.store.all(
+            "SELECT place, note FROM submissions WHERE status = 'error' AND note IS NOT NULL")]
+        rows = blockers(notes, sizes={w: r["size"] for w, r in self.work.open.items()})
+        self._blockers = (self.clock(), rows)
+        return rows
+
+    def stats(self):
+        s, now = self.store, self.clock()
+        board = self.scoreboard()
+        failures, rates = self.router.failures(s), self.router.rates(s)
+        last = s.one("SELECT MAX(time) FROM submissions WHERE status = 'match' AND practice = 0")[0]
+        board.update({
+            "generated": now,
+            "by_model": [dict(r, rate=round(r["matches"] / r["submissions"], 3) if r["submissions"] else None)
+                         for r in s.all(
+                "SELECT COALESCE(model, 'unknown') AS model, COUNT(*) AS submissions, "
+                "SUM(status = 'match') AS matches, COALESCE(SUM(CASE WHEN status = 'match' THEN size END), 0) AS bytes, "
+                "AVG(CASE WHEN status = 'match' THEN size END) AS mean_matched_size "
+                "FROM submissions WHERE practice = 0 AND status NOT IN ('queued', 'refused') GROUP BY 1 ORDER BY 4 DESC")],
+            "by_route": [{"route": r, "band": b, "submissions": n, "matches": m, "rate": round(m / n, 3)}
+                         for (r, b), (n, m) in sorted(rates.items())],
+            "open_by_route": self.router.breakdown(failures, rates, s.taken(now)),
+            "recent": [dict(r) for r in s.all(
+                "SELECT d.place AS place, u.size AS size, d.login AS login, COALESCE(u.model, 'unknown') AS model, "
+                "d.time AS time, CASE WHEN i.place IS NOT NULL THEN 'integrated' WHEN h.place IS NOT NULL THEN 'held' "
+                "ELSE 'waiting' END AS state FROM done d JOIN submissions u ON u.id = d.submission "
+                "LEFT JOIN integrated i ON i.place = d.place LEFT JOIN held h ON h.place = d.place "
+                "ORDER BY d.time DESC LIMIT 25")],
+            "integration": {r[0]: r[1] for r in s.all(
+                "SELECT 'integrated', COUNT(*) FROM integrated UNION ALL SELECT 'held', COUNT(*) FROM held "
+                "UNION ALL SELECT 'waiting', COUNT(*) FROM done WHERE place NOT IN (SELECT place FROM integrated) "
+                "AND place NOT IN (SELECT place FROM held)")},
+            "blockers": self.blockers()[:15],
+            "service": dict(self.service, now=now, last_verified_match=last,
+                            submissions_last_hour=s.one("SELECT COUNT(*) FROM submissions WHERE time > ?", now - 3600)[0],
+                            verify_failures_last_day=s.one("SELECT COUNT(*) FROM submissions WHERE status = 'error' "
+                                                           "AND note LIKE 'verifier:%' AND time > ?", now - DAY)[0]),
+        })
+        return board

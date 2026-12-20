@@ -3,7 +3,9 @@
   python -I scripts/claim.py join                      sign in through GitHub; keeps your key here
   python -I scripts/claim.py key                       keep a key a maintainer gave you (read from stdin)
   python -I scripts/claim.py whoami | bands | board
-  python -I scripts/claim.py claim <band or where> [--count N]
+  python -I scripts/claim.py claim [band or where] [--route R] [--count N]
+                                                       no band: the server picks the best open one;
+                                                       --route automation|local|economical|advanced
   python -I scripts/claim.py packet <where>
   python -I scripts/claim.py submit <source.cpp> [--model NAME]
   python -I scripts/claim.py giveup <where> [reason ...]
@@ -138,8 +140,9 @@ def main(argv=None):
     for name in ("join", "key", "whoami", "bands", "board"):
         sub.add_parser(name)
     s = sub.add_parser("claim")
-    s.add_argument("what")
+    s.add_argument("what", nargs="?")
     s.add_argument("--count", type=int)
+    s.add_argument("--route", choices=["automation", "local", "economical", "advanced"])
     sub.add_parser("packet").add_argument("where")
     s = sub.add_parser("submit")
     s.add_argument("source")
@@ -170,12 +173,14 @@ def main(argv=None):
     elif a.cmd == "board":
         show(c.call("/v1/scoreboard", auth=False))
     elif a.cmd == "claim":
-        doc = {"where": a.what} if re.search(r"0[xX][0-9A-Fa-f]+$", a.what) else {"band": a.what}
+        doc = {} if not a.what else {"where": a.what} if re.search(r"0[xX][0-9A-Fa-f]+$", a.what) else {"band": a.what}
+        if a.route:
+            doc["route"] = a.route
         if a.count:
             doc["count"] = a.count
         got = c.call("/v1/claim", doc)
         for f in got["claimed"]:
-            print(f"{f['where']}  {f['size']} B  ({f['band']})")
+            print(f"{f['where']}  {f['size']} B  ({f['band']}" + (f", {f['route']})" if f.get("route") else ")"))
         print(f"yours for {got['minutes']} minutes; give up what you will not finish")
     elif a.cmd == "packet":
         show(c.call("/v1/packet", {"where": a.where}))
