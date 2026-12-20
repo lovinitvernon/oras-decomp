@@ -87,6 +87,12 @@ class Store:
         self.db = sqlite3.connect(str(path), check_same_thread=False, isolation_level=None)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
+        # added after the first release: a submission's route and size band (server/route.py),
+        # so the success rate of each route can move work between routes
+        have = {r[1] for r in self.db.execute("PRAGMA table_info(submissions)")}
+        for column in ("route", "band"):
+            if column not in have:
+                self.db.execute(f"ALTER TABLE submissions ADD COLUMN {column} TEXT")
         self.lock = threading.RLock()       # one writer: every method takes it
 
     def one(self, sql, *args):

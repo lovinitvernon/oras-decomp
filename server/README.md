@@ -8,8 +8,9 @@ python -m server serve [--host 127.0.0.1] [--port 8780] [--no-verify] [--no-deri
 python -m server adduser <github login> [--tier N]
 python -m server block <login>      python -m server unblock <login>
 python -m server flags              python -m server accepted
+python -m server blockers           python -m server routes
 python -m server integrate [--limit N] [--commit] [--push] [--retry]
-python -m unittest server.test_server server.test_integrate server.test_context
+python -m unittest server.test_server server.test_integrate server.test_context server.test_route
 ```
 
 Run it from the project's root. `serve` is also the **verify host**: it needs the
@@ -25,11 +26,11 @@ A contributor's side is [JOIN.md](JOIN.md): `scripts/doctor.py` (is the setup ri
 |---|---|---|
 | Join (once; a person approves on GitHub) | `POST /v1/join`, then `POST /v1/join/poll` | — |
 | See the work | `POST /v1/list_bands` | `list_bands` |
-| Claim (2 hours) | `POST /v1/claim` `{"band": "65-128"}` or `{"where": "0x..."}` | `claim` |
+| Claim (2 hours) | `POST /v1/claim` `{}` (the server picks), `{"route": "economical"}`, `{"band": "65-128"}` or `{"where": "0x..."}` | `claim` |
 | Get the facts | `POST /v1/packet` `{"where": ...}` | `packet` |
 | Submit | `POST /v1/submit` `{"where": ..., "answer": ..., "model": ...}` | `submit` |
 | Give up, report a blocker | `POST /v1/giveup`, `/v1/flag`, `/v1/message_maintainers` | same names |
-| Numbers | `GET /v1/scoreboard` (no key) | — |
+| Numbers | `GET /v1/scoreboard`, `/v1/stats`, `/v1/blockers` (no key) | — |
 
 REST calls carry `Authorization: Bearer <key>`. MCP is `POST /mcp` (JSON-RPC 2.0:
 `initialize`, `tools/list`, `tools/call`) with the same header. `GET /v1/tools` lists every
@@ -54,6 +55,21 @@ sizes are checked, nothing is run but the compiler, and nothing reaches `src/` o
 - **Nothing of the game.** A packet holds addresses, sizes and names; the code a contributor
   reads comes from their own copy (`tools/match.py show`).
 
+## Who gets what ([route.py](route.py))
+
+Every open function has a route, the cheapest kind of solver that can still match it:
+`automation` (its closest attempt differs by ≤ 2 words: the permuter's), `local` (≤ 16 B),
+`economical` (≤ 128 B, or ≤ 256 B with a matched lead) and `advanced` (the rest). Three
+failed submissions move a function up one route; a route and size band that matched under
+5 % of at least 20 submissions moves up for everyone. `claim` without a band takes the best
+free function of any route but `automation`: identical-code leads first, then same-slot
+leads, then classes with matches, then functions whose code other open functions share;
+never the open twin of a function someone else holds, nor one an agent on the verify host
+has leased in the attempts store. Each claim is written there as a lease of
+`server:<login>` ([leases.py](leases.py)), so the runner and the research queue leave it
+alone. The comparison with FNVDecomp, the route table and `/v1/stats`'s fields:
+[PLATFORM.md](PLATFORM.md).
+
 ## What a packet holds
 
 Beyond the address, size and instructions, `context` ([context.py](context.py)):
@@ -66,6 +82,11 @@ Beyond the address, size and instructions, `context` ([context.py](context.py)):
 | `neighbours`, `name_bounds`, `declared` | the functions around it, the names its own sorts between, its declaration | `config/`, `include/` |
 | `calls` | the functions it calls: name, declaration, source when matched | the host's copy |
 | `same_code` | matched functions with the same code once addresses are masked | `build/dupes.json` (`scripts/dupes.py`) |
+
+Beyond the context, `route` (its route, why, its rank and leads) and `history`: earlier
+submissions' results and models (never who), the reasons people gave up and their flags, and
+the verify host's own attempts as numbers (how many, the closest, how many strategies), so
+nobody repeats what failed. Contributor text that looks like instructions is left out.
 
 Everything but the last two is what the public repository already holds. `calls` and
 `same_code` are worked out on the verify host from its own copy: names and addresses, never
@@ -110,8 +131,6 @@ the ledgers when it starts: its scoreboard's ledger numbers are those of its sta
 - **Joining is closed** until `ORAS_GITHUB_CLIENT_ID` names a GitHub OAuth app with the
   device flow enabled, and until [TERMS.md](TERMS.md), a draft, is replaced. The device flow
   is tested against a stand-in, never against GitHub.
-- **Local leases.** The attempts store's leases (`scripts/tasks.py sync`) and this server's
-  claims do not know of each other.
 - **Deployment.** It listens on 127.0.0.1 over plain HTTP: it needs a TLS reverse proxy, and
   the verify host compiles strangers' sources, so it belongs on a machine that holds
   nothing else. Only Alpha Sapphire is checked on submit; Omega Ruby is checked at

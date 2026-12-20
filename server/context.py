@@ -60,7 +60,7 @@ class Context:
     def __init__(self, root, config_dir, image=None, dupes=None):
         """image: a function of a module's name that gives its words (config.Image), or None
         where there is no game. dupes: the path of scripts/dupes.py's output, or None."""
-        self.root, self.image, self._images = Path(root), image, {}
+        self.root, self.image, self._images, self._families = Path(root), image, {}, {}
         cfg = Path(config_dir)
         self.rows, self.order = {}, defaultdict(list)
         for r in read(cfg / "functions.csv"):
@@ -163,6 +163,26 @@ class Context:
             seen.add(t)
             out.append(self.label((key[0], t)))
         return out[:12]
+
+    def leads(self, where):
+        """the cheap part of of(), for routing every open function at once (server/route.py):
+        whether a matched function shows its shape, and which open functions share its code."""
+        key = split(where)
+        r = self.rows.get(key)
+        if r is None:
+            return {}
+        cls, out = r["class"], {}
+        if cls and r["slot"] and not r["slot"].startswith("-"):
+            if cls not in self._families:
+                self._families[cls] = self.family(cls)
+            fam = self._families[cls]
+            out["same_slot"] = any(self.rows[k]["class"] in fam and k != key for k in self.by_slot.get(r["slot"], []))
+        if cls:
+            out["same_class"] = any(k != key for k in self.by_class.get(cls, []))
+        group = self.twins.get(key, [])
+        out["same_code"] = any(k != key and k in self.matched for k in group)
+        out["open_twins"] = [spell(*k) for k in group if k != key and k not in self.matched]
+        return out
 
     # the whole
 

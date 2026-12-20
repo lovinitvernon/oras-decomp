@@ -1,7 +1,9 @@
 """the claim server's two doors, on one port:
 
     REST   POST /v1/<tool> with a JSON object of arguments and `Authorization: Bearer <key>`
-           GET  /v1/scoreboard, /v1/terms, /v1/tools, /healthz      (no key)
+           GET  /v1/scoreboard, /v1/stats, /v1/blockers, /v1/terms, /v1/tools, /healthz
+                                                                     (no key; the public numbers
+                                                                      may be read from any site)
            POST /v1/join, /v1/join/poll                              (no key: how to get one)
     MCP    POST /mcp, JSON-RPC 2.0 (initialize, tools/list, tools/call), the same key
 
@@ -19,9 +21,13 @@ WHERE = {"type": "string", "description": "a function: 0x003A2E2C (code.bin) or 
 TOOLS = {   # name: (what it does, properties, required)
     "whoami": ("Your tier, limits, counts and the claims you hold.", {}, []),
     "list_bands": ("The open functions by size band, how many are free, and which bands your tier may claim.", {}, []),
-    "claim": ("Lease functions for two hours: `band` (from list_bands) with an optional `count`, or one `where`. "
-              "Claim before you work and give up what you will not finish.",
-              {"band": {"type": "string"}, "where": WHERE, "count": {"type": "integer", "minimum": 1}}, []),
+    "claim": ("Lease functions for two hours. With no arguments the server picks the best open one for you "
+              "(matched leads first: the same code, the same virtual slot, the class's matches); `route` "
+              "(automation, local, economical, advanced: what kind of solver you are) and `band` (from list_bands) "
+              "narrow its choice, `count` takes several, `where` names one. Claim before you work and give up what "
+              "you will not finish.",
+              {"band": {"type": "string"}, "where": WHERE, "count": {"type": "integer", "minimum": 1},
+               "route": {"type": "string", "enum": ["automation", "local", "economical", "advanced"]}}, []),
     "packet": ("The game-free facts of a function you hold: size, names, the symbol, how to read its code from "
                "your own copy, how to check and how to answer.", {"where": WHERE}, ["where"]),
     "submit": ("Submit an answer for a function you hold. Submit only what your local checker reports as MATCH: "
@@ -36,6 +42,7 @@ TOOLS = {   # name: (what it does, properties, required)
     "message_maintainers": ("A message to the maintainers that is not about one function.",
                             {"text": {"type": "string"}}, ["text"]),
 }
+PUBLIC = (("Access-Control-Allow-Origin", "*"), ("Cache-Control", "public, max-age=60"))
 MCP_VERSIONS = ("2025-06-18", "2025-03-26", "2024-11-05")
 
 
@@ -105,9 +112,13 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = self.path.split("?", 1)[0]
         if path == "/healthz":
-            self._send(200, {"ok": True})
+            self._send(200, {"ok": True}, PUBLIC)
         elif path == "/v1/scoreboard":
-            self._send(200, self.core.scoreboard())
+            self._send(200, self.core.scoreboard(), PUBLIC)
+        elif path == "/v1/stats":
+            self._send(200, self.core.stats(), PUBLIC)
+        elif path == "/v1/blockers":
+            self._send(200, {"blockers": self.core.blockers()}, PUBLIC)
         elif path == "/v1/terms":
             self._send(200, self.terms)
         elif path == "/v1/tools":
