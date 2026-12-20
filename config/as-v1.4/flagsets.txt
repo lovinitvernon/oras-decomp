@@ -1,0 +1,7 @@
+# compilers and flags a source may be checked with, besides project.toml's [compiler].
+# a line: `<compiler> <flags>`, or `<name> = <compiler> <flags>` for a set a source names
+# with `set=<name>` on its //! line (tools/honest.py, tools/progress.py).
+
+# the default flags without --no_allow_fpreg_for_nonfpdata: float fields are copied through
+# core registers. evidence and open questions: docs/findings/compiler-proof.md
+fpreg = 4.1/b1049 --cpu=MPCore --arm --fpmode=fast --apcs=/interwork -O3 -Otime --split_sections --data_reorder --signed_chars --wchar16 --multibyte_chars --no_rtti

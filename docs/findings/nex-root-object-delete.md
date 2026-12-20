@@ -88,7 +88,7 @@ once unnamed: one table). With a D1 matched, its D0 matched from the same source
 
 - **`stm` merging in the base destructors.** `Job` (`0x0029F768`), `RefCountedObject`
   (`0x0024FB14`) and `StepSequenceJob` (`0x00240CC4`) are `vt; m_4 = 0` with two `str`s; armcc
-  merges them into `stm {vt, 0}`. Already rejected in [../tricks.md](../tricks.md) § 7 (base
+  merges them into `stm {vt, 0}`. Already rejected in [../tricks.md](tricks.md) § 7 (base
   class, member, field types, extra slots); `RootObject` without a virtual destructor (16 Dec)
   does not change it either. Same family as the kept store below.
 - **A store kept before an ancestor's D1.** `BundlingPolicy::FlushJob` (`0x002294B8`) stores its

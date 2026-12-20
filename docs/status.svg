@@ -3,16 +3,16 @@
 <rect x="14" y="14" width="62" height="22" fill="#555d66"/>
 <rect x="76" y="14" width="50" height="22" fill="#2ea043"/>
 <text x="22" y="29" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#fff">matched</text>
-<text x="84" y="29" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#fff">2.76%</text>
+<text x="84" y="29" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#fff">2.80%</text>
 <rect x="132.7" y="14" width="128" height="22" fill="#555d66"/>
 <rect x="261" y="14" width="120" height="22" fill="#2ea043"/>
 <text x="140.7" y="29" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#fff">functions matched</text>
-<text x="269" y="29" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#fff">14,479 / 48,561</text>
+<text x="269" y="29" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#fff">14,650 / 48,691</text>
 <rect x="386.4" y="14" width="135" height="22" fill="#555d66"/>
 <rect x="521" y="14" width="23" height="22" fill="#3d444d"/>
 <text x="394.4" y="29" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#fff">matched by a trick</text>
 <text x="529" y="29" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="12" fill="#fff">0</text>
-<text x="14" y="62" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#e6edf3">Game code (as-v1.4): 2.7595% (256,836 of 9,307,212 bytes, 146 modules)</text>
+<text x="14" y="62" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#e6edf3">Game code (as-v1.4): 2.8044% (261,016 of 9,307,212 bytes, 146 modules)</text>
 <rect x="14.0" y="70.0" width="221.8" height="384.0" fill="#0d1117"/>
 <rect x="15.0" y="71.0" width="6.1" height="6.1" fill="#3d444d"/>
 <rect x="22.1" y="71.0" width="6.1" height="6.1" fill="#3d444d"/>
@@ -1646,7 +1646,7 @@
 <rect x="136.1" y="439.8" width="6.1" height="6.1" fill="#3d444d"/>
 <rect x="143.2" y="439.8" width="6.1" height="6.1" fill="#3d444d"/>
 <rect x="150.3" y="439.8" width="6.1" height="6.1" fill="#3d444d"/>
-<rect x="157.5" y="439.8" width="6.1" height="6.1" fill="#3d444d"/>
+<rect x="157.5" y="439.8" width="6.1" height="6.1" fill="#2ea043"/>
 <rect x="164.6" y="439.8" width="6.1" height="6.1" fill="#2ea043"/>
 <rect x="171.7" y="439.8" width="6.1" height="6.1" fill="#2ea043"/>
 <rect x="178.8" y="439.8" width="6.1" height="6.1" fill="#2ea043"/>
@@ -3298,32 +3298,32 @@
 <rect x="453.3" y="453.2" width="-0.3" height="-1.1" fill="#3d444d"/>
 <rect x="452.3" y="453.1" width="1.7" height="0.9" fill="#0d1117"/>
 <rect x="453.3" y="454.1" width="-0.3" height="-1.1" fill="#3d444d"/>
-<text x="474" y="62" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#e6edf3">Functions in src/ by state (14479)</text>
+<text x="474" y="62" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#e6edf3">Functions in src/ by state (14650)</text>
 <text x="474" y="83" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3">Matched</text>
 <rect x="614" y="74" width="170" height="10" fill="#3d444d"/>
 <rect x="614" y="74" width="170.0" height="10" fill="#2ea043"/>
-<text x="858" y="83" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3" text-anchor="end">14479/14479</text>
+<text x="858" y="83" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3" text-anchor="end">14650/14650</text>
 <text x="474" y="101" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3">Matched by a trick</text>
 <rect x="614" y="92" width="170" height="10" fill="#3d444d"/>
 <rect x="614" y="92" width="0.0" height="10" fill="#d29922"/>
-<text x="858" y="101" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3" text-anchor="end">0/14479</text>
+<text x="858" y="101" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3" text-anchor="end">0/14650</text>
 <text x="474" y="119" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3">Relocation unchecked</text>
 <rect x="614" y="110" width="170" height="10" fill="#3d444d"/>
 <rect x="614" y="110" width="0.0" height="10" fill="#388bfd"/>
-<text x="858" y="119" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3" text-anchor="end">0/14479</text>
+<text x="858" y="119" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3" text-anchor="end">0/14650</text>
 <text x="474" y="137" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3">Differs</text>
 <rect x="614" y="128" width="170" height="10" fill="#3d444d"/>
 <rect x="614" y="128" width="0.0" height="10" fill="#9198a1"/>
-<text x="858" y="137" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3" text-anchor="end">0/14479</text>
+<text x="858" y="137" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3" text-anchor="end">0/14650</text>
 <text x="474" y="155" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3">Does not compile</text>
 <rect x="614" y="146" width="170" height="10" fill="#3d444d"/>
 <rect x="614" y="146" width="0.0" height="10" fill="#9198a1"/>
-<text x="858" y="155" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3" text-anchor="end">0/14479</text>
+<text x="858" y="155" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3" text-anchor="end">0/14650</text>
 <text x="474" y="186" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="13" fill="#e6edf3">Largest modules (bytes matched)</text>
 <text x="474" y="207" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3">code.bin</text>
 <rect x="614" y="198" width="170" height="10" fill="#3d444d"/>
-<rect x="614" y="198" width="4.1" height="10" fill="#2ea043"/>
-<text x="858" y="207" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3" text-anchor="end">113,744/4,581K</text>
+<rect x="614" y="198" width="4.3" height="10" fill="#2ea043"/>
+<text x="858" y="207" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3" text-anchor="end">117,616/4,581K</text>
 <text x="474" y="225" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3">DllField</text>
 <rect x="614" y="216" width="170" height="10" fill="#3d444d"/>
 <rect x="614" y="216" width="7.4" height="10" fill="#2ea043"/>
@@ -3350,12 +3350,12 @@
 <text x="858" y="315" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3" text-anchor="end">1,692/115K</text>
 <text x="474" y="333" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3">DllGts</text>
 <rect x="614" y="324" width="170" height="10" fill="#3d444d"/>
-<rect x="614" y="324" width="5.2" height="10" fill="#2ea043"/>
-<text x="858" y="333" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3" text-anchor="end">3,416/109K</text>
+<rect x="614" y="324" width="5.6" height="10" fill="#2ea043"/>
+<text x="858" y="333" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3" text-anchor="end">3,692/109K</text>
 <text x="474" y="351" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3">DllBattleMatch</text>
 <rect x="614" y="342" width="170" height="10" fill="#3d444d"/>
 <rect x="614" y="342" width="6.8" height="10" fill="#2ea043"/>
-<text x="858" y="351" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3" text-anchor="end">4,420/108K</text>
+<text x="858" y="351" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3" text-anchor="end">4,436/108K</text>
 <text x="474" y="369" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="11" fill="#e6edf3">DllSparring</text>
 <rect x="614" y="360" width="170" height="10" fill="#3d444d"/>
 <rect x="614" y="360" width="2.4" height="10" fill="#2ea043"/>

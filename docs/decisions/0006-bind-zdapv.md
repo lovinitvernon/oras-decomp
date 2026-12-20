@@ -9,7 +9,7 @@ decided: 2026-12-16
 
 ## Context
 One `b _ZdlPv`; 32 module stubs import it and 30 near misses call it after a loop
-([../foundation.md](../foundation.md) F3). A symbol binding is a `config/` change, with a
+([../foundation.md](../../scripts/foundation.md) F3). A symbol binding is a `config/` change, with a
 test first.
 
 ## Decision

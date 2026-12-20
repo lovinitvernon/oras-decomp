@@ -140,7 +140,7 @@ def render(reports, claims, decisions):
     out += ["", f"{closed} decided or dropped: see [decisions/](decisions/).", "",
             "## Blockers and next steps", "",
             "What stops work: [blockers.md](blockers.md). The automation roadmap's next steps: "
-            "[foundation.md § Next actions](foundation.md#next-actions). Notes by subsystem or "
+            "[foundation.md § Next actions](../scripts/foundation.md#next-actions). Notes by subsystem or "
             "topic: [research.md](research.md).", ""]
     return "\n".join(out)
 

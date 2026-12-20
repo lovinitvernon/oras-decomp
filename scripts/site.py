@@ -158,7 +158,19 @@ def version_details(versions):
     return "\n".join(details)
 
 
-def render(progress, repository):
+PAGES = (("index", "Progress"), ("live", "Live"), ("join", "Join"), ("standards", "Standards"))
+
+
+def server_url(server):
+    """the claim server's public address the live page reads, or "" (the page then says it is not public)."""
+    if not server:
+        return ""
+    if not re.fullmatch(r"https://[A-Za-z0-9.-]+(:\d+)?(/[A-Za-z0-9._/-]*)?|http://(127\.0\.0\.1|localhost)(:\d+)?", server):
+        raise ValueError("--server must be an https:// address (or http://127.0.0.1 for a local test)")
+    return server.rstrip("/")
+
+
+def render(progress, repository, server=""):
     url = f"https://github.com/{repository}"
     values = {
         "REPO": escape(url, quote=True),
@@ -168,15 +180,17 @@ def render(progress, repository):
         "TIMESTAMP": escape(progress["timestamp"]),
         "VERSION_CARDS": version_cards(progress["versions"]),
         "VERSION_DETAILS": version_details(progress["versions"]),
+        "SERVER": escape(server_url(server), quote=True),
     }
     layout = (SITE / "layout.html").read_text(encoding="utf-8")
     pages = {}
-    for name, title in (("index", "Progress"), ("join", "Join"), ("standards", "Standards")):
+    for name, title in PAGES:
         text = layout.replace("{{CONTENT}}", (SITE / f"{name}.html").read_text(encoding="utf-8"))
+        text = text.replace("{{SCRIPTS}}", '<script src="live.js" defer></script>' if name == "live" else "")
         text = text.replace("{{TITLE}}", title)
         nav = " ".join(
             f'<a href="{file}.html"{" aria-current=page" if file == name else ""}>{label}</a>'
-            for file, label in (("index", "Progress"), ("join", "Join"), ("standards", "Standards"))
+            for file, label in PAGES
         )
         text = text.replace("{{NAV}}", nav)
         for key, value in values.items():
@@ -196,6 +210,7 @@ def main():
     parser.add_argument("--out", type=Path, default=ROOT / "build" / "site")
     parser.add_argument("--history", type=Path, help="previous history.json; omitted for first build")
     parser.add_argument("--repository", required=True, help="GitHub owner/repository")
+    parser.add_argument("--server", default="", help="the claim server's public https address, for the live page")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", args.repository):
         parser.error("--repository must be owner/repository")
@@ -227,11 +242,11 @@ def main():
     history = (json.loads(args.history.read_text(encoding="utf-8"))
                if args.history else {"version": 1, "samples": []})
     history = history_with(history, progress, progress["revision"], progress["timestamp"])
-    pages = render(progress, args.repository)
+    pages = render(progress, args.repository, args.server)
     out.mkdir(parents=True, exist_ok=True)
     for name, text in pages.items():
         (out / name).write_text(text, encoding="utf-8")
-    for name in ("style.css", "progress.js"):
+    for name in ("style.css", "progress.js", "live.js"):
         shutil.copyfile(SITE / name, out / name)
     for name, data in (("progress.json", progress), ("history.json", history)):
         (out / name).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")

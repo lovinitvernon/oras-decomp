@@ -19,9 +19,9 @@ ENTRIES = ("CLAUDE.md", "GEMINI.md")
 STARTUP_LIMIT = 20_000
 NOTE_LIMIT = 24_000
 FROZEN = {
-    "docs/foundation.md": 42_668,
-    "docs/tricks.md": 31_716,
-    "docs/skipped.md": 25_681,
+    "scripts/foundation.md": 42_668,
+    "docs/findings/tricks.md": 31_716,
+    "docs/findings/skipped.md": 25_681,
 }
 SKIP = ("docs/log/",)
 
@@ -53,7 +53,9 @@ def problems(root=ROOT, startup_limit=STARTUP_LIMIT, note_limit=NOTE_LIMIT, froz
     out.insert(0, f"startup: {total:,} B of {startup_limit:,} B ({len(files)} files)")
     if total > startup_limit:
         bad.append(f"startup documents are {total:,} B, over {startup_limit:,} B: move detail to a linked note")
-    for path in sorted((root / "docs").rglob("*.md")):
+    notes = set((root / "docs").rglob("*.md"))
+    notes.update(root / rel for rel in frozen if (root / rel).is_file())
+    for path in sorted(notes):
         rel = path.relative_to(root).as_posix()
         if rel.startswith(SKIP):
             continue

@@ -1,7 +1,7 @@
 """Batch 3: DllBattle and DllField functions up to 64 bytes, one per code shape, and the
 first shared classes (Unk_DllBattle_00012EAC, Unk_DllBattle_000D0DA4, Unk_DllField_00019BE8,
 Unk_DllField_0003A078, now in classes.py). Every function here is MATCH; the ones that were not
-are in docs/skipped.md. 0xA0CAC, 0x70654, 0xD2B60, 0x3A2E0 and 0x2A554 of this batch moved to
+are in docs/findings/skipped.md. 0xA0CAC, 0x70654, 0xD2B60, 0x3A2E0 and 0x2A554 of this batch moved to
 shared classes in batch 4.
 
   python -I scripts/gen3.py scripts/batches/batch3.py

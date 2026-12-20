@@ -1,4 +1,4 @@
-"""Verify a remote agent's branch without checking it out (docs/foundation.md F8): the sources and
+"""Verify a remote agent's branch without checking it out (scripts/foundation.md F8): the sources and
 headers it changes are read from git, passed through `runner.py import` (the same untrusted
 path as a browser answer: path checks, header proposals searched first for its sources only,
 nothing written to src/, include/ or a ledger), and the result is written as a game-free

@@ -16,6 +16,8 @@ in the same store (tools/attempts.py). The ranking is a sum of named reasons, ea
   sibling            its family has a matched function in its slot: a browser AI can take it (tier 2)
   size               smaller first
   tried              many attempts without progress lower it
+  runtime            eonRS called it where the table had no start (scripts/inventory.py runtime):
+                     the game runs it, and its boundaries were corrected for it
 
 The next step is the cheapest tier that can still help: permute, strategy, packet (tier 2),
 local (tier 3).
@@ -69,7 +71,13 @@ def history():
     return {f: (n, fewest) for f, n, fewest, _ in attempts.open_functions(limit=1 << 30)}
 
 
-def rank(rows, matched_rows, every, hist, tried, applies, near=2, ylds=None):
+def runtime_targets():
+    """{attempts key} of the call targets eonRS found (build/<version>/runtime.txt)."""
+    import inventory
+    return {attempts.key(f"{m}:0x{a:08X}") for m, a in inventory.listed(config.BUILD / "runtime.txt")}
+
+
+def rank(rows, matched_rows, every, hist, tried, applies, near=2, ylds=None, played=frozenset()):
     """[(score, row, step, reasons)] best first. applies(row, siblings) -> [strategy ids].
     ylds: yields(), to weigh each untried strategy by what it has matched so far."""
     ylds = ylds or {}
@@ -97,6 +105,9 @@ def rank(rows, matched_rows, every, hist, tried, applies, near=2, ylds=None):
             score += 40
             reasons.append(f"sibling ({len(sibs)} matched in its slot)")
             step = step or "packet"
+        if func in played:
+            score += 20
+            reasons.append("runtime (eonRS called it)")
         score -= size // 16
         reasons.append(f"size {size}")
         if n >= 5:
@@ -127,7 +138,8 @@ def build(family=None, most_bytes=128):
     def applies(r, sibs):
         return [s["id"] for s in templates
                 if strategies.TEMPLATES[s["selector"]](r, sibs, bases, packets.structor_slot, every)]
-    return rank(rows, matched_rows, every, history(), tried_strategies(), applies, ylds=yields())
+    return rank(rows, matched_rows, every, history(), tried_strategies(), applies, ylds=yields(),
+                played=runtime_targets())
 
 
 def where(r):

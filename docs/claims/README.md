@@ -37,7 +37,7 @@ Moved from `docs/README.md` (16 Dec 2026). Claim one before starting.
   ([../findings/class-backlog.md](../findings/class-backlog.md)).
 - **Static research**: Cycle 11 ranks 1–2 (`+0xA18` writers, teardown, `vm+0x44→+0x90`).
 - **Runtime observation**: blocked, no function trace ([../blockers.md](../blockers.md) item 2).
-- The automation roadmap's next steps: [../foundation.md § Next actions](../foundation.md#next-actions).
+- The automation roadmap's next steps: [../foundation.md § Next actions](../../scripts/foundation.md#next-actions).
 
 ## Other claim mechanisms (unchanged)
 
@@ -50,7 +50,7 @@ Moved from `docs/README.md` (16 Dec 2026). Claim one before starting.
   to land in eonRS first ([decision 0007](../decisions/0007-amx-patches-to-eonrs.md)).
 - **Hand-offs**: an agent that works in a shared checkout hands its files over explicitly
   (through the user or a claim file) before another agent records or commits them.
-- **Give-ups**: `docs/skipped.md`, with the reason; `scripts/scan.py` then leaves them out.
+- **Give-ups**: `docs/findings/skipped.md`, with the reason; `scripts/scan.py` then leaves them out.
 
 Released 16 Dec 2026: lane R "function boundaries" (Claude, `migrate/function-boundaries`):
 merged as PR #6, see [../findings/function-boundaries.md](../findings/function-boundaries.md).

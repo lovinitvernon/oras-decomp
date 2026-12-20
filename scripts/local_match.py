@@ -2,7 +2,7 @@
 
   python -I scripts/local_match.py [--model M] [--tries 2] [--list FILE]
                                    [--limit N] [--max 64] [--modules DllBattle,DllField]
-                                   [--tricks docs/tricks.md] [--neighbors 2] [--csv logs/out.csv]
+                                   [--tricks docs/findings/tricks.md] [--neighbors 2] [--csv logs/out.csv]
                                    [--example src/<Module>/unsorted/<file>.cpp ...]
   python -I scripts/local_match.py --bench [N] [--model M]
 
@@ -295,7 +295,7 @@ def build_prompt(examples, tricks, neighbours, ctx_hints, name, asm, history, ma
     for i, ex in enumerate(examples, 1):
         ex_part += f"\nExample {i}.\nFunction: {ex[0]}\nAssembly:\n{ex[1]}\nSource:\n{ex[2]}\n"
 
-    tricks_part = f"\nMatching techniques (docs/tricks.md):\n{tricks}\n" if tricks else ""
+    tricks_part = f"\nMatching techniques (docs/findings/tricks.md):\n{tricks}\n" if tricks else ""
     neigh_part = ""
     if neighbours:
         neigh_part = "\nMatched neighbouring functions in the same module:\n"

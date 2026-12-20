@@ -28,7 +28,7 @@ changed, snapshot `v6-cycle18-handoff`, 84 files; Cycle 19: all 63 `MATCH` one b
 `honest.py` 0 of 5,543, 63 rows added, none changed, snapshot `v7-cycle19-handoff`, 164 files,
 only the 63 new sources and `tricks.md` taken). Each handoff is
 snapshotted with SHA-256 (`v4-cycle14-16-handoff`, 55 files; `v5-cycle17-handoff`, 72
-files). Gemini's Cycle 19 [tricks](../tricks.md) replaces lane R's Cycle 17 draft and adds the
+files). Gemini's Cycle 19 [tricks](../findings/tricks.md) replaces lane R's Cycle 17 draft and adds the
 value-before-flags `stm` assignment, the deleting-destructor ABI and `__aeabi_memclr4`.
 **Review (lane R):** checked against the game: `0x0014EA9C` is a lone `bx lr`, so declaring
 it `void* (void*)` returns `this` unchanged, as the ARM C++ ABI's structors do (60 sources now

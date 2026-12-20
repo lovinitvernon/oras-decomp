@@ -2,7 +2,7 @@
 
 Moved from `docs/research.md` (16 Dec 2026), text unchanged but for links.
 
-**The game has standard ABI RTTI. The tools do not read it.** `docs/tricks.md` says the RTTI
+**The game has standard ABI RTTI. The tools do not read it.** `docs/findings/tricks.md` says the RTTI
 generators found "0 named classes and 0 vtables". That result comes from the two
 `tools/rtti.py` defects below, not from the game. The same code is in every upstream
 revision checked (ShiromiyaG `1f75816`, Graine25 `4ed70ab`, this submodule `bb94dbb`).

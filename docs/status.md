@@ -6,19 +6,19 @@ Written by `python -I scripts/status.py` from the ledgers, `docs/claims/` and `d
 
 | Version | Functions | Bytes of code | code.bin bytes | Module bytes |
 |---|---:|---:|---:|---:|
-| Alpha Sapphire v1.4 | 14,576 of 48,675 (29.95 %) | 259,808 of 9,307,212 (2.79 %) | 116,500 of 4,691,964 (2.48 %) | 143,308 of 4,615,248 (3.11 %) |
-| Omega Ruby v1.4 | 14,572 of 48,675 (29.94 %) | 259,768 of 9,307,260 (2.79 %) | 116,468 of 4,691,972 (2.48 %) | 143,300 of 4,615,288 (3.10 %) |
+| Alpha Sapphire v1.4 | 14,683 of 48,825 (30.07 %) | 263,932 of 9,307,212 (2.84 %) | 118,648 of 4,691,964 (2.53 %) | 145,284 of 4,615,248 (3.15 %) |
+| Omega Ruby v1.4 | 14,678 of 48,825 (30.06 %) | 263,888 of 9,307,260 (2.84 %) | 118,612 of 4,691,972 (2.53 %) | 145,276 of 4,615,288 (3.15 %) |
 
 Where the unmatched bytes are (Alpha Sapphire v1.4, by function size):
 
 | Size | Functions | Matched | Unmatched bytes | Share of unmatched |
 |---|---:|---:|---:|---:|
-| 0–64 B | 23,413 | 14,136 | 344,432 | 3.81 % |
-| 65–128 B | 7,717 | 385 | 698,124 | 7.72 % |
-| 129–256 B | 7,498 | 45 | 1,387,268 | 15.33 % |
-| 257–512 B | 5,837 | 8 | 2,093,768 | 23.14 % |
-| 513–1024 B | 2,850 | 1 | 2,016,874 | 22.29 % |
-| 1025 B and up | 1,360 | 1 | 2,506,938 | 27.71 % |
+| 0–64 B | 23,488 | 14,242 | 342,640 | 3.79 % |
+| 65–128 B | 7,737 | 385 | 700,008 | 7.74 % |
+| 129–256 B | 7,529 | 45 | 1,392,852 | 15.40 % |
+| 257–512 B | 5,870 | 8 | 2,105,432 | 23.28 % |
+| 513–1024 B | 2,858 | 2 | 2,020,394 | 22.34 % |
+| 1025 B and up | 1,343 | 1 | 2,481,954 | 27.45 % |
 
 ## Claims
 
@@ -34,4 +34,4 @@ None.
 
 ## Blockers and next steps
 
-What stops work: [blockers.md](blockers.md). The automation roadmap's next steps: [foundation.md § Next actions](foundation.md#next-actions). Notes by subsystem or topic: [research.md](research.md).
+What stops work: [blockers.md](blockers.md). The automation roadmap's next steps: [foundation.md § Next actions](../scripts/foundation.md#next-actions). Notes by subsystem or topic: [research.md](research.md).

@@ -14,6 +14,6 @@ The functions are listed in [../findings/open-lane-a.md](../findings/open-lane-a
 not rename `Unk_Record`, or change its layout or virtual functions, without agreeing it with
 Gemini first, here or through the user.
 
-Note (16 Dec): `docs/foundation.md` says discretionary matching is paused
+Note (16 Dec): `scripts/foundation.md` says discretionary matching is paused
 ([decision 0009](../decisions/0009-resume-matching.md)). Gemini: confirm this claim is still
 held, or delete this file.

@@ -1,0 +1,185 @@
+"use strict";
+// The live board: the claim server's public numbers (GET /v1/stats) and the deployment
+// history. Nothing is estimated or filled in: a section without data says so.
+
+const statusEl = document.querySelector("#service");
+const SERVER = (statusEl?.dataset.server || "").replace(/\/+$/, "");
+const fmt = n => Number.isFinite(n) ? Math.round(n).toLocaleString() : "–";
+const pct = r => Number.isFinite(r) ? `${(100 * r).toFixed(1)} %` : "–";
+const day = t => new Date(t * 1000).toISOString().slice(0, 10);
+const ago = t => {
+  if (!Number.isFinite(t)) return "never";
+  const s = Date.now() / 1000 - t;
+  if (s < 90) return "just now";
+  if (s < 5400) return `${Math.round(s / 60)} min ago`;
+  if (s < 129600) return `${Math.round(s / 3600)} h ago`;
+  return `${Math.round(s / 86400)} days ago`;
+};
+
+function el(name, attrs = {}, ...children) {
+  const e = document.createElement(name);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  for (const c of children) e.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return e;
+}
+function svg(name, attrs = {}, text) {
+  const e = document.createElementNS("http://www.w3.org/2000/svg", name);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function rows(table, list, cells, empty) {
+  const body = document.querySelector(`${table} tbody`);
+  if (!body) return;
+  body.replaceChildren();
+  if (!list.length) {
+    const n = document.querySelector(`${table} thead tr`).children.length;
+    body.append(el("tr", {}, el("td", { colspan: n, class: "empty" }, empty)));
+    return;
+  }
+  for (const [i, item] of list.entries()) body.append(el("tr", {}, ...cells(item, i).map(c => el("td", {}, c))));
+}
+function setStatus(kind, label, text) {
+  statusEl.replaceChildren(el("span", { class: `pill pill-${kind}` }, label), " ", text);
+}
+
+function service(s) {
+  const facts = document.querySelector("#service-facts");
+  const svc = s.service || {};
+  const up = svc.verify_host;
+  setStatus(up ? "up" : "warn", up ? "verifying" : "no verify host",
+    up ? "The claim server is up and compiles every submission." :
+      "The claim server answers but is not verifying submissions now.");
+  const items = [
+    ["Open functions", fmt(s.ledger?.open_functions)],
+    ["Claimed now", fmt(s.claims_now)],
+    ["Contributors", fmt(s.contributors)],
+    ["Submissions, last hour", fmt(svc.submissions_last_hour)],
+    ["Last verified match", ago(svc.last_verified_match)],
+    ["Verified here, waiting / integrated / held",
+      `${fmt(s.integration?.waiting)} / ${fmt(s.integration?.integrated)} / ${fmt(s.integration?.held)}`],
+  ];
+  facts.replaceChildren(...items.map(([k, v]) => el("div", {}, el("dt", {}, k), el("dd", {}, v))));
+  facts.hidden = false;
+}
+
+function daily(list) {
+  const box = document.querySelector("#daily");
+  const data = [...list].reverse();          // the server sends newest first
+  if (!data.length) { box.replaceChildren(el("p", { class: "empty" }, "No submissions yet.")); return; }
+  const W = 460, H = 200, L = 52, B = 168, T = 18;
+  const maxB = Math.max(1, ...data.map(d => d.bytes)), maxS = Math.max(1, ...data.map(d => d.submissions));
+  const bw = Math.min(28, (W - L - 8) / Math.max(data.length, 14));   // a few days stay narrow bars
+  const g = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Verified bytes and submissions per day" });
+  g.append(svg("title", {}, "Verified bytes and submissions per day"));
+  g.append(svg("desc", {}, data.map(d => `${d.day}: ${d.bytes} bytes, ${d.matches} matches, ${d.submissions} submissions`).join("; ")));
+  g.append(svg("path", { d: `M${L} ${T}V${B}H${W - 4}`, class: "axis", fill: "none" }));
+  g.append(svg("text", { x: L - 6, y: B + 4, "text-anchor": "end" }, "0"));
+  g.append(svg("text", { x: L - 6, y: T + 4, "text-anchor": "end" }, `${fmt(maxB)} B`));
+  data.forEach((d, i) => {
+    const h = (B - T) * d.bytes / maxB;
+    const r = svg("rect", { x: L + i * bw + 1, y: B - h, width: Math.max(1, bw - 2), height: h, class: "bar" });
+    r.append(svg("title", {}, `${d.day}: ${fmt(d.bytes)} B in ${d.matches} matches, ${d.submissions} submissions`));
+    g.append(r);
+  });
+  if (data.length > 1) {
+    g.append(svg("polyline", { class: "trend trend-or", points: data.map((d, i) =>
+      `${L + (i + .5) * bw},${B - (B - T) * d.submissions / maxS}`).join(" ") }));
+  }
+  g.append(svg("text", { x: L, y: B + 18 }, data[0].day));
+  if (data.length > 1) g.append(svg("text", { x: W - 4, y: B + 18, "text-anchor": "end" }, data.at(-1).day));
+  box.replaceChildren(g);
+}
+
+function routes(list) {
+  const box = document.querySelector("#routes");
+  const order = ["automation", "local", "economical", "advanced"];
+  const by = Object.fromEntries(order.map(r => [r, { functions: 0, bytes: 0, free: 0, with_lead: 0 }]));
+  for (const c of list) for (const k of ["functions", "bytes", "free", "with_lead"]) by[c.route][k] += c[k];
+  const total = Math.max(1, order.reduce((a, r) => a + by[r].bytes, 0));
+  const bar = el("div", { class: "stack", role: "img", "aria-label": order.map(r => `${r}: ${fmt(by[r].bytes)} bytes`).join(", ") });
+  for (const r of order) if (by[r].bytes) bar.append(el("span", { class: `seg seg-${r}`, style: `width:${100 * by[r].bytes / total}%` }));
+  const cards = order.map(r => el("article", { class: `route route-${r}` },
+    el("h3", {}, r), el("strong", {}, `${fmt(by[r].bytes)} B`),
+    el("p", {}, `${fmt(by[r].functions)} functions, ${fmt(by[r].free)} free, ${fmt(by[r].with_lead)} with a lead`)));
+  const bands = el("table", {}, el("caption", {}, "Open bytes by route and size band"),
+    el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Band"), ...order.map(r => el("th", { scope: "col" }, r)))));
+  const bandNames = [...new Set(list.map(c => c.band))].sort((a, b) => parseInt(a) - parseInt(b));
+  const tb = el("tbody");
+  for (const b of bandNames) {
+    tb.append(el("tr", {}, el("th", { scope: "row" }, `${b} B`), ...order.map(r => {
+      const c = list.find(x => x.route === r && x.band === b);
+      return el("td", {}, c ? `${fmt(c.bytes)} B (${fmt(c.functions)})` : "–");
+    })));
+  }
+  bands.append(tb);
+  box.replaceChildren(bar, el("div", { class: "route-cards" }, ...cards), el("div", { class: "table-wrap" }, bands));
+}
+
+async function milestones() {
+  const list = document.querySelector("#milestones");
+  try {
+    const r = await fetch("history.json");
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const samples = (await r.json()).samples || [];
+    const marks = [1, 2, 2.5, 5, 10, 25, 50, 75, 90, 100];
+    const items = [];
+    for (const m of marks) {
+      const hit = samples.find(s => {
+        const c = s.versions?.["as-v1.4"] ?? s;
+        return c.bytes && 100 * c.matched_bytes / c.bytes >= m;
+      });
+      if (hit) items.push(el("li", {}, el("strong", {}, `${m} % of bytes`), ` by ${hit.timestamp.slice(0, 10)} `,
+        el("small", {}, `(${hit.revision.slice(0, 12)})`)));
+    }
+    const first = samples[0];
+    if (first) items.unshift(el("li", {}, el("strong", {}, "First deployment"), ` ${first.timestamp.slice(0, 10)}`));
+    const last = samples.at(-1);
+    const next = last && marks.find(m => {
+      const c = last.versions?.["as-v1.4"] ?? last;
+      return c.bytes && 100 * c.matched_bytes / c.bytes < m;
+    });
+    if (next) items.push(el("li", { class: "next" }, el("strong", {}, `Next: ${next} % of bytes`), " not reached yet"));
+    list.replaceChildren(...(items.length ? items : [el("li", { class: "empty" }, "No history yet.")]));
+  } catch (e) {
+    list.replaceChildren(el("li", { class: "empty" }, `History unavailable: ${e.message}`));
+  }
+}
+
+function offline(why) {
+  for (const t of ["#board", "#models", "#recent", "#blockers"]) rows(t, [], () => [], why);
+  for (const b of ["#daily", "#routes"]) document.querySelector(b).replaceChildren(el("p", { class: "empty" }, why));
+}
+
+async function load() {
+  milestones();
+  if (!SERVER) {
+    setStatus("off", "not public yet", "The claim server has no public address yet; contributors' numbers appear here once it opens.");
+    offline("Not public yet.");
+    return;
+  }
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 10000);
+    const r = await fetch(`${SERVER}/v1/stats`, { signal: ctl.signal, mode: "cors", cache: "no-cache" });
+    clearTimeout(timer);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const s = await r.json();
+    service(s);
+    daily(s.by_day || []);
+    rows("#board", s.leaderboard || [], (u, i) => [i + 1, u.login, `${fmt(u.bytes)} B`, fmt(u.matches), u.tier],
+      "No verified matches yet.");
+    rows("#models", s.by_model || [], m => [m.model, `${fmt(m.bytes)} B`, fmt(m.matches), fmt(m.submissions), pct(m.rate),
+      m.mean_matched_size ? `${fmt(m.mean_matched_size)} B` : "–"], "No submissions yet.");
+    routes(s.open_by_route || []);
+    rows("#recent", s.recent || [], v => [v.place, `${fmt(v.size)} B`, v.login, v.model, day(v.time), v.state],
+      "Nothing verified yet.");
+    rows("#blockers", s.blockers || [], b => [b.kind, b.entity, `${fmt(b.open_bytes)} B`, `${fmt(b.open_functions)} of ${fmt(b.functions)}`],
+      "None found.");
+  } catch (e) {
+    setStatus("down", "offline", `The claim server did not answer (${e.name === "AbortError" ? "timed out" : e.message}).`);
+    offline("The claim server is offline.");
+  }
+}
+
+load();

@@ -7,6 +7,9 @@ evidence (config/<version>/excluded_starts.txt, extra_starts.txt, tools/functabl
   python -I scripts/inventory.py review               the proposals checked one by one:
                                                       build/<version>/inventory/review.md,
                                                       verified_{extra,excluded}_starts.txt
+  python -I scripts/inventory.py runtime <boot_report.json>...
+                                                      add eonRS's interpreted call targets to
+                                                      build/<version>/runtime.txt (the runtime source)
 
 Sources, each a claim about one address:
 
@@ -15,6 +18,13 @@ Sources, each a claim about one address:
                  code.bin` of an independent project, never one seeded from the table)
     tailstarts   tools/tailstarts.py: a tail call the linker made a NOP ends the function before
     unreached    tools/unreached.py: code after a function's end that nothing in it reaches
+    referenced   (against another source's missing start) an ARM b/bl/blx from outside the
+                 entry it falls in, or a word anywhere in the image holding its address: a
+                 function reached only through a pointer (a thread entry, a callback) has no
+                 other trace. Thumb branches are not read (a known gap: they only add)
+    runtime      eonRS ran the game and something called or jumped here, where the table has no
+                 start (its boot report's `unregistered_targets`, collected by `runtime`). A
+                 computed jump inside a function lands here too, so it is a claim, not a proof
   false start (the table has an entry here that is not a function's start)
     inside       Ghidra's function containing it starts earlier and runs past it
     runs_past    the entry before, walked as a function, has no exit before this start
@@ -44,16 +54,17 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools")]
 import config  # noqa: E402
 
-CLAIM = {"ghidra": "missing", "tailstarts": "missing", "unreached": "missing",
+CLAIM = {"ghidra": "missing", "tailstarts": "missing", "unreached": "missing", "referenced": "missing",
+         "runtime": "missing",
          "inside": "false", "runs_past": "false", "pool_past": "false", "mode": "mode",
          "through": "false"}
 OPPOSITE = {"missing": "false", "false": "missing", "mode": None}
 
 
-def table():
+def table(path=None):
     """{module: {start: row}} of functions.csv."""
     out = defaultdict(dict)
-    with open(config.CONFIG / "functions.csv", encoding="utf-8", newline="") as f:
+    with open(path or config.CONFIG / "functions.csv", encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
             out[r["module"]][int(r["start"], 16)] = r
     return out
@@ -70,14 +81,15 @@ def matched():
     return out
 
 
-def ghidra(path):
-    """[(entry, end, mode, contiguous)] of a `ghidra_server.py table` export, thunks left out.
+def ghidra(path, thunks=False):
+    """[(entry, end, mode, contiguous)] of a `ghidra_server.py table` export, thunks left out
+    (but with thunks=True: a thunk reached only through a pointer is a function of its own).
     contiguous: the body is every byte from entry to end (a jump table's words, which Ghidra
     keeps out of a body, make it not), so an address before end is inside its code."""
     out = []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
         p = line.split()
-        if len(p) >= 5 and re.fullmatch(r"[0-9A-Fa-f]+", p[0]) and p[4] != "thunk":
+        if len(p) >= 5 and re.fullmatch(r"[0-9A-Fa-f]+", p[0]) and (thunks or p[4] != "thunk"):
             e, end = int(p[0], 16), int(p[1], 16)
             out.append((e, end, p[3], end - e == int(p[2])))
     return out
@@ -121,6 +133,8 @@ def walk(module, lo, limit, thumb, readers=None):
     from capstone import arm as A
     im, md = _image(module), _cs(thumb)
     at, far, pool, last_cmp, jt = lo, lo, set(), None, []
+    forward = set()
+    falls_through = True
     al = (A.ARM_CC_AL, A.ARM_CC_INVALID)
     while at < limit:
         skip = [e for (s, e) in jt if s <= at < e]
@@ -128,7 +142,17 @@ def walk(module, lo, limit, thumb, readers=None):
             at = skip[0]
             continue
         if at in pool:
-            break
+            # An inline pool can follow an unconditional exit from this block.
+            # Resume at the earliest pending branch target beyond that pool.
+            if falls_through:
+                break
+            resume = at
+            while resume in pool and resume not in forward:
+                resume += 4
+            if resume >= limit or resume in pool or resume not in forward:
+                break
+            at = resume
+            continue
         try:
             got = list(md.disasm(im.bytes(at, 4), at, count=1))
         except Exception:
@@ -144,6 +168,8 @@ def walk(module, lo, limit, thumb, readers=None):
                 t = im.word(table_at + 4 * k)
                 if lo <= t < limit:
                     far = max(far, t)
+                    if t > at:
+                        forward.add(t)
             jt.append((table_at, table_at + 4 * count))
         if i.mnemonic == "cmp" and len(i.operands) == 2 and i.operands[1].type == A.ARM_OP_IMM:
             last_cmp = i.operands[1].imm
@@ -163,6 +189,8 @@ def walk(module, lo, limit, thumb, readers=None):
         if target is not None:
             if lo <= target < limit:
                 far = max(far, target)
+                if target > at:
+                    forward.add(target)
                 out = mn == "b" and cond          # an unconditional jump inside
             elif cond and mn == "b":
                 out = True                        # a tail branch out
@@ -175,6 +203,7 @@ def walk(module, lo, limit, thumb, readers=None):
         if i.bytes == NOP[False] and not thumb and at + i.size == limit and at + i.size > far:
             out = True                            # armlink --branchnop: a branch to the next start
         at += i.size
+        falls_through = not out
         if out and at > far:
             return "exit", sorted(p for p in pool if p >= limit)
     return "limit", sorted(p for p in pool if p >= limit)
@@ -183,22 +212,24 @@ def walk(module, lo, limit, thumb, readers=None):
 # -- the table --------------------------------------------------------------------------
 
 def collect(rows, ghidra_path=None, lists=None):
-    """{(module, address): {source: note}}."""
+    """{(module, address): {source: note}}. ghidra_path: one export (code.bin's), or
+    {module: export} of an independent analysis, one `ghidra_server.py table` per program."""
+    import bisect
     found = defaultdict(dict)
-    code = rows.get("code.bin", {})
-    if ghidra_path:
-        funcs = ghidra(ghidra_path)
-        entries = {e: (end, mode, whole) for e, end, mode, whole in funcs}
+    exports = ghidra_path if isinstance(ghidra_path, dict) else ({"code.bin": ghidra_path} if ghidra_path else {})
+    insides = {}
+    for module, path in exports.items():
+        code = rows.get(module, {})
+        entries = {e: (end, mode, whole) for e, end, mode, whole in ghidra(path)}
         for e, (end, mode, _) in entries.items():
             r = code.get(e)
             if r is None:
-                found[("code.bin", e)]["ghidra"] = f"Ghidra {mode}, to {end:08X}"
+                found[(module, e)]["ghidra"] = f"Ghidra {mode}, to {end:08X}"
             elif r["mode"] != mode:
-                found[("code.bin", e)]["mode"] = f"table {r['mode']}, Ghidra {mode}"
+                found[(module, e)]["mode"] = f"table {r['mode']}, Ghidra {mode}"
         starts = sorted(entries)
-        import bisect
 
-        def inside(a):
+        def inside(a, starts=starts, entries=entries):
             k = bisect.bisect_right(starts, a) - 1
             if k >= 0 and starts[k] != a and entries[starts[k]][2] and entries[starts[k]][0] > a:
                 return starts[k]
@@ -206,17 +237,37 @@ def collect(rows, ghidra_path=None, lists=None):
         for a in code:
             host = inside(a)
             if host is not None:
-                found[("code.bin", a)]["inside"] = f"inside Ghidra's {host:08X}"
-        ghidra_inside = inside
-    else:
-        ghidra_inside = None
-    for name in ("tailstarts", "unreached"):
+                found[(module, a)]["inside"] = f"inside Ghidra's {host:08X}"
+        insides[module] = inside
+    for name in ("tailstarts", "unreached", "runtime"):
         for module, a in (lists or {}).get(name, listed(config.BUILD / f"{name}.txt")):
             if a not in rows.get(module, {}):
-                found[(module, a)][name] = "proposed"
-                host = ghidra_inside(a) if ghidra_inside and module == "code.bin" else None
+                found[(module, a)][name] = "called at run time (eonRS)" if name == "runtime" else "proposed"
+                host = insides[module](a) if module in insides else None
                 if host is not None:
                     found[(module, a)]["through"] = f"Ghidra's {host:08X} runs through it"
+    # referenced: a missing start some other source claims, which something outside the entry it
+    # falls in branches to or points at (the evidence review() asks for, read here as a source)
+    for module, path in exports.items():
+        code = rows.get(module, {})
+        for e, end, mode, _ in ghidra(path, thunks=True):
+            if e not in code and (module, e) not in found:
+                found[(module, e)]["ghidra"] = f"Ghidra {mode} thunk, to {end:08X}"
+    claimed = defaultdict(set)
+    for (module, a), src in found.items():
+        if any(CLAIM[s] == "missing" for s in src) and a not in rows.get(module, {}):
+            claimed[module].add(a)
+    for module, wanted in claimed.items():
+        entries = rows.get(module, {})
+        starts = sorted(entries)
+        import bisect
+        for a, refs in references(module, wanted).items():
+            k = bisect.bisect_right(starts, a) - 1
+            lo = starts[k] if k >= 0 else a
+            hi = starts[k + 1] if k + 1 < len(starts) else a + 1
+            ext = outside(refs, lo, hi)
+            if ext:
+                found[(module, a)]["referenced"] = ", ".join(f"{kd} at {f:08X}" for f, kd in ext[:3]) + (", ..." if len(ext) > 3 else "")
     for module, entries in rows.items():
         starts = sorted(entries)
         for a, nxt in zip(starts, starts[1:]):
@@ -287,6 +338,38 @@ def outside(refs, lo, hi):
 
 
 VERIFIED, CONTRADICTED, UNCERTAIN = "verified", "contradicted", "uncertain"
+
+
+def independent(sources):
+    """whether a proposal's sources leave the review's outside-reference check independent:
+    `referenced` is that same check read as a source, so it needs two other sources beside it."""
+    names = set(re.findall(r"\b(\w+): ", sources))
+    return "referenced" not in names or len(names - {"referenced"}) >= 2
+
+
+def runtime(reports):
+    """merge eonRS boot reports' `unregistered_targets` into build/<version>/runtime.txt."""
+    import json
+    path = config.BUILD / "runtime.txt"
+    seen = {}
+    for module, a in listed(path):
+        seen[(module, a)] = None
+    added = 0
+    for report in reports:
+        data = json.loads(Path(report).read_text(encoding="utf-8"))
+        for t in data.get("unregistered_targets", []):
+            ref = t["target"]
+            module = "code.bin" if ref["module"] == "main" else ref["module"]
+            if not ref["offset"].startswith("0x"):
+                continue                      # outside every module: nothing to place
+            key = (module, int(ref["offset"], 16))
+            if key not in seen:
+                seen[key] = t["calls"]
+                added += 1
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("# eonRS call targets with no table start (scripts/inventory.py runtime)\n"
+                    + "".join(f"{m} {a:08X}\n" for m, a in sorted(seen)), encoding="utf-8", newline="\n")
+    print(f"{path.relative_to(ROOT).as_posix()}: {len(seen)} targets ({added} new)")
 
 
 def verdict_missing(before_ends, own_exit, ext, pooled):
@@ -386,6 +469,9 @@ def review():
                 own, _ = walk(module, a, after, thumb)
                 ext = outside(refs[module].get(a, []), before, after)
                 res, why = verdict_missing(stop == "exit", own == "exit", ext, a in readers)
+                if res == VERIFIED and not independent(sources):
+                    res, why = UNCERTAIN, ("its outside reference is also one of its two sources, so the review "
+                                           "has no check of its own: needs a third source (Ghidra, runtime)")
                 ok = res == VERIFIED
                 ev = (f"{before:08X} ends before it; {len(ext)} reference{'s' if len(ext) != 1 else ''} from outside"
                       f" ({', '.join(f'{kd} at {f:08X}' for f, kd in ext[:3])}{', ...' if len(ext) > 3 else ''});"
@@ -445,6 +531,9 @@ def review():
               "  and 130 of 300 real starts do.",
               "- **Uncertain**: not enough either way (most often: nothing outside references it, which",
               "  Thumb calls, relative tables or dead code also explain). Not applied without a person.",
+              "  A missing start whose two sources include `referenced` is uncertain too: that source is",
+              "  the review's own outside-reference check, so the review adds nothing independent to it",
+              "  until a third source (an independent Ghidra export, eonRS's `runtime`) agrees.",
               ]
     mp, rp, wrong, cn = controls()
     lines += ["", "## Controls (the same checks where the answer is known)", "",
@@ -473,13 +562,17 @@ def review():
 def main():
     if sys.argv[1:2] == ["review"]:
         return review()
+    if sys.argv[1:2] == ["runtime"]:
+        return runtime(sys.argv[2:])
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--ghidra", help="a `ghidra_server.py table code.bin` export of an independent analysis")
+    ap.add_argument("--ghidra", help="a `ghidra_server.py table code.bin` export of an independent analysis "
+                    "(default: build/<version>/inventory/ghidra_independent_<module>.txt, each program's)")
     a = ap.parse_args()
-    ghidra_path = a.ghidra
-    default = config.BUILD / "inventory" / "ghidra_independent_code.bin.txt"
-    if ghidra_path is None and default.exists():
-        ghidra_path = default
+    # one export per program: ghidra_independent_<module>.txt (code.bin, DllBattle, ...)
+    ghidra_path = {p.name[len("ghidra_independent_"):-len(".txt")]: p
+                   for p in sorted((config.BUILD / "inventory").glob("ghidra_independent_*.txt"))}
+    if a.ghidra:
+        ghidra_path["code.bin"] = Path(a.ghidra)
     rows = table()
     found = collect(rows, ghidra_path)
     out = rows_of(found, rows, matched())

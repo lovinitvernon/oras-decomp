@@ -8,7 +8,7 @@
 #   id          a short name; `try` records its checks with MATCH_STRATEGY = "<id>[:variant]"
 #   kind        generator (a script writes sources), template (strategies.py writes them),
 #               idiom (a source form a person or an AI applies), escalation (an AI)
-#   tier        1 scripts, 2 browser/remote AI, 3 local AI, 4 maintainer (docs/foundation.md)
+#   tier        1 scripts, 2 browser/remote AI, 3 local AI, 4 maintainer (scripts/foundation.md)
 #   applies     when it applies, in words; `selector` is what `try` tests, when it can
 #   run         the command, in build-only form where the tool has one
 #   recorded    the tool name(s) its checks are recorded under in the attempts store
@@ -99,7 +99,7 @@ applies = "a slot whose matched functions in the class's family are the complete
 selector = "family-destructor"
 run = "python -I scripts/strategies.py try --list <file>"
 recorded = ["strategies.py"]
-evidence = "0x003EB5C4 (field::EventPssWifiProcCall D1, hand-written); the first browser round trip (docs/foundation.md F8)"
+evidence = "0x003EB5C4 (field::EventPssWifiProcCall D1, hand-written); the first browser round trip (scripts/foundation.md F8)"
 source = "the base class declared with `virtual ~Base();`, the class with `virtual ~Class();` (and, when it keeps its own vtable store, a member with a destructor: include/Unk_DestructibleMember.h), then `Class::~Class() {}` under the D1 or D0 symbol"
 
 [[strategy]]
@@ -162,7 +162,7 @@ id = "vec4-set"
 kind = "idiom"
 tier = 2
 applies = "a CRO .bss static initializer that stores four floats"
-evidence = "Cycle 23, 7 functions, 308 B (docs/tricks.md)"
+evidence = "Cycle 23, 7 functions, 308 B (docs/findings/tricks.md)"
 source = "Vec4f::Set on a static .bss object"
 
 [[strategy]]
@@ -170,7 +170,7 @@ id = "deleting-destructor-16"
 kind = "idiom"
 tier = 2
 applies = "a 16-byte slot 1 that calls the complete destructor, then the class's delete"
-evidence = "Cycle 19, 53 GameEvent and gfl::base::Thread deleting destructors (docs/tricks.md)"
+evidence = "Cycle 19, 53 GameEvent and gfl::base::Thread deleting destructors (docs/findings/tricks.md)"
 source = "sub_<delete>(sub_<dtor>(obj)), or the class's virtual destructor declared and D0 compiled"
 
 [[strategy]]
@@ -189,4 +189,4 @@ tier = 2
 applies = "a function whose family has a matched function in the same slot, and no tier 1 strategy matched it"
 run = "python -I tools/local/packets.py --tier 2 ...; answer back: python -I scripts/runner.py import <answer.md>"
 recorded = ["runner.py import", "runner.py verify-imports"]
-evidence = "the first browser round trip, 4 rounds (docs/foundation.md F8)"
+evidence = "the first browser round trip, 4 rounds (scripts/foundation.md F8)"

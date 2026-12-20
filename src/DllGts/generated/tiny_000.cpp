@@ -6,6 +6,7 @@ u32 f_DllGts_00000184();
 u32 f_DllGts_0000031C(u32);
 u32 f_DllGts_0000038C();
 u32 f_DllGts_000003DC(u32, u32, u32, u32);
+u32 f_DllGts_00000214(u32, u32, u32, u32);
 u32 f_DllGts_000004D4();
 u32 f_DllGts_000004DC(u32, u32);
 u32 f_DllGts_000004E4(u32, u32);
@@ -372,6 +373,14 @@ u32 f_DllGts_00003F1C(u8 *a0, u32 a1)
 //! DllGts:0x00003F5C f_DllGts_00003F5C
 void f_DllGts_00003F5C()
 {
+}
+
+//! DllGts:0x000041D4 f_DllGts_000041D4
+u32 f_DllGts_000041D4(u8 *a0)
+{
+    f_DllGts_00000214(*(u32 *)(a0 + 40), (u32)1, (u32)0x26, (u32)0x56);
+    *(u32 *)(a0 + 72) = 0;
+    return 0x40;
 }
 
 //! DllGts:0x00004200 f_DllGts_00004200
@@ -947,6 +956,14 @@ void f_DllGts_000173A0(u8 *a0)
     *(u8 *)(((u8 *)*(u32 *)(a0 + 12) + 17408) + 84) = (u8)0;
     *(u8 *)((u8 *)*(u32 *)(a0 + 12)) = (u8)4;
     *(u8 *)(a0 + 60) = (u8)1;
+}
+
+//! DllGts:0x000173CC f_DllGts_000173CC
+u32 f_DllGts_000173CC(u8 *a0)
+{
+    f_DllGts_00000214(*(u32 *)(a0 + 32), (u32)1, (u32)0x19A, (u32)0x33);
+    *(u32 *)(a0 + 68) = 0;
+    return 9;
 }
 
 //! DllGts:0x00017780 f_DllGts_00017780

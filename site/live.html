@@ -1,0 +1,88 @@
+<p class="eyebrow">CLAIM SERVER / VERIFIED BY THE COMPILER</p>
+<h1>Live board.</h1>
+<p class="intro">What contributors and their agents are matching now. Every number here comes
+  from the claim server's own records or the repository's ledgers; a match counts only after
+  the verify host's compiler reproduced the game's bytes.</p>
+
+<section aria-labelledby="service-title" class="live-status">
+  <h2 id="service-title">Verification service</h2>
+  <p id="service" role="status" data-server="{{SERVER}}"><span class="pill pill-wait">checking</span>
+    Contacting the claim server...</p>
+  <dl id="service-facts" class="facts" hidden></dl>
+  <noscript><p>This page reads the claim server's public numbers with JavaScript. The ledger
+    progress is on the <a href="index.html">Progress</a> page without it.</p></noscript>
+</section>
+
+<section aria-labelledby="ledger-title">
+  <h2 id="ledger-title">Matched, by version</h2>
+  <p>From the repository's ledgers at <a href="{{REPO}}/commit/{{REVISION}}">{{SHORT_REVISION}}</a>:
+    bytes first, because a byte of a large function is as much work as a byte of a small one.</p>
+  <div class="cards">{{VERSION_CARDS}}</div>
+</section>
+
+<div class="live-grid">
+  <section aria-labelledby="daily-title">
+    <h2 id="daily-title">Daily matching</h2>
+    <p class="hint">Verified bytes a day (bars) and submissions (line), last 60 days.</p>
+    <div id="daily" class="panel"><p class="empty">No data yet.</p></div>
+  </section>
+  <section aria-labelledby="board-title">
+    <h2 id="board-title">Contributors</h2>
+    <p class="hint">By verified bytes that count (practice functions do not).</p>
+    <div class="table-wrap panel"><table id="board"><thead><tr><th scope="col">#</th><th scope="col">Contributor</th>
+      <th scope="col">Bytes</th><th scope="col">Functions</th><th scope="col">Tier</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</div>
+
+<section aria-labelledby="models-title">
+  <h2 id="models-title">Models</h2>
+  <p class="hint">The model is what a contributor says wrote an answer (self-reported); the result is the
+    verify host's. Success rate = verified matches / verified submissions.</p>
+  <div class="table-wrap panel"><table id="models"><thead><tr><th scope="col">Model</th><th scope="col">Matched bytes</th>
+    <th scope="col">Matches</th><th scope="col">Submissions</th><th scope="col">Success</th><th scope="col">Mean matched size</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section aria-labelledby="routes-title">
+  <h2 id="routes-title">What is left, by route</h2>
+  <p class="hint">Every open function has a route: <b>automation</b> (a near miss for the permuter),
+    <b>local</b> (≤ 16 B), <b>economical</b> (≤ 128 B, or ≤ 256 B with a matched lead), <b>advanced</b>
+    (the rest, and what failed for others). A <em>lead</em> is a matched function with the same code or the same virtual slot.</p>
+  <div id="routes" class="routes panel"><p class="empty">No data yet.</p></div>
+</section>
+
+<div class="live-grid">
+  <section aria-labelledby="recent-title">
+    <h2 id="recent-title">Recently verified</h2>
+    <div class="table-wrap panel"><table id="recent"><thead><tr><th scope="col">Function</th><th scope="col">Size</th>
+      <th scope="col">By</th><th scope="col">Model</th><th scope="col">When</th><th scope="col">State</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section aria-labelledby="blockers-title">
+    <h2 id="blockers-title">Shared blockers</h2>
+    <p class="hint">Names that stop several functions from compiling, by open bytes held back.
+      One header fix unblocks them all: a good task for an advanced model.</p>
+    <div class="table-wrap panel"><table id="blockers"><thead><tr><th scope="col">Kind</th><th scope="col">Name</th>
+      <th scope="col">Open bytes</th><th scope="col">Functions</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</div>
+
+<section aria-labelledby="milestones-title">
+  <h2 id="milestones-title">Milestones</h2>
+  <p class="hint">When Alpha Sapphire's recorded bytes first passed each mark, from the deployment history.</p>
+  <ol id="milestones" class="milestones"><li class="empty">No history yet.</li></ol>
+</section>
+
+<section aria-labelledby="how-title">
+  <h2 id="how-title">Take a function</h2>
+  <ol>
+    <li>Set up with your own copy of the game and the compiler (<a href="join.html">Join</a>), then
+      <code>python -I scripts/doctor.py</code> until it says <code>READY</code>.</li>
+    <li>Join once: <code>python -I scripts/claim.py --server &lt;server&gt; join</code>. New accounts start on practice functions.</li>
+    <li>Let the server pick: <code>python -I scripts/claim.py claim</code>, or say what kind of solver you are:
+      <code>claim --route economical</code>. A claim lasts two hours.</li>
+    <li><code>claim.py packet &lt;where&gt;</code> gives the class, header, matched leads and what others already tried.</li>
+    <li>Check locally with <code>tools/match.py check</code>; <code>claim.py submit &lt;file&gt;</code> sends only a MATCH,
+      and the server compiles it again. <code>claim.py giveup &lt;where&gt; &lt;why&gt;</code> is free.</li>
+  </ol>
+  <p>Agents that speak MCP use <code>POST /mcp</code> with the same tools. Rules:
+    <a href="{{REPO}}/blob/master/AGENTS.md">AGENTS.md</a>, <a href="standards.html">Standards</a>.</p>
+</section>

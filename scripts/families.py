@@ -1,6 +1,7 @@
 """Write the copies of a hand-matched function that have the same code once addresses are masked.
 
   python -I scripts/families.py <family> [--limit N] [--apply] [--recheck]
+  python -I scripts/families.py --all --build     every family, build-only (scripts/runner.py's step)
 
 A family is one hand-matched function (its reference) and every entry of functions.csv whose
 code scripts/dupes.py normalizes to the same bytes: the same instructions, other call targets,
@@ -42,12 +43,14 @@ from its pool:
   u64update    updates *self in place using an 8-byte out-param call
   fieldcleanup24 releases m_obj24 (slot 4), calls helper on m_obj20, and returns 1
 
-A copy that is matched already, listed in docs/skipped.md, has a file, or is not a whole
+A copy that is matched already, listed in docs/findings/skipped.md, has a file, or is not a whole
 function (scripts/scan.py) is left out. Each source goes to src/<program>/unsorted/<name>.cpp
 (the file's name is the function's, a destructor's its class's: a static initializer is
 named after its file). Nothing is
 kept without --apply; with it the sources that MATCH (honest.py included) are kept and the
-others removed. --limit checks only the first N. --recheck checks the family's sources already
+others removed. --build writes and checks in build/<version>/families/<family>/ instead and keeps
+what MATCHES there, never in src/: scripts/runner.py then lists them as waiting for review
+(scripts/integrate.py puts them in src/). --all runs every family. --limit checks only the first N. --recheck checks the family's sources already
 in src/ instead (with MATCH_VERSION=or-v1.4 for Omega Ruby) and removes nothing.
 
 The classes are in include/ (Unk_Cycle12.h, Unk_FloatQuad.h, Unk_PooledTree.h, Unk_Result.h,
@@ -1242,16 +1245,29 @@ def recheck(family):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("family", choices=sorted(FAMILIES))
+    ap.add_argument("family", nargs="?", choices=sorted(FAMILIES))
+    ap.add_argument("--all", action="store_true", help="every family, one after another")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--build", action="store_true", help="build-only: check and keep matches in build/")
     ap.add_argument("--recheck", action="store_true")
     args = ap.parse_args()
-    if args.recheck:
-        recheck(args.family)
-        return
-    found, image_of = copies(args.family)
-    _, write = FAMILIES[args.family]
+    if args.apply and args.build:
+        ap.error("--apply writes src/, --build only build/: pick one")
+    if args.all == bool(args.family):
+        ap.error("name one family, or --all")
+    for family in sorted(FAMILIES) if args.all else [args.family]:
+        if args.all:
+            print(f"== {family}", flush=True)
+        if args.recheck:
+            recheck(family)
+        else:
+            run_family(family, args)
+
+
+def run_family(family, args):
+    found, image_of = copies(family)
+    _, write = FAMILIES[family]
     jobs, left = [], Counter()
     for module, addr, n in found:
         text = write(image_of(module), module, addr, n)
@@ -1265,6 +1281,8 @@ def main():
         if path.exists():
             left["file exists"] += 1
             continue
+        if args.build:
+            path = config.BUILD / "families" / family / f"{stem}.cpp"
         jobs.append((path, [(where(module, addr), name)], text))
     print(f"{len(found)} copies; left out {dict(left)}")
     if args.limit:
@@ -1278,9 +1296,10 @@ def main():
         status["match" if ok else "hack" if hacks else res[0][0]] += 1
         if not ok:
             print(f"{items[0][0]}: {res[0][0]} {hacks or ''}")
-        if not (ok and args.apply):
+        if not (ok and (args.apply or args.build)):
             path.unlink(missing_ok=True)
-    print(f"checked {len(jobs)}: {dict(status)}" + ("" if args.apply else " (not kept: --apply)"))
+    kept = " (matches kept in build/)" if args.build else "" if args.apply else " (not kept: --apply)"
+    print(f"checked {len(jobs)}: {dict(status)}{kept}")
 
 
 if __name__ == "__main__":

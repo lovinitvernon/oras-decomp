@@ -122,7 +122,7 @@ _ZdlPv = DllVSDemo:0x000001F8
 _ZdlPv = DllWazaOboe:0x00000438
 _ZdlPv = DllWazaOmoidashi:0x00000208
 
-# Global operator delete[] (_ZdaPv): code.bin body + CRO import veneers (docs/foundation.md F3:
+# Global operator delete[] (_ZdaPv): code.bin body + CRO import veneers (scripts/foundation.md F3:
 # delete[] of 3 matched destructors matches only with this address; 16 of 19 fields allocated
 # by new[] 0x00123574 are freed here; the 32 veneers read from the CROs' static.crs imports)
 _ZdaPv = code.bin:0x002FF2F8
@@ -193,3 +193,9 @@ _ZN2nn3nex8EndPointD1Ev = 0x002AE328
 _ZN2nn3pia6common6ThreadD1Ev = 0x003BBDD8
 # (vtable 0x005DBDAC is listed twice, once unnamed: one table, one class)
 _ZN2nw3lyt16ResourceAccessorD1Ev = 0x00320E58
+
+# ARM C++ runtime: __aeabi_vec_ctor_nocookie_nodtor(array, ctor, size, count), Thumb.
+# read at 0x0010018C..0x001001AE: calls ctor on each element, steps by size, returns array
+__aeabi_vec_ctor_nocookie_nodtor = 0x0010018C
+# element constructor of 0x003A2E2C's vertex array: a lone `bx lr` (the class name is a guess)
+_ZN16Unk_Vertex3A2E2CC1Ev = 0x0017C060
