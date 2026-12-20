@@ -32,6 +32,7 @@ old baselines in [log/](log/). The rules for evidence: [evidence.md](findings/ev
 | Function boundaries, Ghidra, the inventory audit | [findings/function-boundaries.md](findings/function-boundaries.md) |
 | Tool defects and the tools fork | [findings/tools-defects.md](findings/tools-defects.md), [findings/tools-fork-policy.md](findings/tools-fork-policy.md); its questions: [decisions/](decisions/) |
 | Automation roadmap (capabilities C1–C19, checklist, next actions) | [foundation.md](../scripts/foundation.md) (large: jump to the section you need) |
+| Platform roadmap: matching lanes, blockers by dependency, efficiency, dataset, CI, public reporting (R1–R6, measured thresholds) | [findings/platform-roadmap.md](findings/platform-roadmap.md); claim server matrix: [server/PLATFORM.md](../server/PLATFORM.md) |
 | Maintainer commands; the contributor site | [commands.md](../scripts/commands.md); [CONTRIBUTOR_SITE.md](../.github/CONTRIBUTOR_SITE.md) |
 | History: every cycle in order; old baselines and plans | [log/cycles.md](log/cycles.md), [log/](log/) |
 
