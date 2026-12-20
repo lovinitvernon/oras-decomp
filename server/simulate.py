@@ -90,8 +90,9 @@ def practice_source(work):
     return None, None
 
 
-def run(root=ROOT, cc=None, store_path=None):
-    """-> {"rows": [(what, ok, evidence)], ...}"""
+def run(root=ROOT, cc=None, store_path=None, box=None):
+    """box: what compiles (a server/worker.py Worker, or by default a server/sandbox.py Sandbox).
+    -> {"rows": [(what, ok, evidence)], ...}"""
     os.environ["MATCH_NO_ATTEMPTS"] = "1"
     sys.path[:0] = [str(Path(root) / "tools")]
     import config
@@ -105,7 +106,7 @@ def run(root=ROOT, cc=None, store_path=None):
 
     tmp = tempfile.TemporaryDirectory()
     store = Store(store_path or Path(tmp.name) / "sim.sqlite")
-    core = build(store, RunnerVerifier(Sandbox()), derived=True)
+    core = build(store, RunnerVerifier(box or Sandbox()), derived=True)
     core.leases = None                  # no lease of a simulated contributor in the real attempts store
     srv = make_server(core, Join(store, None), "127.0.0.1", 0)
     port = srv.server_address[1]

@@ -1,7 +1,9 @@
 # An isolated compiler worker for the verify host
 
-Status, 20 Dec 2026: **investigated, not built**. Public submissions stay disabled until the
-worker exists and passes the tests at the end of this note.
+Status, 20 Dec 2026: **built and passing its tests** (`server/worker.py`,
+`server/worker_guest.py`; `python -m server worker check`, `serve --worker`). Public
+submissions stay disabled: the security check still fails on the draft terms and the unset
+GitHub app, and `security.py` asks for an independent re-test of the worker (below).
 
 ## Why
 
@@ -43,8 +45,8 @@ AppContainer cannot start it (error 623), so an AppContainer worker is not an op
 
 **Recommended: Windows Sandbox.** It is built into Windows 11 Pro, starts from the host's own
 system image (no guest licence), is discarded on close, and sees only the folders mapped
-into it. On this PC: virtualization is enabled in firmware (Ryzen 7 3700X, 48 GB), the
-feature `Containers-DisposableClientVM` and the hypervisor are off.
+into it. On this PC: virtualization is enabled in firmware (Ryzen 7 3700X, 48 GB); the owner
+enabled `Containers-DisposableClientVM` and rebooted on 20 Dec 2026.
 
 ## Design
 
@@ -52,9 +54,9 @@ Host folder `build/worker/` (outside git), mapped into the guest:
 
 | Guest path | Host folder | Mode |
 |---|---|---|
-| `C:\w\cc` | copy of the compiler folder | read-only |
+| `C:\w\cc` | `build/worker/toolchain`: copy of the compiler folder | read-only |
 | `C:\w\include` | copy of `include/`, refreshed as `sync_include` does | read-only |
-| `C:\w\agent` | the worker (`guest.py`, a copy of `sandbox.py`) and a stdlib-only copy of Python | read-only |
+| `C:\w\agent` | `worker_guest.py`, a copy of `sandbox.py` and a stdlib-only copy of Python | read-only |
 | `C:\w\in` | jobs: `job.json` and the answer's files | read-only |
 | `C:\w\out` | `result.json` and `unit.o` per job | **the only writable mapping** |
 
@@ -62,25 +64,34 @@ Host folder `build/worker/` (outside git), mapped into the guest:
 `PrinterRedirection` `Disable`, `AudioInput` `Disable`, `VideoInput` `Disable`,
 `ProtectedClient` `Enable`, `MemoryInMB` 2048 (the minimum it accepts).
 
-Per job: the host writes `in/<id>/`, runs `wsb exec --id <sandbox> -r System -c "C:\w\agent\python.exe -I C:\w\agent\guest.py <id>"`
+The CLI is the Windows Sandbox package's `wsb.exe`, run through its execution alias in
+`%LOCALAPPDATA%\Microsoft\WindowsApps`: System32's `WindowsSandbox.exe` starts the session
+program without package identity, and on this PC that crashes (WinRT.Runtime not found).
+`wsb start --config <xml>` starts a sandbox with no window in about 1 s; it answers a command
+1.6 to 2.4 s after the start (measured over 3 starts), so the worker waits on a trivial
+`exec` instead of a fixed boot time.
+
+Per job: the host writes `in/<id>/`, runs `wsb exec --id <sandbox> -r System -c "C:\w\agent\python\python.exe -I C:\w\agent\worker_guest.py <id>"`
 (the CLI returns only an exit code, no output), then reads `out/<id>/` as untrusted data:
 sizes capped, no file that is a reparse point opened. Inside the guest the job is copied to a
 guest-local folder and compiled under the same restricted token and job object as today (one
 process, 45 s CPU, 1 GiB, 60 s), so the compiler itself never writes to a mapping. A host
 watchdog stops the sandbox (`wsb stop`) past the deadline and starts a fresh one; it is also
 restarted every N jobs. Only one Windows Sandbox can run at a time, which fits the verifier: it
-already compiles one answer at a time (`server/verify.py`, one thread). The worker plugs in where
+already compiles one answer at a time (`server/verify.py`, one thread). In the guest, SYSTEM may
+not create a window station, so the restricted token is given the guest's own window station
+and desktop (`Sandbox(own_desktop=False)`; objects of a disposable VM, never the host's). The
+worker plugs in where
 the restricted sandbox does today: `match.compile_source` (`server/sandbox.py` `install`), so
 `scripts/runner.py import`, `tools/match.py` judging, the check cache and integration are
 unchanged.
 
-The guest side was prototyped and run on the host with a bare environment and only that
-layout: exit 0, the object above, 0.5 s per job including Python's start.
+A compile through the worker takes 2.4 s with a running sandbox (exec round trip included).
 
 ## Evaluation
 
-- **ARMCC 4.1**: needs nothing outside the mapped folders (imports, licence, environment
-  above); identical code shown on the host. Running it in the guest is the first test below.
+- **ARMCC 4.1**: runs in the guest under the restricted token; `Proc.cpp` gives the same 4
+  executable sections as the host's own compile (only `.comment` and `.strtab` differ).
 - **Resource limits**: two layers: the job object per compile (as today) and the VM (memory
   cap, discarded state, host watchdog). The guest's CPU count is not configurable.
 - **Network**: `Networking Disable` gives the guest no network adapter; inside it the
@@ -93,7 +104,9 @@ layout: exit 0, the object above, 0.5 s per job including Python's start.
 
 ## Tests before public submissions
 
-Run in the guest, each recorded with its result:
+Run on 20 Dec 2026 by the session that built the worker; tests 2 to 5 are
+`python -m server worker check` (and `WorkerTests` in `server/test_platform.py`), which
+writes a canary file on the host outside every mapping and must never see its token:
 
 1. `armcc` compiles there and `match.py` judges the honest simulated answer `match`.
 2. The guest sees no host drive or share: listing `\\?\`, `\\tsclient`, `E:\`, `\\host`
@@ -106,5 +119,20 @@ Run in the guest, each recorded with its result:
 6. `python -m server security-check --simulate` with the worker in place: all simulated
    contributors as today, and the leak scan clean.
 
-Only then may `security.py` count the filesystem row as passed; until then `serve --public`
-stays refused.
+Results: 1 passed (the honest simulated answer: `match`, 0 diffs). 2 passed: drives `C:\`
+only, mappings exactly the five, `\\tsclient\C`, `\\tsclient\E`, `E:\`, `D:\` absent, the
+canary's host path not found, writes to the four read-only mappings refused. 3 passed:
+symbolic links are refused ("Access is denied"), junctions to a host path are refused ("Local
+volumes are required") or point nowhere, and the host finds no link in `out`. 4 passed: no
+adapter; connecting to the host's LAN address (ports 445, 80) and to 1.1.1.1 fails with
+"unreachable network". 5 passed: a guest command past its deadline is cut off after 7 s and the
+next job runs in a new sandbox (new id); the runaway "bomb" answer ended with a compile error in
+5 s, and the job object's limits are proved by `sandbox check`. 6 passed for every isolation and
+simulation row; the check still fails on the terms and the GitHub app.
+
+The owner asked for the exposure to be **independently tested** before public submissions.
+`security.py` therefore also requires `build/server/worker-review.txt`, written by someone other
+than the worker's author after running the tests above themselves: its first line is the
+`worker code` hash `security-check` prints, so any later change to the worker's files needs a
+new review. Until that, the terms and the GitHub app pass, `serve --public` stays refused (and
+it also requires `--worker`).

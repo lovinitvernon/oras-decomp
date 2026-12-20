@@ -10,9 +10,10 @@ what it checks (each a row: requirement, ok, evidence):
   server's state or the maintainer's profile; no write outside the job; no other process; no
   connection to this host or the internet; the wall-clock limit stops a run
 - the source guard (server/guard.py) refuses the include tricks it is for
-- compiles run in an isolated worker that sees no host drive: not built yet, so this row
-  fails and public deployment stays refused (docs/findings/compiler-worker.md); the
-  restricted token reads whatever every user may read outside the protected folders
+- compiles run in the isolated worker (server/worker.py, Windows Sandbox): its check() in a
+  fresh guest finds no host drive or share, no way to the host's canary file (directly or by
+  a link made in its one writable folder), read-only mappings refusing writes, no network,
+  and a hung job cut off and replaced (docs/findings/compiler-worker.md)
 - the contributor terms are final (TERMS_VERSION is not a draft) and GitHub joining is set up
 - simulated external contributors (server/simulate.py) ran against this code and every hostile
   one was refused, rate-limited or kept from the game, while the honest one got through
@@ -40,6 +41,33 @@ def code_hash():
         h.update(path.name.encode())
         h.update(path.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()[:16]
+
+
+WORKER_FILES = ("worker.py", "worker_guest.py", "sandbox.py")
+REVIEW = ROOT / "build" / "server" / "worker-review.txt"
+
+
+def worker_hash():
+    """the isolated worker's files: an independent review names this hash."""
+    h = hashlib.sha256()
+    for name in WORKER_FILES:
+        h.update(name.encode())
+        h.update((ROOT / "server" / name).read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()[:16]
+
+
+def worker_reviewed():
+    """-> (ok, evidence): build/server/worker-review.txt, written by someone other than the
+    worker's author after running its tests (docs/findings/compiler-worker.md), names the
+    worker's current hash on its first line."""
+    want = worker_hash()
+    try:
+        first = REVIEW.read_text(encoding="utf-8").splitlines()[0].strip()
+    except (OSError, IndexError):
+        return False, f"no independent test of worker code {want} ({REVIEW.relative_to(ROOT)})"
+    if first != want:
+        return False, f"the review names {first!r}, the worker's code is now {want}: test it again"
+    return True, f"independently tested: worker code {want}"
 
 
 GUARD_CASES = [   # (answer, must be refused)
@@ -70,20 +98,30 @@ def run(root=ROOT, cc=None, simulate=False):
         why = guard.source_problems(text)
         rows.append((f"guard: {'refuses' if refuse else 'accepts'} {text.splitlines()[0][:50]!r}",
                      bool(why) == refuse, why or "accepted"))
-    rows.append(("isolation: compiles run in a worker that sees no host drive", False,
-                 "not built: outside the protected folders the sandbox reads what every user may read "
-                 "(docs/findings/compiler-worker.md)"))
+    worker = None
+    try:
+        from . import worker as isolation
+        worker = isolation.Worker()
+        _, wrows = isolation.check(worker)
+        rows += [("isolation: " + what, ok_, ev) for what, ok_, ev in wrows]
+    except Exception as e:      # no worker: the restricted token alone reads what every user may read
+        rows.append(("isolation: compiles run in a worker that sees no host drive", False,
+                     f"{type(e).__name__}: {e}"))
+    rows.append(("isolation: the worker was tested by someone other than its author", *worker_reviewed()))
     rows.append(("terms: final, not a draft", not TERMS_VERSION.startswith("draft"), TERMS_VERSION))
     rows.append(("joining: GitHub OAuth app configured", bool(os.environ.get("ORAS_GITHUB_CLIENT_ID")),
                  "ORAS_GITHUB_CLIENT_ID " + ("set" if os.environ.get("ORAS_GITHUB_CLIENT_ID") else "not set")))
     sim = None
     if simulate:
         from . import simulate as simulation
-        sim = simulation.run(root=root, cc=cc)
+        sim = simulation.run(root=root, cc=cc, box=worker)
         rows += [("simulation: " + what, ok_, got) for what, ok_, got in sim["rows"]]
     else:
         rows.append(("simulation: simulated external contributors ran", False, "not run (--simulate)"))
-    report = {"time": time.time(), "code": code_hash(), "ok": all(ok_ for _, ok_, _ in rows),
+    if worker is not None:
+        worker.close()
+    report = {"time": time.time(), "code": code_hash(), "worker_code": worker_hash(),
+              "ok": all(ok_ for _, ok_, _ in rows),
               "rows": [{"requirement": w, "ok": o, "evidence": e} for w, o, e in rows]}
     REPORT.parent.mkdir(parents=True, exist_ok=True)
     REPORT.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")

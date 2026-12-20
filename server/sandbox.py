@@ -155,6 +155,10 @@ if IS_WINDOWS:
     _sig(user32.SetProcessWindowStation, [H])
     _sig(user32.GetUserObjectInformationW, [H, ctypes.c_int, P, D, P])
     _sig(user32.CreateDesktopW, [wintypes.LPCWSTR, wintypes.LPCWSTR, P, D, D, P], H)
+    _sig(user32.OpenWindowStationW, [wintypes.LPCWSTR, B, D], H)
+    _sig(user32.OpenDesktopW, [wintypes.LPCWSTR, D, B, D], H)
+    _sig(user32.GetThreadDesktop, [D], H)
+    _sig(k32.GetCurrentThreadId, [], D)
 
 ATTR_HANDLE_LIST, ATTR_CHILD_PROCESS_POLICY = 0x00020002, 0x0002000E
 EXTENDED_STARTUPINFO_PRESENT, CREATE_SUSPENDED = 0x00080000, 0x00000004
@@ -199,12 +203,15 @@ class Sandbox:
     """base: its folder (build/sandbox), which holds the copies it may use; nothing outside it
     is given to the process."""
 
-    def __init__(self, base=None, timeout=TIMEOUT, memory=MEMORY, cpu=CPU_SECONDS, ui=UI_LIMITS):
+    def __init__(self, base=None, timeout=TIMEOUT, memory=MEMORY, cpu=CPU_SECONDS, ui=UI_LIMITS, own_desktop=True):
         if not IS_WINDOWS:
             raise SandboxError("the compiler sandbox is written for Windows; run the verify host on "
                                "Windows, or in a container or VM that gives the same guarantees")
         self.base = Path(base or ROOT / "build" / "sandbox").resolve()
         self.timeout, self.memory, self.cpu, self.ui = timeout, memory, cpu, ui
+        # own_desktop False: the inherited one. for the isolated worker's guest (server/worker.py),
+        # where SYSTEM may not create a window station and there is no one's desktop to protect
+        self.own_desktop = own_desktop
         self.lock = threading.Lock()
         self._keep = []                 # SIDs and descriptors that must outlive the calls using them
         self._synced = 0.0
@@ -289,6 +296,32 @@ class Sandbox:
             self._desktop = ctypes.create_unicode_buffer(f"{name.value}\\box")
             return self._desktop
 
+    def inherited_desktop(self):
+        """for the worker's guest only: the window station and desktop this process has are opened
+        to the token (it starts there), since SYSTEM may not create others in the guest. it changes
+        objects of a disposable VM, never the maintainer's. -> None: the process inherits them."""
+        with _WINSTA_LOCK:
+            if self._desktop is False:
+                return None
+            self.token()
+            sd = _descriptor(f"D:(A;;GA;;;SY)(A;;GA;;;{self.user_sid})(A;;GA;;;RC)(A;;GA;;;BU)S:(ML;;NW;;;LW)",
+                             self._keep)
+            name = ctypes.create_unicode_buffer(256)
+            for kind in ("winsta", "desktop"):
+                current = (user32.GetProcessWindowStation() if kind == "winsta"
+                           else user32.GetThreadDesktop(k32.GetCurrentThreadId()))
+                _check(user32.GetUserObjectInformationW(current, 2, name, ctypes.sizeof(name), None), f"{kind} name")
+                want = 0x20000 | 0x40000 | 0x80000         # READ_CONTROL, WRITE_DAC, WRITE_OWNER
+                h = (user32.OpenWindowStationW(name.value, False, want) if kind == "winsta"
+                     else user32.OpenDesktopW(name.value, 0, False, want))
+                _check(h, f"open the {kind} {name.value}")
+                err = advapi.SetSecurityInfo(h, 7, 0x4 | 0x10, None, None, _part(sd), _part(sd, sacl=True))
+                if err:
+                    raise SandboxError(f"{kind} security: Windows error {err}")
+                self._keep.append(h)
+            self._desktop = False
+            return None
+
     # what it is given
 
     def compiler(self, cc, source_root):
@@ -351,7 +384,7 @@ class Sandbox:
         env.setdefault("TMP", str(cwd))
         block = "".join(f"{k}={v}\0" for k, v in sorted(env.items())) + "\0"
         env_buf = (ctypes.c_wchar * len(block))(*block)     # a buffer's .value would stop at the first NUL
-        token, desktop = self.token(), self.desktop()
+        token, desktop = self.token(), (self.desktop() if self.own_desktop else self.inherited_desktop())
 
         sa = SECURITY_ATTRIBUTES(ctypes.sizeof(SECURITY_ATTRIBUTES), None, True)
         bad = wintypes.HANDLE(-1).value
@@ -387,7 +420,8 @@ class Sandbox:
             si = STARTUPINFOEXW()
             si.StartupInfo.cb = ctypes.sizeof(si)
             si.StartupInfo.dwFlags = 0x100     # STARTF_USESTDHANDLES
-            si.StartupInfo.lpDesktop = ctypes.cast(desktop, wintypes.LPWSTR)
+            if desktop is not None:
+                si.StartupInfo.lpDesktop = ctypes.cast(desktop, wintypes.LPWSTR)
             si.StartupInfo.hStdInput, si.StartupInfo.hStdOutput, si.StartupInfo.hStdError = h_in, h_out, h_out
             si.lpAttributeList = ctypes.cast(attrs, ctypes.c_void_p)
             cmd = ctypes.create_unicode_buffer(subprocess.list2cmdline([str(a) for a in argv]))

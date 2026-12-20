@@ -67,6 +67,15 @@ Every compile of a contributor's answer runs in an operating-system sandbox, on 
   (write), and must print 0 and 0.
 - **Network.** The token cannot start a network client; `sandbox check` proves it, with the
   other boundaries, by running hostile programs inside.
+- **The isolated worker** ([worker.py](worker.py), `serve --worker`). Outside the protected
+  folders the token still reads what every user may read, so for public use the same sandbox
+  runs inside Windows Sandbox: a disposable VM with no network adapter that sees only
+  `build/worker/` (compiler, `include/`, the guest program and a Python copy, the job, all
+  read-only; one writable `out/`, which the host reads as untrusted). No permission on the PC
+  changes. `worker check` plants a canary file on the host and proves the guest cannot reach
+  it, sees no drive or share, cannot write the read-only folders, has no network, and that a
+  hung job is cut off and the next one gets a fresh VM. Needs the Windows Sandbox feature;
+  [findings/compiler-worker.md](../docs/findings/compiler-worker.md).
 - **The source.** Before any compile the guard refuses what could make the compiler read
   another file: trigraphs, digraph `%:`, `_Pragma`, directives continued with `\`, includes
   that are not a literal path, absolute or `..` includes. The note sent back holds only the
@@ -215,8 +224,8 @@ the ledgers when it starts: its scoreboard's ledger numbers are those of its sta
   device flow enabled, and until [TERMS.md](TERMS.md), a draft, is replaced. The device flow
   is tested against a stand-in, never against GitHub.
 - **Deployment.** It listens on 127.0.0.1 over plain HTTP: it needs a TLS reverse proxy
-  (`--trust-proxy` behind one), and although the compile is sandboxed, the verify host is
-  best a machine that holds nothing else: the sandbox shuts out `orig/`, `knowledge/` and
-  `build/` but other folders that let every user read them are readable unless listed in
-  `build/server/protect.txt`. Only Alpha Sapphire is checked on submit; Omega Ruby is checked at
+  (`--trust-proxy` behind one). A public address also needs `--worker` (the isolated worker:
+  the restricted token alone reads every folder that lets every user read it) and an
+  independent test of the worker, recorded in `build/server/worker-review.txt` with the
+  `worker code` hash `security-check` prints. Only Alpha Sapphire is checked on submit; Omega Ruby is checked at
   integration.

@@ -297,5 +297,20 @@ class SandboxTests(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
 
+
+@unittest.skipUnless(sys.platform == "win32" and __import__("server.worker", fromlist=["WSB"]).WSB.exists(),
+                     "needs Windows Sandbox (its wsb CLI)")
+class WorkerTests(unittest.TestCase):
+    def test_the_guest_sees_no_host_file_and_a_hung_job_is_replaced(self):
+        from server import worker
+        w = worker.Worker()
+        try:
+            ok, rows = worker.check(w)
+        finally:
+            w.close()
+        self.assertTrue(ok, [r for r in rows if not r[1]])
+        self.assertEqual(worker.running(), [])
+
+
 if __name__ == "__main__":
     unittest.main()

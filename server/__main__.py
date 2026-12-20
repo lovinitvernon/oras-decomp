@@ -1,7 +1,7 @@
 """the ORAS claim server. run from the project's root:
 
     python -m server serve [--host 127.0.0.1] [--port 8780] [--no-verify] [--no-derived]
-                           [--no-sandbox] [--public] [--trust-proxy]
+                           [--worker | --no-sandbox] [--public] [--trust-proxy]
     python -m server adduser <github login> [--tier N]     a key without GitHub (soft launch, tests)
     python -m server block <login> | unblock <login>
     python -m server flags                                  open flags and messages
@@ -11,7 +11,8 @@
     python -m server efficiency                             verified bytes per hour, submission, attempt, token
     python -m server automate [--count N] [--tries N] [--name NAME] [--dry-run]
                                                             the automation lane on route `automation`
-    python -m server sandbox check|protect|unprotect        the compiler sandbox (server/sandbox.py)
+    python -m server sandbox check|audit|protect|unprotect  the compiler sandbox (server/sandbox.py)
+    python -m server worker check                           the isolated compiler worker (server/worker.py)
     python -m server security-check [--simulate]            the public deployment requirements (security.py)
     python -m server routes                                 the open functions by route and size band
     python -m server integrate [--limit N] [--commit] [--push] [--retry]
@@ -19,8 +20,9 @@
 
 serve needs the maintainer's own copy of the game and the compiler here (it is the verify
 host); --no-verify refuses every submission instead, for trying the rest without them. every
-compile runs in the sandbox; --no-sandbox is for loopback only. any address but loopback needs
---public and a passing security check of this code (server/security.py): public deployment
+compile runs in the sandbox, or with --worker in the isolated worker (Windows Sandbox: no host
+drive, no network); --no-sandbox is for loopback only. any address but loopback needs --public,
+--worker and a passing security check of this code (server/security.py): public deployment
 stays off until the maintainer has verified it.
 state: build/server/server.sqlite. ORAS_GITHUB_CLIENT_ID opens joining through GitHub.
 """
@@ -43,6 +45,7 @@ def main():
     s.add_argument("--no-derived", action="store_true",
                    help="packets without the two facts worked out from the game (calls, same_code)")
     s.add_argument("--no-sandbox", action="store_true", help="compile without the sandbox (loopback only)")
+    s.add_argument("--worker", action="store_true", help="compile in the isolated worker (Windows Sandbox)")
     s.add_argument("--public", action="store_true", help="listen beyond loopback (needs a passing security check)")
     s.add_argument("--trust-proxy", action="store_true", help="take addresses from X-Forwarded-For of a local proxy")
     s = sub.add_parser("adduser")
@@ -65,6 +68,8 @@ def main():
     s.add_argument("--dry-run", action="store_true")
     s = sub.add_parser("sandbox")
     s.add_argument("action", choices=["check", "audit", "protect", "unprotect"])
+    s = sub.add_parser("worker")
+    s.add_argument("action", choices=["check"])
     s = sub.add_parser("security-check")
     s.add_argument("--simulate", action="store_true")
     sub.add_parser("routes")
@@ -129,6 +134,17 @@ def main():
             sys.exit(0 if not readable and not writable else 1)
         for rel, ok, msg in sandbox.protect(ROOT, undo=a.action == "unprotect"):
             print(f"{'ok ' if ok else 'BAD'} {rel}: {msg}")
+    elif a.cmd == "worker":
+        from . import worker
+        w = worker.Worker()
+        try:
+            ok, rows = worker.check(w)
+        finally:
+            w.close()
+        for what, good, ev in rows:
+            print(f"{'ok ' if good else 'BAD'} {what}: {ev}")
+        print("the worker is isolated" if ok else "the worker is NOT isolated: see BAD rows")
+        sys.exit(0 if ok else 1)
     elif a.cmd == "security-check":
         sys.path.insert(0, str(ROOT / "tools"))
         import config
@@ -136,6 +152,7 @@ def main():
         report = security.run(ROOT, cc=config.DEFAULT_CC, simulate=a.simulate)
         for r in report["rows"]:
             print(f"{'ok ' if r['ok'] else 'BAD'} {r['requirement']}: {r['evidence']}")
+        print(f"worker code {report['worker_code']} (an independent review names it in build/server/worker-review.txt)")
         print(f"code {report['code']}: " + ("public deployment may be enabled by the maintainer (serve --public)"
                                             if report["ok"] else "public deployment stays disabled"))
         sys.exit(0 if report["ok"] else 1)
@@ -178,10 +195,11 @@ def main():
         if not loopback:
             from .security import public_allowed
             allowed, why = public_allowed()
-            if not a.public or not allowed or a.no_sandbox or a.no_verify:
+            if not a.public or not allowed or not a.worker or a.no_verify:
                 sys.exit("refused: public deployment is disabled until it is verified. "
                          + ("; ".join(why) if why else "") + ("" if a.public else "; --public was not given")
-                         + ("; it needs the sandbox and the verify host" if a.no_sandbox or a.no_verify else ""))
+                         + ("; it needs the isolated worker (--worker) and the verify host"
+                            if not a.worker or a.no_verify else ""))
         if a.no_verify:
             def verifier(sid, where, answer):
                 raise Refused("this server runs without a verify host")
@@ -189,7 +207,13 @@ def main():
         else:
             from .verify import RunnerVerifier
             box = None
-            if not a.no_sandbox:
+            if a.worker:
+                from .worker import Worker, WorkerError
+                try:
+                    box = Worker()
+                except WorkerError as e:
+                    sys.exit(f"the isolated worker cannot be set up ({e})")
+            elif not a.no_sandbox:
                 from .sandbox import Sandbox, SandboxError
                 try:
                     box = Sandbox()
@@ -202,11 +226,15 @@ def main():
                           Path(__file__).with_name("TERMS.md"), trust_proxy=a.trust_proxy)
         print(f"claim server on http://{a.host}:{a.port}  ({len(core.work.open)} open functions, "
               f"joining through GitHub {'on' if client else 'off'}, verify host {'off' if a.no_verify else 'on'}, "
-              f"sandbox {'off' if a.no_verify or a.no_sandbox else 'on'})", flush=True)
+              f"compiles {'nowhere' if a.no_verify else 'in the isolated worker' if a.worker else 'unsandboxed' if a.no_sandbox else 'in the sandbox'})",
+              flush=True)
         try:
             srv.serve_forever()
         except KeyboardInterrupt:
             pass
+        finally:
+            if hasattr(box if not a.no_verify else None, "close"):
+                box.close()
 
 
 def strategy_targets():
