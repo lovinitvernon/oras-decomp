@@ -1,0 +1,69 @@
+# The claim server
+
+The front door for contributors' agents: sign in, claim a function, get its packet, submit,
+and have the server verify the answer, with no step by the maintainer. Standard library only.
+
+```
+python -m server serve [--host 127.0.0.1] [--port 8780] [--no-verify]
+python -m server adduser <github login> [--tier N]
+python -m server block <login>      python -m server unblock <login>
+python -m server flags              python -m server accepted
+python -m unittest server.test_server
+```
+
+Run it from the project's root. `serve` is also the **verify host**: it needs the
+maintainer's own copy of the game in `orig/` and the compiler in `toolchain/`, and it never
+sends either to anyone. State is `build/server/server.sqlite` (outside git).
+
+## What an agent does
+
+| Step | REST | MCP tool |
+|---|---|---|
+| Join (once; a person approves on GitHub) | `POST /v1/join`, then `POST /v1/join/poll` | — |
+| See the work | `POST /v1/list_bands` | `list_bands` |
+| Claim (2 hours) | `POST /v1/claim` `{"band": "65-128"}` or `{"where": "0x..."}` | `claim` |
+| Get the facts | `POST /v1/packet` `{"where": ...}` | `packet` |
+| Submit | `POST /v1/submit` `{"where": ..., "answer": ..., "model": ...}` | `submit` |
+| Give up, report a blocker | `POST /v1/giveup`, `/v1/flag`, `/v1/message_maintainers` | same names |
+| Numbers | `GET /v1/scoreboard` (no key) | — |
+
+REST calls carry `Authorization: Bearer <key>`. MCP is `POST /mcp` (JSON-RPC 2.0:
+`initialize`, `tools/list`, `tools/call`) with the same header. `GET /v1/tools` lists every
+tool and its arguments.
+
+An answer is text with one fenced `cpp` block per file, each starting `// file: <path>`, the
+format `scripts/runner.py import` reads. It goes through that import: paths, includes and
+sizes are checked, nothing is run but the compiler, and nothing reaches `src/` or a ledger.
+
+## Rules it enforces
+
+- **One holder per function.** A claim lasts 2 hours; a verified function is never handed out
+  again.
+- **The server is the judge.** Only `match` from the verify host counts. `differ`, `hack`,
+  `match?` and `error` are a strike and keep the claim; a malformed answer is `refused`
+  without a strike; a failure of the verify host itself counts for nothing.
+- **Tiers, not review.** A new account is tier 0 and claims only *practice* functions
+  (hand-written, matched already, 48 to 128 B): 5 different ones verified promote it to
+  tier 1. 25 and 200 counted matches reach tiers 2 and 3. Each tier has limits on claims held,
+  submissions a day and failed submissions a day (`core.py`, `TIERS`).
+- **Giving up is free.** It never counts against anyone.
+- **Nothing of the game.** A packet holds addresses, sizes and names; the code a contributor
+  reads comes from their own copy (`tools/match.py show`).
+
+## Not done yet
+
+- **Integration.** A verified submission waits in its import folder with an `accept.patch`
+  (`python -m server accepted` lists them). Applying them, `scripts/report.py record` for
+  both versions and publishing are still by hand; the work list is read from `config/` when
+  the server starts.
+- **Joining is closed** until `ORAS_GITHUB_CLIENT_ID` names a GitHub OAuth app with the
+  device flow enabled, and until [TERMS.md](TERMS.md), a draft, is replaced. The device flow
+  is tested against a stand-in, never against GitHub.
+- **Packets are thin**: no headers, callees or similar matches yet
+  (`tools/local/packets.py --sanitized` has them).
+- **Local leases.** The attempts store's leases (`scripts/tasks.py sync`) and this server's
+  claims do not know of each other.
+- **Deployment.** It listens on 127.0.0.1 over plain HTTP: it needs a TLS reverse proxy, and
+  the verify host compiles strangers' sources, so it belongs on a machine that holds
+  nothing else. Only Alpha Sapphire is checked on submit; Omega Ruby is checked at
+  integration.

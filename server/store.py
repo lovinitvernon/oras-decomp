@@ -1,0 +1,146 @@
+"""what the claim server keeps, in one SQLite file: contributors and their keys, claims,
+submissions, flags and messages. nothing of the game: a submission's text is a contributor's
+own source, kept on disk by the verifier, and only its path and result are here.
+"""
+import hashlib
+import secrets
+import sqlite3
+import threading
+import time
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS users (
+    login TEXT PRIMARY KEY,          -- the GitHub login
+    key_hash TEXT UNIQUE,            -- sha256 of the agent key; the key itself is never kept
+    tier INTEGER NOT NULL DEFAULT 0,
+    matches INTEGER NOT NULL DEFAULT 0,      -- verified matches that count
+    practice INTEGER NOT NULL DEFAULT 0,     -- verified practice matches
+    bytes INTEGER NOT NULL DEFAULT 0,        -- bytes of the matches that count
+    strikes INTEGER NOT NULL DEFAULT 0,      -- submissions that did not verify
+    terms TEXT NOT NULL,             -- the version of the contributor terms accepted
+    owns_copy INTEGER NOT NULL,      -- confirmed they use their own copy of the game
+    joined REAL NOT NULL,
+    blocked INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS claims (
+    place TEXT PRIMARY KEY,          -- a <where>
+    login TEXT NOT NULL,
+    since REAL NOT NULL,
+    until REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS done (
+    place TEXT PRIMARY KEY,          -- verified here, waiting for (or past) integration
+    login TEXT NOT NULL,
+    submission INTEGER NOT NULL,
+    time REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS submissions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    place TEXT NOT NULL,
+    login TEXT NOT NULL,
+    time REAL NOT NULL,
+    status TEXT NOT NULL,            -- queued, match, differ, hack, match?, error, refused
+    diffs INTEGER,
+    size INTEGER,
+    model TEXT,                      -- what the contributor says wrote it
+    folder TEXT,                     -- where the verifier kept the source and its patch
+    note TEXT,
+    practice INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS submissions_login ON submissions (login, time);
+CREATE TABLE IF NOT EXISTS flags (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    place TEXT,
+    login TEXT NOT NULL,
+    time REAL NOT NULL,
+    kind TEXT NOT NULL,              -- flag (about a function) or message (to the maintainers)
+    text TEXT NOT NULL,
+    closed INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS joins (
+    poll TEXT PRIMARY KEY,           -- sha256 of the token the agent polls with
+    device_code TEXT NOT NULL,
+    terms TEXT NOT NULL,
+    expires REAL NOT NULL,
+    interval REAL NOT NULL,
+    last_poll REAL NOT NULL DEFAULT 0
+);
+"""
+
+
+def digest(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+class Store:
+    def __init__(self, path):
+        self.db = sqlite3.connect(str(path), check_same_thread=False, isolation_level=None)
+        self.db.row_factory = sqlite3.Row
+        self.db.executescript(SCHEMA)
+        self.lock = threading.RLock()       # one writer: every method takes it
+
+    def one(self, sql, *args):
+        with self.lock:
+            return self.db.execute(sql, args).fetchone()
+
+    def all(self, sql, *args):
+        with self.lock:
+            return self.db.execute(sql, args).fetchall()
+
+    def run(self, sql, *args):
+        with self.lock:
+            return self.db.execute(sql, args)
+
+    # contributors
+
+    def new_key(self, login, terms, owns_copy, now=None):
+        """a fresh agent key for a login (made on first use); the old key stops working."""
+        key = "oras_" + secrets.token_urlsafe(32)
+        with self.lock:
+            self.db.execute(
+                "INSERT INTO users (login, key_hash, terms, owns_copy, joined) VALUES (?, ?, ?, ?, ?) "
+                "ON CONFLICT(login) DO UPDATE SET key_hash = excluded.key_hash, terms = excluded.terms, "
+                "owns_copy = excluded.owns_copy",
+                (login, digest(key), terms, int(bool(owns_copy)), now or time.time()))
+        return key
+
+    def user_of(self, key):
+        return self.one("SELECT * FROM users WHERE key_hash = ?", digest(key or ""))
+
+    def user(self, login):
+        return self.one("SELECT * FROM users WHERE login = ?", login)
+
+    # claims
+
+    def expire(self, now):
+        self.run("DELETE FROM claims WHERE until <= ?", now)
+
+    def claims_of(self, login, now):
+        self.expire(now)
+        return self.all("SELECT * FROM claims WHERE login = ? ORDER BY since", login)
+
+    def taken(self, now):
+        """every <where> nobody else may claim: claimed now, or verified already."""
+        self.expire(now)
+        with self.lock:
+            return {r[0] for r in self.db.execute("SELECT place FROM claims UNION SELECT place FROM done")}
+
+    def claim(self, place, login, now, seconds):
+        """True when the claim was made; False when someone holds it or it is done."""
+        with self.lock:
+            self.expire(now)
+            if self.one("SELECT 1 FROM done WHERE place = ?", place):
+                return False
+            try:
+                self.db.execute("INSERT INTO claims VALUES (?, ?, ?, ?)", (place, login, now, now + seconds))
+            except sqlite3.IntegrityError:
+                return False
+            return True
+
+    def release(self, place, login):
+        return self.run("DELETE FROM claims WHERE place = ? AND login = ?", place, login).rowcount > 0
+
+    def holder(self, place, now):
+        self.expire(now)
+        r = self.one("SELECT login FROM claims WHERE place = ?", place)
+        return r[0] if r else None

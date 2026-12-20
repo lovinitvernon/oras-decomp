@@ -1,0 +1,86 @@
+"""the ORAS claim server. run from the project's root:
+
+    python -m server serve [--host 127.0.0.1] [--port 8780] [--no-verify]
+    python -m server adduser <github login> [--tier N]     a key without GitHub (soft launch, tests)
+    python -m server block <login> | unblock <login>
+    python -m server flags                                  open flags and messages
+    python -m server accepted                               verified submissions and their patches
+
+serve needs the maintainer's own copy of the game and the compiler here (it is the verify
+host); --no-verify refuses every submission instead, for trying the rest without them.
+state: build/server/server.sqlite. ORAS_GITHUB_CLIENT_ID opens joining through GitHub.
+"""
+import argparse
+import os
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("serve")
+    s.add_argument("--host", default="127.0.0.1")
+    s.add_argument("--port", type=int, default=8780)
+    s.add_argument("--no-verify", action="store_true")
+    s = sub.add_parser("adduser")
+    s.add_argument("login")
+    s.add_argument("--tier", type=int, default=0)
+    for name in ("block", "unblock"):
+        sub.add_parser(name).add_argument("login")
+    sub.add_parser("flags")
+    sub.add_parser("accepted")
+    a = p.parse_args()
+
+    from .core import TERMS_VERSION, Core, Refused
+    from .store import Store
+    state = ROOT / "build" / "server"
+    state.mkdir(parents=True, exist_ok=True)
+    store = Store(state / "server.sqlite")
+
+    if a.cmd == "adduser":
+        key = store.new_key(a.login, TERMS_VERSION, True)
+        store.run("UPDATE users SET tier = ? WHERE login = ?", a.tier, a.login)
+        print(f"{a.login}: tier {a.tier}. its key, shown once:\n{key}")
+    elif a.cmd in ("block", "unblock"):
+        n = store.run("UPDATE users SET blocked = ? WHERE login = ?", int(a.cmd == "block"), a.login).rowcount
+        if a.cmd == "block":
+            store.run("DELETE FROM claims WHERE login = ?", a.login)
+        print(f"{a.login}: {a.cmd}ed" if n else f"no user {a.login}")
+    elif a.cmd == "flags":
+        for r in store.all("SELECT * FROM flags WHERE closed = 0 ORDER BY time"):
+            print(f"#{r['id']} {time.strftime('%Y-%m-%d %H:%M', time.gmtime(r['time']))} {r['login']} "
+                  f"{r['kind']} {r['place'] or ''}\n    {r['text']}")
+    elif a.cmd == "accepted":
+        for r in store.all("SELECT d.place, d.login, s.id, s.size, s.folder FROM done d "
+                           "JOIN submissions s ON s.id = d.submission ORDER BY d.time"):
+            print(f"{r['place']}  {r['size']} B  {r['login']}  #{r['id']}  {r['folder']}/accept.patch")
+    else:
+        from .github import GitHub, Join
+        from .web import make_server
+        from .work import Work
+        sys.path.insert(0, str(ROOT / "tools"))
+        import config
+        if a.no_verify:
+            def verifier(sid, where, answer):
+                raise Refused("this server runs without a verify host")
+        else:
+            from .verify import RunnerVerifier
+            verifier = RunnerVerifier()
+        client = os.environ.get("ORAS_GITHUB_CLIENT_ID")
+        core = Core(store, Work(config.CONFIG), verifier)
+        srv = make_server(core, Join(store, GitHub(client) if client else None), a.host, a.port,
+                          Path(__file__).with_name("TERMS.md"))
+        print(f"claim server on http://{a.host}:{a.port}  ({len(core.work.open)} open functions, "
+              f"joining through GitHub {'on' if client else 'off'}, verify host {'off' if a.no_verify else 'on'})", flush=True)
+        try:
+            srv.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
+if __name__ == "__main__":
+    main()
