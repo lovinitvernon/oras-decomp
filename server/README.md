@@ -74,6 +74,9 @@ Scheduler or cron):
 python -m server integrate --commit --push
 ```
 
+On Windows, [nightly.cmd](nightly.cmd) is that run with a log (`build/server/nightly.log`);
+register it with Task Scheduler (`Register-ScheduledTask`, a daily trigger).
+
 `ORAS_GIT` names the git to use when the one on `PATH` cannot push. A running server reads
 the ledgers when it starts: its scoreboard's ledger numbers are those of its start, while
 `verified_here` is live.
