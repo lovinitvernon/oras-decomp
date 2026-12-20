@@ -24,6 +24,7 @@ old baselines in [log/](log/). The rules for evidence: [evidence.md](findings/ev
 | Topic | Notes |
 |---|---|
 | Compiler idioms (`IsOn`, `IsMaskOn`, relative offsets, the open `bics` pattern) | [findings/compiler-idioms.md](findings/compiler-idioms.md); techniques with examples: [tricks.md](findings/tricks.md) |
+| Compiler build and flags on large functions (open) | [findings/compiler-proof.md](findings/compiler-proof.md) |
 | Functions given up on | [skipped.md](findings/skipped.md) |
 | Near misses every script tried, by group | [findings/near-misses.md](findings/near-misses.md) |
 | RTTI: what the tools missed and recover | [findings/rtti.md](findings/rtti.md); the migration: [log/2026-12-15-rtti-migration.md](log/2026-12-15-rtti-migration.md) |
