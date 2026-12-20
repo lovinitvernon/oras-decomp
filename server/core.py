@@ -146,9 +146,11 @@ class Core:
         out["see_the_code"] = f"python -I tools/match.py show {row['where']}   (your own copy; never share its output)"
         out["check"] = (f"python -I tools/match.py check <your source> {row['where']} --sym {out['symbol']}"
                         "   then   python -I tools/honest.py <your source>")
+        out["submit_with"] = "python -I scripts/claim.py submit <your source>   (checks here first, then sends)"
         out["answer"] = ("submit one fenced cpp block whose first line is `// file: src/...cpp`, with "
                          f"`//! {row['where']} {out['symbol']}` above the function; a header you propose is a "
-                         "second block `// file: include/...h`. submit only what your checker calls MATCH")
+                         "second block `// file: include/...h`, and makes the match wait for a maintainer. "
+                         "submit only what your checker calls MATCH")
         out["never"] = "no game bytes, disassembly or tables in an answer, a flag or a message"
         return out
 

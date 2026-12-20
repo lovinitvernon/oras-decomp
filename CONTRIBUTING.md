@@ -101,6 +101,10 @@ Update at least weekly, link your PR, then comment **Released** and close the is
 or stepping away. After seven days without updates, a maintainer may explicitly release and
 close it before reassignment. See the [claim lifecycle](.github/CONTRIBUTOR_SITE.md#claim-lifecycle).
 
+A claim server is being built to replace claim issues for function-sized work: sign in,
+claim, check and submit with no step by a maintainer ([server/JOIN.md](server/JOIN.md); not
+open yet). `python -I scripts/doctor.py` checks your setup either way.
+
 ```sh
 python -I tools/match.py show 0x00100000
 python -I tools/match.py check src/main/<namespace>/<File>.cpp 0x00100000 --sym <symbol>

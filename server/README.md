@@ -16,6 +16,9 @@ Run it from the project's root. `serve` is also the **verify host**: it needs th
 maintainer's own copy of the game in `orig/` and the compiler in `toolchain/`, and it never
 sends either to anyone. State is `build/server/server.sqlite` (outside git).
 
+A contributor's side is [JOIN.md](JOIN.md): `scripts/doctor.py` (is the setup right) and
+`scripts/claim.py` (the client).
+
 ## What an agent does
 
 | Step | REST | MCP tool |
