@@ -2,6 +2,27 @@
 
 Adapted from [Solstice](https://github.com/ShiromiyaG/Solstice)'s `AGENTS.md` (CC0).
 
+## The goal of this project
+
+ORAS is run as an open community decompilation, the way fnvdecomp.com ran Fallout: New Vegas:
+many people and their AI agents claim functions, match them byte for byte, and have the
+matches verified, with the aim of matching the whole game in weeks, not years.
+
+That means, for every agent working here:
+
+- You are one contributor among many. Claim before you work, release what you will not
+  finish, and never hold work you are not doing.
+- Only a byte-identical MATCH that passes tools/honest.py counts. Almost right counts as zero.
+- Progress is measured in bytes of code matched, not in functions.
+- Never share game files, machine code, disassembly or compiler binaries, in any file,
+  commit, message or pull request. Each contributor uses their own copy.
+- When you change tooling or docs, ask whether it makes it easier for a stranger's agent
+  to join, claim, check and submit without the maintainer. That is the priority.
+- If a task seems to assume one person working alone, say so instead of quietly
+  narrowing the project.
+
+## The rules
+
 You are given functions of Alpha Sapphire v1.4 (addresses) and must write C++ that the game's
 compiler turns into the same bytes. The compiler is the judge, not you. These rules are for
 people too, and every quality, honesty, licensing and proprietary-data rule here applies to
