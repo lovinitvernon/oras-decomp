@@ -61,13 +61,33 @@ Every compile of a contributor's answer runs in an operating-system sandbox, on 
   (no real account) on `orig/`, `knowledge/` and `build/`, and on any folder listed in
   `build/server/protect.txt`, so the token cannot read the game even where a folder lets
   every user read it; `sandbox unprotect` removes the entries. This changes folder
-  permissions: it is the maintainer's step.
+  permissions: it is the maintainer's step. A file or folder that ignores inheritance gets
+  its own entry: `protect` audits each folder with `AccessCheck` and the sandbox's token.
+  `sandbox audit` repeats that for every protected entry (read) and the whole repository
+  (write), and must print 0 and 0.
 - **Network.** The token cannot start a network client; `sandbox check` proves it, with the
   other boundaries, by running hostile programs inside.
 - **The source.** Before any compile the guard refuses what could make the compiler read
   another file: trigraphs, digraph `%:`, `_Pragma`, directives continued with `\`, includes
   that are not a literal path, absolute or `..` includes. The note sent back holds only the
   compiler's lines about the answer and `include/`; anything else is withheld.
+
+**Backing up and restoring the permissions.** Before `protect`, save every protected
+folder's ACLs from the project's root (applied 20 Dec 2026 on the maintainer's host; the
+copies are in `build/server/acl-backup-2026-12-20/`, with `<folder>.before.txt` listings):
+
+```
+icacls <folder> /save build\server\acl-backup-<date>\<folder>.acl /T /C
+```
+
+`python -m server sandbox unprotect` removes the deny entries again, the per-file ones
+included, and puts back the permissions of each entry `protect` closed one by one (icacls
+trims an allow entry of the same SID when it adds a deny; the originals are kept in
+`build/server/protect-entries.json`); tested, the ACLs afterwards are identical to before. A full restore of a saved file needs an elevated prompt (`icacls /restore`
+sets owners): `icacls E:\Projects\oras-decomp /restore build\server\acl-backup-<date>\<folder>.acl /C`.
+Only restricted tokens carry `RESTRICTED`, so the maintainer, development agents and the
+nightly task (an ordinary token) keep their access; Codex agents run in full-access mode
+here, and should be checked again if they are moved to its Windows sandbox.
 
 The web front has per-address rate limits (requests, joins, bad keys with a ban), a request
 body limit, a read timeout against slow clients, a connection cap and security headers

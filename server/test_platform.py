@@ -243,6 +243,37 @@ class PublicGateTests(unittest.TestCase):
 
 @unittest.skipUnless(sys.platform == "win32", "the sandbox is Windows'")
 class SandboxTests(unittest.TestCase):
+    def test_protect_closes_every_entry_and_undo_restores_the_acls(self):
+        import secrets
+        import shutil
+        import subprocess
+        from server import sandbox as S
+        tmp = Path(__file__).resolve().parents[1] / "build" / f"test-protect-{secrets.token_hex(4)}"
+        try:
+            tmp.mkdir(parents=True)
+            # open to the sandbox as a world-readable drive is (build/ itself is protected)
+            subprocess.run(["icacls", str(tmp), "/grant", f"*{S.RESTRICTED}:(OI)(CI)(RX)", "/Q"],
+                           check=True, capture_output=True)
+            for d in ("orig/exefs", "knowledge", "build/x"):
+                (tmp / d).mkdir(parents=True)
+                (tmp / d / "f.bin").write_bytes(b"x")
+            odd = tmp / "knowledge" / "odd.bin"          # ignores inheritance: the folder's deny misses it
+            odd.write_bytes(b"y")
+            subprocess.run(["icacls", str(odd), "/inheritance:d", "/Q"], check=True, capture_output=True)
+            snap = lambda: subprocess.run(["icacls", str(tmp), "/T", "/C", "/Q"], capture_output=True, text=True).stdout
+            before, box = snap(), S.Sandbox()
+            record = Path(str(tmp) + "-entries.json")       # beside it: not in the snapshot
+            folders = [str(tmp / f) for f in ("orig", "knowledge", "build")]
+            self.assertTrue(S.audit(folders, box)[1])                  # readable before
+            self.assertTrue(all(ok for _, ok, _ in S.protect(tmp, folders, sandbox=box, entries=record)))
+            self.assertEqual(S.audit(folders, box)[1], [])            # nothing, odd.bin included
+            self.assertTrue(all(ok for _, ok, _ in S.protect(tmp, folders, undo=True, entries=record)))
+            self.assertEqual(snap(), before)
+        finally:
+            subprocess.run(["icacls", str(tmp), "/reset", "/T", "/C", "/Q"], capture_output=True)
+            shutil.rmtree(tmp, ignore_errors=True)
+            Path(str(tmp) + "-entries.json").unlink(missing_ok=True)
+
     def test_writes_children_and_time_are_contained(self):
         import secrets
         import shutil

@@ -64,7 +64,7 @@ def main():
     s.add_argument("--name")
     s.add_argument("--dry-run", action="store_true")
     s = sub.add_parser("sandbox")
-    s.add_argument("action", choices=["check", "protect", "unprotect"])
+    s.add_argument("action", choices=["check", "audit", "protect", "unprotect"])
     s = sub.add_parser("security-check")
     s.add_argument("--simulate", action="store_true")
     sub.add_parser("routes")
@@ -114,6 +114,19 @@ def main():
                 print(f"{'ok ' if (got or '').startswith(want) else 'BAD'} {what}: wants {want}, got {got}")
             print("the sandbox holds" if ok else "the sandbox does NOT hold: see BAD rows (sandbox protect?)")
             sys.exit(0 if ok else 1)
+        if a.action == "audit":
+            box = sandbox.Sandbox()
+            folders = [str(ROOT / f) for f in sandbox.PROTECT] + sandbox.extra_folders()
+            folders = [f for f in folders if Path(f).exists()]
+            seen, readable = sandbox.audit(folders, box, skip=[str(box.base)])
+            print(f"{'ok ' if not readable else 'BAD'} read: {len(readable)} of {seen} protected entries readable by the sandbox")
+            for p in readable[:20]:
+                print("    " + p)
+            seen_w, writable = sandbox.audit([str(ROOT)], box, want=sandbox.WRITE, skip=[str(box.base)])
+            print(f"{'ok ' if not writable else 'BAD'} write: {len(writable)} of {seen_w} entries of the repository writable by the sandbox")
+            for p in writable[:20]:
+                print("    " + p)
+            sys.exit(0 if not readable and not writable else 1)
         for rel, ok, msg in sandbox.protect(ROOT, undo=a.action == "unprotect"):
             print(f"{'ok ' if ok else 'BAD'} {rel}: {msg}")
     elif a.cmd == "security-check":

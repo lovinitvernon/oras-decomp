@@ -141,6 +141,15 @@ if IS_WINDOWS:
     _sig(advapi.SetSecurityInfo, [H, ctypes.c_int, D, P, P, P, P])
     _sig(advapi.CreateProcessAsUserW, [H, wintypes.LPCWSTR, wintypes.LPWSTR, P, P, B, D, P, wintypes.LPCWSTR, P,
                                        ctypes.POINTER(PROCESS_INFORMATION)])
+    class GENERIC_MAPPING(ctypes.Structure):
+        _fields_ = [("Read", wintypes.DWORD), ("Write", wintypes.DWORD), ("Execute", wintypes.DWORD),
+                    ("All", wintypes.DWORD)]
+
+    _sig(advapi.DuplicateToken, [H, ctypes.c_int, ctypes.POINTER(H)])
+    _sig(advapi.SetFileSecurityW, [wintypes.LPCWSTR, D, P])
+    _sig(advapi.ConvertSecurityDescriptorToStringSecurityDescriptorW, [P, D, D, ctypes.POINTER(wintypes.LPWSTR), P])
+    _sig(advapi.GetFileSecurityW, [wintypes.LPCWSTR, D, P, D, ctypes.POINTER(D)])
+    _sig(advapi.AccessCheck, [P, H, D, P, P, ctypes.POINTER(D), ctypes.POINTER(D), ctypes.POINTER(B)])
     _sig(user32.GetProcessWindowStation, [], H)
     _sig(user32.CreateWindowStationW, [wintypes.LPCWSTR, D, D, P], H)
     _sig(user32.SetProcessWindowStation, [H])
@@ -510,21 +519,139 @@ def extra_folders(path=EXTRA):
             if line.strip() and not line.strip().startswith("#")]
 
 
-def protect(root=ROOT, folders=None, undo=False):
+ENTRIES = EXTRA.parent / "protect-entries.json"      # the DACLs protect replaced one by one
+
+
+def _dacl(path):
+    """a file's or folder's DACL as SDDL."""
+    need = wintypes.DWORD()
+    advapi.GetFileSecurityW(path, 4, None, 0, ctypes.byref(need))
+    sd = ctypes.create_string_buffer(max(need.value, 1))
+    _check(advapi.GetFileSecurityW(path, 4, sd, need.value, ctypes.byref(need)), f"GetFileSecurity {path}")
+    text = wintypes.LPWSTR()
+    _check(advapi.ConvertSecurityDescriptorToStringSecurityDescriptorW(sd, 1, 4, ctypes.byref(text), None), "SDDL")
+    try:
+        return text.value
+    finally:
+        k32.LocalFree(text)
+
+
+def _set_dacl(path, sddl):
+    keep = []
+    _check(advapi.SetFileSecurityW(path, 4, _descriptor(sddl, keep)), f"SetFileSecurity {path}")
+    for sd in keep:
+        k32.LocalFree(sd)
+
+
+def protect(root=ROOT, folders=None, undo=False, sandbox=None, entries=None):
     """deny RESTRICTED (only restricted tokens carry it) reading the folders that hold the game,
-    the attempts and the server's state; undo removes that deny again. no account has RESTRICTED
-    in its normal token, so nothing else changes. -> [(folder, ok, message)]."""
+    the attempts, the server's state and anything listed in build/server/protect.txt; undo
+    removes every such entry again, the ones on single files included. no account has
+    RESTRICTED in its normal token, so nothing else changes. a file or folder that ignores
+    inheritance does not get the folder's entry: the audit finds each one the sandbox could
+    still read and it gets its own. the sandbox's own folders (build/sandbox) stay open to it:
+    their explicit grants come before the inherited deny. icacls /deny also takes the denied
+    rights out of an allow entry of the same SID, so each entry closed one by one has its DACL
+    kept first (entries, build/server/protect-entries.json) and undo puts it back exactly.
+    -> [(folder, ok, message)]."""
+    import json
     folders = list(PROTECT) + extra_folders() if folders is None else folders
+    entries = Path(entries or ENTRIES)
+    saved = json.loads(entries.read_text(encoding="utf-8")) if entries.exists() else {}
     out = []
     for rel in folders:
         folder = Path(root) / rel        # an absolute rel stays itself
         if not folder.exists():
             out.append((rel, True, "not here"))
             continue
-        args = ("/remove:d", "*" + RESTRICTED) if undo else ("/deny", f"*{RESTRICTED}:(OI)(CI)(R)")
-        r = subprocess.run(["icacls", str(folder), *args, "/Q"], capture_output=True, text=True)
-        out.append((rel, r.returncode == 0, (r.stdout + r.stderr).strip()[:200]))
+        if undo:
+            r = subprocess.run(["icacls", str(folder), "/remove:d", "*" + RESTRICTED, "/T", "/C", "/Q"],
+                               capture_output=True, text=True)
+            mine = [p for p in saved if os.path.normcase(p) == os.path.normcase(str(folder))
+                    or os.path.normcase(p).startswith(os.path.normcase(str(folder)) + os.sep)]
+            back = 0
+            for path in mine:
+                if os.path.exists(path):
+                    _set_dacl(path, saved[path])
+                    back += 1
+                del saved[path]
+            out.append((rel, r.returncode == 0, (r.stdout + r.stderr).strip()[-120:]
+                        + (f"; {back} entries' own permissions put back" if mine else "")))
+            continue
+        flags = "(OI)(CI)(R)" if folder.is_dir() else "(R)"
+        r = subprocess.run(["icacls", str(folder), "/deny", f"*{RESTRICTED}:{flags}", "/Q"], capture_output=True, text=True)
+        if r.returncode:
+            out.append((rel, False, (r.stdout + r.stderr).strip()[:200]))
+            continue
+        sandbox = sandbox or Sandbox()
+        _, open_ = audit([str(folder)], sandbox, skip=[str(sandbox.base)])
+        failed = []
+        for path in open_:
+            saved.setdefault(path, _dacl(path))
+            entries.parent.mkdir(parents=True, exist_ok=True)
+            entries.write_text(json.dumps(saved, indent=1), encoding="utf-8")     # before the change
+            flags = "(OI)(CI)(R)" if os.path.isdir(path) else "(R)"
+            r = subprocess.run(["icacls", path, "/deny", f"*{RESTRICTED}:{flags}", "/Q"], capture_output=True, text=True)
+            if r.returncode:
+                failed.append(path)
+        _, still = audit([str(folder)], sandbox, skip=[str(sandbox.base)])
+        out.append((rel, not still, f"denied; {len(open_)} entries ignoring inheritance closed one by one"
+                    + (f"; still readable: {still[:3]}" if still else "")))
+    if saved or entries.exists():
+        entries.write_text(json.dumps(saved, indent=1), encoding="utf-8")
     return out
+
+
+READ, WRITE = 0x1, 0x2 | 0x4 | 0x40          # read data / list; write, append, delete a child
+
+
+def audit(roots, sandbox=None, want=READ, skip=(), limit=None):
+    """every file and folder under roots that the sandbox's token may open for want, decided by
+    Windows itself (AccessCheck with that token, Low integrity included) on each one's own
+    security descriptor, so an entry that ignores inheritance is found too. skip: folders left
+    out (the sandbox's own). -> (paths seen, [paths granted]); the host walks, so a folder the
+    token may not list is still searched."""
+    sandbox = sandbox or Sandbox()
+    imp = wintypes.HANDLE()
+    _check(advapi.DuplicateToken(sandbox.token(), 2, ctypes.byref(imp)), "DuplicateToken")
+    mapping = GENERIC_MAPPING(0x120089, 0x120116, 0x1200A0, 0x1F01FF)
+    privs, granted, status = ctypes.create_string_buffer(256), wintypes.DWORD(), wintypes.BOOL()
+    skip = [os.path.normcase(os.path.abspath(s)) for s in skip]
+    seen, found = 0, []
+
+    def may(path):
+        need = wintypes.DWORD()
+        advapi.GetFileSecurityW(path, 0x17, None, 0, ctypes.byref(need))   # owner, group, DACL, label
+        if not need.value:
+            return False
+        sd = ctypes.create_string_buffer(need.value)
+        if not advapi.GetFileSecurityW(path, 0x17, sd, need.value, ctypes.byref(need)):
+            return False
+        n = wintypes.DWORD(256)
+        _check(advapi.AccessCheck(sd, imp, want, ctypes.byref(mapping), privs, ctypes.byref(n),
+                                  ctypes.byref(granted), ctypes.byref(status)), f"AccessCheck {path}")
+        return bool(status.value)
+
+    try:
+        for root in roots:
+            if os.path.isfile(root):
+                seen += 1
+                if may(root):
+                    found.append(root)
+                continue
+            for here, dirs, files in os.walk(root):
+                if os.path.normcase(os.path.abspath(here)) in skip:
+                    dirs[:] = []
+                    continue
+                for path in [here] + [os.path.join(here, f) for f in files]:
+                    seen += 1
+                    if may(path):
+                        found.append(path)
+                        if limit and len(found) >= limit:
+                            return seen, found
+    finally:
+        k32.CloseHandle(imp)
+    return seen, found
 
 
 def check(sandbox=None, root=ROOT, cc=None, extra_reads=()):
