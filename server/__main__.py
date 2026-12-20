@@ -4,7 +4,9 @@
     python -m server adduser <github login> [--tier N]     a key without GitHub (soft launch, tests)
     python -m server block <login> | unblock <login>
     python -m server flags                                  open flags and messages
-    python -m server accepted                               verified submissions and their patches
+    python -m server accepted                               verified submissions: waiting, held, integrated
+    python -m server integrate [--limit N] [--commit] [--push] [--retry]
+                                                            move the waiting ones into src/ and the ledgers
 
 serve needs the maintainer's own copy of the game and the compiler here (it is the verify
 host); --no-verify refuses every submission instead, for trying the rest without them.
@@ -33,6 +35,11 @@ def main():
         sub.add_parser(name).add_argument("login")
     sub.add_parser("flags")
     sub.add_parser("accepted")
+    s = sub.add_parser("integrate", help="see server/integrate.py")
+    s.add_argument("--limit", type=int)
+    s.add_argument("--commit", action="store_true")
+    s.add_argument("--push", action="store_true")
+    s.add_argument("--retry", action="store_true", help="try the held ones again")
     a = p.parse_args()
 
     from .core import TERMS_VERSION, Core, Refused
@@ -55,9 +62,15 @@ def main():
             print(f"#{r['id']} {time.strftime('%Y-%m-%d %H:%M', time.gmtime(r['time']))} {r['login']} "
                   f"{r['kind']} {r['place'] or ''}\n    {r['text']}")
     elif a.cmd == "accepted":
-        for r in store.all("SELECT d.place, d.login, s.id, s.size, s.folder FROM done d "
-                           "JOIN submissions s ON s.id = d.submission ORDER BY d.time"):
-            print(f"{r['place']}  {r['size']} B  {r['login']}  #{r['id']}  {r['folder']}/accept.patch")
+        for r in store.all("SELECT d.place, d.login, s.id, s.size, s.folder, i.target, h.why FROM done d "
+                           "JOIN submissions s ON s.id = d.submission "
+                           "LEFT JOIN integrated i ON i.place = d.place LEFT JOIN held h ON h.place = d.place "
+                           "ORDER BY d.time"):
+            state = f"integrated: {r['target']}" if r["target"] else f"held: {r['why']}" if r["why"] else "waiting"
+            print(f"{r['place']}  {r['size']} B  {r['login']}  #{r['id']}  {state}  ({r['folder']})")
+    elif a.cmd == "integrate":
+        from .integrate import Integrator
+        Integrator(ROOT, store, git=os.environ.get("ORAS_GIT", "git")).integrate(a.limit, a.retry, a.commit or a.push, a.push)
     else:
         from .github import GitHub, Join
         from .web import make_server

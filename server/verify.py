@@ -44,6 +44,10 @@ class RunnerVerifier:
         except SystemExit as e:     # how the import says an answer is not one
             # the message names this machine's path of the answer: the contributor gets none of it
             return {"status": "refused", "note": str(e).replace(str(path), "the answer")[:500]}
+        others = sorted({norm(r["where"]) for r in doc["results"]} - {where})
+        if others or len({r["source"] for r in doc["results"]}) > 1:
+            return {"status": "refused", "note": f"one function, one source: an answer holds only `//! {where}`"
+                                                   + (f", not {', '.join(others[:3])}" if others else "")}
         rows = [r for r in doc["results"] if norm(r["where"]) == where]
         why = "; ".join(f"{label}: {reason}" for label, reason in refused) or None
         if not rows:

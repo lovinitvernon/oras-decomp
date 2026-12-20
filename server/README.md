@@ -8,7 +8,8 @@ python -m server serve [--host 127.0.0.1] [--port 8780] [--no-verify]
 python -m server adduser <github login> [--tier N]
 python -m server block <login>      python -m server unblock <login>
 python -m server flags              python -m server accepted
-python -m unittest server.test_server
+python -m server integrate [--limit N] [--commit] [--push] [--retry]
+python -m unittest server.test_server server.test_integrate
 ```
 
 Run it from the project's root. `serve` is also the **verify host**: it needs the
@@ -50,12 +51,36 @@ sizes are checked, nothing is run but the compiler, and nothing reaches `src/` o
 - **Nothing of the game.** A packet holds addresses, sizes and names; the code a contributor
   reads comes from their own copy (`tools/match.py show`).
 
+## Integration
+
+`python -m server integrate` moves every verified submission that waits into `src/` and the
+ledgers ([integrate.py](integrate.py)); `python -m server accepted` shows what is waiting,
+held or integrated.
+
+- The server chooses the path (`src/main/unsorted/sub_<address>.cpp`, or
+  `src/<Module>/unsorted/f_<Module>_<address>.cpp`), never the answer.
+- Each file is checked again where it lands, in Alpha Sapphire and Omega Ruby; one that is
+  not a match there is removed again and held.
+- `scripts/report.py record` runs for both versions. If a ledger lost a row it had, the whole
+  run is undone.
+- Held for a person: an answer that proposes a header, and a place in `src/` that is taken.
+- `--commit` commits the run's own files on the current branch and refuses `master`;
+  `--push` pushes that branch. Merging to `master` stays the maintainer's.
+
+Nightly, on the verify host, from a checkout on an integration branch (Windows Task
+Scheduler or cron):
+
+```
+python -m server integrate --commit --push
+```
+
+`ORAS_GIT` names the git to use when the one on `PATH` cannot push. A running server reads
+the ledgers when it starts: its scoreboard's ledger numbers are those of its start, while
+`verified_here` is live.
+
 ## Not done yet
 
-- **Integration.** A verified submission waits in its import folder with an `accept.patch`
-  (`python -m server accepted` lists them). Applying them, `scripts/report.py record` for
-  both versions and publishing are still by hand; the work list is read from `config/` when
-  the server starts.
+
 - **Joining is closed** until `ORAS_GITHUB_CLIENT_ID` names a GitHub OAuth app with the
   device flow enabled, and until [TERMS.md](TERMS.md), a draft, is replaced. The device flow
   is tested against a stand-in, never against GitHub.

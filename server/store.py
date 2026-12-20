@@ -34,6 +34,16 @@ CREATE TABLE IF NOT EXISTS done (
     submission INTEGER NOT NULL,
     time REAL NOT NULL
 );
+CREATE TABLE IF NOT EXISTS integrated (
+    place TEXT PRIMARY KEY,          -- in src/ and the ledgers (server/integrate.py)
+    time REAL NOT NULL,
+    target TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS held (
+    place TEXT PRIMARY KEY,          -- verified, but the job leaves it to a person
+    why TEXT NOT NULL,
+    time REAL NOT NULL
+);
 CREATE TABLE IF NOT EXISTS submissions (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     place TEXT NOT NULL,
