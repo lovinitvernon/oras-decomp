@@ -285,31 +285,32 @@ already in `src/`, and no reconstruction notes without consent.
 ## Public launch
 
 Public serving is **off**, and the code keeps it off: `serve` on anything but loopback exits
-unless it is given `--public` *and* `build/server/security.json` holds a passing
-`security-check` of the running code (same code hash), less than 7 days old
-(`server/security.py`, `public_allowed`; tested in `server.test_platform`). It also refuses
-`--no-sandbox` and `--no-verify` there.
+unless it is given `--public` and `--worker`, without `--no-sandbox` or `--no-verify`, *and*
+`build/server/security.json` holds a passing `security-check` of the running code (same code
+hash), less than 7 days old (`server/security.py`; tested in `server.test_platform`).
 
-`python -m server security-check` on 20 Dec (code `62221999f7de20c1`): 21 of 31 requirements
-met: the compiler cannot write outside its job, start a process or reach this host or the
-internet, the wall-clock limit stops it, and the source guard refuses all 9 include and pragma
-tricks. **Failing**, each one a launch requirement:
+Two boundaries: the restricted-token sandbox, with `sandbox protect` on `orig/`, `knowledge/`,
+`build/`, `toolchain/`, `probes/` (`sandbox audit`: 0 readable; exact undo), and the compiler
+worker in Windows Sandbox, with no host drive or network ([compiler-worker.md](compiler-worker.md)).
+`security-check --simulate` on 20 Dec (code `48a7eb88fd0e352e`): 68 of 71 requirements met, among them every sandbox and worker
+isolation row (host files, mappings, links, network, deadlines, a fresh sandbox per job) and
+every simulated contributor (limits, include tricks, runaway compile, slow client, no game
+bytes or disassembly in any answer). **Failing**, each one a launch requirement:
 
 | Requirement | State | Who |
 |---|---|---|
-| The sandboxed compiler cannot read `orig/`, `knowledge/`, `build/` (list, read, `#include` by absolute path) | 7 rows fail until `python -m server sandbox protect` sets the folder permissions (with a backup of the old ones) | maintainer; under way in the efficiency session |
+| The worker tested by someone other than its author | no `build/server/worker-review.txt` naming worker code `710fc8b4a3fccb67` | an independent tester (owner's request) |
 | Contributor terms final | `TERMS_VERSION` is `draft-2026-12-20`; [TERMS.md](../../server/TERMS.md) is a draft | maintainer |
 | Joining through GitHub | `ORAS_GITHUB_CLIENT_ID` not set; the device flow is tested only against a stand-in | maintainer: a GitHub OAuth app with device flow |
-| Simulated external contributors | not run in this check; reported passing by the session that wrote it | the run that gates launch |
 
 Outside the check, also before launch:
 
-- **A host of its own.** The verify host compiles strangers' sources: a machine or VM that holds
-  only the game copy, the compiler and the server state, not the maintainer's other work.
-- **TLS.** A reverse proxy in front (`serve --trust-proxy`), and a public address given to the
-  site (`scripts/site.py --server https://…`) so the Live page shows live numbers.
-- **One real GitHub sign-in** end to end, and one external contributor's practice match,
-  submission, verification and nightly integration (`server integrate --commit --push`).
+- **TLS**: a reverse proxy (`serve --trust-proxy`); the address to `site.py --server` for the Live page.
+- **One real GitHub sign-in** end to end, and one external contributor's practice match through
+  verification and nightly integration.
+- **Load through one worker**: only one Windows Sandbox runs at a time.
+- Game dumps elsewhere on the drive stay readable to the restricted token (no drive-wide deny,
+  owner's ruling): the worker is the boundary for them.
 - **Omega Ruby** is checked at integration only, not on submit: accepted as is, or added.
 - The maintainer's decision, recorded in [decisions/](../decisions/).
 
@@ -326,6 +327,6 @@ infrastructure component: every item extends `scripts/`, `server/`, the tools fo
 | 3 | Calibration run (R1) and first efficiency report (R3) | boundaries confirmed or moved, with the numbers here | maintainer's sessions |
 | 4 | R5 nightly regression and header gate | one nightly run green; a deliberate header break caught | verify host |
 | 5 | R6 views on the site | the views above live; bytes first | **done** (`3281f15`, `255ee41`); live numbers wait for a public server address |
-| 5a | Public access | every requirement under [Public launch](#public-launch) met; maintainer decides | sandbox, guard, limits, simulation and the serve gate **done** (`255ee41`); the rest of the launch list left; **public stays off** |
+| 5a | Public access | every requirement under [Public launch](#public-launch) met; maintainer decides | sandbox, guard, limits, simulation, serve gate (`255ee41`), `sandbox protect` (`b7a211c`) and the isolated worker (`d4cd5d0`) **done**; independent worker test, terms, GitHub app and TLS left; **public stays off** |
 | 6 | R4 dataset snapshot v1 and frozen evaluation sets | manifest, contamination check clean | scripts |
 | 7 | Fine-tuning investigation | only when the R4 gate holds | owner's decision |
