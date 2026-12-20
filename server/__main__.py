@@ -1,6 +1,6 @@
 """the ORAS claim server. run from the project's root:
 
-    python -m server serve [--host 127.0.0.1] [--port 8780] [--no-verify]
+    python -m server serve [--host 127.0.0.1] [--port 8780] [--no-verify] [--no-derived]
     python -m server adduser <github login> [--tier N]     a key without GitHub (soft launch, tests)
     python -m server block <login> | unblock <login>
     python -m server flags                                  open flags and messages
@@ -28,6 +28,8 @@ def main():
     s.add_argument("--host", default="127.0.0.1")
     s.add_argument("--port", type=int, default=8780)
     s.add_argument("--no-verify", action="store_true")
+    s.add_argument("--no-derived", action="store_true",
+                   help="packets without the two facts worked out from the game (calls, same_code)")
     s = sub.add_parser("adduser")
     s.add_argument("login")
     s.add_argument("--tier", type=int, default=0)
@@ -84,7 +86,10 @@ def main():
             from .verify import RunnerVerifier
             verifier = RunnerVerifier()
         client = os.environ.get("ORAS_GITHUB_CLIENT_ID")
-        core = Core(store, Work(config.CONFIG), verifier)
+        from .context import Context
+        derived = not a.no_derived and config.ORIG.is_dir()
+        context = Context(ROOT, config.CONFIG, config.Image if derived else None, ROOT / "build" / "dupes.json")
+        core = Core(store, Work(config.CONFIG), verifier, context=context)
         srv = make_server(core, Join(store, GitHub(client) if client else None), a.host, a.port,
                           Path(__file__).with_name("TERMS.md"))
         print(f"claim server on http://{a.host}:{a.port}  ({len(core.work.open)} open functions, "

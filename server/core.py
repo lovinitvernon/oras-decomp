@@ -41,8 +41,9 @@ class Refused(Exception):
 
 
 class Core:
-    def __init__(self, store, work, verifier, clock=time.time, rng=None):
+    def __init__(self, store, work, verifier, clock=time.time, rng=None, context=None):
         self.store, self.work, self.verifier, self.clock = store, work, verifier, clock
+        self.context = context          # server/context.py, or None: packets are then facts only
         self.rng = rng or random.Random()
 
     # helpers
@@ -152,6 +153,12 @@ class Core:
                          "second block `// file: include/...h`, and makes the match wait for a maintainer. "
                          "submit only what your checker calls MATCH")
         out["never"] = "no game bytes, disassembly or tables in an answer, a flag or a message"
+        if self.context is not None:
+            ctx = self.context.of(row["where"])
+            if "withheld" in ctx:
+                self.store.run("INSERT INTO flags (login, place, kind, text, time) VALUES (?, ?, 'server', ?, ?)",
+                               "server", row["where"], "packet context withheld: it looked like instruction text", self.clock())
+            out["context"] = ctx
         return out
 
     @staticmethod

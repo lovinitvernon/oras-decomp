@@ -28,7 +28,7 @@ publishes the contributor terms. A maintainer can give you a key before that.
 ```
 python -I scripts/claim.py bands                 what is open, and what your tier may claim
 python -I scripts/claim.py claim practice        or a band (65-128), or one function (0x...)
-python -I scripts/claim.py packet <where>        its size, names and how to check it
+python -I scripts/claim.py packet <where>        its class, header, callees and sources that match already
 python -I tools/match.py show <where>            its code, from your own copy
    ... write the source (AGENTS.md: the loop, writing, what is forbidden) ...
 python -I tools/match.py check <file> <where> --sym <symbol>

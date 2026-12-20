@@ -4,12 +4,12 @@ The front door for contributors' agents: sign in, claim a function, get its pack
 and have the server verify the answer, with no step by the maintainer. Standard library only.
 
 ```
-python -m server serve [--host 127.0.0.1] [--port 8780] [--no-verify]
+python -m server serve [--host 127.0.0.1] [--port 8780] [--no-verify] [--no-derived]
 python -m server adduser <github login> [--tier N]
 python -m server block <login>      python -m server unblock <login>
 python -m server flags              python -m server accepted
 python -m server integrate [--limit N] [--commit] [--push] [--retry]
-python -m unittest server.test_server server.test_integrate
+python -m unittest server.test_server server.test_integrate server.test_context
 ```
 
 Run it from the project's root. `serve` is also the **verify host**: it needs the
@@ -54,6 +54,26 @@ sizes are checked, nothing is run but the compiler, and nothing reaches `src/` o
 - **Nothing of the game.** A packet holds addresses, sizes and names; the code a contributor
   reads comes from their own copy (`tools/match.py show`).
 
+## What a packet holds
+
+Beyond the address, size and instructions, `context` ([context.py](context.py)):
+
+| Part | What | From |
+|---|---|---|
+| `class`, `header` | the class, its bases, virtual slot, constructor or destructor kind, fields seen, its header | `config/`, `include/` |
+| `same_slot` | matched sources of the same virtual slot in the class's family (two in full) | `src/`, the ledger |
+| `same_class` | matched sources of the same class | `src/`, the ledger |
+| `neighbours`, `name_bounds`, `declared` | the functions around it, the names its own sorts between, its declaration | `config/`, `include/` |
+| `calls` | the functions it calls: name, declaration, source when matched | the host's copy |
+| `same_code` | matched functions with the same code once addresses are masked | `build/dupes.json` (`scripts/dupes.py`) |
+
+Everything but the last two is what the public repository already holds. `calls` and
+`same_code` are worked out on the verify host from its own copy: names and addresses, never
+code. `serve --no-derived` leaves them out. Every context is checked for text that looks
+like instructions before it is sent; one that fails is withheld and flagged to the
+maintainers. Of the 34,181 open functions, 57% get `calls`, 25% a class, and 17% a matching
+source as a lead (`same_slot` or `same_code`); none is withheld.
+
 ## Integration
 
 `python -m server integrate` moves every verified submission that waits into `src/` and the
@@ -90,8 +110,6 @@ the ledgers when it starts: its scoreboard's ledger numbers are those of its sta
 - **Joining is closed** until `ORAS_GITHUB_CLIENT_ID` names a GitHub OAuth app with the
   device flow enabled, and until [TERMS.md](TERMS.md), a draft, is replaced. The device flow
   is tested against a stand-in, never against GitHub.
-- **Packets are thin**: no headers, callees or similar matches yet
-  (`tools/local/packets.py --sanitized` has them).
 - **Local leases.** The attempts store's leases (`scripts/tasks.py sync`) and this server's
   claims do not know of each other.
 - **Deployment.** It listens on 127.0.0.1 over plain HTTP: it needs a TLS reverse proxy, and
