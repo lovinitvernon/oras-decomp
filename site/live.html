@@ -42,6 +42,22 @@
     <th scope="col">Matches</th><th scope="col">Submissions</th><th scope="col">Success</th><th scope="col">Mean matched size</th></tr></thead><tbody></tbody></table></div>
 </section>
 
+<section aria-labelledby="efficiency-title">
+  <h2 id="efficiency-title">Efficiency</h2>
+  <p class="hint">Verified bytes for the work it took. A <em>work unit</em> is one contributor's claim of one
+    function and every submission it led to. <b>Measured</b> figures are the server's own (claim to submission,
+    submissions, the verify host's compiles); <b>reported</b> ones (tokens, local compile attempts) are what
+    contributors said, shown with the share of work units that reported them. A dash is unavailable, never estimated.</p>
+  <dl id="efficiency-facts" class="facts"><div><dt>Efficiency</dt><dd>No data yet.</dd></div></dl>
+  <p class="hint"><label for="efficiency-by">Group by</label>
+    <select id="efficiency-by"><option value="by_model">model</option><option value="by_route">route</option>
+      <option value="by_band">size band</option></select></p>
+  <div class="table-wrap panel"><table id="efficiency"><thead><tr><th scope="col">Group</th><th scope="col">Verified bytes</th>
+    <th scope="col">Work units</th><th scope="col">B / hour</th><th scope="col">B / submission</th><th scope="col">First try</th>
+    <th scope="col">B / compile attempt <small>(reported)</small></th><th scope="col">B / token <small>(reported)</small></th>
+    </tr></thead><tbody></tbody></table></div>
+</section>
+
 <section aria-labelledby="routes-title">
   <h2 id="routes-title">What is left, by route</h2>
   <p class="hint">Every open function has a route: <b>automation</b> (a near miss for the permuter),
@@ -58,10 +74,16 @@
   </section>
   <section aria-labelledby="blockers-title">
     <h2 id="blockers-title">Shared blockers</h2>
-    <p class="hint">Names that stop several functions from compiling, by open bytes held back.
-      One header fix unblocks them all: a good task for an advanced model.</p>
-    <div class="table-wrap panel"><table id="blockers"><thead><tr><th scope="col">Kind</th><th scope="col">Name</th>
-      <th scope="col">Open bytes</th><th scope="col">Functions</th></tr></thead><tbody></tbody></table></div>
+    <p class="hint">What stops several functions at once, by open bytes held back: a missing
+      <b>declaration</b>, an incomplete <b>structure</b>, the <b>compiler</b> configuration, or the same
+      <b>instruction</b> mismatch. One fix unblocks them all: a good task for an advanced model. Functions
+      that keep failing on one are parked and go back to the queue by themselves once it is resolved.</p>
+    <p id="blockers-parked" class="hint"></p>
+    <div class="table-wrap panel"><table id="blockers"><thead><tr><th scope="col">Category</th><th scope="col">Kind</th>
+      <th scope="col">Name</th><th scope="col">Open bytes</th><th scope="col">Functions</th></tr></thead><tbody></tbody></table></div>
+    <h3 id="requeued-title">Back in the queue</h3>
+    <div class="table-wrap panel"><table id="requeued" aria-labelledby="requeued-title"><thead><tr><th scope="col">Function</th>
+      <th scope="col">Why</th><th scope="col">When</th></tr></thead><tbody></tbody></table></div>
   </section>
 </div>
 

@@ -8,15 +8,25 @@
     MCP    POST /mcp, JSON-RPC 2.0 (initialize, tools/list, tools/call), the same key
 
 standard library only. it listens on 127.0.0.1 by default: put a TLS reverse proxy in front
-of it before the internet sees it.
+of it before the internet sees it (server/__main__.py refuses any other address until the
+security check passes: server/security.py).
+
+limits on every door (Limits): requests a minute per address, joins a minute per address, and
+an address that sends unknown keys is shut out for a while; a slow client is dropped after
+READ_TIMEOUT seconds; at most MAX_CONNECTIONS are served at once, the rest get 503.
 """
 import json
+import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from .core import Refused
 
 MAX_BODY = (1 << 20) + (64 << 10)       # an answer of MAX_ANSWER and its JSON wrapping
+READ_TIMEOUT = 20                       # seconds a client may take to send its request
+MAX_CONNECTIONS = 64
+SECURE = (("X-Content-Type-Options", "nosniff"), ("Referrer-Policy", "no-referrer"))
 WHERE = {"type": "string", "description": "a function: 0x003A2E2C (code.bin) or DllBattle:0x0004CA54"}
 TOOLS = {   # name: (what it does, properties, required)
     "whoami": ("Your tier, limits, counts and the claims you hold.", {}, []),
@@ -33,7 +43,12 @@ TOOLS = {   # name: (what it does, properties, required)
     "submit": ("Submit an answer for a function you hold. Submit only what your local checker reports as MATCH: "
                "the server verifies it against the maintainer's copy and is the only judge. `answer` is text with "
                "one fenced cpp block per file, each starting `// file: <path>`. `model` names what wrote it.",
-               {"where": WHERE, "answer": {"type": "string"}, "model": {"type": "string"}}, ["where", "answer"]),
+               {"where": WHERE, "answer": {"type": "string"}, "model": {"type": "string"},
+                "tokens_in": {"type": "integer", "minimum": 0, "description": "tokens your model read for this function, if you know"},
+                "tokens_out": {"type": "integer", "minimum": 0, "description": "tokens it wrote, if you know"},
+                "seconds": {"type": "integer", "minimum": 0, "description": "your working time on it, if you know"},
+                "compile_attempts": {"type": "integer", "minimum": 0, "description": "local checks you ran before this"}},
+               ["where", "answer"]),
     "giveup": ("Release a claim. It never counts against you; `reason` helps the next one.",
                {"where": WHERE, "reason": {"type": "string"}}, ["where"]),
     "flag": ("Say what blocks a function for everyone: a missing header field, a wrong boundary, a suspected "
@@ -69,10 +84,73 @@ def arguments(name, args):
     return args
 
 
+class Bucket:
+    """a token bucket: `rate` a minute, `burst` at once."""
+    __slots__ = ("tokens", "at")
+
+    def __init__(self, burst, now):
+        self.tokens, self.at = float(burst), now
+
+
+class Limits:
+    """per-address limits. requests: every request; join: POST /v1/join and its polls; badkey:
+    requests with a key nobody has (or a blocked one): `ban_after` of them shut the address out
+    for `ban_seconds`. -> None when allowed, else seconds to wait."""
+
+    def __init__(self, requests=(120, 60), join=(6, 3), badkey=(10, 10), ban_seconds=600, clock=time.monotonic):
+        self.rules = {"requests": requests, "join": join, "badkey": badkey}
+        self.ban_seconds, self.clock = ban_seconds, clock
+        self.buckets, self.banned = {}, {}
+        self.lock = threading.Lock()
+
+    def take(self, kind, who):
+        rate, burst = self.rules[kind]
+        now = self.clock()
+        with self.lock:
+            until = self.banned.get(who)
+            if until and until > now:
+                return until - now
+            if len(self.buckets) > 100_000:       # a flood of addresses: forget the full ones
+                self.buckets = {k: b for k, b in self.buckets.items() if b.tokens < self.rules[k[0]][1]}
+            b = self.buckets.get((kind, who))
+            if b is None:
+                b = self.buckets[(kind, who)] = Bucket(burst, now)
+            b.tokens = min(burst, b.tokens + (now - b.at) * rate / 60)
+            b.at = now
+            if b.tokens >= 1:
+                b.tokens -= 1
+                return None
+            if kind == "badkey":
+                self.banned[who] = now + self.ban_seconds
+                return self.ban_seconds
+            return (1 - b.tokens) * 60 / rate
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "oras-claim/1"
     protocol_version = "HTTP/1.1"
+    timeout = READ_TIMEOUT              # socket timeout: a slow sender is dropped
     core = join = terms = None          # set by serve()
+    limits = None
+    trust_proxy = False                 # take the address from X-Forwarded-For (only behind our own proxy)
+
+    def client(self):
+        peer = self.client_address[0]
+        if self.trust_proxy and peer in ("127.0.0.1", "::1"):
+            forwarded = (self.headers.get("X-Forwarded-For") or "").split(",")[-1].strip()
+            return forwarded or peer
+        return peer
+
+    def _limited(self, kind):
+        """True (and a 429 sent) when the address is over its limit for this kind."""
+        if self.limits is None:
+            return False
+        wait = self.limits.take(kind, self.client())
+        if wait is None:
+            return False
+        self.close_connection = True
+        self._send(429, {"error": "too many requests: wait and try again"}, [("Retry-After", str(int(wait) + 1))])
+        return True
 
     def log_message(self, fmt, *args):  # one line a request, never a key or a body
         print(f"{self.address_string()} {fmt % args}", flush=True)
@@ -83,6 +161,10 @@ class Handler(BaseHTTPRequestHandler):
         if doc is not None:
             self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
+        for k, v in SECURE:
+            self.send_header(k, v)
+        if not any(k == "Cache-Control" for k, _ in headers):
+            self.send_header("Cache-Control", "no-store")
         for k, v in headers:
             self.send_header(k, v)
         self.end_headers()
@@ -107,10 +189,15 @@ class Handler(BaseHTTPRequestHandler):
     def _user(self):
         auth = self.headers.get("Authorization") or ""
         user = self.core.store.user_of(auth[7:].strip()) if auth.startswith("Bearer ") else None
-        return None if user is None or user["blocked"] else user
+        user = None if user is None or user["blocked"] else user
+        if user is None and auth and self.limits is not None:
+            self.limits.take("badkey", self.client())      # guessing keys shuts the address out
+        return user
 
     def do_GET(self):
         path = self.path.split("?", 1)[0]
+        if self._limited("requests"):
+            return
         if path == "/healthz":
             self._send(200, {"ok": True}, PUBLIC)
         elif path == "/v1/scoreboard":
@@ -128,6 +215,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = self.path.split("?", 1)[0]
+        if self._limited("requests") or (path.startswith("/v1/join") and self._limited("join")):
+            return
         doc = self._body()
         if doc is None:
             return
@@ -190,9 +279,38 @@ class Handler(BaseHTTPRequestHandler):
         reply({"content": [{"type": "text", "text": json.dumps(out)}], "isError": failed})
 
 
-def make_server(core, join, host="127.0.0.1", port=8780, terms_file=None):
+class Server(ThreadingHTTPServer):
+    """at most max_connections served at once; the rest get 503 at once instead of a thread."""
+    daemon_threads = True
+
+    def __init__(self, address, handler, max_connections=MAX_CONNECTIONS):
+        super().__init__(address, handler)
+        self.slots = threading.BoundedSemaphore(max_connections)
+
+    def process_request(self, request, client_address):
+        if not self.slots.acquire(blocking=False):
+            try:
+                request.sendall(b"HTTP/1.1 503 Service Unavailable\r\nContent-Length: 0\r\n"
+                                b"Retry-After: 5\r\nConnection: close\r\n\r\n")
+            except OSError:
+                pass
+            self.shutdown_request(request)
+            return
+        super().process_request(request, client_address)
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.slots.release()
+
+
+def make_server(core, join, host="127.0.0.1", port=8780, terms_file=None, limits="default", trust_proxy=False,
+                max_connections=MAX_CONNECTIONS):
+    """limits: a Limits, None for none (tests), or "default"."""
     text = Path(terms_file).read_text(encoding="utf-8") if terms_file else ""
     from .core import TERMS_VERSION
-    handler = type("BoundHandler", (Handler,), {"core": core, "join": join,
+    handler = type("BoundHandler", (Handler,), {"core": core, "join": join, "trust_proxy": trust_proxy,
+                                                "limits": Limits() if limits == "default" else limits,
                                                 "terms": {"version": TERMS_VERSION, "text": text}})
-    return ThreadingHTTPServer((host, port), handler)
+    return Server((host, port), handler, max_connections)

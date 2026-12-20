@@ -78,6 +78,32 @@ CREATE TABLE IF NOT EXISTS joins (
 """
 
 
+BLOCKER_SCHEMA = """
+CREATE TABLE IF NOT EXISTS blockers (    -- shared blockers as first seen, and when they were resolved
+    kind TEXT NOT NULL,
+    entity TEXT NOT NULL,
+    category TEXT NOT NULL,          -- declaration, structure, configuration, instruction
+    first_seen REAL NOT NULL,
+    last_seen REAL NOT NULL,
+    resolved REAL,                   -- when; NULL while open
+    how TEXT,                        -- evidence: compiled past it, or a maintainer's note
+    PRIMARY KEY (kind, entity)
+);
+CREATE TABLE IF NOT EXISTS blocker_members (
+    kind TEXT NOT NULL,
+    entity TEXT NOT NULL,
+    place TEXT NOT NULL,
+    last_hit REAL,                   -- the newest attempt at it that hit this blocker (NULL: no time known)
+    PRIMARY KEY (kind, entity, place)
+);
+CREATE TABLE IF NOT EXISTS requeue (     -- a function given back to the matching lanes
+    place TEXT PRIMARY KEY,
+    time REAL NOT NULL,              -- failures before this no longer count against it
+    why TEXT NOT NULL
+);
+"""
+
+
 def digest(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
@@ -93,6 +119,17 @@ class Store:
         for column in ("route", "band"):
             if column not in have:
                 self.db.execute(f"ALTER TABLE submissions ADD COLUMN {column} TEXT")
+        # efficiency (docs/findings/platform-roadmap.md R3). measured here: claim_since (when the
+        # claim the submission answers began), verify_seconds (the verify host's time on it).
+        # reported by the contributor, labelled so everywhere: tokens_in, tokens_out,
+        # work_seconds, compile_attempts. model_source says whether `model` was reported (a
+        # contributor) or measured (the server's own automation lane).
+        for column, kind in (("claim_since", "REAL"), ("verify_seconds", "REAL"), ("tokens_in", "INTEGER"),
+                             ("tokens_out", "INTEGER"), ("work_seconds", "REAL"), ("compile_attempts", "INTEGER"),
+                             ("model_source", "TEXT")):
+            if column not in have:
+                self.db.execute(f"ALTER TABLE submissions ADD COLUMN {column} {kind}")
+        self.db.executescript(BLOCKER_SCHEMA)
         self.lock = threading.RLock()       # one writer: every method takes it
 
     def one(self, sql, *args):

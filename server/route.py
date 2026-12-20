@@ -3,8 +3,10 @@
 every open function gets a *route*, the cheapest kind of solver that can still match it with
 full verification (scripts/foundation.md § Who does what, and FNVDecomp's size lanes):
 
-    automation   its closest recorded attempt differs by a word or two: the permuter or a
-                 template takes it (scripts/runner.py), not a person
+    automation   its closest recorded attempt differs by a word or two, or a template strategy
+                 of scripts/catalog.toml applies and was not tried: the server's own automation
+                 lane takes it (server/automate.py: the strategies and the permuter), not a
+                 person. once that lane has failed at it, it takes its size's route
     local        up to LOCAL_MAX bytes: a local model (measured: it matched nothing above 12 B)
     economical   up to ECONOMICAL_MAX bytes, or up to LEAD_MAX with a matched lead: an
                  inexpensive model
@@ -23,7 +25,11 @@ class that already has matches, then open functions that share this one's code (
 unlocks them all), smaller first, failures last.
 
 it also reads blockers out of compiler errors: the same missing class, member or conflicting
-type that stops several functions is one piece of shared work (blockers()).
+type that stops several functions is one piece of shared work (blockers()), and near misses
+of one class that no script could close (instruction_blockers()). a function under an open
+blocker that is not an instruction difference is *parked*: no automatic claim hands it out
+until the blocker is resolved, when it is requeued with its failures forgotten (server/core.py
+refresh_blockers()).
 
 nothing here reads the game: it uses sizes, names, the ledger and the two derived facts the
 packet context already has (server/context.py).
@@ -40,8 +46,8 @@ ESCALATE_AFTER = 3          # failed submissions at one function
 MIN_SAMPLES, LOW_RATE = 20, 0.05
 
 
-def base_route(size, lead=False, near=None):
-    if near is not None and near <= NEAR_MISS:
+def base_route(size, lead=False, near=None, strategy=False):
+    if (near is not None and near <= NEAR_MISS) or strategy:
         return "automation"
     if size <= LOCAL_MAX:
         return "local"
@@ -59,8 +65,10 @@ class Router:
     Context.leads()'s dict (or None: sizes only). near: {where: words differing in its closest
     attempt} from the attempts store, on the verify host."""
 
-    def __init__(self, work, leads=None, near=None):
-        self.work, self.near = work, near or {}
+    def __init__(self, work, leads=None, near=None, strategy=None):
+        self.work, self.near, self.strategy = work, near or {}, set(strategy or ())
+        self.parked = set()             # under an open blocker: set by Core.refresh_blockers()
+        self.automation_failed = set()  # Router.exhausted(store): set by Core before it routes
         self.facts = {}
         for where, row in work.open.items():
             f = (leads(where) if leads else None) or {}
@@ -68,15 +76,26 @@ class Router:
             self.facts[where] = {"lead": lead, "same_code": bool(f.get("same_code")),
                                  "same_slot": bool(f.get("same_slot")), "class_matched": bool(f.get("same_class")),
                                  "open_twins": f.get("open_twins") or [],
-                                 "route": base_route(row["size"], lead, self.near.get(where))}
+                                 "route": base_route(row["size"], lead, self.near.get(where), where in self.strategy),
+                                 "after_automation": base_route(row["size"], lead)}
 
     # what the store knows: failures per function, success per route and band
 
     @staticmethod
     def failures(store):
+        """{place: failed submissions since it was last requeued}: a requeue gives the budget back."""
         return {r[0]: r[1] for r in store.all(
-            "SELECT place, COUNT(*) FROM submissions WHERE status IN ('differ', 'hack', 'match?', 'error') "
-            "AND practice = 0 GROUP BY place")}
+            "SELECT s.place, COUNT(*) FROM submissions s LEFT JOIN requeue q ON q.place = s.place "
+            "WHERE s.status IN ('differ', 'hack', 'match?', 'error') AND s.practice = 0 "
+            "AND s.time > COALESCE(q.time, 0) GROUP BY s.place")}
+
+    @staticmethod
+    def exhausted(store):
+        """places the automation lane tried and failed at since their last requeue."""
+        return {r[0] for r in store.all(
+            "SELECT DISTINCT s.place FROM submissions s LEFT JOIN requeue q ON q.place = s.place "
+            "WHERE s.route = 'automation' AND s.model_source = 'measured' AND s.status != 'match' "
+            "AND s.time > COALESCE(q.time, 0)")}
 
     @staticmethod
     def rates(store):
@@ -93,8 +112,12 @@ class Router:
         and band that keep failing."""
         f, row = self.facts[where], self.work.open[where]
         route, why = f["route"], []
+        if route == "automation" and where in self.automation_failed:
+            route = f["after_automation"]
+            why.append("the automation lane failed at it")
         if route == "automation":
-            why.append(f"its closest attempt differs by {self.near.get(where)} words")
+            why.append(f"its closest attempt differs by {self.near.get(where)} words" if where in self.near
+                       else "a template strategy applies and was not tried")
         else:
             why.append(f"{row['size']} B" + (", with a matched lead" if f["lead"] else ""))
         n = (failures or {}).get(where, 0)
@@ -127,7 +150,7 @@ class Router:
         """candidates (open <where>s) in claim order; with route, only that route's, and without one
         every route but `automation` (the scripts' work: asked for by name only). busy: <where>s
         someone else works on, whose open twins are left alone so two people never solve one shape."""
-        blocked = set()
+        blocked = set(self.parked)
         for w in busy:
             blocked.update(self.facts.get(w, {}).get("open_twins", []))
         out = []
@@ -158,9 +181,20 @@ class Router:
 # roadmap's one classifier (platform-roadmap.md R2); `has already been defined` (#302) and a
 # redeclared member (#403) are what a batch tool did to itself, a tool defect, never a blocker
 
+CATEGORY = {     # the four kinds of shared dependency a blocker can be
+    "missing class": "declaration", "incorrect declaration": "declaration", "unresolved dependency": "declaration",
+    "missing header": "declaration", "incomplete class": "structure", "missing field": "structure",
+    "compiler configuration": "configuration", "instruction mismatch": "instruction"}
+CONFIG = [       # what is wrong with the command, not the source: a flag set, an option, the compiler
+    re.compile(r"no flag set '([\w.-]+)'"),
+    re.compile(r"(?:Unrecognized|Unrecognised|unknown) option '?(-[\w=/.-]+)", re.I),
+    re.compile(r"Error: C3\d{3}[EU]: ([^:]{1,80})"),
+    re.compile(r"compiler ([\w./]+) not found"),
+]
 ERRORS = [   # (the compiler's error number, kind, how to name what is missing)
     ("1046", "missing class", re.compile(r'namespace "([\w:]+)" has no member class "(\w+)"'), "{0}::{1}"),
-    ("70", "missing class", re.compile(r'incomplete type "([\w:]+)"'), "{0}"),
+    ("70", "incomplete class", re.compile(r'incomplete type "([\w:]+)"'), "{0}"),
+    ("5", "missing header", re.compile(r'cannot open source input file "([\w./]+\.h(?:pp)?)"'), "{0}"),
     ("135", "missing field", re.compile(r'class "([\w:<>, ]+)" has no member "(\w+)"'), "{0}::{1}"),
     ("256", "incorrect declaration", re.compile(r'redeclaration of type name "([\w:]+)"'), "{0}"),
     ("441", "incorrect declaration", re.compile(r'class template "([\w:]+)" is missing'), "{0}"),
@@ -175,6 +209,10 @@ def blocker_of(note):
     (#302 already defined, #403 redeclared member) and a source's own locals."""
     if not note:
         return None
+    for rx in CONFIG:
+        c = rx.search(note)
+        if c:
+            return "compiler configuration", c.group(1).strip()
     m = NUMBER.search(note)
     if m and m.group(1) in ("302", "403"):
         return None
@@ -206,8 +244,31 @@ def blockers(notes, least=2, limit=50, sizes=None):
         if len(fs) < least:
             continue
         held = sorted(f for f in fs if f in sizes)
-        rows.append({"kind": k, "entity": e, "functions": len(fs), "attempts": tries[(k, e)],
+        rows.append({"kind": k, "category": CATEGORY.get(k, "declaration"), "entity": e, "functions": len(fs),
+                     "attempts": tries[(k, e)], "members": sorted(fs),
                      "open_functions": len(held), "open_bytes": sum(sizes[f] for f in held),
                      "open_examples": held[:5]})
     rows.sort(key=lambda r: (-r["open_bytes"], -r["functions"], r["entity"]))
+    return rows[:limit]
+
+
+def instruction_blockers(near, classes, sizes, least=3, most_words=8, limit=50):
+    """near misses that share a class: what the scripts could not close in one class family is
+    one piece of compiler-matching work (a scheduling or register pattern, a kept store), not N.
+    near: {where: fewest words differing}; classes: {where: class}; sizes: {where: bytes} of the
+    open functions. a class with at least `least` open near misses within `most_words` words."""
+    by_class = defaultdict(list)
+    for where, words in near.items():
+        cls = classes.get(where)
+        if cls and where in sizes and 0 < words <= most_words:
+            by_class[cls].append(where)
+    rows = []
+    for cls, fs in by_class.items():
+        if len(fs) < least:
+            continue
+        fs.sort()
+        rows.append({"kind": "instruction mismatch", "category": "instruction", "entity": cls, "functions": len(fs),
+                     "attempts": None, "members": fs, "open_functions": len(fs),
+                     "open_bytes": sum(sizes[f] for f in fs), "open_examples": fs[:5]})
+    rows.sort(key=lambda r: (-r["open_bytes"], r["entity"]))
     return rows[:limit]

@@ -4,13 +4,17 @@ The front door for contributors' agents: sign in, claim a function, get its pack
 and have the server verify the answer, with no step by the maintainer. Standard library only.
 
 ```
-python -m server serve [--host 127.0.0.1] [--port 8780] [--no-verify] [--no-derived]
+python -m server serve [--host 127.0.0.1] [--port 8780] [--no-verify] [--no-derived] [--no-sandbox]
 python -m server adduser <github login> [--tier N]
 python -m server block <login>      python -m server unblock <login>
 python -m server flags              python -m server accepted
-python -m server blockers           python -m server routes
+python -m server blockers [--resolve KIND ENTITY | --reopen KIND ENTITY] [--how TEXT]
+python -m server routes             python -m server efficiency
+python -m server automate [--count N] [--tries N] [--dry-run]
+python -m server sandbox check|protect|unprotect
+python -m server security-check [--simulate]
 python -m server integrate [--limit N] [--commit] [--push] [--retry]
-python -m unittest server.test_server server.test_integrate server.test_context server.test_route
+python -m unittest server.test_server server.test_integrate server.test_context server.test_route server.test_platform
 ```
 
 Run it from the project's root. `serve` is also the **verify host**: it needs the
@@ -39,6 +43,65 @@ tool and its arguments.
 An answer is text with one fenced `cpp` block per file, each starting `// file: <path>`, the
 format `scripts/runner.py import` reads. It goes through that import: paths, includes and
 sizes are checked, nothing is run but the compiler, and nothing reaches `src/` or a ledger.
+`submit` may also carry `tokens_in`, `tokens_out`, `seconds` (work time) and
+`compile_attempts` (local checks): whole numbers, kept as *reported* and shown apart from what
+the server measures itself.
+
+## The verify host's sandbox ([sandbox.py](sandbox.py), [guard.py](guard.py))
+
+Every compile of a contributor's answer runs in an operating-system sandbox, on by default
+(`--no-sandbox` only for local work). Measured on Windows 11, 20 Dec 2026:
+
+- **The process.** A restricted token (restricting SIDs `Users` and `RESTRICTED`, Low
+  integrity, no privileges), its own window station and desktop, a minimal environment, and a
+  job object: one process (no children), 45 s of CPU, 1 GiB, 60 s on the clock, no UI.
+  AppContainer cannot be used: armcc 4.x cannot start in one (its image has no relocations).
+- **Files.** The answer, the compiler and `include/` are copied into `build/sandbox/`; the
+  compile reads and writes only there. `sandbox protect` adds a deny entry for `RESTRICTED`
+  (no real account) on `orig/`, `knowledge/` and `build/`, and on any folder listed in
+  `build/server/protect.txt`, so the token cannot read the game even where a folder lets
+  every user read it; `sandbox unprotect` removes the entries. This changes folder
+  permissions: it is the maintainer's step.
+- **Network.** The token cannot start a network client; `sandbox check` proves it, with the
+  other boundaries, by running hostile programs inside.
+- **The source.** Before any compile the guard refuses what could make the compiler read
+  another file: trigraphs, digraph `%:`, `_Pragma`, directives continued with `\`, includes
+  that are not a literal path, absolute or `..` includes. The note sent back holds only the
+  compiler's lines about the answer and `include/`; anything else is withheld.
+
+The web front has per-address rate limits (requests, joins, bad keys with a ban), a request
+body limit, a read timeout against slow clients, a connection cap and security headers
+([web.py](web.py)).
+
+`security-check` writes `build/server/security.json`: the sandbox check, the guard's cases,
+whether the terms are final and joining is set up, and with `--simulate` the simulated
+contributors ([simulate.py](simulate.py): an honest one, include tricks, a compile bomb, a
+tier hog, a key guesser, a flooder, a slow client, an oversized body, and a scan of every
+stored answer for the game's bytes or disassembly). `serve` refuses an address other than
+loopback unless `--public` is given **and** a report of this code, younger than 7 days,
+passed every row. Public access stays off until the maintainer decides it.
+
+## Automation, blockers and efficiency
+
+`automate` is the deterministic lane in the same queue: it claims `route: automation` as the
+contributor `automation`, runs the existing generators (`scripts/strategies.py`, then
+`tools/local/permute.py` on its near misses), and submits a match like anyone else, with
+its tool as the model, *measured*. What it could not match goes back with
+`after_automation` for a model to take. The local AI model stays off (owner's decision,
+16 Dec 2026).
+
+Blockers are classed as **declaration** (missing class or header, incorrect declaration,
+unresolved dependency), **structure** (incomplete class, missing field), **compiler**
+(configuration: flag set, option, compiler not found) or **instruction** (the same few words
+differ in several near misses). A function that fails 3 times on one blocker is parked; when
+a member's newer attempt compiles or fails differently, or a maintainer runs
+`blockers --resolve`, the blocker is resolved and its functions go back to the queue
+(`requeue`, `/v1/stats` `requeued`).
+
+`efficiency` prints verified bytes per hour (claim to submission), per submission, per
+compile attempt and per token, overall and by route, model and band; each figure is
+*measured*, *reported* (with the share of work that reported it) or unavailable (null, never
+estimated). The Live page shows it.
 
 ## Rules it enforces
 
@@ -131,7 +194,9 @@ the ledgers when it starts: its scoreboard's ledger numbers are those of its sta
 - **Joining is closed** until `ORAS_GITHUB_CLIENT_ID` names a GitHub OAuth app with the
   device flow enabled, and until [TERMS.md](TERMS.md), a draft, is replaced. The device flow
   is tested against a stand-in, never against GitHub.
-- **Deployment.** It listens on 127.0.0.1 over plain HTTP: it needs a TLS reverse proxy, and
-  the verify host compiles strangers' sources, so it belongs on a machine that holds
-  nothing else. Only Alpha Sapphire is checked on submit; Omega Ruby is checked at
+- **Deployment.** It listens on 127.0.0.1 over plain HTTP: it needs a TLS reverse proxy
+  (`--trust-proxy` behind one), and although the compile is sandboxed, the verify host is
+  best a machine that holds nothing else: the sandbox shuts out `orig/`, `knowledge/` and
+  `build/` but other folders that let every user read them are readable unless listed in
+  `build/server/protect.txt`. Only Alpha Sapphire is checked on submit; Omega Ruby is checked at
   integration.

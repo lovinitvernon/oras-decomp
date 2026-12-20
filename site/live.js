@@ -146,8 +146,44 @@ async function milestones() {
   }
 }
 
+// a reported figure carries the share of work units that reported it; a missing one is a dash
+const rate = (v, digits = 1) => Number.isFinite(v) ? v.toLocaleString(undefined, { maximumFractionDigits: digits }) : "–";
+const reported = (v, coverage, digits) => Number.isFinite(v) ? `${rate(v, digits)} (${pct(coverage)} of units)` : "–";
+let efficiencyData = null;
+function efficiency(e) {
+  efficiencyData = e || null;
+  const facts = document.querySelector("#efficiency-facts");
+  const o = e?.overall;
+  if (!o || !o.work_units) {
+    facts.replaceChildren(el("div", {}, el("dt", {}, "Efficiency"), el("dd", {}, "No work units yet.")));
+  } else {
+    const m = o.measured, r = o.reported;
+    const items = [
+      ["Verified bytes / hour (measured)", rate(m.bytes_per_hour)],
+      ["Verified bytes / submission (measured)", rate(m.bytes_per_submission, 2)],
+      ["Matched on the first submission (measured)", pct(m.first_submission_success)],
+      ["Verify host, seconds a submission (measured)", rate(m.verify_seconds_mean, 2)],
+      ["Verified bytes / compile attempt (reported)", reported(r.bytes_per_compile_attempt, r.coverage_compile_attempts, 3)],
+      ["Verified bytes / token (reported)", reported(r.bytes_per_token, r.coverage_tokens, 4)],
+    ];
+    const lane = Array.isArray(e.verify_host_scripts) ? e.verify_host_scripts : [];
+    const checks = lane.reduce((n, t) => n + (t.checks || 0), 0);
+    if (checks) items.push(["Verify host's scripts, verified bytes / compile (measured)",
+      rate(lane.reduce((n, t) => n + (t.verified_bytes || 0), 0) / checks, 3)]);
+    facts.replaceChildren(...items.map(([k, v]) => el("div", {}, el("dt", {}, k), el("dd", {}, v))));
+  }
+  const by = document.querySelector("#efficiency-by").value;
+  const key = by.slice(3);
+  rows("#efficiency", e?.[by] || [], g => [
+    key === "model" ? `${g.model} (${g.model_source})` : g[key], `${fmt(g.verified_bytes)} B`, fmt(g.work_units),
+    rate(g.measured.bytes_per_hour), rate(g.measured.bytes_per_submission, 2), pct(g.measured.first_submission_success),
+    reported(g.reported.bytes_per_compile_attempt, g.reported.coverage_compile_attempts, 3),
+    reported(g.reported.bytes_per_token, g.reported.coverage_tokens, 4)], "No work units yet.");
+}
+document.querySelector("#efficiency-by")?.addEventListener("change", () => efficiency(efficiencyData));
+
 function offline(why) {
-  for (const t of ["#board", "#models", "#recent", "#blockers"]) rows(t, [], () => [], why);
+  for (const t of ["#board", "#models", "#recent", "#blockers", "#requeued", "#efficiency"]) rows(t, [], () => [], why);
   for (const b of ["#daily", "#routes"]) document.querySelector(b).replaceChildren(el("p", { class: "empty" }, why));
 }
 
@@ -174,8 +210,12 @@ async function load() {
     routes(s.open_by_route || []);
     rows("#recent", s.recent || [], v => [v.place, `${fmt(v.size)} B`, v.login, v.model, day(v.time), v.state],
       "Nothing verified yet.");
-    rows("#blockers", s.blockers || [], b => [b.kind, b.entity, `${fmt(b.open_bytes)} B`, `${fmt(b.open_functions)} of ${fmt(b.functions)}`],
-      "None found.");
+    rows("#blockers", s.blockers || [], b => [b.category || "–", b.kind, b.entity, `${fmt(b.open_bytes)} B`,
+      `${fmt(b.open_functions)} of ${fmt(b.functions)}`], "None found.");
+    document.querySelector("#blockers-parked").textContent = Number.isFinite(s.parked)
+      ? `Parked behind a blocker now: ${fmt(s.parked)} function${s.parked === 1 ? "" : "s"}.` : "";
+    rows("#requeued", s.requeued || [], q => [q.place, q.why, ago(q.time)], "Nothing returned yet.");
+    efficiency(s.efficiency);
   } catch (e) {
     setStatus("down", "offline", `The claim server did not answer (${e.name === "AbortError" ? "timed out" : e.message}).`);
     offline("The claim server is offline.");

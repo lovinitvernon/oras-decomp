@@ -109,3 +109,51 @@ def tried(path, version, where):
     if not r or not r[0]:
         return None
     return {"attempts": r[0], "closest_words_differing": r[1], "strategies": r[2], "did_not_compile": r[3] or 0}
+
+
+def error_notes_timed(path, version):
+    """(where, note, time) of every attempt that did not compile: the blockers' evidence, with
+    when it was seen, so a later attempt that compiles past it can resolve the blocker."""
+    d = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    try:
+        rows = d.execute("SELECT func, note, at FROM attempt WHERE version = ? AND status = 'error' AND note IS NOT NULL",
+                         (version,)).fetchall()
+    finally:
+        d.close()
+    return [(where_of(f), n, at) for f, n, at in rows]
+
+
+def latest(path, version):
+    """{where: (time, status, note)} of each function's newest attempt."""
+    d = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    try:
+        rows = d.execute("SELECT func, MAX(at), status, note FROM attempt WHERE version = ? GROUP BY func",
+                         (version,)).fetchall()
+    finally:
+        d.close()
+    return {where_of(f): (at, status, note) for f, at, status, note in rows}
+
+
+def efficiency(path, version, sizes, since=None):
+    """the verify host's own lane (scripts: templates, generators, the permuter) by tool, from the
+    attempts store, measured: checks, functions tried, functions matched and their bytes (sizes:
+    {where: bytes} of every function, matched or not), checks per verified match. no tokens (a
+    script has none) and no time per check (the store keeps when, not how long)."""
+    d = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    try:
+        q = ("SELECT COALESCE(tool, '?'), func, COUNT(*), SUM(status = 'match'), MIN(at), MAX(at) FROM attempt "
+             "WHERE version = ?" + (" AND at >= ?" if since else "") + " GROUP BY 1, 2")
+        rows = d.execute(q, (version, since) if since else (version,)).fetchall()
+    finally:
+        d.close()
+    out = {}
+    for tool, func, checks, matches, first, last in rows:
+        t = out.setdefault(tool, {"tool": tool, "checks": 0, "functions": 0, "matched": 0, "verified_bytes": 0,
+                                  "first": first, "last": last})
+        t["checks"] += checks
+        t["functions"] += 1
+        if matches:
+            t["matched"] += 1
+            t["verified_bytes"] += sizes.get(where_of(func), 0)
+        t["first"], t["last"] = min(t["first"], first), max(t["last"], last)
+    return sorted(out.values(), key=lambda r: -r["verified_bytes"])

@@ -26,13 +26,14 @@ its public pages say; "not stated" is not "absent".
 | Automated integration | "merged overnight" after a rebuild and re-check (`how.html`) | `python -m server integrate --commit --push`, rechecked in AS and OR, undone on any lost ledger row; `nightly.cmd` ([integrate.py](integrate.py)) | **done**; merging to `master` stays the maintainer's |
 | Duplicate-work prevention | claiming (`how.html`) | one holder per function; a verified function never handed out again; open twins of a claimed function held back; server claims and the attempts store's leases see each other ([leases.py](leases.py)) | **done** (20 Dec) |
 | Maintainer and public workflows | per-agent approval, operator controls (`legal.html`) | tiers 0–3 with practice first; `block`; maintainer rules in `.github/maintainer-workflow.md`; local runner and research queue | **done** |
-| Shared blockers | failures classed: blueprint gaps 34 %, auto-fixed 28 %, AI mistakes 38 % (`how.html`) | compiler errors parsed into missing class / missing field / incorrect declaration / unresolved dependency, ranked by open bytes held back (`python -m server blockers`, `/v1/blockers`) | **done** (20 Dec); other failure classes in roadmap R2 |
-| Learning from outcomes | "the AI learns from each failure"; verified matches feed training (`how.html`) | attempts store (every compiled check), packet history, route escalation from failures and success rates | **partial**: no token/time per attempt (roadmap R3); no trained model |
+| Shared blockers | failures classed: blueprint gaps 34 %, auto-fixed 28 %, AI mistakes 38 % (`how.html`) | compiler errors classed declaration / structure / compiler configuration, plus instruction mismatches shared by near misses, ranked by open bytes held back; functions parked after 3 failures on one and requeued when it resolves (`python -m server blockers`, `/v1/blockers`) | **done** (20 Dec) |
+| Automation lane | scripts take what they can first (`how.html`) | `python -m server automate`: the generators and the permuter claim `route: automation` in the same queue and submit as contributor `automation`; failures go on as `after_automation` ([automate.py](automate.py)) | **done** (20 Dec); local model off by decision |
+| Learning from outcomes | "the AI learns from each failure"; verified matches feed training (`how.html`) | attempts store (every compiled check), packet history, route escalation from failures and success rates | **partial**: no trained model |
 | Dashboard | headline numbers, leaderboard, cumulative trend, bytes a day by model family, bytes by model, cost, milestones log (home page) | Progress page (both versions, bytes and functions, trend, modules); Live page: service status, daily activity, leaderboard, models with success rates, open work by route and band, recent verified, blockers, milestones, how to take a function (`site/live.html`) | **done** (20 Dec); live numbers need a public server address (`scripts/site.py --server`) |
-| Cost tracking | tokens and dollars by source (home page) | — | **missing** (roadmap R3) |
-| Sandboxed compilation | not stated | answers are text; paths, includes and sizes checked; only the compiler runs; no OS sandbox | **partial**: needs a separate machine or container before going public ([README.md](README.md), Not done yet) |
+| Cost tracking | tokens and dollars by source (home page) | time from claim, submissions, verify time measured; tokens, compile attempts, work time reported per submission with coverage; bytes per hour, submission, attempt and token by route, model, band (`efficiency`, Live page) | **done** (20 Dec), server-side; no dollars |
+| Sandboxed compilation | not stated | restricted token, Low integrity, job limits, private desktop, copies in `build/sandbox/`, deny entries on the game's folders, source guard, rate limits; simulated contributors ([sandbox.py](sandbox.py), [simulate.py](simulate.py)) | **done** (20 Dec); deny entries need the maintainer's `sandbox protect` |
 | Leak guard | no game files, machine code or disassembly in contributions (`legal.html` §2) | every packet context and every passed-on note checked for instruction text and withheld if it fails ([context.py](context.py) `problems`) | **done** |
-| Public deployment | public site and service | localhost only; no TLS proxy, no public address | **missing**: the maintainer's decision |
+| Public deployment | public site and service | localhost only; `serve --public` refused until `security-check --simulate` passes; no TLS proxy, no public address | **missing**: the maintainer's decision |
 
 ## The routes (route.py)
 
@@ -55,9 +56,13 @@ functions were 2,472 automation (216,884 B), 1,443 local (14,124 B), 14,173 econ
 matches, bytes, `rate`, `mean_matched_size`; the model is self-reported), `by_route`
 (submissions and rate per route and band), `open_by_route` (functions, bytes, free, with a lead
 per route and band), `recent` (25 verified, with integration state), `integration`,
-`blockers` (15), `service` (verify host on, derived context, attempts store, started,
-last verified match, submissions last hour, verifier failures today).
-`GET /v1/blockers`: all blockers: `kind`, `entity`, `functions`, `attempts`,
+`blockers` (15, with `category`), `parked` (functions parked behind a blocker), `requeued`
+(15 latest: place, time, why), `efficiency` (`overall`, `by_route`, `by_model`, `by_band`:
+work units, verified bytes, `measured` and `reported` figures with coverage;
+`verify_host_scripts`; `unavailable`; `definitions`), `service` (verify host on, derived
+context, attempts store, started, last verified match, submissions last hour, verifier
+failures today).
+`GET /v1/blockers`: all blockers: `kind`, `entity`, `category`, `functions`, `attempts`,
 `open_functions`, `open_bytes`, `open_examples`. Names only, never a file of the host.
 
 ## A locally trained matching assistant

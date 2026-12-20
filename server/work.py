@@ -36,6 +36,7 @@ class Work:
             for r in csv.DictReader(f):
                 matched[self._norm(r["where"])] = r["source"]
         self.open, self.practice, self.matched_bytes, self.total_bytes = {}, {}, 0, 0
+        self.sizes = {}             # every function written by someone, matched or not: {where: bytes}
         with open(config_dir / "functions.csv", encoding="utf-8", newline="") as f:
             for r in csv.DictReader(f):
                 if r["kind"] != "-" or r["library"] == "import":
@@ -44,6 +45,7 @@ class Work:
                 row = {"where": where, "size": size, "band": band_of(size), "mode": r["mode"],
                        "library": r["library"], "name": r["name"], "class": r["class"]}
                 self.total_bytes += size
+                self.sizes[where] = size
                 source = matched.get(where)
                 if source is None:
                     self.open[where] = row
