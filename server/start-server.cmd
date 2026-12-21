@@ -6,6 +6,19 @@ rem passing security check of this code under 7 days old, and stops itself when 
 title ORAS claim server
 cd /d "%~dp0.."
 
+rem only the verify host's own folder can serve: a second checkout (a worktree) has no game or compiler
+if not exist "orig\as-v1.4\" goto :nofolder
+if not exist "toolchain\" goto :nofolder
+goto :folderok
+:nofolder
+echo This folder has no game files or compiler (orig\as-v1.4, toolchain), so the claim server
+echo cannot run from it:  %CD%
+echo Start server\start-server.cmd in your main folder instead, the one that has them.
+echo.
+pause
+exit /b 1
+:folderok
+
 rem the GitHub app's Client ID and secret, and the public address (sign-in on /account needs
 rem all three), and the Discord bot's token and server id, saved for this Windows account
 for %%v in (ORAS_GITHUB_CLIENT_ID ORAS_GITHUB_CLIENT_SECRET ORAS_PUBLIC_URL DISCORD_TOKEN DISCORD_GUILD_ID) do (

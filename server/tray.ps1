@@ -16,16 +16,26 @@ $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 
 $root = Split-Path -Parent $PSScriptRoot
+# only the verify host's own folder can serve: a second checkout (a worktree) has no game or compiler
+if (-not (Test-Path (Join-Path $root "orig\as-v1.4")) -or -not (Test-Path (Join-Path $root "toolchain"))) {
+    [void][Windows.Forms.MessageBox]::Show("This folder has no game files or compiler (orig\as-v1.4, toolchain), so the claim server cannot run from it:`n`n$root`n`nStart server\start-tray.cmd in your main folder instead, the one that has them.", "ORAS claim server", "OK", "Warning")
+    exit
+}
 $mutex = New-Object System.Threading.Mutex($false, "Local\ORAS-claim-server-tray")
 if (-not $mutex.WaitOne(0)) {
     [void][Windows.Forms.MessageBox]::Show("The ORAS claim server is already running in the tray (the icons by the clock).", "ORAS claim server")
     exit
 }
 
-foreach ($n in "ORAS_GITHUB_CLIENT_ID", "ORAS_GITHUB_CLIENT_SECRET", "ORAS_PUBLIC_URL", "DISCORD_TOKEN", "DISCORD_GUILD_ID") {
-    $v = [Environment]::GetEnvironmentVariable($n, "User")
-    if ($v -and -not [Environment]::GetEnvironmentVariable($n, "Process")) { [Environment]::SetEnvironmentVariable($n, $v, "Process") }
+# the settings saved for this Windows account, read again at every start, so a new token
+# needs only Restart
+function Read-Settings {
+    foreach ($n in "ORAS_GITHUB_CLIENT_ID", "ORAS_GITHUB_CLIENT_SECRET", "ORAS_PUBLIC_URL", "DISCORD_TOKEN", "DISCORD_GUILD_ID") {
+        $v = [Environment]::GetEnvironmentVariable($n, "User")
+        if ($v) { [Environment]::SetEnvironmentVariable($n, $v, "Process") }
+    }
 }
+Read-Settings
 $env:PYTHONUNBUFFERED = "1"          # the logs fill as it runs
 $env:PYTHONIOENCODING = "utf-8"
 
@@ -104,6 +114,7 @@ function Start-All {
         Update-State
         return
     }
+    Read-Settings
     $script:server = Start-Logged "-u -m server serve --public --worker --trust-proxy" $serveLog
     $script:wanted = $true
     Write-Trace "claim server started (pid $($script:server.Id))"
