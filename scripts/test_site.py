@@ -105,6 +105,13 @@ class SiteTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 site.render(self.progress, "example/decomp", bad)
 
+    def test_route_tiers_follow_the_servers_limits(self):
+        limits = site.route_limits()
+        pages = site.render(self.progress, "example/decomp")
+        for page in ("index.html", "live.html"):
+            self.assertIn(f"under {limits['LOCAL_MAX'] + 1:,} B", pages[page])
+            self.assertIn(f"{limits['ECONOMICAL_MAX'] + 1:,} B and up", pages[page])
+
     def test_size_breakdown_accounts_for_every_module(self):
         self.progress["modules"] = [{"name": f"module{i}", "bytes": i} for i in range(1, 15)]
         self.progress["totals"]["bytes"] = 105

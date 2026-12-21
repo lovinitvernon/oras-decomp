@@ -135,6 +135,39 @@ def hero(versions):
             + "".join(parts) + '</div>')
 
 
+def route_limits():
+    """the claim server's size limits, read from server/route.py so the site never disagrees with it."""
+    text = (ROOT / "server" / "route.py").read_text(encoding="utf-8")
+    found = {k: int(v) for k, v in re.findall(r"^(LOCAL_MAX|ECONOMICAL_MAX|LEAD_MAX)\s*=\s*(\d+)", text, re.M)}
+    if "LOCAL_MAX" not in found or "ECONOMICAL_MAX" not in found:
+        raise SystemExit("server/route.py: LOCAL_MAX or ECONOMICAL_MAX not found")
+    return found
+
+
+def tiers():
+    """who matches what: the four routes from easier to harder, with the server's own limits."""
+    limits = route_limits()
+    local, economical = limits["LOCAL_MAX"], limits["ECONOMICAL_MAX"]
+    lead = limits.get("LEAD_MAX", 0)
+    lead_note = (f" A matched lead (the same code, or the same virtual slot) brings one up to {lead:,} B here."
+                 if lead > economical else "")
+    rows = (
+        ("automation", "Any size, near misses", "Scripts",
+         "Templates, twins and the permuter close what is a word or two away. No AI needed."),
+        ("local", f"Small &middot; under {local + 1:,} B", "Your own AI",
+         "A model running free on a contributor's own PC."),
+        ("economical", f"Medium &middot; {local + 1:,}&ndash;{economical:,} B", "Low-cost AIs",
+         "Inexpensive models, where many careful tries cost little." + lead_note),
+        ("advanced", f"Large &middot; {economical + 1:,} B and up", "Top AIs",
+         "The strongest models, what failed for others, and shared work on classes and headers."),
+    )
+    cells = "".join(
+        f'<li class="tier tier-{route}"><p class="eyebrow">{size}</p><h3>{name}</h3><p>{text}</p></li>'
+        for route, size, name, text in rows)
+    return (f'<div class="tiers"><ol>{cells}</ol><p class="tier-axis" aria-hidden="true">'
+            '<span>&lsaquo; easier</span><span>function size</span><span>harder &rsaquo;</span></p></div>')
+
+
 def version_cards(versions):
     cards = []
     for version, data in versions.items():
@@ -225,6 +258,7 @@ def render(progress, repository, server=""):
         "TIMESTAMP": escape(progress["timestamp"]),
         "VERSION_CARDS": version_cards(progress["versions"]),
         "HERO": hero(progress["versions"]),
+        "TIERS": tiers(),
         "VERSION_DETAILS": version_details(progress["versions"]),
         "SERVER": escape(server_url(server), quote=True),
         "SERVER_JOIN": server_join(escape(server_url(server), quote=True)).replace("{{REPO}}", escape(url, quote=True)),
