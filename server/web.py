@@ -16,6 +16,7 @@ an address that sends unknown keys is shut out for a while; a slow client is dro
 READ_TIMEOUT seconds; at most MAX_CONNECTIONS are served at once, the rest get 503.
 """
 import json
+import sys
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -303,6 +304,15 @@ class Server(ThreadingHTTPServer):
             super().process_request_thread(request, client_address)
         finally:
             self.slots.release()
+
+    def handle_error(self, request, client_address):
+        """a client that hangs up before its answer is sent is one quiet line, not a traceback;
+        anything else is still printed in full."""
+        error = sys.exc_info()[1]
+        if isinstance(error, (ConnectionAbortedError, ConnectionResetError, BrokenPipeError)):
+            sys.stderr.write(f"{client_address[0]} left before its answer was sent\n")
+            return
+        super().handle_error(request, client_address)
 
 
 def make_server(core, join, host="127.0.0.1", port=8780, terms_file=None, limits="default", trust_proxy=False,
