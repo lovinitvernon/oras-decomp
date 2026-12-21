@@ -109,16 +109,43 @@ def module_rows(progress):
     return "\n".join(rows)
 
 
+def version_class(version):
+    """v-as or v-or: the colour a version is shown in (sapphire or ruby)."""
+    return "v-" + re.sub(r"[^a-z]", "", version.split("-")[0].lower())[:8]
+
+
+def hero(versions):
+    """the front page's headline: each version's matched code bytes, with a gauge."""
+    parts = []
+    for version, data in versions.items():
+        totals = data["totals"]
+        share = 100 * totals["matched_bytes"] / totals["bytes"] if totals["bytes"] else 0.0
+        label = escape(version_label(version))
+        parts.append(
+            f'<div class="gauge-block"><div class="line"><span>{label}</span>'
+            f'<span>{totals["matched_bytes"]:,} / {totals["bytes"]:,} B</span></div>'
+            f'<div class="gauge {"or" if version_class(version) == "v-or" else "as"}" role="img" '
+            f'aria-label="{label}: {share:.2f}% of code bytes matched"><span style="width:{min(share, 100):.3f}%"></span></div></div>')
+    first = next(iter(versions.values()))["totals"] if versions else {"matched_bytes": 0, "bytes": 0,
+                                                                         "matched_functions": 0}
+    share = 100 * first["matched_bytes"] / first["bytes"] if first["bytes"] else 0.0
+    return (f'<div class="hero-stat"><p class="eyebrow">Code bytes matched</p>'
+            f'<p class="big">{share:.2f}<small>%</small></p>'
+            f'<p>{first["matched_functions"]:,} functions matched byte for byte so far.</p>'
+            + "".join(parts) + '</div>')
+
+
 def version_cards(versions):
     cards = []
     for version, data in versions.items():
         totals = data["totals"]
         label = escape(version_label(version))
+        cls = version_class(version)
         cards.extend((
-            f'<article><p class="eyebrow">{label}</p><h2>Functions matched</h2>'
+            f'<article class="{cls}"><p class="eyebrow">{label}</p><h2>Functions matched</h2>'
             f'<strong>{totals["matched_functions"]:,} <small>/ {totals["functions"]:,}</small></strong>'
             f'<p>{percent(totals["matched_functions"], totals["functions"])}</p></article>',
-            f'<article><p class="eyebrow">{label}</p><h2>Code bytes matched</h2>'
+            f'<article class="{cls}"><p class="eyebrow">{label}</p><h2>Code bytes matched</h2>'
             f'<strong>{totals["matched_bytes"]:,} <small>/ {totals["bytes"]:,}</small></strong>'
             f'<p>{percent(totals["matched_bytes"], totals["bytes"])}</p></article>',
         ))
@@ -197,6 +224,7 @@ def render(progress, repository, server=""):
         "SHORT_REVISION": progress["revision"][:12],
         "TIMESTAMP": escape(progress["timestamp"]),
         "VERSION_CARDS": version_cards(progress["versions"]),
+        "HERO": hero(progress["versions"]),
         "VERSION_DETAILS": version_details(progress["versions"]),
         "SERVER": escape(server_url(server), quote=True),
         "SERVER_JOIN": server_join(escape(server_url(server), quote=True)).replace("{{REPO}}", escape(url, quote=True)),
@@ -205,7 +233,8 @@ def render(progress, repository, server=""):
     pages = {}
     for name, title in PAGES:
         text = layout.replace("{{CONTENT}}", (SITE / f"{name}.html").read_text(encoding="utf-8"))
-        text = text.replace("{{SCRIPTS}}", '<script src="live.js" defer></script>' if name == "live" else "")
+        script = {"live": "live.js", "index": "home.js"}.get(name)
+        text = text.replace("{{SCRIPTS}}", f'<script src="{script}" defer></script>' if script else "")
         text = text.replace("{{TITLE}}", title)
         nav = " ".join(
             f'<a href="{file}.html"{" aria-current=page" if file == name else ""}>{label}</a>'
@@ -267,7 +296,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     for name, text in pages.items():
         (out / name).write_text(text, encoding="utf-8")
-    for name in ("style.css", "progress.js", "live.js"):
+    for name in ("style.css", "progress.js", "live.js", "home.js"):
         shutil.copyfile(SITE / name, out / name)
     for name, data in (("progress.json", progress), ("history.json", history)):
         (out / name).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")

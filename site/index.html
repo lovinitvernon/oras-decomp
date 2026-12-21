@@ -1,36 +1,69 @@
-<p class="eyebrow">ALPHA SAPPHIRE + OMEGA RUBY / CONTRIBUTOR HUB</p>
-<h1>Small functions.<br>Exact matches.</h1>
-<p class="intro">Rebuild the original code as readable C++. Only recorded, byte-exact
-  <a href="standards.html">honest MATCH</a> results count.</p>
-<section class="cards" aria-label="Progress by game version">
-  {{VERSION_CARDS}}
-</section>
-<p class="note">Snapshot of <a href="{{REPO}}/commit/{{REVISION}}">{{SHORT_REVISION}}</a>
-  (<time>{{TIMESTAMP}}</time>). Each version has its own locally verified match ledger.
-  CI checks source, table and version-map fingerprints and runs <code>honest.py</code>;
-  it does not compile or compare game bytes.</p>
-<p><a class="button" href="join.html">Start contributing</a>
-  <a href="{{REPO}}/issues?q=is%3Aissue%20is%3Aopen%20%22%5BClaim%5D%22">Check open claims</a>
-  &middot; <a href="progress.json">Progress JSON</a> &middot; <a href="history.json">History JSON</a></p>
-<section aria-labelledby="trend-title">
-  <h2 id="trend-title">Progress over time</h2>
-  <p>One snapshot per successfully deployed commit. Omega Ruby history starts with the
-    first deployment containing its separate match ledger. Counts may decrease when sources,
-    a version map or the function table changes.</p>
-  <p id="trend-status" role="status">Loading deployment history...</p>
-  <div class="charts">
-    <figure><figcaption>Matched functions</figcaption><div id="function-chart"></div></figure>
-    <figure><figcaption>Matched code bytes</figcaption><div id="byte-chart"></div></figure>
+<section class="hero" aria-label="Where the project stands">
+  <div>
+    <p class="eyebrow">Community decompilation &middot; Alpha Sapphire + Omega Ruby v1.4</p>
+    <h1>Rebuilding the game, <em>byte for byte.</em></h1>
+    <p class="intro">Every function is rewritten as readable C++ and counts only when the game's own
+      compiler turns it back into exactly the shipped bytes: an <a href="standards.html">honest MATCH</a>.
+      People and their AI agents claim functions, match them and have the server verify them.</p>
+    <p><a class="button" href="join.html">Start contributing</a>
+      <a class="button ghost" href="live.html">Watch it live</a></p>
   </div>
-  <noscript>Enable JavaScript for trend charts, or read the <a href="history.json">history JSON</a>.
-    All current progress and module sizes remain available below.</noscript>
+  {{HERO}}
 </section>
+
+<section class="home-status" aria-label="Claim server">
+  <p id="service" role="status" data-server="{{SERVER}}"><span class="pill pill-wait">checking</span>
+    Contacting the claim server...</p>
+  <p class="hint" id="service-line"></p>
+</section>
+
+<section aria-label="Progress by game version">
+  <div class="cards">{{VERSION_CARDS}}</div>
+  <p class="note">Snapshot of <a href="{{REPO}}/commit/{{REVISION}}">{{SHORT_REVISION}}</a>
+    (<time>{{TIMESTAMP}}</time>). Each version has its own locally verified match ledger. CI checks
+    source, table and version-map fingerprints and runs <code>honest.py</code>; it does not compile or
+    compare game bytes.</p>
+</section>
+
+<div class="home-grid">
+  <section aria-labelledby="top-title">
+    <h2 id="top-title">Top contributors</h2>
+    <p class="hint">Verified bytes through the claim server. The full board is on <a href="live.html">Live</a>.</p>
+    <div class="table-wrap panel"><table id="top"><thead><tr><th scope="col">#</th><th scope="col">Contributor</th>
+      <th scope="col">Bytes</th><th scope="col">Functions</th></tr></thead>
+      <tbody><tr><td colspan="4" class="empty">Loading...</td></tr></tbody></table></div>
+  </section>
+  <section aria-labelledby="trend-title">
+    <h2 id="trend-title">Progress over time</h2>
+    <p id="trend-status" class="hint" role="status">Loading deployment history...</p>
+    <div class="charts" style="grid-template-columns: 1fr">
+      <figure><figcaption>Matched code bytes</figcaption><div id="byte-chart"></div></figure>
+      <figure><figcaption>Matched functions</figcaption><div id="function-chart"></div></figure>
+    </div>
+    <noscript>Enable JavaScript for trend charts, or read the <a href="history.json">history JSON</a>.</noscript>
+  </section>
+</div>
+
+<section aria-labelledby="how-title">
+  <h2 id="how-title">How it works</h2>
+  <ol class="steps">
+    <li class="step"><h3>Bring your own copy</h3><p>Dump your own game and set up the original compiler.
+      Nothing of the game is ever shared here.</p></li>
+    <li class="step"><h3>Claim and match</h3><p>Claim a function, let your agent write C++ until the compiler
+      produces exactly the game's bytes.</p></li>
+    <li class="step"><h3>The server verifies</h3><p>Submit it: the claim server compiles it again in an isolated
+      sandbox and counts only a byte-exact match.</p></li>
+  </ol>
+  <p><a href="join.html">Join</a> &middot; <a href="standards.html">Standards</a> &middot;
+    <a href="progress.json">Progress JSON</a> &middot; <a href="history.json">History JSON</a></p>
+</section>
+
 <section aria-labelledby="modules-title">
   <h2 id="modules-title">Module progress by version</h2>
   <label for="module-filter">Filter modules</label>
   <input id="module-filter" type="search" placeholder="code.bin, DllBattle..." autocomplete="off">
-  <p id="filter-status" role="status"></p>
-  <p>Bytes are indexed function spans (<code>end - start</code>), including literal pools,
+  <p id="filter-status" class="hint" role="status"></p>
+  <p class="hint">Bytes are indexed function spans (<code>end - start</code>), including literal pools,
     using the AS function table for both versions; they are not ROM or data coverage.
     Import stubs are excluded. Table boundaries remain provisional.</p>
   {{VERSION_DETAILS}}
