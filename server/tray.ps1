@@ -51,6 +51,7 @@ $trayLog = Join-Path $serverDir "tray.log"
 $botLog = Join-Path $botDir "bot.log"
 $botPy = Join-Path $root "scripts\discord_bot\bot.py"
 $statusUrl = "http://127.0.0.1:$Port/v1/stats"
+$wsb = Join-Path $env:LOCALAPPDATA "Microsoft\WindowsApps\wsb.exe"
 
 $script:server = $null
 $script:bot = $null
@@ -81,6 +82,28 @@ function Start-Logged([string]$arguments, [string]$log) {
 
 function Stop-Tree($p) {
     if ($p -and -not $p.HasExited) { & "$env:SystemRoot\System32\taskkill.exe" /pid $p.Id /t /f 2>&1 | Out-Null }
+}
+
+# a server that is stopped (Stop-Tree) cannot close its Windows Sandbox, and Windows runs only one:
+# the next server could not verify anything. closes the claim server's own, known by the worker's
+# files in it (server/worker.py, GUEST), and leaves any other alone. call it with no server running
+function Stop-Sandbox {
+    $ErrorActionPreference = "Continue"      # what wsb.exe writes to stderr is not an exception here
+    if (-not (Test-Path $wsb)) { return }
+    try { $found = @((& $wsb list --raw 2>$null | Out-String | ConvertFrom-Json).WindowsSandboxEnvironments) } catch { return }
+    foreach ($id in @($found | Where-Object { $_ } | ForEach-Object { $_.Id })) {
+        $code = $null
+        for ($try = 0; $try -lt 5 -and $null -eq $code; $try++) {       # one still starting does not answer yet
+            if ($try) { Start-Sleep -Seconds 2 }
+            try { $code = (& $wsb exec --id $id -r System -c "cmd /c if exist C:\w\agent\worker_guest.py (exit 7) else (exit 8)" --raw 2>$null | Out-String | ConvertFrom-Json).ExitCode } catch { }
+        }
+        if ($code -eq 7) {
+            & $wsb stop --id $id 2>$null | Out-Null
+            Write-Trace "closed the claim server's sandbox ($id)"
+        } else {
+            Write-Trace "left a Windows Sandbox running that is not known to be the claim server's ($id)"
+        }
+    }
 }
 
 function Test-Running($p) { return ($p -and -not $p.HasExited) }
@@ -115,6 +138,7 @@ function Start-All {
         return
     }
     Read-Settings
+    Stop-Sandbox                             # what a server that crashed or was killed left
     $script:server = Start-Logged "-u -m server serve --public --worker --trust-proxy" $serveLog
     $script:wanted = $true
     Write-Trace "claim server started (pid $($script:server.Id))"
@@ -126,6 +150,7 @@ function Stop-All {
     $script:wanted = $false
     Stop-Tree $script:server
     Stop-Tree $script:bot
+    Stop-Sandbox
     Write-Trace "claim server and Discord bot stopped"
     Update-State
 }
@@ -227,8 +252,8 @@ $checkItem.Add_Click({
 $menu.Items.Add("Quit").Add_Click({
     $ok = [Windows.Forms.MessageBox]::Show("Stop the claim server and the Discord bot, and remove this icon?", "Quit", "OKCancel", "Question")
     if ($ok -ne "OK") { return }
-    Stop-All
     Stop-Tree $script:check
+    Stop-All
     Write-Trace "tray quit"
     $tray.Visible = $false
     $tray.Dispose()
