@@ -142,7 +142,7 @@ Maintain one authoritative project history on `master` rather than indefinitely 
 
 1. **Inspect before starting.** Check the current branch, working tree, remote baseline, existing worktrees and active claims in [docs/status.md](docs/status.md). Use `git branch -a` and `git worktree list` to confirm the local layout. Fetch remote references when needed. Do not repeat a complete repository audit for every small task.
 
-2. **Reuse the primary workspace and existing branches.** Continue an existing relevant branch when possible. Create a new descriptive branch only when starting a genuinely separate matching batch, feature, migration or tooling investigation. A new conversation does not require a new branch, clone or worktree.
+2. **Work on `master`.** The maintainer's agents commit finished, checked work straight to `master` and push it: no pull request, no branch. Open a branch only when it is needed: work that is not finished (step 6), several agents working at once, or claimed work that could clash with another's. Delete it, here and on GitHub, once it is merged. A new conversation does not require a new branch, clone or worktree. (Contributors without write access send pull requests: `CONTRIBUTING.md`.)
 
 3. **Document ownership and purpose.** Record active claims and target scope in [docs/claims/](docs/claims/). Keep claims concise and remove them when integrated or dropped.
 
@@ -152,8 +152,8 @@ Maintain one authoritative project history on `master` rather than indefinitely 
 
 6. **Keep unfinished work separate.** Preserve nonmatching implementations and compiler experiments in a suitable WIP branch or private local research location. Do not include them in authoritative matching progression.
 
-7. **Integrate regularly.** Consolidate completed work into reviewed pull requests against `master` so CI publishes updated progression automatically. Avoid accumulating unnecessary long-lived branches.
+7. **Integrate regularly.** Push completed work to `master` as soon as it passes its checks (step 4, and step 5 for matches), so CI publishes updated progression automatically. Pull first, and merge rather than rebase commits that are already pushed. Do not leave finished work on a branch.
 
 8. **Report concise results.** Report newly matched functions, newly matched bytes, meaningful research discoveries, remaining blockers and the exact continuation point. Do not repeat information already recorded in project documentation.
 
-9. **Obtain maintainer approval for authoritative or destructive actions.** Never merge into `master`, push to `master`, delete branches, rewrite history, reset existing branches or discard uncommitted work without explicit maintainer approval. Never force-push.
+9. **Obtain maintainer approval for destructive actions.** Never rewrite history, reset existing branches, discard uncommitted work, or delete a branch that holds work not in `master` without explicit maintainer approval. Never force-push.

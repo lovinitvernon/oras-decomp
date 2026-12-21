@@ -44,7 +44,7 @@ Within the scope authorized by the maintainer, agents may:
 - Recover classes, structures and function boundaries.
 - Perform approved configuration migrations.
 - Maintain the project's tools fork.
-- Prepare commits and pull requests.
+- Commit finished, checked work and push it straight to `master` (AGENTS.md, Git workflow).
 - Perform approved integrations.
 - Verify progression website deployments.
 
