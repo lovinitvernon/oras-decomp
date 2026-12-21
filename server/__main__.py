@@ -21,9 +21,10 @@
 serve needs the maintainer's own copy of the game and the compiler here (it is the verify
 host); --no-verify refuses every submission instead, for trying the rest without them. every
 compile runs in the sandbox, or with --worker in the isolated worker (Windows Sandbox: no host
-drive, no network); --no-sandbox is for loopback only. any address but loopback needs --public,
---worker and a passing security check of this code (server/security.py): public deployment
-stays off until the maintainer has verified it.
+drive, no network); --no-sandbox is for loopback only. any address but loopback, and loopback
+behind a proxy or tunnel (--trust-proxy), needs --public, --worker and a passing security check
+of this code (server/security.py), checked again every 10 minutes while it runs: public
+deployment stays off until the maintainer has verified it, and stops when that lapses.
 state: build/server/server.sqlite. ORAS_GITHUB_CLIENT_ID opens joining through GitHub.
 """
 import argparse
@@ -46,7 +47,7 @@ def main():
                    help="packets without the two facts worked out from the game (calls, same_code)")
     s.add_argument("--no-sandbox", action="store_true", help="compile without the sandbox (loopback only)")
     s.add_argument("--worker", action="store_true", help="compile in the isolated worker (Windows Sandbox)")
-    s.add_argument("--public", action="store_true", help="listen beyond loopback (needs a passing security check)")
+    s.add_argument("--public", action="store_true", help="serve the public: beyond loopback, or behind --trust-proxy (needs a passing security check)")
     s.add_argument("--trust-proxy", action="store_true", help="take addresses from X-Forwarded-For of a local proxy")
     s = sub.add_parser("adduser")
     s.add_argument("login")
@@ -191,15 +192,10 @@ def main():
         from .work import Work
         sys.path.insert(0, str(ROOT / "tools"))
         import config
-        loopback = a.host in ("127.0.0.1", "::1", "localhost")
-        if not loopback:
-            from .security import public_allowed
-            allowed, why = public_allowed()
-            if not a.public or not allowed or not a.worker or a.no_verify:
-                sys.exit("refused: public deployment is disabled until it is verified. "
-                         + ("; ".join(why) if why else "") + ("" if a.public else "; --public was not given")
-                         + ("; it needs the isolated worker (--worker) and the verify host"
-                            if not a.worker or a.no_verify else ""))
+        from . import security
+        refused = security.gate(a.host, a.trust_proxy, a.public, a.worker, not a.no_verify)
+        if refused:
+            sys.exit(refused)
         if a.no_verify:
             def verifier(sid, where, answer):
                 raise Refused("this server runs without a verify host")
@@ -228,11 +224,18 @@ def main():
               f"joining through GitHub {'on' if client else 'off'}, verify host {'off' if a.no_verify else 'on'}, "
               f"compiles {'nowhere' if a.no_verify else 'in the isolated worker' if a.worker else 'unsandboxed' if a.no_sandbox else 'in the sandbox'})",
               flush=True)
+        watch = None
+        if security.exposed(a.host, a.trust_proxy):
+            print(f"public: the security gate is checked every {security.WATCH_SECONDS // 60} minutes; "
+                  "the server stops when it lapses", flush=True)
+            watch = security.Watchdog(srv.shutdown).start()
         try:
             srv.serve_forever()
         except KeyboardInterrupt:
             pass
         finally:
+            if watch:
+                watch.close()
             if hasattr(box if not a.no_verify else None, "close"):
                 box.close()
 

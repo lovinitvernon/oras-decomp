@@ -1,6 +1,8 @@
 @echo off
 rem Starts the ORAS claim server on this PC (http://127.0.0.1:8780), every compile in the
 rem isolated worker (Windows Sandbox). Double-click it; close the window to stop the server.
+rem It is served to the public through a tunnel (Tailscale Funnel), so it starts only with a
+rem passing security check of this code under 7 days old, and stops itself when that lapses.
 title ORAS claim server
 cd /d "%~dp0.."
 
@@ -24,7 +26,11 @@ echo Check it in your browser: http://127.0.0.1:8780/v1/stats
 echo.
 set "PY=python"
 where python >nul 2>nul || set "PY=E:\DevTools\Python\python.exe"
-"%PY%" -m server serve --worker --trust-proxy
+"%PY%" -m server serve --public --worker --trust-proxy
 echo.
 echo The server has stopped.
+echo If it said "refused" or "the public gate no longer holds", run the security check in a new
+echo PowerShell window while no other Windows Sandbox is running, then start this again:
+echo     cd "%CD%"
+echo     python -m server security-check --simulate
 pause
