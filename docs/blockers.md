@@ -23,6 +23,13 @@ what resolved it. Never delete one. Re-checked against `master` `e7648b1` on 16 
    the bytes (the base destructor inlined, then `operator delete`) make it
    `RailSystemCameraBehind`'s D0. The bytes match under either name, so the ledger counts it.
    A fix belongs in the tools fork ([policy](findings/tools-fork-policy.md)).
+9. **A call through a linker stub in `code.bin` is compared by the stub's address** (21 Dec).
+   `0x00300938` (`src/main/generated/tiny_002.cpp`) branches to `0x0033CC0C`, which is a stub to
+   the Thumb function `0x0010165A`, not a function. The generated source calls the stub, so it
+   matches on Alpha Sapphire and differs on Omega Ruby, where the stub is at `0x0033CC20`. A
+   source that calls `0x0010165A` differs on both: `tools/match.py` follows such stubs only in
+   modules. Until it does, `report.py generate --strict --version or-v1.4` lists this one
+   function (4 B). A fix belongs in the tools fork ([policy](findings/tools-fork-policy.md)).
 
 ## Resolved
 
