@@ -6,9 +6,12 @@ rem passing security check of this code under 7 days old, and stops itself when 
 title ORAS claim server
 cd /d "%~dp0.."
 
-rem the GitHub app's Client ID, saved for this Windows account
-if not defined ORAS_GITHUB_CLIENT_ID (
-    for /f "tokens=2,*" %%a in ('%SystemRoot%\System32\reg.exe query HKCU\Environment /v ORAS_GITHUB_CLIENT_ID 2^>nul ^| findstr ORAS_GITHUB_CLIENT_ID') do set "ORAS_GITHUB_CLIENT_ID=%%b"
+rem the GitHub app's Client ID and secret, and the public address (sign-in on /account needs
+rem all three), saved for this Windows account
+for %%v in (ORAS_GITHUB_CLIENT_ID ORAS_GITHUB_CLIENT_SECRET ORAS_PUBLIC_URL) do (
+    if not defined %%v (
+        for /f "tokens=2,*" %%a in ('%SystemRoot%\System32\reg.exe query HKCU\Environment /v %%v 2^>nul ^| findstr %%v') do set "%%v=%%b"
+    )
 )
 
 set "SYS=%SystemRoot%\System32"
