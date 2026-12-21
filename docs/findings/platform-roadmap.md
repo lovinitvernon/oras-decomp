@@ -64,12 +64,14 @@ carried along (packets already show earlier attempts, C11). The claim server rou
 | Lane | Takes | Budget before escalation | Built on |
 |---|---|---|---|
 | **Pattern** | any size, chosen by shape, never by size: tiny, structors, twins, copies, families, `member-teardown`, `inline-bases` | until the catalog has no untried strategy for it (F4) | `runner.py`, `catalog.toml`, `research_queue.py` |
-| **Local AI** | open ≤ 16 B the pattern lane left, plus functions whose `same_code` lead is matched | 2 tries, 1 compile retry | `local_match.py` step, `--no-keep` |
-| **Standard AI** | 17–128 B; up to 256 B when the packet has a `same_slot` or `same_code` source | 8 checks without progress (AGENTS.md), then escalate | claim server bands, tier-2 packets |
-| **Advanced AI** | > 128 B without a lead, everything > 256 B, and named compiler-matching problems (the D0 `r0`/vtable scheduling, `ProcBase`'s kept store) | per function by bytes: start at 24 checks, raised only by measured yield | claim server, tier-3 local sessions |
+| **Local AI** | open < 256 B the pattern lane left | 2 tries, 1 compile retry | `local_match.py` step, `--no-keep` |
+| **Standard AI** | 256–511 B | 8 checks without progress (AGENTS.md), then escalate | claim server bands, tier-2 packets |
+| **Advanced AI** | ≥ 512 B, and named compiler-matching problems (the D0 `r0`/vtable scheduling, `ProcBase`'s kept store) | per function by bytes: start at 24 checks, raised only by measured yield | claim server, tier-3 local sessions |
 | **Structure recovery** | not functions: classes, fields, vtables, templates, declarations named by R2 blockers | one claim per blocker key | `ctor_members.py`, `teardown.py`, `headers.py`, `include/` proposals in answers |
 
-Why these boundaries:
+Why these boundaries: since 21 Dec 2026 they are **FNVDecomp's tiers by the owner's decision**
+(local < 256 B, standard 256–511 B, advanced ≥ 512 B), replacing the first estimates below,
+which stay as the evidence they were:
 
 - **16 B**: the pattern lane already matches 95 % here, the local model has matched nothing
   over 12 B, and what is left is 0.3 % of the open bytes. The Local AI lane follows the **owner's decision of 16 Dec: off by default, no
@@ -89,8 +91,8 @@ Why these boundaries:
 
 **Implemented in the claim server (20 Dec, `3281f15`; `server/route.py`, `python -m server
 routes`).** Routes `automation` (closest attempt ≤ 2 words differing: the permuter's work,
-handed out only when asked for by name), `local` (≤ 16 B), `economical` (≤ 128 B, or ≤ 256 B
-with a `same_code`/`same_slot` lead), `advanced` (the rest). A function moves up one route after
+handed out only when asked for by name), `local` (< 256 B), `economical` (256–511 B),
+`advanced` (≥ 512 B; until 21 Dec: ≤ 16 B, ≤ 128 B or ≤ 256 B with a lead, the rest). A function moves up one route after
 3 failed submissions. A whole (route, band) moves up when it has ≥ 20 submissions and a success
 rate under 5 %. Open work by route, 20 Dec: automation 2,472 functions / 216,884 B, local 1,443 /
 14,124 B, economical 14,173 / 1,110,674 B, advanced 16,093 / 7,686,168 B. `claim` with no band

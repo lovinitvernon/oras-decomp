@@ -25,12 +25,12 @@ LEADS = {
 
 
 class RouteRules(unittest.TestCase):
-    def test_lanes_by_size_and_lead(self):
+    def test_lanes_by_size(self):
         self.assertEqual(base_route(12), "local")
-        self.assertEqual(base_route(64), "economical")
-        self.assertEqual(base_route(200), "advanced")
-        self.assertEqual(base_route(200, lead=True), "economical")     # a lead brings it down to 256 B
-        self.assertEqual(base_route(400, lead=True), "advanced")       # never past that
+        self.assertEqual(base_route(255), "local")                     # under 256 B: our own AI
+        self.assertEqual(base_route(256), "economical")                # 256-511 B: low-cost AIs
+        self.assertEqual(base_route(511), "economical")
+        self.assertEqual(base_route(512), "advanced")                  # 512 B and up: top AIs
         self.assertEqual(base_route(900, near=1), "automation")        # the permuter's: a near miss
 
     def test_blockers_name_the_shared_work_and_skip_tool_defects(self):
@@ -65,17 +65,32 @@ class Allocation(Base):
         r = self.core.router
         self.assertEqual(r.pick(list(self.core.work.open)),
                          ["DllX:0x00000180", "0x00100040", "0x00100000", "0x00100140"])
-        self.assertEqual(r.route("0x00100040")[0], "economical")     # 256 B with a same-slot lead
+        self.assertEqual(r.route("0x00100040")[0], "economical")     # 256 B
         self.assertEqual(r.route("0x00100140")[0], "advanced")
 
     def test_a_claim_without_arguments_takes_the_best_and_says_its_route(self):
         self.user("ann")
         got = self.core.claim(self.u("ann"))["claimed"]
-        self.assertEqual([(c["where"], c["route"]) for c in got], [("DllX:0x00000180", "economical")])
+        self.assertEqual([(c["where"], c["route"]) for c in got], [("DllX:0x00000180", "local")])
         got = self.core.claim(self.u("ann"), route="advanced")["claimed"]
         self.assertEqual(got[0]["where"], "0x00100140")
         with self.assertRaises(Refused):
             self.core.claim(self.u("ann"), route="genius")
+
+    def test_economical_takes_local_work_while_the_local_model_is_off(self):
+        r = self.core.router
+        self.assertFalse(route.LOCAL_MODEL_ON)
+        self.assertEqual(route.takes("economical"), ("economical", "local"))
+        self.assertEqual(route.takes("advanced"), ("advanced",))
+        # its own route first (256 B), then the local work best first, never larger work
+        self.assertEqual(r.pick(list(self.core.work.open), route="economical"),
+                         ["0x00100040", "DllX:0x00000180", "0x00100000"])
+        self.assertEqual(r.pick(list(self.core.work.open), route="local"), ["DllX:0x00000180", "0x00100000"])
+        try:
+            route.LOCAL_MODEL_ON = True
+            self.assertEqual(r.pick(list(self.core.work.open), route="economical"), ["0x00100040"])
+        finally:
+            route.LOCAL_MODEL_ON = False
 
     def test_the_open_twin_of_someone_elses_claim_is_left_alone(self):
         self.user("ann"), self.user("bob")
@@ -99,14 +114,14 @@ class Allocation(Base):
             self.core.submit(self.u("ann"), "0x00100000", "```cpp\n// file: src/a.cpp\n```", model="m")
         fails = Router.failures(self.store)
         self.assertEqual(fails, {"0x00100000": 3})
-        self.assertEqual(self.core.router.route("0x00100000", fails)[0], "advanced")
+        self.assertEqual(self.core.router.route("0x00100000", fails)[0], "economical")   # 64 B: local, one up
         self.assertLess(self.core.router.score("0x00100000", fails), self.core.router.score("0x00100140", fails))
 
     def test_a_route_that_keeps_failing_in_a_band_moves_up_for_everyone(self):
-        rates = {("economical", "0-64"): (route.MIN_SAMPLES, 0)}
-        self.assertEqual(self.core.router.route("DllX:0x00000180", {}, rates)[0], "advanced")
-        rates = {("economical", "0-64"): (route.MIN_SAMPLES, route.MIN_SAMPLES)}
+        rates = {("local", "0-64"): (route.MIN_SAMPLES, 0)}
         self.assertEqual(self.core.router.route("DllX:0x00000180", {}, rates)[0], "economical")
+        rates = {("local", "0-64"): (route.MIN_SAMPLES, route.MIN_SAMPLES)}
+        self.assertEqual(self.core.router.route("DllX:0x00000180", {}, rates)[0], "local")
 
 
 class Learning(Base):
@@ -131,7 +146,7 @@ class Learning(Base):
         self.user("ann")
         self.core.claim(self.u("ann"), where="0x00100040")
         self.core.submit(self.u("ann"), "0x00100040", "x", model="m")
-        self.assertEqual(Router.rates(self.store), {("advanced", "129-256"): (1, 1)})
+        self.assertEqual(Router.rates(self.store), {("economical", "129-256"): (1, 1)})
 
 
 class LocalStore(Base):

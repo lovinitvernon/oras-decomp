@@ -1,36 +1,121 @@
-<p class="eyebrow">ALPHA SAPPHIRE + OMEGA RUBY / CONTRIBUTOR HUB</p>
-<h1>Small functions.<br>Exact matches.</h1>
-<p class="intro">Rebuild the original code as readable C++. Only recorded, byte-exact
-  <a href="standards.html">honest MATCH</a> results count.</p>
-<section class="cards" aria-label="Progress by game version">
-  {{VERSION_CARDS}}
+<section class="hero" aria-label="Where the project stands">
+  <div>
+    <p class="eyebrow">Community decompilation &middot; Alpha Sapphire + Omega Ruby v1.4</p>
+    <h1>Recovering the source, <em>one exact match at a time.</em></h1>
+    <p class="intro">Every function is rewritten as readable C++ and counts only when the game's own
+      compiler turns it back into exactly the shipped bytes: an <a href="standards.html">honest MATCH</a>.
+      People and their AI agents claim functions, match them and have the server verify them.</p>
+    <p><a class="button" href="guide.html#start">Start contributing</a>
+      <a class="button ghost" href="guide.html">How it works</a></p>
+  </div>
+  {{HERO}}
 </section>
-<p class="note">Snapshot of <a href="{{REPO}}/commit/{{REVISION}}">{{SHORT_REVISION}}</a>
-  (<time>{{TIMESTAMP}}</time>). Each version has its own locally verified match ledger.
-  CI checks source, table and version-map fingerprints and runs <code>honest.py</code>;
-  it does not compile or compare game bytes.</p>
-<p><a class="button" href="join.html">Start contributing</a>
-  <a href="{{REPO}}/issues?q=is%3Aissue%20is%3Aopen%20%22%5BClaim%5D%22">Check open claims</a>
-  &middot; <a href="progress.json">Progress JSON</a> &middot; <a href="history.json">History JSON</a></p>
+
+<section id="live" class="live-status" aria-labelledby="service-title">
+  <h2 id="service-title">Claim server</h2>
+  <p id="service" role="status" data-server="{{SERVER}}"><span class="pill pill-wait">checking</span>
+    Contacting the claim server...</p>
+  <dl id="service-facts" class="facts" hidden></dl>
+  <noscript><p>The live numbers below need JavaScript. The ledger progress shows without it.</p></noscript>
+</section>
+
+<section aria-labelledby="ledger-title">
+  <h2 id="ledger-title">Matched, by version</h2>
+  <div class="cards">{{VERSION_CARDS}}</div>
+  <p class="note">From the repository's ledgers at <a href="{{REPO}}/commit/{{REVISION}}">{{SHORT_REVISION}}</a>
+    (<time>{{TIMESTAMP}}</time>): bytes first, because a byte of a large function is as much work as a byte
+    of a small one. CI checks source, table and version-map fingerprints and runs <code>honest.py</code>;
+    it does not compile or compare game bytes.</p>
+</section>
+
+<div class="live-grid">
+  <section aria-labelledby="board-title">
+    <h2 id="board-title">Leaderboard</h2>
+    <p class="hint">By verified bytes that count (practice functions do not).</p>
+    <div class="table-wrap panel"><table id="board"><thead><tr><th scope="col">#</th><th scope="col">Contributor</th>
+      <th scope="col">Bytes</th><th scope="col">Functions</th><th scope="col">Tier</th></tr></thead>
+      <tbody><tr><td colspan="5" class="empty">Loading...</td></tr></tbody></table></div>
+  </section>
+  <section aria-labelledby="daily-title">
+    <h2 id="daily-title">Daily matching</h2>
+    <p class="hint">Verified bytes a day (bars) and submissions (line), last 60 days.</p>
+    <div id="daily" class="panel"><p class="empty">Loading...</p></div>
+  </section>
+</div>
+
 <section aria-labelledby="trend-title">
   <h2 id="trend-title">Progress over time</h2>
-  <p>One snapshot per successfully deployed commit. Omega Ruby history starts with the
-    first deployment containing its separate match ledger. Counts may decrease when sources,
-    a version map or the function table changes.</p>
-  <p id="trend-status" role="status">Loading deployment history...</p>
+  <p id="trend-status" class="hint" role="status">Loading deployment history...</p>
   <div class="charts">
-    <figure><figcaption>Matched functions</figcaption><div id="function-chart"></div></figure>
     <figure><figcaption>Matched code bytes</figcaption><div id="byte-chart"></div></figure>
+    <figure><figcaption>Matched functions</figcaption><div id="function-chart"></div></figure>
   </div>
-  <noscript>Enable JavaScript for trend charts, or read the <a href="history.json">history JSON</a>.
-    All current progress and module sizes remain available below.</noscript>
+  <noscript>Enable JavaScript for trend charts, or read the <a href="history.json">history JSON</a>.</noscript>
 </section>
+
+<section aria-labelledby="routes-title">
+  <h2 id="routes-title">What is left, by route</h2>
+  <p class="hint">Open work by who should take it (<a href="guide.html#tiers-title">who matches what</a>).</p>
+  <div id="routes" class="routes panel"><p class="empty">Loading...</p></div>
+</section>
+
+<section aria-labelledby="models-title">
+  <h2 id="models-title">Models</h2>
+  <p class="hint">The model is what a contributor says wrote an answer (self-reported); the result is the
+    verify host's. Success rate = verified matches / verified submissions.</p>
+  <div class="table-wrap panel"><table id="models"><thead><tr><th scope="col">Model</th><th scope="col">Matched bytes</th>
+    <th scope="col">Matches</th><th scope="col">Submissions</th><th scope="col">Success</th><th scope="col">Mean matched size</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section aria-labelledby="efficiency-title">
+  <h2 id="efficiency-title">Efficiency</h2>
+  <p class="hint">Verified bytes for the work it took. A <em>work unit</em> is one contributor's claim of one
+    function and every submission it led to. <b>Measured</b> figures are the server's own (claim to submission,
+    submissions, the verify host's compiles); <b>reported</b> ones (tokens, local compile attempts) are what
+    contributors said, shown with the share of work units that reported them. A dash is unavailable, never estimated.</p>
+  <dl id="efficiency-facts" class="facts"><div><dt>Efficiency</dt><dd>Loading...</dd></div></dl>
+  <p class="hint"><label for="efficiency-by">Group by</label>
+    <select id="efficiency-by"><option value="by_model">model</option><option value="by_route">route</option>
+      <option value="by_band">size band</option></select></p>
+  <div class="table-wrap panel"><table id="efficiency"><thead><tr><th scope="col">Group</th><th scope="col">Verified bytes</th>
+    <th scope="col">Work units</th><th scope="col">B / hour</th><th scope="col">B / submission</th><th scope="col">First try</th>
+    <th scope="col">B / compile attempt <small>(reported)</small></th><th scope="col">B / token <small>(reported)</small></th>
+    </tr></thead><tbody></tbody></table></div>
+</section>
+
+<div class="live-grid">
+  <section aria-labelledby="recent-title">
+    <h2 id="recent-title">Recently verified</h2>
+    <div class="table-wrap panel"><table id="recent"><thead><tr><th scope="col">Function</th><th scope="col">Size</th>
+      <th scope="col">By</th><th scope="col">Model</th><th scope="col">When</th><th scope="col">State</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section aria-labelledby="blockers-title">
+    <h2 id="blockers-title">Shared blockers</h2>
+    <p class="hint">What stops several functions at once, by open bytes held back: a missing
+      <b>declaration</b>, an incomplete <b>structure</b>, the <b>compiler</b> configuration, or the same
+      <b>instruction</b> mismatch. One fix unblocks them all: a good task for an advanced model. Functions
+      that keep failing on one are parked and go back to the queue by themselves once it is resolved.</p>
+    <p id="blockers-parked" class="hint"></p>
+    <div class="table-wrap panel"><table id="blockers"><thead><tr><th scope="col">Category</th><th scope="col">Kind</th>
+      <th scope="col">Name</th><th scope="col">Open bytes</th><th scope="col">Functions</th></tr></thead><tbody></tbody></table></div>
+    <h3 id="requeued-title">Back in the queue</h3>
+    <div class="table-wrap panel"><table id="requeued" aria-labelledby="requeued-title"><thead><tr><th scope="col">Function</th>
+      <th scope="col">Why</th><th scope="col">When</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</div>
+
+<section aria-labelledby="milestones-title">
+  <h2 id="milestones-title">Milestones</h2>
+  <p class="hint">When Alpha Sapphire's recorded bytes first passed each mark, from the deployment history.</p>
+  <ol id="milestones" class="milestones"><li class="empty">No history yet.</li></ol>
+</section>
+
 <section aria-labelledby="modules-title">
   <h2 id="modules-title">Module progress by version</h2>
   <label for="module-filter">Filter modules</label>
   <input id="module-filter" type="search" placeholder="code.bin, DllBattle..." autocomplete="off">
-  <p id="filter-status" role="status"></p>
-  <p>Bytes are indexed function spans (<code>end - start</code>), including literal pools,
+  <p id="filter-status" class="hint" role="status"></p>
+  <p class="hint">Bytes are indexed function spans (<code>end - start</code>), including literal pools,
     using the AS function table for both versions; they are not ROM or data coverage.
     Import stubs are excluded. Table boundaries remain provisional.</p>
   {{VERSION_DETAILS}}

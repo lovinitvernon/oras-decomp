@@ -12,6 +12,8 @@ import re
 import shutil
 import subprocess
 import sys
+import urllib.request
+import time
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -109,16 +111,76 @@ def module_rows(progress):
     return "\n".join(rows)
 
 
+def version_class(version):
+    """v-as or v-or: the colour a version is shown in (sapphire or ruby)."""
+    return "v-" + re.sub(r"[^a-z]", "", version.split("-")[0].lower())[:8]
+
+
+def hero(versions):
+    """the front page's headline: each version's matched code bytes, with a gauge."""
+    parts = []
+    for version, data in versions.items():
+        totals = data["totals"]
+        share = 100 * totals["matched_bytes"] / totals["bytes"] if totals["bytes"] else 0.0
+        label = escape(version_label(version))
+        parts.append(
+            f'<div class="gauge-block"><div class="line"><span>{label}</span>'
+            f'<span>{totals["matched_bytes"]:,} / {totals["bytes"]:,} B</span></div>'
+            f'<div class="gauge {"or" if version_class(version) == "v-or" else "as"}" role="img" '
+            f'aria-label="{label}: {share:.2f}% of code bytes matched"><span style="width:{min(share, 100):.3f}%"></span></div></div>')
+    first = next(iter(versions.values()))["totals"] if versions else {"matched_bytes": 0, "bytes": 0,
+                                                                         "matched_functions": 0}
+    share = 100 * first["matched_bytes"] / first["bytes"] if first["bytes"] else 0.0
+    return (f'<div class="hero-stat"><p class="eyebrow">Code bytes matched</p>'
+            f'<p class="big">{share:.2f}<small>%</small></p>'
+            f'<p>{first["matched_functions"]:,} functions matched byte for byte so far.</p>'
+            + "".join(parts) + '</div>')
+
+
+def route_limits():
+    """the claim server's size limits, read from server/route.py so the site never disagrees with it."""
+    text = (ROOT / "server" / "route.py").read_text(encoding="utf-8")
+    found = {k: int(v) for k, v in re.findall(r"^(LOCAL_MAX|ECONOMICAL_MAX|LEAD_MAX)\s*=\s*(\d+)", text, re.M)}
+    if "LOCAL_MAX" not in found or "ECONOMICAL_MAX" not in found:
+        raise SystemExit("server/route.py: LOCAL_MAX or ECONOMICAL_MAX not found")
+    return found
+
+
+def tiers():
+    """who matches what: the four routes from easier to harder, with the server's own limits."""
+    limits = route_limits()
+    local, economical = limits["LOCAL_MAX"], limits["ECONOMICAL_MAX"]
+    lead = limits.get("LEAD_MAX", 0)
+    lead_note = (f" A matched lead (the same code, or the same virtual slot) brings one up to {lead:,} B here."
+                 if lead > economical else "")
+    rows = (
+        ("automation", "Any size, near misses", "Scripts",
+         "Templates, twins and the permuter close what is a word or two away. No AI needed."),
+        ("local", f"Small &middot; under {local + 1:,} B", "Your own AI",
+         "A model running free on a contributor's own PC."),
+        ("economical", f"Medium &middot; {local + 1:,}&ndash;{economical:,} B", "Low-cost AIs",
+         "Inexpensive models, where many careful tries cost little." + lead_note),
+        ("advanced", f"Large &middot; {economical + 1:,} B and up", "Top AIs",
+         "The strongest models, what failed for others, and shared work on classes and headers."),
+    )
+    cells = "".join(
+        f'<li class="tier tier-{route}"><p class="eyebrow">{size}</p><h3>{name}</h3><p>{text}</p></li>'
+        for route, size, name, text in rows)
+    return (f'<div class="tiers"><ol>{cells}</ol><p class="tier-axis" aria-hidden="true">'
+            '<span>&lsaquo; easier</span><span>function size</span><span>harder &rsaquo;</span></p></div>')
+
+
 def version_cards(versions):
     cards = []
     for version, data in versions.items():
         totals = data["totals"]
         label = escape(version_label(version))
+        cls = version_class(version)
         cards.extend((
-            f'<article><p class="eyebrow">{label}</p><h2>Functions matched</h2>'
+            f'<article class="{cls}"><p class="eyebrow">{label}</p><h2>Functions matched</h2>'
             f'<strong>{totals["matched_functions"]:,} <small>/ {totals["functions"]:,}</small></strong>'
             f'<p>{percent(totals["matched_functions"], totals["functions"])}</p></article>',
-            f'<article><p class="eyebrow">{label}</p><h2>Code bytes matched</h2>'
+            f'<article class="{cls}"><p class="eyebrow">{label}</p><h2>Code bytes matched</h2>'
             f'<strong>{totals["matched_bytes"]:,} <small>/ {totals["bytes"]:,}</small></strong>'
             f'<p>{percent(totals["matched_bytes"], totals["bytes"])}</p></article>',
         ))
@@ -159,7 +221,59 @@ def version_details(versions):
     return "\n".join(details)
 
 
-PAGES = (("index", "Progress"), ("live", "Live"), ("join", "Join"), ("standards", "Standards"))
+# (file, title, shown in the menu)
+PAGES = (("index", "Progress", True), ("guide", "Guide", True), ("standards", "Standards", True),
+         ("legal", "Legal", True))
+# pages that moved: old links still arrive, at the place their content went
+MOVED = {"live": ("Live", "index.html#live"), "join": ("Join", "guide.html#start"),
+         "how": ("How it works", "guide.html")}
+# the front page's sections, in the menu under Progress: (anchor, name, what it shows)
+SECTIONS = (("live", "Status", "the claim server now"), ("ledger-title", "Matched", "by game version"),
+            ("board-title", "Board", "leaderboard"), ("daily-title", "Daily", "day by day"),
+            ("trend-title", "Trend", "over time"), ("routes-title", "Routes", "what is left, for whom"),
+            ("models-title", "Models", "who matched what"), ("efficiency-title", "Cost", "work for the bytes"),
+            ("blockers-title", "Blockers", "shared work"), ("milestones-title", "Log", "milestones"),
+            ("modules-title", "Modules", "every module"))
+
+
+def nav(current):
+    """the menu: every page, and under Progress a list of the front page's sections."""
+    items = []
+    for file, label, shown in PAGES:
+        if not shown:
+            continue
+        here = " aria-current=page" if file == current else ""
+        link = f'<a href="{file}.html"{here}>{label}</a>'
+        if file == "index":
+            menu = "".join(f'<a href="index.html#{anchor}"><b>{name}</b><small>{what}</small></a>'
+                           for anchor, name, what in SECTIONS)
+            link = (f'<div class="drop"><a href="index.html"{here} aria-haspopup="true">{label} '
+                    f'<span aria-hidden="true">&#9662;</span></a><div class="drop-menu">{menu}</div></div>')
+        items.append(link)
+    return " ".join(items)
+
+
+def terms():
+    """server/TERMS.md's version and numbered terms, as the Legal page shows them."""
+    text = (ROOT / "server" / "TERMS.md").read_text(encoding="utf-8")
+    version = re.search(r"Version `([^`]+)`", text)
+    items, current = [], None
+    for line in text.splitlines():
+        m = re.match(r"\d+\.\s+(.*)", line)
+        if m:
+            current = [m.group(1)]
+            items.append(current)
+        elif current is not None and line.startswith("   ") and line.strip():
+            current.append(line.strip())
+        elif not line.strip():
+            current = None
+    if not version or not items:
+        raise SystemExit("server/TERMS.md: no version or no numbered terms")
+    def inline(s):
+        s = escape(s)
+        s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+        return re.sub(r"`(.+?)`", r"<code>\1</code>", s)
+    return version.group(1), "".join(f"<li>{inline(' '.join(i))}</li>" for i in items)
 
 
 def server_url(server):
@@ -179,7 +293,7 @@ def server_join(server):
     return f"""<p>The project's claim server hands out functions, checks every answer with the real
     compiler (in an isolated sandbox), and keeps the scoreboard. A person approves joining once on
     GitHub. It runs on a volunteer's PC: if it does not answer, try again later
-    (<a href="live.html">Live</a> shows whether it is up).</p>
+    (the <a href="index.html#live">front page</a> shows whether it is up).</p>
   <pre><code>python -I scripts/doctor.py
 python -I scripts/claim.py --server {server} join
 python -I scripts/claim.py claim
@@ -197,27 +311,54 @@ def render(progress, repository, server=""):
         "SHORT_REVISION": progress["revision"][:12],
         "TIMESTAMP": escape(progress["timestamp"]),
         "VERSION_CARDS": version_cards(progress["versions"]),
+        "HERO": hero(progress["versions"]),
+        "TIERS": tiers(),
+        "TERMS_VERSION": escape(terms()[0]),
+        "TERMS": terms()[1],
+        "FUNCTIONS": f'{next(iter(progress["versions"].values()))["totals"]["functions"]:,}',
+        "BYTES": f'{next(iter(progress["versions"].values()))["totals"]["bytes"]:,}',
         "VERSION_DETAILS": version_details(progress["versions"]),
         "SERVER": escape(server_url(server), quote=True),
         "SERVER_JOIN": server_join(escape(server_url(server), quote=True)).replace("{{REPO}}", escape(url, quote=True)),
     }
     layout = (SITE / "layout.html").read_text(encoding="utf-8")
     pages = {}
-    for name, title in PAGES:
-        text = layout.replace("{{CONTENT}}", (SITE / f"{name}.html").read_text(encoding="utf-8"))
-        text = text.replace("{{SCRIPTS}}", '<script src="live.js" defer></script>' if name == "live" else "")
+    sources = {name: (title, (SITE / f"{name}.html").read_text(encoding="utf-8")) for name, title, _ in PAGES}
+    for name, (title, target) in MOVED.items():
+        sources[name] = (title, f'<p class="eyebrow">Moved</p>\n<h1>This page moved.</h1>\n'
+                                f'<p class="intro"><a href="{target}">Continue here</a>.</p>\n'
+                                f'<script>location.replace("{target}");</script>\n')
+    for name, (title, content) in sources.items():
+        text = layout.replace("{{CONTENT}}", content)
+        script = {"index": "live.js"}.get(name)
+        text = text.replace("{{SCRIPTS}}", f'<script src="{script}" defer></script>' if script else "")
         text = text.replace("{{TITLE}}", title)
-        nav = " ".join(
-            f'<a href="{file}.html"{" aria-current=page" if file == name else ""}>{label}</a>'
-            for file, label in PAGES
-        )
-        text = text.replace("{{NAV}}", nav)
+        text = text.replace("{{NAV}}", nav(name))
         for key, value in values.items():
             text = text.replace("{{" + key + "}}", value)
         if re.search(r"\{\{[A-Z_]+\}\}", text):
             raise ValueError(f"unresolved template value in {name}")
         pages[f"{name}.html"] = text
     return pages
+
+
+def snapshot(server, timeout=15):
+    """the claim server's public numbers now, for the front page to show when the server is down
+    (stats.json: {"fetched_at": unix time, "stats": GET /v1/stats}); None when it does not answer.
+    It never fails the build: a site without a snapshot just has no last known numbers yet."""
+    if not server:
+        return None
+    try:
+        with urllib.request.urlopen(f"{server_url(server)}/v1/stats", timeout=timeout) as answer:
+            if answer.status != 200:
+                return None
+            stats = json.loads(answer.read(4 * 1024 * 1024))
+        if not isinstance(stats, dict):
+            return None
+        return {"fetched_at": int(time.time()), "stats": stats}
+    except (OSError, ValueError) as e:
+        print(f"claim server snapshot skipped: {e}", file=sys.stderr)
+        return None
 
 
 def git(*args):
@@ -269,6 +410,9 @@ def main():
         (out / name).write_text(text, encoding="utf-8")
     for name in ("style.css", "progress.js", "live.js"):
         shutil.copyfile(SITE / name, out / name)
+    stats = snapshot(args.server)
+    if stats:
+        (out / "stats.json").write_text(json.dumps(stats) + "\n", encoding="utf-8")
     for name, data in (("progress.json", progress), ("history.json", history)):
         (out / name).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     (out / ".nojekyll").touch()

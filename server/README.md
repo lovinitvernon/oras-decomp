@@ -155,8 +155,9 @@ estimated). The Live page shows it.
 ## Who gets what ([route.py](route.py))
 
 Every open function has a route, the cheapest kind of solver that can still match it:
-`automation` (its closest attempt differs by ≤ 2 words: the permuter's), `local` (≤ 16 B),
-`economical` (≤ 128 B, or ≤ 256 B with a matched lead) and `advanced` (the rest). Three
+`automation` (its closest attempt differs by ≤ 2 words: the permuter's), `local` (< 256 B),
+`economical` (256–511 B) and `advanced` (≥ 512 B): FNVDecomp's tiers, the owner's decision of
+21 Dec 2026. Three
 failed submissions move a function up one route; a route and size band that matched under
 5 % of at least 20 submissions moves up for everyone. `claim` without a band takes the best
 free function of any route but `automation`: identical-code leads first, then same-slot

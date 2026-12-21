@@ -16,7 +16,7 @@ from threading import Thread
 
 from server import guard, security
 from server.core import PARK_AFTER, Refused
-from server.route import Router, blocker_of, instruction_blockers
+from server.route import Router, base_route, blocker_of, instruction_blockers
 from server.test_server import Base
 from server.web import Limits, make_server
 from server.github import Join
@@ -156,7 +156,7 @@ class AutomationRouteTests(Base):
         self.store.run("INSERT INTO submissions (place, login, time, status, practice, route, model_source) "
                        "VALUES (?, 'automation', ?, 'differ', 0, 'automation', 'measured')", OPEN256, self.clock())
         r.automation_failed = Router.exhausted(self.store)
-        self.assertEqual(r.route(OPEN256)[0], "economical" if self.core.work.open[OPEN256]["size"] <= 128 else "advanced")
+        self.assertEqual(r.route(OPEN256)[0], base_route(self.core.work.open[OPEN256]["size"]))   # its size's route
 
     def test_measured_submissions_are_labelled(self):
         from server import automate

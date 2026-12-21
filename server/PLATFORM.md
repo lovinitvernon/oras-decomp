@@ -18,7 +18,7 @@ its public pages say; "not stated" is not "absent".
 | Shared work queue | "a shared to-do list, sorted by size" (`how.html`) | size bands, `list_bands` ([work.py](work.py)); the research queue for local agents (`scripts/research_queue.py`) | **done** |
 | Claims, expiry, release | claims per function; operators may release (`legal.html`); expiry not stated | 2-hour leases, `giveup` free, tier limits ([core.py](core.py)) | **done** |
 | Automatic candidate selection | not stated beyond size order | `claim` with no band: ranked by identical-code leads, same-slot leads, the class's matches, open twins; `route` narrows it ([route.py](route.py)) | **done** (20 Dec) |
-| Routing by solver | scripts / local model (< 256 B) / low-cost models / top models (≥ 512 B) by size (`how.html`, "Who does what") | routes `automation`, `local` (≤ 16 B), `economical` (≤ 128 B, ≤ 256 B with a lead), `advanced`; moved up by failures and by a route's success rate ([route.py](route.py)) | **done** (20 Dec); thresholds from measured rates (roadmap R1) |
+| Routing by solver | scripts / local model (< 256 B) / low-cost models / top models (≥ 512 B) by size (`how.html`, "Who does what") | routes `automation`, `local` (< 256 B), `economical` (256–511 B), `advanced` (≥ 512 B); moved up by failures and by a route's success rate ([route.py](route.py)) | **done** (20 Dec); FNVDecomp's tiers by the owner's decision of 21 Dec |
 | Context-rich packets | machine code, classes, similar solved examples; file with bodies removed plus headers (`how.html`) | class, bases, slot, fields, header, same-slot and same-class matched sources, neighbours, name bounds, callees, identical-code matches ([context.py](context.py)); machine code stays on the contributor's own copy | **done** |
 | What was tried before | give-up reasons shown to the next claimer (`legal.html`, privacy) | packet `history`: earlier submissions' results and models (no logins), give-up reasons and flags, the verify host's attempts as numbers ([core.py](core.py) `history`) | **done** (20 Dec) |
 | Remote submission | API keys, tool calls, agent guide (`legal.html`); interface not documented | REST `/v1/*` and MCP `/mcp`, `scripts/claim.py` ([web.py](web.py), [JOIN.md](JOIN.md)) | **done** |
@@ -40,9 +40,12 @@ its public pages say; "not stated" is not "absent".
 | Route | Rule | Who |
 |---|---|---|
 | `automation` | its closest recorded attempt differs by ≤ 2 words | the permuter and templates (`scripts/runner.py`); claimed only when asked for by name |
-| `local` | ≤ 16 B | a local model (measured: nothing above 12 B matched, `scripts/foundation.md` § Local model) |
-| `economical` | ≤ 128 B, or ≤ 256 B with a matched lead | an inexpensive model |
-| `advanced` | everything else | a top model; shared headers and classes |
+| `local` | < 256 B | our own AI, the local model (measured so far: nothing above 12 B matched, `scripts/foundation.md` § Local model; it is off, so people take this route too) |
+| `economical` | 256–511 B | low-cost AIs |
+| `advanced` | ≥ 512 B | top AIs; shared headers and classes |
+
+The bounds are FNVDecomp's four tiers, the owner's decision of 21 Dec 2026, not measured
+rates. A matched lead no longer moves a function between routes; it orders a route's claims.
 
 A function moves up one route after 3 failed submissions; a route and size band moves up for
 everyone when it matched under 5 % of at least 20 submissions. On 20 Dec 2026 the 34,181 open

@@ -87,23 +87,48 @@ class SiteTests(unittest.TestCase):
         self.assertIn("<td>8 / 24</td>", pages["index.html"])
         self.assertIn("33.3333%", pages["index.html"])
         self.assertIn("Omega Ruby v1.4", pages["index.html"])
-        self.assertIn("config/or-v1.4/matched.csv", pages["join.html"])
-        self.assertIn("cd decomp", pages["join.html"])
-        self.assertIn("read AGENTS.md and set yourself up to contribute", pages["join.html"])
+        self.assertIn("config/or-v1.4/matched.csv", pages["guide.html"])
+        self.assertIn("cd decomp", pages["guide.html"])
+        self.assertIn("read AGENTS.md and set yourself up to contribute", pages["guide.html"])
 
-    def test_live_page_reads_only_a_configured_https_server(self):
+    def test_live_board_reads_only_a_configured_https_server(self):
         pages = site.render(self.progress, "example/decomp")
-        self.assertIn('data-server=""', pages["live.html"])          # no server: the page says not public
-        self.assertIn('src="live.js"', pages["live.html"])
-        self.assertNotIn('src="live.js"', pages["index.html"])
+        self.assertIn('data-server=""', pages["index.html"])         # no server: the board says not public
+        self.assertIn('src="live.js"', pages["index.html"])
+        self.assertNotIn('src="live.js"', pages["guide.html"])
+        self.assertIn('index.html#live', pages["live.html"])          # old links still arrive
+        self.assertIn('guide.html#start', pages["join.html"])
+        self.assertIn('"guide.html"', pages["how.html"])
+        self.assertNotIn('href="live.html"', pages["index.html"])     # and they are not in the menu
+        self.assertIn('href="guide.html"', pages["index.html"])
         pages = site.render(self.progress, "example/decomp", "https://claims.example/")
-        self.assertIn('data-server="https://claims.example"', pages["live.html"])
-        self.assertIn("claim.py --server https://claims.example join", pages["join.html"])
-        self.assertNotIn("not public right now", pages["join.html"])
-        self.assertIn("not public right now", site.render(self.progress, "example/decomp")["join.html"])
+        self.assertIn('data-server="https://claims.example"', pages["index.html"])
+        self.assertIn("claim.py --server https://claims.example join", pages["guide.html"])
+        self.assertNotIn("not public right now", pages["guide.html"])
+        self.assertIn("not public right now", site.render(self.progress, "example/decomp")["guide.html"])
         for bad in ("http://claims.example", "https://x\"onload=1", "javascript:alert(1)"):
             with self.assertRaises(ValueError):
                 site.render(self.progress, "example/decomp", bad)
+
+    def test_legal_page_states_the_servers_own_terms(self):
+        version, items = site.terms()
+        legal = site.render(self.progress, "example/decomp")["legal.html"]
+        self.assertIn(f"<code>{version}</code>", legal)
+        self.assertGreaterEqual(items.count("<li>"), 6)
+        self.assertIn("Nothing of the game leaves your machine.", legal)
+        self.assertIn('href="index.html#board-title"', legal)         # the section menu is on every page
+
+    def test_snapshot_never_fails_the_build(self):
+        self.assertIsNone(site.snapshot(""))
+        with redirect_stdout(io.StringIO()), patch("sys.stderr", io.StringIO()):
+            self.assertIsNone(site.snapshot("http://127.0.0.1:9", timeout=2))    # nothing listens there
+
+    def test_route_tiers_follow_the_servers_limits(self):
+        limits = site.route_limits()
+        pages = site.render(self.progress, "example/decomp")
+        for page in ("guide.html",):
+            self.assertIn(f"under {limits['LOCAL_MAX'] + 1:,} B", pages[page])
+            self.assertIn(f"{limits['ECONOMICAL_MAX'] + 1:,} B and up", pages[page])
 
     def test_size_breakdown_accounts_for_every_module(self):
         self.progress["modules"] = [{"name": f"module{i}", "bytes": i} for i in range(1, 15)]
