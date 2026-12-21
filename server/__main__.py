@@ -25,7 +25,9 @@ drive, no network); --no-sandbox is for loopback only. any address but loopback,
 behind a proxy or tunnel (--trust-proxy), needs --public, --worker and a passing security check
 of this code (server/security.py), checked again every 10 minutes while it runs: public
 deployment stays off until the maintainer has verified it, and stops when that lapses.
-state: build/server/server.sqlite. ORAS_GITHUB_CLIENT_ID opens joining through GitHub.
+state: build/server/server.sqlite. ORAS_GITHUB_CLIENT_ID opens joining through GitHub;
+with ORAS_GITHUB_CLIENT_SECRET and ORAS_PUBLIC_URL (https) too, people sign in on /account
+(server/account.py) and approve their agents there. ORAS_SITE_URL: the contributor site.
 """
 import argparse
 import os
@@ -217,12 +219,23 @@ def main():
                 except SandboxError as e:
                     sys.exit(f"the compiler sandbox cannot be set up ({e}); --no-sandbox runs without it, on loopback only")
             verifier = RunnerVerifier(box)
+        from .account import SITE, Accounts
         client = os.environ.get("ORAS_GITHUB_CLIENT_ID")
+        secret = os.environ.get("ORAS_GITHUB_CLIENT_SECRET")
+        public = (os.environ.get("ORAS_PUBLIC_URL") or "").rstrip("/")
+        if public and not public.startswith("https://"):
+            sys.exit("ORAS_PUBLIC_URL must be this server's https:// address (the OAuth app's callback is <it>/account/callback)")
+        github = GitHub(client, secret) if client else None
         core = build(store, verifier, derived=not a.no_derived)
-        srv = make_server(core, Join(store, GitHub(client) if client else None), a.host, a.port,
-                          Path(__file__).with_name("TERMS.md"), trust_proxy=a.trust_proxy)
+        accounts = Accounts(core, None, github, public, os.environ.get("ORAS_SITE_URL", SITE))
+        join = Join(store, github, account_url=public + "/account" if accounts.ready else None)
+        accounts.join = join
+        srv = make_server(core, join, a.host, a.port,
+                          Path(__file__).with_name("TERMS.md"), trust_proxy=a.trust_proxy, accounts=accounts)
         print(f"claim server on http://{a.host}:{a.port}  ({len(core.work.open)} open functions, "
-              f"joining through GitHub {'on' if client else 'off'}, verify host {'off' if a.no_verify else 'on'}, "
+              f"joining through GitHub {'on' if client else 'off'}, "
+              f"sign-in on /account {'on' if accounts.ready else 'off (ORAS_GITHUB_CLIENT_SECRET, ORAS_PUBLIC_URL)'}, "
+              f"verify host {'off' if a.no_verify else 'on'}, "
               f"compiles {'nowhere' if a.no_verify else 'in the isolated worker' if a.worker else 'unsandboxed' if a.no_sandbox else 'in the sandbox'})",
               flush=True)
         watch = None

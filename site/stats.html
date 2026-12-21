@@ -1,0 +1,78 @@
+<p class="eyebrow">Statistics &middot; everything we count</p>
+<h1>The full <em>numbers.</em></h1>
+<p class="intro">The front page keeps to the headline. This page has the rest: both versions' ledgers, what is
+  left and for whom, what the work cost, what blocks many functions at once, and every module.</p>
+
+<section id="live" class="live-status" aria-labelledby="service-title">
+  <h2 id="service-title">Claim server</h2>
+  <p id="service" role="status" data-server="{{SERVER}}"><span class="pill pill-wait">checking</span>
+    Contacting the claim server...</p>
+  <dl id="service-facts" class="facts" hidden></dl>
+  <noscript><p>The live numbers below need JavaScript. The ledger progress shows without it.</p></noscript>
+</section>
+
+<section aria-labelledby="ledger-title">
+  <h2 id="ledger-title">Matched, by version</h2>
+  <div class="cards">{{VERSION_CARDS}}</div>
+  <p class="note">From the repository's ledgers at <a href="{{REPO}}/commit/{{REVISION}}">{{SHORT_REVISION}}</a>
+    (<time>{{TIMESTAMP}}</time>): bytes first, because a byte of a large function is as much work as a byte
+    of a small one. CI checks source, table and version-map fingerprints and runs <code>honest.py</code>;
+    it does not compile or compare game bytes.</p>
+</section>
+
+<section aria-labelledby="routes-title">
+  <h2 id="routes-title">What is left, by route</h2>
+  <p class="hint">Open work by who should take it (<a href="how.html#tiers-title">who matches what</a>).</p>
+  <div id="routes" class="routes panel"><p class="empty">Loading...</p></div>
+</section>
+
+<section aria-labelledby="efficiency-title">
+  <h2 id="efficiency-title">Efficiency</h2>
+  <p class="hint">Verified bytes for the work it took. A <em>work unit</em> is one contributor's claim of one
+    function and every submission it led to. <b>Measured</b> figures are the server's own (claim to submission,
+    submissions, the verify host's compiles); <b>reported</b> ones (tokens, local compile attempts) are what
+    contributors said, shown with the share of work units that reported them. A dash is unavailable, never estimated.</p>
+  <dl id="efficiency-facts" class="facts"><div><dt>Efficiency</dt><dd>Loading...</dd></div></dl>
+  <p class="hint"><label for="efficiency-by">Group by</label>
+    <select id="efficiency-by"><option value="by_model">model</option><option value="by_route">route</option>
+      <option value="by_band">size band</option></select></p>
+  <div class="table-wrap panel"><table id="efficiency"><thead><tr><th scope="col">Group</th><th scope="col">Verified bytes</th>
+    <th scope="col">Work units</th><th scope="col">B / hour</th><th scope="col">B / submission</th><th scope="col">First try</th>
+    <th scope="col">B / compile attempt <small>(reported)</small></th><th scope="col">B / token <small>(reported)</small></th>
+    </tr></thead><tbody></tbody></table></div>
+</section>
+
+<div class="live-grid">
+  <section aria-labelledby="recent-title">
+    <h2 id="recent-title">Recently verified</h2>
+    <div class="table-wrap panel"><table id="recent"><thead><tr><th scope="col">Function</th><th scope="col">Size</th>
+      <th scope="col">By</th><th scope="col">Model</th><th scope="col">When</th><th scope="col">State</th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section aria-labelledby="blockers-title">
+    <h2 id="blockers-title">Shared blockers</h2>
+    <p class="hint">What stops several functions at once, by open bytes held back: a missing
+      <b>declaration</b>, an incomplete <b>structure</b>, the <b>compiler</b> configuration, or the same
+      <b>instruction</b> mismatch. One fix unblocks them all: a good task for an advanced model. Functions
+      that keep failing on one are parked and go back to the queue by themselves once it is resolved.</p>
+    <p id="blockers-parked" class="hint"></p>
+    <div class="table-wrap panel"><table id="blockers"><thead><tr><th scope="col">Category</th><th scope="col">Kind</th>
+      <th scope="col">Name</th><th scope="col">Open bytes</th><th scope="col">Functions</th></tr></thead><tbody></tbody></table></div>
+    <h3 id="requeued-title">Back in the queue</h3>
+    <div class="table-wrap panel"><table id="requeued" aria-labelledby="requeued-title"><thead><tr><th scope="col">Function</th>
+      <th scope="col">Why</th><th scope="col">When</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</div>
+
+<section aria-labelledby="modules-title">
+  <h2 id="modules-title">Module progress by version</h2>
+  <label for="module-filter">Filter modules</label>
+  <input id="module-filter" type="search" placeholder="code.bin, DllBattle..." autocomplete="off">
+  <p id="filter-status" class="hint" role="status"></p>
+  <p class="hint">Bytes are indexed function spans (<code>end - start</code>), including literal pools,
+    using the AS function table for both versions; they are not ROM or data coverage.
+    Import stubs are excluded. Table boundaries remain provisional.</p>
+  {{VERSION_DETAILS}}
+</section>
+
+<p class="note">Raw data: <a href="progress.json">progress</a>, <a href="history.json">history</a>,
+  <a href="stats.json">last known server numbers</a>.</p>

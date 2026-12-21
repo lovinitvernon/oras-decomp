@@ -107,3 +107,21 @@ async function loadHistory() {
 }
 
 loadHistory();
+
+// "Copy" next to the sentence for your agent
+for (const button of document.querySelectorAll("button.copy[data-copy]")) {
+  button.addEventListener("click", async () => {
+    const text = document.getElementById(button.dataset.copy)?.textContent || "";
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = "Copied";
+    } catch (e) {
+      const range = document.createRange();          // no clipboard access: select it for the person
+      range.selectNodeContents(document.getElementById(button.dataset.copy));
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      button.textContent = "Selected: press Ctrl+C";
+    }
+    setTimeout(() => { button.textContent = "Copy"; }, 2500);
+  });
+}

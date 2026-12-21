@@ -38,6 +38,8 @@ TIERS = {
     2: {"claims": 20, "submissions": 400, "failures": 250, "bands": None},
     3: {"claims": 60, "submissions": 2000, "failures": 1200, "bands": None},
 }
+# how a contributor appears in public numbers: their login, unless they chose anonymous on /account
+PUBLIC_NAME = "CASE WHEN anonymous THEN 'Anonymous contributor' ELSE login END"
 PRACTICE_TO_PROMOTE = 5                 # verified practice matches: tier 0 -> 1
 MATCHES_FOR = {2: 25, 3: 200}           # verified matches that count: tier 1 -> 2 -> 3
 
@@ -392,7 +394,8 @@ class Core:
             "claims_now": len(s.taken(now)) - verified[0],
             "contributors": s.one("SELECT COUNT(*) FROM users")[0],
             "leaderboard": [dict(r) for r in s.all(
-                "SELECT login, matches, bytes, tier FROM users WHERE matches > 0 ORDER BY bytes DESC LIMIT 50")],
+                f"SELECT {PUBLIC_NAME} AS login, matches, bytes, tier FROM users WHERE matches > 0 "
+                "ORDER BY bytes DESC LIMIT 50")],
             "by_model": [dict(r) for r in s.all(
                 "SELECT COALESCE(model, 'unknown') AS model, COUNT(*) AS matches, SUM(size) AS bytes "
                 "FROM submissions WHERE status = 'match' AND practice = 0 GROUP BY 1 ORDER BY 3 DESC")],
@@ -639,9 +642,12 @@ class Core:
                          for (r, b), (n, m) in sorted(rates.items())],
             "open_by_route": self.router.breakdown(failures, rates, s.taken(now)),
             "recent": [dict(r) for r in s.all(
-                "SELECT d.place AS place, u.size AS size, d.login AS login, COALESCE(u.model, 'unknown') AS model, "
+                "SELECT d.place AS place, u.size AS size, "
+                "CASE WHEN p.anonymous THEN 'Anonymous contributor' ELSE d.login END AS login, "
+                "COALESCE(u.model, 'unknown') AS model, "
                 "d.time AS time, CASE WHEN i.place IS NOT NULL THEN 'integrated' WHEN h.place IS NOT NULL THEN 'held' "
                 "ELSE 'waiting' END AS state FROM done d JOIN submissions u ON u.id = d.submission "
+                "LEFT JOIN users p ON p.login = d.login "
                 "LEFT JOIN integrated i ON i.place = d.place LEFT JOIN held h ON h.place = d.place "
                 "ORDER BY d.time DESC LIMIT 25")],
             "integration": {r[0]: r[1] for r in s.all(
