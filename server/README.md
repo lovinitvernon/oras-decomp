@@ -42,8 +42,9 @@ It needs, in the server's environment:
 | `ORAS_PUBLIC_URL` | the `https://` address the internet reaches this server at |
 | `ORAS_SITE_URL` | optional: the contributor site (default the project's GitHub Pages) |
 
-and in the OAuth app's settings on GitHub, the **Authorization callback URL**
-`<ORAS_PUBLIC_URL>/account/callback`. The app asks for no scope. Sessions last 14 days and are
+and in the OAuth app's settings on GitHub (github.com/settings/developers, OAuth Apps, Edit), a
+**Redirect URI** (formerly *Authorization callback URL*; add it beside any others)
+`<ORAS_PUBLIC_URL>/account/callback`, with wildcard matching off. The app asks for no scope. Sessions last 14 days and are
 kept as a hash; the GitHub token is used once and dropped. The pages run no script, send a
 strict Content-Security-Policy, and every form carries its session's token.
 
@@ -137,6 +138,10 @@ While a public server runs, the gate is checked again every 10 minutes; when the
 expires, fails, or no longer names the code on disk, the server stops (`security.Watchdog`).
 Run `security-check --simulate` again and restart it. [start-server.cmd](start-server.cmd)
 starts it this way (`serve --public --worker --trust-proxy`).
+[start-tray.cmd](start-tray.cmd) starts the same in the background with an icon by the clock
+([tray.ps1](tray.ps1)), with the Discord bot beside it: its menu opens the status page and the logs
+(`build/server/serve.log`, `build/discord/bot.log`), restarts, runs the security check and starts
+the server again when it passes, or quits. No window stays open to close by accident.
 
 ## Automation, blockers and efficiency
 
