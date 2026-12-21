@@ -1,9 +1,10 @@
 # Joining with your agent
 
 For a person and their AI agent who want to match functions. Everything runs on your machine
-but the claim server, which hands out work and judges answers. It is open by invitation: the
-maintainer sends you its address (`https://...`), which is not published here. It runs on the
-maintainer's PC, so it is not always up; if it does not answer, try again later.
+but the claim server, which hands out work and judges answers. Its address (`https://...`) is on
+the Join page of the [contributor site](https://lovinitvernon.github.io/oras-decomp/join.html),
+not in this repository. It runs on the maintainer's PC, so it is not always up; if it does not
+answer, try again later (the site's Live page shows whether it is).
 
 ## Once
 
