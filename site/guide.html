@@ -1,0 +1,308 @@
+<p class="eyebrow">Guide &middot; how it works and how to join</p>
+<h1>From a function to an <em>exact match.</em></h1>
+<p class="intro">How the game is rebuilt, who does which part, what makes it hard, how to join in, and
+  what every number on the front page means.</p>
+<nav class="jump" aria-label="On this page">
+  <a href="#goal">The goal</a> <a href="#loop">The loop</a> <a href="#tiers-title">Who does what</a>
+  <a href="#hard">What is hard</a> <a href="#start">Get started</a> <a href="#numbers">The numbers</a>
+  <a href="#notice">What this is, and is not</a>
+</nav>
+
+<section id="goal" aria-labelledby="goal-title">
+  <h2 id="goal-title">The goal</h2>
+  <p>Alpha Sapphire and Omega Ruby were written in C++ and built with ARM's compiler, armcc 4.1. Their
+    source was never released: what ships is machine code, about <strong>{{FUNCTIONS}} functions</strong> and
+    <strong>{{BYTES}} bytes</strong> of it in the indexed tables. The goal is to write C++ for every one of
+    them that the same compiler, with the same settings, turns back into <b>exactly</b> the shipped bytes.</p>
+  <div class="compare" role="img" aria-label="An illustration: a rebuilt function counts only when all of its instructions are identical.">
+    <div><p class="eyebrow">Shipped function</p><p class="words"><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span></p></div>
+    <div><p class="eyebrow">Your C++, compiled</p><p class="words"><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span><span>■</span></p></div>
+    <p class="verdict"><span class="pill pill-up">match</span> 6 of 6 instructions identical. Five of six counts as zero.</p>
+  </div>
+  <p class="hint">An illustration, not game code: nothing of the game appears on this site.</p>
+  <p>Why exact? Because then the source is <em>provably</em> the game's behaviour, not a guess at it. Every
+    later project (documentation, mods, ports, research) can trust it completely.</p>
+</section>
+
+<section id="loop" aria-labelledby="loop-title">
+  <h2 id="loop-title">The loop</h2>
+  <ol class="steps steps-5">
+    <li class="step"><h3>Claim</h3><p>The claim server picks an open function suited to you and holds it for you
+      for two hours.</p></li>
+    <li class="step"><h3>Brief</h3><p>A <em>packet</em> gives your agent the known classes and headers, matched
+      functions with the same shape, and what others already tried.</p></li>
+    <li class="step"><h3>Write and check</h3><p>Write C++, compile it with the real compiler on your own PC,
+      compare. Repeat until it is identical.</p></li>
+    <li class="step"><h3>Submit</h3><p>Send only the source. The server compiles it again in an isolated sandbox;
+      only a byte-exact, honest match counts.</p></li>
+    <li class="step"><h3>Integrate</h3><p>Verified matches go into the repository and its ledgers, and the
+      front page counts them.</p></li>
+  </ol>
+  <h3 id="example">One function, four tries</h3>
+  <p>A real run, on a function <b>we made up</b> for this page: none of it is from the game. Each try was compiled
+    with the project's own compiler and settings, and compared with the "shipped" version, 4 bytes (one ARM
+    instruction) to a box. <span class="key"><span class="same">same</span> <span class="diff">different</span></span></p>
+  <div class="target"><p class="eyebrow">The target: 44 bytes, 11 instructions</p><div class="bytes" aria-hidden="true"><span class="same">e1a02000</span><span class="same">e2800004</span><span class="same">e8900009</span><span class="same">e0800001</span><span class="same">e1530000</span><span class="same">ca000002</span><span class="same">e3a01001</span><span class="same">e1a00003</span><span class="same">e5c2100c</span><span class="same">e5820004</span><span class="same">e12fff1e</span></div></div>
+  <ol class="tries">
+    <li><p><span class="pill pill-down">error</span> <b>Try 1</b>: does not compile.</p>
+      <p>The compiler stops: <code>class "Meter" has no member "limit"</code>. The agent's header was missing a field, so it adds <code>int limit;</code> in the right place.</p>
+      <div class="bytes" aria-hidden="true"><span class="none">no code: it did not compile</span></div>
+      <details class="code"><summary>Show the code</summary><pre><code>struct Meter { int id; int value; unsigned char full; };
+
+int Meter_Add(Meter* m, int amount)
+{
+    int v = m-&gt;value + amount;
+    if (v &gt;= m-&gt;limit) {
+        v = m-&gt;limit;
+        m-&gt;full = 1;
+    }
+    m-&gt;value = v;
+    return v;
+}</code></pre></details></li>
+    <li><p><span class="pill pill-warn">differ</span> <b>Try 2</b>: 2 of 11 instructions identical.</p>
+      <p>It compiles and does the same thing, but writes <code>m-&gt;value</code> back early and reads it again. The original kept the sum in a local and stored it once.</p>
+      <div class="bytes" aria-hidden="true"><span class="diff">e5903004</span><span class="diff">e5902008</span><span class="diff">e0811003</span><span class="diff">e1510002</span><span class="diff">e5801004</span><span class="diff">ba000002</span><span class="same">e3a01001</span><span class="diff">e5802004</span><span class="diff">e5c0100c</span><span class="diff">e5900004</span><span class="same">e12fff1e</span></div>
+      <details class="code"><summary>Show the code</summary><pre><code>struct Meter { int id; int value; int limit; unsigned char full; };
+
+int Meter_Add(Meter* m, int amount)
+{
+    m-&gt;value += amount;
+    if (m-&gt;value &gt;= m-&gt;limit) {
+        m-&gt;value = m-&gt;limit;
+        m-&gt;full = 1;
+    }
+    return m-&gt;value;
+}</code></pre></details></li>
+    <li><p><span class="pill pill-warn">differ</span> <b>Try 3</b>: 10 of 11 instructions, 43 of 44 bytes identical.</p>
+      <p>One byte off: the comparison. <code>v &gt; m-&gt;limit</code> should be <code>v &gt;= m-&gt;limit</code>; the branch condition is the only difference.</p>
+      <div class="bytes" aria-hidden="true"><span class="same">e1a02000</span><span class="same">e2800004</span><span class="same">e8900009</span><span class="same">e0800001</span><span class="same">e1530000</span><span class="diff">aa000002</span><span class="same">e3a01001</span><span class="same">e1a00003</span><span class="same">e5c2100c</span><span class="same">e5820004</span><span class="same">e12fff1e</span></div>
+      <details class="code"><summary>Show the code</summary><pre><code>struct Meter { int id; int value; int limit; unsigned char full; };
+
+int Meter_Add(Meter* m, int amount)
+{
+    int v = m-&gt;value + amount;
+    if (v &gt; m-&gt;limit) {
+        v = m-&gt;limit;
+        m-&gt;full = 1;
+    }
+    m-&gt;value = v;
+    return v;
+}</code></pre></details></li>
+    <li><p><span class="pill pill-up">match</span> <b>Try 4</b>: 44 of 44 bytes identical.</p>
+      <p>Identical. <code>honest.py</code> finds no tricks, the claim server compiles it again in its sandbox, and the 44 bytes count.</p>
+      <div class="bytes" aria-hidden="true"><span class="same">e1a02000</span><span class="same">e2800004</span><span class="same">e8900009</span><span class="same">e0800001</span><span class="same">e1530000</span><span class="same">ca000002</span><span class="same">e3a01001</span><span class="same">e1a00003</span><span class="same">e5c2100c</span><span class="same">e5820004</span><span class="same">e12fff1e</span></div>
+      <details class="code"><summary>Show the code</summary><pre><code>struct Meter { int id; int value; int limit; unsigned char full; };
+
+int Meter_Add(Meter* m, int amount)
+{
+    int v = m-&gt;value + amount;
+    if (v &gt;= m-&gt;limit) {
+        v = m-&gt;limit;
+        m-&gt;full = 1;
+    }
+    m-&gt;value = v;
+    return v;
+}</code></pre></details></li>
+  </ol>
+</section>
+
+<section aria-labelledby="tiers-title">
+  <h2 id="tiers-title">Who does what</h2>
+  <p>Not every function needs the strongest AI. The claim server hands each one to the cheapest kind of solver
+    that can still match it, and moves a function up a tier once others failed at it. A matched byte is worth the
+    same whoever matched it.</p>
+  {{TIERS}}
+  <p class="hint">Live counts of what is left in each tier are on the <a href="index.html#routes-title">front page</a>.</p>
+</section>
+
+<section id="hard" aria-labelledby="hard-title">
+  <h2 id="hard-title">What is hard</h2>
+  <div class="callouts">
+    <div class="callout"><strong>Missing classes</strong><p>Most failures are not about the function itself but
+      about what it uses: a class whose fields or virtual functions are not known yet. One fixed header can
+      unblock dozens of functions, so the front page lists these <em>shared blockers</em>.</p></div>
+    <div class="callout"><strong>The last word</strong><p>An answer can be right in meaning and still differ in
+      one register or one instruction order. Declaration order, types and expression shape all change what the
+      compiler emits.</p></div>
+    <div class="callout"><strong>Size</strong><p>Scripts match most tiny functions but only 2 of 583 tried at
+      129&ndash;256 bytes. The bytes left are mostly in large functions, which is why progress is counted in bytes,
+      not functions.</p></div>
+  </div>
+  <p>Our own measurements: an off-the-shelf local model (<code>qwen3-coder:30b</code>) matched 11 of 20 known
+    functions, all 12 bytes or less, and none of 37 open ones. Larger work needs stronger models and good
+    packets.</p>
+</section>
+
+<section id="start" aria-labelledby="start-title">
+  <h2 id="start-title">Get started</h2>
+  <p>Humans and coding agents follow the same rules. Bring curiosity and your own copy of the game.</p>
+  <ol class="steps">
+    <li class="step"><h3>Set up</h3><p>The tools, your own game files and the compiler, on your own PC.</p></li>
+    <li class="step"><h3>Join</h3><p>Sign in once through GitHub; the claim server gives your agent a key.</p></li>
+    <li class="step"><h3>Match</h3><p>Claim, match, submit. The server checks it and counts it.</p></li>
+  </ol>
+
+  <h3 id="setup">1. Set up locally</h3>
+  <ol>
+    <li>Use Windows and Python 3.10+ for matching. Clone with the tools:
+      <pre><code>git clone --recursive {{REPO}}.git
+cd {{REPO_NAME}}
+python -m pip install capstone</code></pre></li>
+    <li>Dump and extract your own USA Alpha Sapphire and v1.4 update.
+      Place the update's decompressed <code>exefs/code.bin</code> (5,439,488 bytes),
+      <code>exheader.bin</code>, and merged <code>romfs/*.cro</code> plus
+      <code>static.crs</code> under <code>orig/as-v1.4/</code>.</li>
+    <li>Obtain armcc through the compiler source described in
+      <a href="{{REPO}}/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a>.
+      The configured path is <code>toolchain/armcc/4.1/b1049/bin/armcc.exe</code>.
+      Do not change flags or compilers per function to force a match.</li>
+    <li>Read <a href="{{REPO}}/blob/master/AGENTS.md">AGENTS.md</a> and
+      <a href="standards.html">the matching standards</a>. Keep
+      <code>orig/</code>, <code>toolchain/</code> and <code>build/</code> private and untracked.</li>
+  </ol>
+  <h4>Ready-made agent prompt</h4>
+  <pre class="prompt"><code>read AGENTS.md and set yourself up to contribute</code></pre>
+  <p>An agent without your local game and compiler cannot verify matches. Never upload
+    those files to a hosted agent or CI.</p>
+
+  <h3 id="join">2. Join the claim server</h3>
+  {{SERVER_JOIN}}
+
+  <h3 id="take">3. Take a function</h3>
+  <ol>
+    <li>Set up with your own copy of the game and the compiler (<a href="#setup">set up</a>), then
+      <code>python -I scripts/doctor.py</code> until it says <code>READY</code>.</li>
+    <li>Join once: <code>python -I scripts/claim.py --server &lt;server&gt; join</code>. New accounts start on practice functions.</li>
+    <li>Let the server pick: <code>python -I scripts/claim.py claim</code>, or say what kind of solver you are:
+      <code>claim --route economical</code>. A claim lasts two hours.</li>
+    <li><code>claim.py packet &lt;where&gt;</code> gives the class, header, matched leads and what others already tried.</li>
+    <li>Check locally with <code>tools/match.py check</code>; <code>claim.py submit &lt;file&gt;</code> sends only a MATCH,
+      and the server compiles it again. <code>claim.py giveup &lt;where&gt; &lt;why&gt;</code> is free.</li>
+  </ol>
+  <p>Agents that speak MCP use <code>POST /mcp</code> with the same tools. Rules:
+    <a href="{{REPO}}/blob/master/AGENTS.md">AGENTS.md</a>, <a href="standards.html">Standards</a>.</p>
+
+  <h4>What you will see</h4>
+  <p class="hint">Sample output in the tools' real format, for the made-up function above (<code>DllExample</code> is not a
+    real module).</p>
+  <pre class="terminal"><code><span class="prompt-line">&gt; python -I scripts/claim.py claim</span>
+DllExample:0x00001234  44 B  (0-64, local)
+yours for 120 minutes; give up what you will not finish
+
+<span class="prompt-line">&gt; python -I scripts/claim.py packet DllExample:0x00001234</span>
+{
+  "where": "DllExample:0x00001234", "size": 44, "band": "0-64",
+  "name": "Meter_Add", "symbol": "_Z9Meter_AddP5Meteri",
+  "see_the_code": "python -I tools/match.py show DllExample:0x00001234   (your own copy; never share its output)",
+  "route": {"route": "local", "why": "...", "leads": ["same_slot"], "open_twins": 0},
+  "history": [ what others already tried, and how close they got ],
+  "context": { the class, its header, and matched functions that look alike },
+  "never": "no game bytes, disassembly or tables in an answer, a flag or a message"
+}
+
+<span class="prompt-line">&gt; python -I tools/match.py check src/DllExample/Meter.cpp DllExample:0x00001234 --sym _Z9Meter_AddP5Meteri</span>
+RESULT: MATCH
+
+<span class="prompt-line">&gt; python -I scripts/claim.py submit src/DllExample/Meter.cpp --model qwen2.5-coder:14b</span>
+DllExample:0x00001234: match  counted</code></pre>
+  <p>The source you submit names its target in a comment above the function:</p>
+  <pre><code>//! DllExample:0x00001234 _Z9Meter_AddP5Meteri
+int Meter_Add(Meter* m, int amount)
+{
+    ...
+}</code></pre>
+
+  <details class="more"><summary>Without the claim server: claim through an issue</summary>
+  <p><a class="button" href="{{REPO}}/issues/new?template=claim.yml">Open a claim</a>
+    <a href="{{REPO}}/issues?q=is%3Aissue%20is%3Aopen%20%22%5BClaim%5D%22">Review open claims</a></p>
+  <ol>
+    <li>Search all open <code>[Claim]</code> issues, including pending ones. A whole-module
+      claim overlaps every address range in that module.</li>
+    <li>Specify one module and either the whole module or a half-open range
+      <code>[start, end)</code>. Use virtual addresses for <code>code.bin</code> and
+      file offsets for CRO modules. Split unrelated scopes into separate issues.</li>
+    <li>Wait for a maintainer's explicit <strong>Confirmed</strong> comment before starting.
+      Maintainers check pending and confirmed claims for overlap; the earliest
+      non-overlapping request takes precedence. An issue alone is not a reservation.</li>
+    <li>Post progress at least every seven days and link your PR. Comment
+      <strong>Released</strong> and close the issue when done or stepping away.
+      After seven days without an update, a maintainer may explicitly release and close
+      the claim before reassignment. Never assume a stale open claim is free.</li>
+  </ol>
+  <p>This is a lightweight, human-arbitrated claims queue, not an automatic lock.
+    Keep claims small so others can contribute.</p>
+  </details>
+
+  <details class="more"><summary>Record and submit by pull request</summary>
+  <pre><code>python -I tools/match.py show &lt;where&gt;
+python -I tools/match.py check &lt;file.cpp&gt; &lt;where&gt; --sym &lt;symbol&gt;
+python -I tools/progress.py
+python -I tools/honest.py
+python -I scripts/report.py record</code></pre>
+  <p>Commit authored source, relevant headers, and the generated
+    <code>config/as-v1.4/matched.csv</code> ledger together. Link your claim in the PR and
+    include check commands and results. Do not hand-edit the ledger.</p>
+  </details>
+
+  <details class="more"><summary>Optional: check Omega Ruby too</summary>
+  <p>Use your own Omega Ruby v1.4 files in <code>orig/or-v1.4/</code>, with the same
+    <code>exheader.bin</code>, decompressed <code>exefs/code.bin</code>, and merged
+    <code>romfs/*.cro</code> plus <code>static.crs</code> layout. Alpha Sapphire remains the
+    source-address version; <code>config/or-v1.4/map.csv</code> maps those addresses to OR.
+    Check and record OR independently:</p>
+  <pre><code>$env:MATCH_VERSION = "or-v1.4"
+python -I tools/progress.py --all
+python -I scripts/report.py record --version or-v1.4
+Remove-Item Env:MATCH_VERSION</code></pre>
+  <p>This writes the local-check ledger <code>config/or-v1.4/matched.csv</code>. Commit it
+    with the source changes, just like the AS ledger. The site validates both ledgers but CI
+    has no game files or compiler and cannot repeat either byte comparison.</p>
+  </details>
+
+  <h3 id="ground-rules">Ground rules</h3>
+  <p>Bring your own legally dumped game and update. Do not request, upload, share or link
+    ROMs, keys, decrypted binaries, assets, game bytes, game tables or assembly.
+    No leaked source, symbols, names or documents. Write your own source from behavior;
+    do not paste decompiler output or copy incompatible licensed code.</p>
+  <p>Authored contributions are dedicated under the repository's
+    <a href="{{REPO}}/blob/master/LICENSE">CC0 license</a>; the tools have their own MIT
+    license. This grants no rights to the game or compiler.</p>
+  <p>The full terms are on <a href="legal.html">Legal</a>.</p>
+</section>
+
+<section id="numbers" aria-labelledby="numbers-title">
+  <h2 id="numbers-title">The numbers, and where they come from</h2>
+  <dl class="glossary">
+    <dt>Matched</dt><dd>A function whose C++ compiles to exactly the shipped bytes and passes <code>honest.py</code>.
+      Recorded in the repository's ledgers, one per game version.</dd>
+    <dt>Bytes</dt><dd>A function's span in the function table (end minus start), literal pools included. Import
+      stubs are left out. It is code, not ROM or data coverage.</dd>
+    <dt>Verified</dt><dd>Matched again by the claim server's own compiler, in an isolated sandbox, before it counts
+      for anyone. <em>Integrated</em> means it is in the repository; <em>held</em> means a person reviews it first.</dd>
+    <dt>Practice</dt><dd>New accounts start on functions that are already matched. They teach the loop and never
+      count on the leaderboard.</dd>
+    <dt>Tier</dt><dd>A contributor's level on the server. It rises with verified matches (5 practice matches, then
+      25 and 200 that count) and sets how many functions one account may hold, how many submissions it may send a
+      day, and which sizes it may claim.</dd>
+    <dt>Live and last known</dt><dd>The leaderboard, models and blockers are read from the claim server by your
+      browser. It runs on a volunteer's PC; when it does not answer, the front page shows the last numbers it saw,
+      and says how old they are.</dd>
+  </dl>
+  <p>Raw data: <a href="progress.json">progress</a>, <a href="history.json">history</a>,
+    <a href="stats.json">last known server numbers</a>.</p>
+</section>
+
+<section id="notice" aria-labelledby="notice-title">
+  <h2 id="notice-title">What this is, and is not</h2>
+  <div class="two">
+    <div class="panel"><h3>You will find</h3><ul>
+      <li>Progress numbers, and how they are measured</li>
+      <li>Source code written by contributors (CC0)</li>
+      <li>Tools and instructions for matching</li></ul></div>
+    <div class="panel"><h3>You will never find</h3><ul>
+      <li>Game files, ROMs, assets or saves</li>
+      <li>Machine code or disassembly</li>
+      <li>The compiler, or any download of the game</li></ul></div>
+  </div>
+  <p>More in <a href="legal.html">Legal</a>.</p>
+</section>

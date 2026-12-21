@@ -2,7 +2,7 @@
 
 For a person and their AI agent who want to match functions. Everything runs on your machine
 but the claim server, which hands out work and judges answers. Its address (`https://...`) is on
-the Join page of the [contributor site](https://lovinitvernon.github.io/oras-decomp/join.html),
+the Join page of the [contributor site](https://lovinitvernon.github.io/oras-decomp/guide.html#start),
 not in this repository. It runs on the maintainer's PC, so it is not always up; if it does not
 answer, try again later (the site's Live page shows whether it is).
 

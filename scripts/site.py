@@ -221,9 +221,12 @@ def version_details(versions):
     return "\n".join(details)
 
 
-# (file, title, shown in the menu): live.html only forwards old links to the front page's live board
-PAGES = (("index", "Progress", True), ("how", "How it works", True), ("join", "Join", True),
-         ("standards", "Standards", True), ("legal", "Legal", True), ("live", "Live", False))
+# (file, title, shown in the menu)
+PAGES = (("index", "Progress", True), ("guide", "Guide", True), ("standards", "Standards", True),
+         ("legal", "Legal", True))
+# pages that moved: old links still arrive, at the place their content went
+MOVED = {"live": ("Live", "index.html#live"), "join": ("Join", "guide.html#start"),
+         "how": ("How it works", "guide.html")}
 # the front page's sections, in the menu under Progress: (anchor, name, what it shows)
 SECTIONS = (("live", "Status", "the claim server now"), ("ledger-title", "Matched", "by game version"),
             ("board-title", "Board", "leaderboard"), ("daily-title", "Daily", "day by day"),
@@ -320,8 +323,13 @@ def render(progress, repository, server=""):
     }
     layout = (SITE / "layout.html").read_text(encoding="utf-8")
     pages = {}
-    for name, title, _ in PAGES:
-        text = layout.replace("{{CONTENT}}", (SITE / f"{name}.html").read_text(encoding="utf-8"))
+    sources = {name: (title, (SITE / f"{name}.html").read_text(encoding="utf-8")) for name, title, _ in PAGES}
+    for name, (title, target) in MOVED.items():
+        sources[name] = (title, f'<p class="eyebrow">Moved</p>\n<h1>This page moved.</h1>\n'
+                                f'<p class="intro"><a href="{target}">Continue here</a>.</p>\n'
+                                f'<script>location.replace("{target}");</script>\n')
+    for name, (title, content) in sources.items():
+        text = layout.replace("{{CONTENT}}", content)
         script = {"index": "live.js"}.get(name)
         text = text.replace("{{SCRIPTS}}", f'<script src="{script}" defer></script>' if script else "")
         text = text.replace("{{TITLE}}", title)

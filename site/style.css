@@ -88,6 +88,27 @@ section[id], h2[id] { scroll-margin-top: 5rem; }
 .glossary dt { font-family: var(--mono); color: var(--gold); font-weight: 700; }
 .glossary dd { margin: 0; color: var(--muted); }
 .terms li { padding-left: .3rem; }
+#start > h3 { margin-top: 2.2rem; color: var(--sapphire); }
+/* the worked example: 4 bytes a box, green where it equals the target */
+.bytes { display: flex; flex-wrap: wrap; gap: .3rem; margin: .5rem 0; }
+.bytes span, .key span { font-family: var(--mono); font-size: .78rem; padding: .25rem .45rem; border-radius: .3rem;
+  border: 1px solid var(--line); background: rgba(3, 8, 18, .7); color: var(--muted); }
+.bytes .same, .key .same { border-color: #2fd39a; color: #8ff0c9; background: rgba(47, 211, 154, .1); }
+.bytes .diff, .key .diff { border-color: var(--ruby); color: #ffb3c1; background: rgba(255, 90, 120, .12); }
+.bytes .none { font-style: italic; }
+.key { white-space: nowrap; }
+.target { padding: 1rem 1.2rem; background: var(--panel); border: 1px solid var(--line); border-radius: .8rem; margin: 1rem 0; }
+.tries li p { margin: .2rem 0; }
+.tries li p + p { color: var(--muted); }
+.code summary { cursor: pointer; color: var(--sapphire); font-size: .9rem; margin-top: .3rem; }
+.code pre { margin: .5rem 0 .2rem; }
+.terminal { border-left-color: var(--gold); }
+.terminal code { color: #c9d6ea; }
+.prompt-line { color: var(--gold); }
+.more { margin: 1rem 0; padding: .2rem 1.2rem; background: var(--panel); border: 1px solid var(--line); border-radius: .7rem; }
+.more summary { cursor: pointer; padding: .7rem 0; font-weight: 700; }
+.more summary::marker { color: var(--gold); }
+.more[open] summary { border-bottom: 1px solid var(--line); margin-bottom: .6rem; }
 
 /* type */
 h1, h2, h3 { font-family: var(--display); font-weight: 700; }
