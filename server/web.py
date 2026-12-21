@@ -94,12 +94,14 @@ class Bucket:
 
 
 class Limits:
-    """per-address limits. requests: every request; join: POST /v1/join and its polls; badkey:
+    """per-address limits. requests: every request; join: POST /v1/join; poll: POST /v1/join/poll
+    (claim.py asks every 6 s while a person approves on GitHub, so it has room for that); badkey:
     requests with a key nobody has (or a blocked one): `ban_after` of them shut the address out
     for `ban_seconds`. -> None when allowed, else seconds to wait."""
 
-    def __init__(self, requests=(120, 60), join=(6, 3), badkey=(10, 10), ban_seconds=600, clock=time.monotonic):
-        self.rules = {"requests": requests, "join": join, "badkey": badkey}
+    def __init__(self, requests=(120, 60), join=(6, 3), poll=(20, 5), badkey=(10, 10), ban_seconds=600,
+                 clock=time.monotonic):
+        self.rules = {"requests": requests, "join": join, "poll": poll, "badkey": badkey}
         self.ban_seconds, self.clock = ban_seconds, clock
         self.buckets, self.banned = {}, {}
         self.lock = threading.Lock()
@@ -216,7 +218,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = self.path.split("?", 1)[0]
-        if self._limited("requests") or (path.startswith("/v1/join") and self._limited("join")):
+        if self._limited("requests") or (path == "/v1/join" and self._limited("join")) \
+                or (path == "/v1/join/poll" and self._limited("poll")):
             return
         doc = self._body()
         if doc is None:

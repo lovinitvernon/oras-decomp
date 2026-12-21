@@ -189,6 +189,18 @@ class LimitTests(unittest.TestCase):
         t[0] += 101
         self.assertIsNone(lim.take("requests", "a"))
 
+    def test_polling_while_a_person_approves_is_not_refused(self):
+        """claim.py polls every 6 s; a person may take minutes on GitHub."""
+        t = [0.0]
+        lim = Limits(clock=lambda: t[0])
+        self.assertIsNone(lim.take("join", "a"))
+        for _ in range(50):                                    # five minutes of polls
+            t[0] += 6
+            self.assertIsNone(lim.take("poll", "a"))
+        for _ in range(3):                                     # the polls left starting a join alone
+            self.assertIsNone(lim.take("join", "a"))
+        self.assertIsNotNone(lim.take("join", "a"))            # starting joins stays tight
+
 
 class HttpLimitTests(Base):
     def test_429_and_reported_fields_over_rest(self):
