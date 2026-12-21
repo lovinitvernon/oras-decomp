@@ -47,6 +47,28 @@ class ClaimTests(unittest.TestCase):
         self.assertNotIn("Authorization", self.sent[1][1])
         self.assertEqual(claim.Client(None, self.dir).server, "http://127.0.0.1:8780")     # remembered
 
+    def test_join_waits_out_a_429_while_the_person_approves(self):
+        import urllib.error
+        replies = [{"verification_uri": "https://github.com/login/device", "user_code": "AB-12", "poll": "p",
+                    "interval": 5}, 429, {"status": "pending"}, {"status": "joined", "login": "octo", "key": "oras_k"}]
+        def opener(req, timeout=None):
+            r = replies.pop(0)
+            if r == 429:
+                raise urllib.error.HTTPError(req.full_url, 429, "Too Many Requests", {"Retry-After": "7"},
+                                             io.BytesIO(b'{"error": "too many requests: wait and try again"}'))
+            return Reply(json.dumps(r).encode())
+        slept, out = [], []
+        c = claim.Client("http://127.0.0.1:8780", self.dir, opener)
+        import builtins
+        saved, builtins.input = builtins.input, lambda *a: "yes"
+        try:
+            claim.join(c, out.append, slept.append)
+        finally:
+            builtins.input = saved
+        self.assertIn(7, slept)                                 # waited as the server asked
+        self.assertEqual((self.dir / "key").read_text().strip(), "oras_k")
+        self.assertTrue(out[-1].startswith("joined as octo"))
+
     def test_a_source_is_one_function(self):
         one = self.dir / "a.cpp"
         one.write_text("//! DllX:0x180 f_DllX_00000180 set=fpreg\nint f() { return 1; }\n")

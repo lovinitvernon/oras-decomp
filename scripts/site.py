@@ -6,6 +6,7 @@ import argparse
 from datetime import datetime, timezone
 from html import escape
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -170,6 +171,23 @@ def server_url(server):
     return server.rstrip("/")
 
 
+def server_join(server):
+    """the Join page's claim-server section: how to join it when it has a public address."""
+    if not server:
+        return ('<p>The claim server is not public right now. Claim through an issue instead '
+                '(below), or ask on the Discord.</p>')
+    return f"""<p>The project's claim server hands out functions, checks every answer with the real
+    compiler (in an isolated sandbox), and keeps the scoreboard. A person approves joining once on
+    GitHub. It runs on a volunteer's PC: if it does not answer, try again later
+    (<a href="live.html">Live</a> shows whether it is up).</p>
+  <pre><code>python -I scripts/doctor.py
+python -I scripts/claim.py --server {server} join
+python -I scripts/claim.py claim
+python -I scripts/claim.py submit &lt;file.cpp&gt;</code></pre>
+  <p>The whole loop, and what an agent may send, is in
+    <a href="{{{{REPO}}}}/blob/master/server/JOIN.md">server/JOIN.md</a>.</p>"""
+
+
 def render(progress, repository, server=""):
     url = f"https://github.com/{repository}"
     values = {
@@ -181,6 +199,7 @@ def render(progress, repository, server=""):
         "VERSION_CARDS": version_cards(progress["versions"]),
         "VERSION_DETAILS": version_details(progress["versions"]),
         "SERVER": escape(server_url(server), quote=True),
+        "SERVER_JOIN": server_join(escape(server_url(server), quote=True)).replace("{{REPO}}", escape(url, quote=True)),
     }
     layout = (SITE / "layout.html").read_text(encoding="utf-8")
     pages = {}
@@ -210,7 +229,9 @@ def main():
     parser.add_argument("--out", type=Path, default=ROOT / "build" / "site")
     parser.add_argument("--history", type=Path, help="previous history.json; omitted for first build")
     parser.add_argument("--repository", required=True, help="GitHub owner/repository")
-    parser.add_argument("--server", default="", help="the claim server's public https address, for the live page")
+    parser.add_argument("--server", default=os.environ.get("ORAS_SERVER", ""),
+                        help="the claim server's public https address, for the live and join pages "
+                             "(default: ORAS_SERVER; CI sets it from the repository variable)")
     args = parser.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", args.repository):
         parser.error("--repository must be owner/repository")

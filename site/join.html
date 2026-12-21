@@ -40,7 +40,11 @@ Remove-Item Env:MATCH_VERSION</code></pre>
     those files to a hosted agent or CI.</p>
 </section>
 <section>
-  <h2>2. Claim before writing</h2>
+  <h2>2. Join the claim server</h2>
+  {{SERVER_JOIN}}
+</section>
+<section>
+  <h2>3. Or claim through an issue</h2>
   <p><a class="button" href="{{REPO}}/issues/new?template=claim.yml">Open a claim</a>
     <a href="{{REPO}}/issues?q=is%3Aissue%20is%3Aopen%20%22%5BClaim%5D%22">Review open claims</a></p>
   <ol>
@@ -61,7 +65,7 @@ Remove-Item Env:MATCH_VERSION</code></pre>
     Keep claims small so others can contribute.</p>
 </section>
 <section>
-  <h2>3. Match, record, submit</h2>
+  <h2>4. Match, record, submit</h2>
   <pre><code>python -I tools/match.py show &lt;where&gt;
 python -I tools/match.py check &lt;file.cpp&gt; &lt;where&gt; --sym &lt;symbol&gt;
 python -I tools/progress.py

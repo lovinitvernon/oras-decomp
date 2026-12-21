@@ -1,17 +1,29 @@
 """the ORAS claim server. run from the project's root:
 
     python -m server serve [--host 127.0.0.1] [--port 8780] [--no-verify] [--no-derived]
+                           [--worker | --no-sandbox] [--public] [--trust-proxy]
     python -m server adduser <github login> [--tier N]     a key without GitHub (soft launch, tests)
     python -m server block <login> | unblock <login>
     python -m server flags                                  open flags and messages
     python -m server accepted                               verified submissions: waiting, held, integrated
     python -m server blockers [--limit N]                   what stops several functions from compiling
+    python -m server blockers --resolve KIND ENTITY [--how TEXT] | --reopen KIND ENTITY
+    python -m server efficiency                             verified bytes per hour, submission, attempt, token
+    python -m server automate [--count N] [--tries N] [--name NAME] [--dry-run]
+                                                            the automation lane on route `automation`
+    python -m server sandbox check|audit|protect|unprotect  the compiler sandbox (server/sandbox.py)
+    python -m server worker check                           the isolated compiler worker (server/worker.py)
+    python -m server security-check [--simulate]            the public deployment requirements (security.py)
     python -m server routes                                 the open functions by route and size band
     python -m server integrate [--limit N] [--commit] [--push] [--retry]
                                                             move the waiting ones into src/ and the ledgers
 
 serve needs the maintainer's own copy of the game and the compiler here (it is the verify
-host); --no-verify refuses every submission instead, for trying the rest without them.
+host); --no-verify refuses every submission instead, for trying the rest without them. every
+compile runs in the sandbox, or with --worker in the isolated worker (Windows Sandbox: no host
+drive, no network); --no-sandbox is for loopback only. any address but loopback needs --public,
+--worker and a passing security check of this code (server/security.py): public deployment
+stays off until the maintainer has verified it.
 state: build/server/server.sqlite. ORAS_GITHUB_CLIENT_ID opens joining through GitHub.
 """
 import argparse
@@ -32,6 +44,10 @@ def main():
     s.add_argument("--no-verify", action="store_true")
     s.add_argument("--no-derived", action="store_true",
                    help="packets without the two facts worked out from the game (calls, same_code)")
+    s.add_argument("--no-sandbox", action="store_true", help="compile without the sandbox (loopback only)")
+    s.add_argument("--worker", action="store_true", help="compile in the isolated worker (Windows Sandbox)")
+    s.add_argument("--public", action="store_true", help="listen beyond loopback (needs a passing security check)")
+    s.add_argument("--trust-proxy", action="store_true", help="take addresses from X-Forwarded-For of a local proxy")
     s = sub.add_parser("adduser")
     s.add_argument("login")
     s.add_argument("--tier", type=int, default=0)
@@ -39,7 +55,23 @@ def main():
         sub.add_parser(name).add_argument("login")
     sub.add_parser("flags")
     sub.add_parser("accepted")
-    sub.add_parser("blockers").add_argument("--limit", type=int, default=40)
+    s = sub.add_parser("blockers")
+    s.add_argument("--limit", type=int, default=40)
+    s.add_argument("--resolve", nargs=2, metavar=("KIND", "ENTITY"))
+    s.add_argument("--reopen", nargs=2, metavar=("KIND", "ENTITY"))
+    s.add_argument("--how", default="resolved by a maintainer")
+    sub.add_parser("efficiency")
+    s = sub.add_parser("automate")
+    s.add_argument("--count", type=int, default=20)
+    s.add_argument("--tries", type=int, default=300)
+    s.add_argument("--name")
+    s.add_argument("--dry-run", action="store_true")
+    s = sub.add_parser("sandbox")
+    s.add_argument("action", choices=["check", "audit", "protect", "unprotect"])
+    s = sub.add_parser("worker")
+    s.add_argument("action", choices=["check"])
+    s = sub.add_parser("security-check")
+    s.add_argument("--simulate", action="store_true")
     sub.add_parser("routes")
     s = sub.add_parser("integrate", help="see server/integrate.py")
     s.add_argument("--limit", type=int)
@@ -77,12 +109,77 @@ def main():
     elif a.cmd == "integrate":
         from .integrate import Integrator
         Integrator(ROOT, store, git=os.environ.get("ORAS_GIT", "git")).integrate(a.limit, a.retry, a.commit or a.push, a.push)
+    elif a.cmd == "sandbox":
+        sys.path.insert(0, str(ROOT / "tools"))
+        import config
+        from . import sandbox
+        if a.action == "check":
+            ok, rows = sandbox.check(sandbox.Sandbox(), root=ROOT, cc=config.DEFAULT_CC)
+            for what, want, got in rows:
+                print(f"{'ok ' if (got or '').startswith(want) else 'BAD'} {what}: wants {want}, got {got}")
+            print("the sandbox holds" if ok else "the sandbox does NOT hold: see BAD rows (sandbox protect?)")
+            sys.exit(0 if ok else 1)
+        if a.action == "audit":
+            box = sandbox.Sandbox()
+            folders = [str(ROOT / f) for f in sandbox.PROTECT] + sandbox.extra_folders()
+            folders = [f for f in folders if Path(f).exists()]
+            seen, readable = sandbox.audit(folders, box, skip=[str(box.base)])
+            print(f"{'ok ' if not readable else 'BAD'} read: {len(readable)} of {seen} protected entries readable by the sandbox")
+            for p in readable[:20]:
+                print("    " + p)
+            seen_w, writable = sandbox.audit([str(ROOT)], box, want=sandbox.WRITE, skip=[str(box.base)])
+            print(f"{'ok ' if not writable else 'BAD'} write: {len(writable)} of {seen_w} entries of the repository writable by the sandbox")
+            for p in writable[:20]:
+                print("    " + p)
+            sys.exit(0 if not readable and not writable else 1)
+        for rel, ok, msg in sandbox.protect(ROOT, undo=a.action == "unprotect"):
+            print(f"{'ok ' if ok else 'BAD'} {rel}: {msg}")
+    elif a.cmd == "worker":
+        from . import worker
+        w = worker.Worker()
+        try:
+            ok, rows = worker.check(w)
+        finally:
+            w.close()
+        for what, good, ev in rows:
+            print(f"{'ok ' if good else 'BAD'} {what}: {ev}")
+        print("the worker is isolated" if ok else "the worker is NOT isolated: see BAD rows")
+        sys.exit(0 if ok else 1)
+    elif a.cmd == "security-check":
+        sys.path.insert(0, str(ROOT / "tools"))
+        import config
+        from . import security
+        report = security.run(ROOT, cc=config.DEFAULT_CC, simulate=a.simulate)
+        for r in report["rows"]:
+            print(f"{'ok ' if r['ok'] else 'BAD'} {r['requirement']}: {r['evidence']}")
+        print(f"worker code {report['worker_code']} (an independent review names it in build/server/worker-review.txt)")
+        print(f"code {report['code']}: " + ("public deployment may be enabled by the maintainer (serve --public)"
+                                            if report["ok"] else "public deployment stays disabled"))
+        sys.exit(0 if report["ok"] else 1)
+    elif a.cmd == "automate":
+        from .verify import RunnerVerifier
+        from .sandbox import Sandbox
+        from . import automate
+        core = build(store, RunnerVerifier(Sandbox()), derived=True)
+        automate.run(core, ROOT, a.count, a.tries, a.name, a.dry_run)
+    elif a.cmd == "efficiency":
+        import json
+        core = build(store, verifier=None, derived=True)
+        print(json.dumps(core.efficiency(), indent=1))
     elif a.cmd in ("blockers", "routes"):
         core = build(store, verifier=None, derived=True)
-        if a.cmd == "blockers":
+        if a.cmd == "blockers" and (a.resolve or a.reopen):
+            if a.resolve:
+                back = core.resolve_blocker(*a.resolve, how=a.how)
+                print(f"resolved; {len(back)} functions back in their lanes" if back else
+                      "no open blocker of that kind and entity (python -m server blockers lists them)")
+            else:
+                print("reopened" if core.reopen_blocker(*a.reopen) else "no such blocker")
+        elif a.cmd == "blockers":
             for r in core.blockers()[:a.limit]:
                 print(f"{r['open_bytes']:7} B open in {r['open_functions']:4} of {r['functions']:4} functions "
-                      f"({r['attempts']:5} attempts)  {r['kind']:21} {r['entity']}"
+                      f"({r['attempts'] if r['attempts'] is not None else '-':>5} attempts, {r.get('parked', 0)} parked)  "
+                      f"{r['category']:13} {r['kind']:22} {r['entity']}"
                       + (f"   open: {', '.join(r['open_examples'])}" if r["open_examples"] else ""))
         else:
             for r in core.router.breakdown():
@@ -94,23 +191,65 @@ def main():
         from .work import Work
         sys.path.insert(0, str(ROOT / "tools"))
         import config
+        loopback = a.host in ("127.0.0.1", "::1", "localhost")
+        if not loopback:
+            from .security import public_allowed
+            allowed, why = public_allowed()
+            if not a.public or not allowed or not a.worker or a.no_verify:
+                sys.exit("refused: public deployment is disabled until it is verified. "
+                         + ("; ".join(why) if why else "") + ("" if a.public else "; --public was not given")
+                         + ("; it needs the isolated worker (--worker) and the verify host"
+                            if not a.worker or a.no_verify else ""))
         if a.no_verify:
             def verifier(sid, where, answer):
                 raise Refused("this server runs without a verify host")
             verifier.refuses = True
         else:
             from .verify import RunnerVerifier
-            verifier = RunnerVerifier()
+            box = None
+            if a.worker:
+                from .worker import Worker, WorkerError
+                try:
+                    box = Worker()
+                except WorkerError as e:
+                    sys.exit(f"the isolated worker cannot be set up ({e})")
+            elif not a.no_sandbox:
+                from .sandbox import Sandbox, SandboxError
+                try:
+                    box = Sandbox()
+                except SandboxError as e:
+                    sys.exit(f"the compiler sandbox cannot be set up ({e}); --no-sandbox runs without it, on loopback only")
+            verifier = RunnerVerifier(box)
         client = os.environ.get("ORAS_GITHUB_CLIENT_ID")
         core = build(store, verifier, derived=not a.no_derived)
         srv = make_server(core, Join(store, GitHub(client) if client else None), a.host, a.port,
-                          Path(__file__).with_name("TERMS.md"))
+                          Path(__file__).with_name("TERMS.md"), trust_proxy=a.trust_proxy)
         print(f"claim server on http://{a.host}:{a.port}  ({len(core.work.open)} open functions, "
-              f"joining through GitHub {'on' if client else 'off'}, verify host {'off' if a.no_verify else 'on'})", flush=True)
+              f"joining through GitHub {'on' if client else 'off'}, verify host {'off' if a.no_verify else 'on'}, "
+              f"compiles {'nowhere' if a.no_verify else 'in the isolated worker' if a.worker else 'unsandboxed' if a.no_sandbox else 'in the sandbox'})",
+              flush=True)
         try:
             srv.serve_forever()
         except KeyboardInterrupt:
             pass
+        finally:
+            if hasattr(box if not a.no_verify else None, "close"):
+                box.close()
+
+
+def strategy_targets():
+    """the open functions a template strategy of scripts/catalog.toml applies to and was not
+    tried at (scripts/research_queue.py's `strategy` reason): route `automation`. empty when the
+    research queue cannot be read here (no report or attempts store)."""
+    try:
+        sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "tools" / "local")]
+        import research_queue
+        ranked = research_queue.build()
+        from .integrate import norm
+        return {norm(research_queue.where(r)) for _, r, _, why in ranked if any(w.startswith("strategy ") for w in why)}
+    except Exception as e:     # the queue is the maintainer's research tooling: routing goes on without it
+        print(f"routing without template strategies ({type(e).__name__}: {e})", file=sys.stderr)
+        return set()
 
 
 def build(store, verifier, derived):
@@ -131,11 +270,13 @@ def build(store, verifier, derived):
         from . import leases
         v = config.VERSION
         kw = {"leases": leases.LocalLeases(attempts, v), "tried": lambda w: leases.tried(attempts, v, w),
-              "notes": lambda: leases.error_notes(attempts, v)}
+              "notes": lambda: leases.error_notes_timed(attempts, v), "latest": lambda: leases.latest(attempts, v),
+              "local_efficiency": lambda: leases.efficiency(attempts, v, work.sizes)}
         near = leases.near_misses(attempts, v)
     else:
         near = {}
-    router = Router(work, context.leads, near)
+    router = Router(work, context.leads, near, strategy_targets())
+    kw["near"] = near
     return Core(store, work, verifier, context=context, router=router,
                 service={"verify_host": verifier is not None and not getattr(verifier, "refuses", False),
                          "derived_context": derived, "attempts_store": attempts.is_file()}, **kw)

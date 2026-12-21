@@ -18,13 +18,21 @@ def norm(where):
 
 
 class RunnerVerifier:
-    def __init__(self):
+    """sandbox: a server/sandbox.py Sandbox every compile runs in (the default of `serve`), or
+    None, which compiles as the maintainer: loopback only (server/__main__.py)."""
+
+    def __init__(self, sandbox=None):
         for folder in ("tools", "scripts"):
             if str(ROOT / folder) not in sys.path:
                 sys.path.insert(0, str(ROOT / folder))
         import config
+        import match
         import runner
         self.runner = runner
+        self.sandbox = sandbox
+        if sandbox is not None:
+            from .sandbox import install
+            install(sandbox, match, config)
         self.imports = config.BUILD / "runner" / "imports"
         self.inbox = config.BUILD / "server" / "inbox"
         self.inbox.mkdir(parents=True, exist_ok=True)

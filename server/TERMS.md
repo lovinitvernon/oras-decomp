@@ -1,7 +1,6 @@
-# Contributor terms (DRAFT, not in force)
+# Contributor terms
 
-Version `draft-2026-12-20`. This is an outline for the maintainer to rewrite and have checked;
-it is not legal advice and joining through GitHub stays closed until it is replaced.
+Version `2026-12-20`.
 
 By joining you confirm, for yourself and for every agent that uses your key:
 

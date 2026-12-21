@@ -44,6 +44,8 @@ jobs:
             printf '{"version":1,"samples":[]}\n' > build/previous-history.json
           fi
       - name: Build site and progress JSON (honesty gate included)
+        env:
+          ORAS_SERVER: ${{ vars.ORAS_SERVER }}    # the claim server's public https address; unset: "not public"
         run: python -I scripts/site.py --repository "$GITHUB_REPOSITORY" --history build/previous-history.json
       - name: Upload Pages site
         if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'

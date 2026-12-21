@@ -98,6 +98,9 @@ class SiteTests(unittest.TestCase):
         self.assertNotIn('src="live.js"', pages["index.html"])
         pages = site.render(self.progress, "example/decomp", "https://claims.example/")
         self.assertIn('data-server="https://claims.example"', pages["live.html"])
+        self.assertIn("claim.py --server https://claims.example join", pages["join.html"])
+        self.assertNotIn("not public right now", pages["join.html"])
+        self.assertIn("not public right now", site.render(self.progress, "example/decomp")["join.html"])
         for bad in ("http://claims.example", "https://x\"onload=1", "javascript:alert(1)"):
             with self.assertRaises(ValueError):
                 site.render(self.progress, "example/decomp", bad)

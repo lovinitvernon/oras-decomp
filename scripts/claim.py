@@ -36,6 +36,14 @@ STATE = ROOT / "build" / "claim"
 LINE = re.compile(r"^[ \t]*(?://|/\*)![ \t]*(\S+)[ \t]+(\S+)((?:[ \t]+\w+=\S+)*)", re.M)
 
 
+class TooMany(SystemExit):
+    """the server's 429: wait `after` seconds and ask again."""
+
+    def __init__(self, message, after):
+        super().__init__(message)
+        self.after = after
+
+
 class Client:
     def __init__(self, server=None, state=STATE, opener=urllib.request.urlopen):
         self.state, self.opener = Path(state), opener
@@ -71,6 +79,12 @@ class Client:
                 why = json.loads(e.read()).get("error")
             except ValueError:
                 why = None
+            if e.code == 429:
+                try:
+                    after = max(1, int(e.headers.get("Retry-After") or 10))
+                except ValueError:
+                    after = 10
+                raise TooMany(f"refused (429): {why or e.reason}", after)
             raise SystemExit(f"refused ({e.code}): {why or e.reason}")
         except urllib.error.URLError as e:
             raise SystemExit(f"{self.server} does not answer: {e.reason}")
@@ -122,10 +136,15 @@ def join(c, out=print, sleep=time.sleep):
     out(f"\nOpen {started['verification_uri']} and enter the code {started['user_code']}\n")
     while True:
         sleep(started.get("interval", 5) + 1)
-        got = c.call("/v1/join/poll", {"poll": started["poll"]}, auth=False)
+        try:
+            got = c.call("/v1/join/poll", {"poll": started["poll"]}, auth=False)
+        except TooMany as e:            # asked too often: wait, the code stays valid
+            sleep(min(e.after, 60))
+            continue
         if got["status"] == "joined":
             c.keep(got["key"])
-            out(f"joined as {got['login']}; the key is kept in {c.state.relative_to(ROOT).as_posix()}/key")
+            where = c.state.relative_to(ROOT).as_posix() if c.state.is_relative_to(ROOT) else str(c.state)
+            out(f"joined as {got['login']}; the key is kept in {where}/key")
             return
 
 
