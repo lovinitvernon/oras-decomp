@@ -105,6 +105,26 @@ section[id], h2[id] { scroll-margin-top: 5rem; }
 .terminal { border-left-color: var(--gold); }
 .terminal code { color: #c9d6ea; }
 .prompt-line { color: var(--gold); }
+/* What is hard: a blueprint, its dependents, and the failure bars */
+.blueprint { display: grid; grid-template-columns: auto 1fr; gap: 1rem 1.4rem; align-items: start; padding: 1.2rem 1.4rem;
+  background: var(--panel); border: 1px solid var(--line); border-radius: .9rem; margin: 1rem 0; }
+.class-box { margin: 0; border-left-color: var(--gold); }
+.class-box .unknown { color: var(--ruby); }
+.deps { display: flex; flex-wrap: wrap; gap: .45rem; align-content: flex-start; }
+.deps span { font-family: var(--mono); font-size: .85rem; padding: .3rem .6rem; border: 1px solid var(--ruby);
+  border-radius: .35rem; color: #ffb3c1; background: rgba(255, 90, 120, .1); }
+.deps .fix { flex-basis: 100%; margin: .4rem 0 0; font-family: var(--mono); color: var(--gold); }
+.blueprint .caption { grid-column: 1 / -1; margin: 0; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--faint); }
+.fail-bars p { display: grid; grid-template-columns: 13rem 1fr 3.5rem; gap: 1rem; align-items: center; margin: .5rem 0; }
+.fail-bars span:first-child { font-family: var(--mono); font-size: .88rem; color: var(--muted); }
+.fail-bars .track { height: 1.3rem; border-radius: .3rem; background: rgba(255, 255, 255, .06); overflow: hidden; }
+.fail-bars .track span { display: block; height: 100%; min-width: 3px; }
+.fail-bars b { font-family: var(--mono); text-align: right; }
+.b-ruby { background: var(--ruby); } .b-gold { background: var(--gold); } .b-sapphire { background: var(--sapphire); }
+.b-violet { background: #b59cff; }
+.callout .figure { font-family: var(--mono); font-size: 2.2rem; font-weight: 800; color: var(--gold); margin: 0 0 .3rem; line-height: 1.1; }
+.callout strong { display: block; }
 .more { margin: 1rem 0; padding: .2rem 1.2rem; background: var(--panel); border: 1px solid var(--line); border-radius: .7rem; }
 .more summary { cursor: pointer; padding: .7rem 0; font-weight: 700; }
 .more summary::marker { color: var(--gold); }
@@ -274,6 +294,9 @@ svg .bar:hover { opacity: 1; }
   .route-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps, .steps.steps-5, .callouts, .two { grid-template-columns: 1fr; }
   .glossary { grid-template-columns: 1fr; gap: .2rem; }
+  .blueprint { grid-template-columns: 1fr; }
+  .fail-bars p { grid-template-columns: 1fr 3rem; }
+  .fail-bars .track { grid-row: 2; grid-column: 1 / -1; }
   .glossary dd { margin-bottom: .6rem; }
   .drop-menu { position: fixed; left: 1rem; right: 1rem; top: auto; min-width: 0; }
   .tiers ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }

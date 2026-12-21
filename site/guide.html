@@ -117,20 +117,49 @@ int Meter_Add(Meter* m, int amount)
 
 <section id="hard" aria-labelledby="hard-title">
   <h2 id="hard-title">What is hard</h2>
-  <div class="callouts">
-    <div class="callout"><strong>Missing classes</strong><p>Most failures are not about the function itself but
-      about what it uses: a class whose fields or virtual functions are not known yet. One fixed header can
-      unblock dozens of functions, so the front page lists these <em>shared blockers</em>.</p></div>
-    <div class="callout"><strong>The last word</strong><p>An answer can be right in meaning and still differ in
-      one register or one instruction order. Declaration order, types and expression shape all change what the
-      compiler emits.</p></div>
-    <div class="callout"><strong>Size</strong><p>Scripts match most tiny functions but only 2 of 583 tried at
-      129&ndash;256 bytes. The bytes left are mostly in large functions, which is why progress is counted in bytes,
-      not functions.</p></div>
+  <h3>Most failures are missing blueprints</h3>
+  <div class="blueprint" role="img" aria-label="Illustration: one class with an unknown field, and the functions that cannot be built until it is known.">
+    <pre class="class-box"><code>class Meter
+  id
+  <span class="unknown">??? unknown field</span>
+  value
+  limit</code></pre>
+    <div class="deps">
+      <span>Add &#10007;</span><span>Reset &#10007;</span><span>IsFull &#10007;</span><span>Drain &#10007;</span>
+      <span>Load &#10007;</span><span>Save &#10007;</span><span>Copy &#10007;</span>
+      <p class="fix">&rsaquo; fill in the missing field</p>
+    </div>
+    <p class="caption">Illustration (made up): one blueprint and the functions that depend on it</p>
   </div>
-  <p>Our own measurements: an off-the-shelf local model (<code>qwen3-coder:30b</code>) matched 11 of 20 known
-    functions, all 12 bytes or less, and none of 37 open ones. Larger work needs stronger models and good
-    packets.</p>
+  <p>Functions share <em>blueprints</em>: the class declarations in <code>include/</code> that describe the game's
+    objects. When one lacks a field, every function that touches it fails to build, however good the AI is. That is
+    what happened in try 1 above. Fixing one blueprint unblocks many functions at once, which is why the front page
+    lists <a href="index.html#blockers-title">shared blockers</a>.</p>
+  <details class="more" open><summary>What failed builds actually are</summary>
+    <div class="fail-bars">
+      <p><span>Blueprint gaps</span><span class="track"><span style="width:43.2%" class="b-ruby"></span></span><b>43 %</b></p>
+      <p><span>The source's own mistakes</span><span class="track"><span style="width:40.6%" class="b-gold"></span></span><b>41 %</b></p>
+      <p><span>Wrong declarations</span><span class="track"><span style="width:14.8%" class="b-sapphire"></span></span><b>15 %</b></p>
+      <p><span>Compiler settings</span><span class="track"><span style="width:1.4%" class="b-violet"></span></span><b>1 %</b></p>
+    </div>
+    <p class="hint">The first error of 1,524 failed builds in this project's attempts store (20 Dec 2026).
+      <b>Blueprint gaps</b>: an incomplete type, a missing class or field. <b>Own mistakes</b>: unfinished source,
+      an undefined name. Left out: 23,611 "already defined" errors that only happen when scripts build many
+      functions in one file.</p>
+  </details>
+
+  <h3>Three more things we learned</h3>
+  <div class="callouts">
+    <div class="callout"><p class="figure">50 %</p><strong>The rest is the big stuff</strong><p>Half of the open
+      bytes sit in the 12 % of functions over 511 bytes (4,232 of 34,141). That is why progress is counted in bytes:
+      a function count would flatter the easy part.</p></div>
+    <div class="callout"><p class="figure">2 of 583</p><strong>Scripts stop early</strong><p>Pattern scripts match
+      10 % of open functions at 65&ndash;128 bytes, but only 2 of 583 tried at 129&ndash;256. Past that, it takes a
+      model that understands the code.</p></div>
+    <div class="callout"><p class="figure">0 of 37</p><strong>An off-the-shelf model is not enough</strong><p>Our
+      local <code>qwen3-coder:30b</code> matched 11 of 20 known functions, all 12 bytes or less, and none of 37 open
+      ones. A model trained on this project's own matches is the next experiment.</p></div>
+  </div>
 </section>
 
 <section id="start" aria-labelledby="start-title">
