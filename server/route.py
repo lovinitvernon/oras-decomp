@@ -1,16 +1,18 @@
 """who should take a function, and in what order: the claim server's task allocation.
 
 every open function gets a *route*, the cheapest kind of solver that can still match it with
-full verification (scripts/foundation.md § Who does what, and FNVDecomp's size lanes):
+full verification (scripts/foundation.md § Who does what, and FNVDecomp's four size tiers;
+the bounds are the owner's decision of 2026-12-21):
 
     automation   its closest recorded attempt differs by a word or two, or a template strategy
                  of scripts/catalog.toml applies and was not tried: the server's own automation
                  lane takes it (server/automate.py: the strategies and the permuter), not a
                  person. once that lane has failed at it, it takes its size's route
-    local        up to LOCAL_MAX bytes: a local model (measured: it matched nothing above 12 B)
-    economical   up to ECONOMICAL_MAX bytes, or up to LEAD_MAX with a matched lead: an
-                 inexpensive model
-    advanced     the rest, and one that failed for others: a top model, and shared
+    local        under 256 B (LOCAL_MAX): "our own AI", the project's local model (measured: it
+                 matched nothing above 12 B so far, foundation.md § Local model; the bound is a
+                 decision, not a measurement)
+    economical   256 to 511 B (ECONOMICAL_MAX): low-cost AIs
+    advanced     512 B and up, and one that failed for others: top AIs, and shared
                  architecture work (classes, headers)
 
 the lanes are those of docs/findings/platform-roadmap.md (R1: Pattern, Local AI, Standard,
@@ -38,20 +40,34 @@ import re
 from collections import Counter, defaultdict
 
 ROUTES = ("automation", "local", "economical", "advanced")
-LOCAL_MAX = 16              # bytes: the local model matched nothing above 12 B (foundation.md § Local model)
-ECONOMICAL_MAX = 128        # scripts match 10 % at 65-128 B and 2 of 583 at 129-256 B (platform-roadmap.md)
-LEAD_MAX = 256              # a matched lead brings a function up to this size into `economical`
+# the owner's tiers of 2026-12-21, after FNVDecomp's: not measured bounds. for the record, the
+# local model matched nothing above 12 B (foundation.md § Local model), and scripts matched 10 %
+# at 65-128 B and 2 of 583 at 129-256 B (platform-roadmap.md)
+LOCAL_MAX = 255             # bytes: under 256 B, "our own AI"
+ECONOMICAL_MAX = 511        # 256-511 B, low-cost AIs; 512 B and up is `advanced`
+# the project's own local model is off (owner, 16 Dec 2026: foundation.md § Local model), so nothing
+# works the `local` route by itself: until it runs, a claim for `economical` also takes `local` work,
+# its own route's first (owner, 2026-12-21). Set True once a local model claims `local` again.
+LOCAL_MODEL_ON = False
+
+
+def takes(route):
+    """the routes a claim for `route` may be given, its own first."""
+    if route == "economical" and not LOCAL_MODEL_ON:
+        return ("economical", "local")
+    return (route,)
 NEAR_MISS = 2               # words differing in the closest attempt: the permuter's work
 ESCALATE_AFTER = 3          # failed submissions at one function
 MIN_SAMPLES, LOW_RATE = 20, 0.05
 
 
-def base_route(size, lead=False, near=None, strategy=False):
+def base_route(size, near=None, strategy=False):
+    """the route by size alone (a lead now orders a route's functions, score(), and moves none)."""
     if (near is not None and near <= NEAR_MISS) or strategy:
         return "automation"
     if size <= LOCAL_MAX:
         return "local"
-    if size <= ECONOMICAL_MAX or (lead and size <= LEAD_MAX):
+    if size <= ECONOMICAL_MAX:
         return "economical"
     return "advanced"
 
@@ -76,8 +92,8 @@ class Router:
             self.facts[where] = {"lead": lead, "same_code": bool(f.get("same_code")),
                                  "same_slot": bool(f.get("same_slot")), "class_matched": bool(f.get("same_class")),
                                  "open_twins": f.get("open_twins") or [],
-                                 "route": base_route(row["size"], lead, self.near.get(where), where in self.strategy),
-                                 "after_automation": base_route(row["size"], lead)}
+                                 "route": base_route(row["size"], self.near.get(where), where in self.strategy),
+                                 "after_automation": base_route(row["size"])}
 
     # what the store knows: failures per function, success per route and band
 
@@ -147,22 +163,24 @@ class Router:
                 "open_twins": len(f["open_twins"])}
 
     def pick(self, candidates, route=None, failures=None, rates=None, busy=frozenset()):
-        """candidates (open <where>s) in claim order; with route, only that route's, and without one
-        every route but `automation` (the scripts' work: asked for by name only). busy: <where>s
-        someone else works on, whose open twins are left alone so two people never solve one shape."""
+        """candidates (open <where>s) in claim order; with route, only the routes it takes (takes():
+        its own first), and without one every route but `automation` (the scripts' work: asked for
+        by name only). busy: <where>s someone else works on, whose open twins are left alone so two
+        people never solve one shape."""
         blocked = set(self.parked)
         for w in busy:
             blocked.update(self.facts.get(w, {}).get("open_twins", []))
+        accepted = takes(route) if route else None
         out = []
         for w in candidates:
             if w not in self.facts or w in blocked:
                 continue
             r = self.route(w, failures, rates)[0]
-            if (route and r != route) or (not route and r == "automation"):
+            if (accepted and r not in accepted) or (not route and r == "automation"):
                 continue
-            out.append(w)
-        out.sort(key=lambda w: (-self.score(w, failures), w))
-        return out
+            out.append((accepted.index(r) if accepted else 0, w))
+        out.sort(key=lambda rw: (rw[0], -self.score(rw[1], failures), rw[1]))
+        return [w for _, w in out]
 
     def breakdown(self, failures=None, rates=None, taken=frozenset()):
         """open functions by route and band: the complexity table of the dashboard."""
