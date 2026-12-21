@@ -8437,6 +8437,7 @@ code.bin:0x0013F964,sub_0013F964,src/main/unsorted/sub_0013F964.cpp,d51779e92235
 0x0014EB40,sub_0014EB40,src/main/generated/tiny_000.cpp,eede86693c1673d3
 0x0014EB54,sub_0014EB54,src/main/generated/tiny_000.cpp,d756179359b6daae
 0x0014EBEC,sub_0014EBEC,src/main/generated/tiny_000.cpp,caa2082e121ebdde
+0x0014EF94,sub_0014EF94,src/main/unsorted/sub_0014EF94.cpp,30a2e5b39e54bb2b
 0x0014F840,sub_0014F840,src/main/generated/tiny_000.cpp,59e5af3fd993ae5b
 0x0014FB24,sub_0014FB24,src/main/generated/tiny_000.cpp,206537fe76a248b3
 0x0015006C,_ZNK2nn3nex9Holder1388GetSub78Ev,src/main/nn/nex/NexCore.cpp,e46ae942f6c4eb20
@@ -8856,6 +8857,7 @@ code.bin:0x001E8384,Unk_main_vtable_005D47C0D0Ev,src/main/unsorted/StructorBases
 code.bin:0x001E838C,Unk_main_vtable_005D47C0D2Ev,src/main/unsorted/StructorBases.cpp,d5af09f9388b85ed
 code.bin:0x001E8738,sub_001E8738,src/main/unsorted/sub_001E8738.cpp,f1867aebbf3149c2
 0x001E9910,sub_001E9910,src/main/generated/tiny_000.cpp,1ada10ca87db9b54
+0x001EBBE4,sub_001EBBE4,src/main/unsorted/sub_001EBBE4.cpp,c49d5312e4c8413b
 0x001EBD8C,sub_001EBD8C,src/main/generated/tiny_000.cpp,57bc0f2830ede8ec
 0x001EBD90,sub_001EBD90,src/main/generated/tiny_000.cpp,a352baa79c1fda80
 code.bin:0x001EBE38,Unk_main_vtable_005D4800C2Ej,src/main/unsorted/Structors.cpp,2a0368b30dbc03e4
@@ -11579,6 +11581,7 @@ code.bin:0x003EF0B8,sub_003EF0B8,src/main/unsorted/sub_003EF0B8.cpp,b00341701d8a
 0x003F067C,sub_003F067C,src/main/unsorted/sub_003F067C.cpp,0ed545b5b13ad901
 0x003F068C,5field5event19BattleDllReadThreadD1Ev,src/main/generated/dtors_000_part_000_1.cpp,937d08c3b8251cad
 0x003F0DD0,sub_003F0DD0,src/main/generated/tiny_003.cpp,b263d6a942e53ed9
+0x003F0E34,sub_003F0E34,src/main/unsorted/sub_003F0E34.cpp,60cd5ee5c3e29cd8
 0x003F1138,sub_003F1138,src/main/generated/tiny_003.cpp,6706d1e3e48f0a5b
 code.bin:0x003F1560,sub_003F1560,src/main/unsorted/sub_003F1560.cpp,1894aa73ebec43f0
 code.bin:0x003F15A0,sub_003F15A0,src/main/unsorted/sub_003F15A0.cpp,6c57e7bd4e97ab7d

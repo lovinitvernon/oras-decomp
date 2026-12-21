@@ -50,6 +50,12 @@ flags minus `--no_allow_fpreg_for_nonfpdata`:
 So the game holds code built with both settings of this flag: 74 recorded matches need it,
 this function needs it absent.
 
+## Also seen without float copies (21 Dec 2026)
+
+Three functions with no float in them match only without the flag (4.1/b1049, both versions):
+`0x001292C8` (908 B), `0x0033E184` (268 B) and `0x00415A94` (168 B). They are not recorded: the
+rule below does not cover them. See [decision 0010](../decisions/0010-fpreg-without-float-copies.md).
+
 ## Open
 
 - Which code uses which setting: by library, by source file, or by something else? The 74
