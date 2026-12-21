@@ -284,26 +284,24 @@ already in `src/`, and no reconstruction notes without consent.
 
 ## Public launch
 
-Public serving is **off**, and the code keeps it off: `serve` on anything but loopback exits
-unless it is given `--public` and `--worker`, without `--no-sandbox` or `--no-verify`, *and*
-`build/server/security.json` holds a passing `security-check` of the running code (same code
-hash), less than 7 days old (`server/security.py`; tested in `server.test_platform`).
+Public serving is **off** until the owner starts it. The code allows it only when `serve` is
+given `--public` and `--worker` (not `--no-verify`) *and* `build/server/security.json` holds a
+passing `security-check` of the running code (same code hash), less than 7 days old
+(`server/security.py`; tested in `server.test_platform`). Any change to `server/` or
+`scripts/runner.py` needs a new check.
 
 Two boundaries: the restricted-token sandbox, with `sandbox protect` on `orig/`, `knowledge/`,
 `build/`, `toolchain/`, `probes/` (`sandbox audit`: 0 readable; exact undo), and the compiler
 worker in Windows Sandbox, with no host drive or network ([compiler-worker.md](compiler-worker.md)).
-`security-check --simulate` on 20 Dec (code `48a7eb88fd0e352e`): 68 of 71 requirements met, among them every sandbox and worker
-isolation row (host files, mappings, links, network, deadlines, a fresh sandbox per job) and
-every simulated contributor (limits, include tricks, runaway compile, slow client, no game
-bytes or disassembly in any answer). **Failing**, each one a launch requirement:
 
-| Requirement | State | Who |
-|---|---|---|
-| The worker tested by someone other than its author | no `build/server/worker-review.txt` naming worker code `710fc8b4a3fccb67` | an independent tester (owner's request) |
-| Contributor terms final | `TERMS_VERSION` is `draft-2026-12-20`; [TERMS.md](../../server/TERMS.md) is a draft | maintainer |
-| Joining through GitHub | `ORAS_GITHUB_CLIENT_ID` not set; the device flow is tested only against a stand-in | maintainer: a GitHub OAuth app with device flow |
+`security-check --simulate`, 20 Dec 19:01 (code `18ed132f288a660e`): **all 71 requirements
+pass**: every sandbox and worker isolation row (host files, mappings, links, network,
+deadlines, a fresh sandbox per job), the worker's independent test
+(`build/server/worker-review.txt`), the final terms (`2026-12-20`, `f005a2f`), the GitHub OAuth
+app (its device flow answers), and every simulated contributor (limits, include tricks,
+runaway compile, slow client, no game bytes or disassembly in any answer).
 
-Outside the check, also before launch:
+Left before launch, none of it checked by the server:
 
 - **TLS**: a reverse proxy (`serve --trust-proxy`); the address to `site.py --server` for the Live page.
 - **One real GitHub sign-in** end to end, and one external contributor's practice match through
@@ -312,7 +310,7 @@ Outside the check, also before launch:
 - Game dumps elsewhere on the drive stay readable to the restricted token (no drive-wide deny,
   owner's ruling): the worker is the boundary for them.
 - **Omega Ruby** is checked at integration only, not on submit: accepted as is, or added.
-- The maintainer's decision, recorded in [decisions/](../decisions/).
+- The owner's decision, recorded in [decisions/](../decisions/), and the start itself.
 
 ## Stages
 
@@ -327,6 +325,6 @@ infrastructure component: every item extends `scripts/`, `server/`, the tools fo
 | 3 | Calibration run (R1) and first efficiency report (R3) | boundaries confirmed or moved, with the numbers here | maintainer's sessions |
 | 4 | R5 nightly regression and header gate | one nightly run green; a deliberate header break caught | verify host |
 | 5 | R6 views on the site | the views above live; bytes first | **done** (`3281f15`, `255ee41`); live numbers wait for a public server address |
-| 5a | Public access | every requirement under [Public launch](#public-launch) met; maintainer decides | sandbox, guard, limits, simulation, serve gate (`255ee41`), `sandbox protect` (`b7a211c`) and the isolated worker (`d4cd5d0`) **done**; independent worker test, terms, GitHub app and TLS left; **public stays off** |
+| 5a | Public access | every requirement under [Public launch](#public-launch) met; maintainer decides | sandbox, guard, limits, simulation, serve gate (`255ee41`), `sandbox protect` (`b7a211c`) and the isolated worker (`d4cd5d0`) **done**; independent worker test, terms (`f005a2f`) and GitHub app **done**: all 71 checks pass; TLS, a real sign-in, the owner's decision left; **not public** |
 | 6 | R4 dataset snapshot v1 and frozen evaluation sets | manifest, contamination check clean | scripts |
 | 7 | Fine-tuning investigation | only when the R4 gate holds | owner's decision |
