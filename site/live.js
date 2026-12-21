@@ -40,11 +40,12 @@ function rows(table, list, cells, empty) {
   for (const [i, item] of list.entries()) body.append(el("tr", {}, ...cells(item, i).map(c => el("td", {}, c))));
 }
 function setStatus(kind, label, text) {
-  statusEl.replaceChildren(el("span", { class: `pill pill-${kind}` }, label), " ", text);
+  statusEl?.replaceChildren(el("span", { class: `pill pill-${kind}` }, label), " ", text);
 }
 
 function service(s) {
   const facts = document.querySelector("#service-facts");
+  if (!facts) return;
   const svc = s.service || {};
   const up = svc.verify_host;
   setStatus(up ? "up" : "warn", up ? "verifying" : "no verify host",
@@ -65,6 +66,7 @@ function service(s) {
 
 function daily(list) {
   const box = document.querySelector("#daily");
+  if (!box) return;
   const data = [...list].reverse();          // the server sends newest first
   if (!data.length) { box.replaceChildren(el("p", { class: "empty" }, "No submissions yet.")); return; }
   const W = 460, H = 200, L = 52, B = 168, T = 18;
@@ -93,6 +95,7 @@ function daily(list) {
 
 function routes(list) {
   const box = document.querySelector("#routes");
+  if (!box) return;
   const order = ["automation", "local", "economical", "advanced"];
   const by = Object.fromEntries(order.map(r => [r, { functions: 0, bytes: 0, free: 0, with_lead: 0 }]));
   for (const c of list) for (const k of ["functions", "bytes", "free", "with_lead"]) by[c.route][k] += c[k];
@@ -118,6 +121,7 @@ function routes(list) {
 
 async function milestones() {
   const list = document.querySelector("#milestones");
+  if (!list) return;
   try {
     const r = await fetch("history.json");
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -153,6 +157,7 @@ let efficiencyData = null;
 function efficiency(e) {
   efficiencyData = e || null;
   const facts = document.querySelector("#efficiency-facts");
+  if (!facts) return;
   const o = e?.overall;
   if (!o || !o.work_units) {
     facts.replaceChildren(el("div", {}, el("dt", {}, "Efficiency"), el("dd", {}, "No work units yet.")));
@@ -184,7 +189,7 @@ document.querySelector("#efficiency-by")?.addEventListener("change", () => effic
 
 function offline(why) {
   for (const t of ["#board", "#models", "#recent", "#blockers", "#requeued", "#efficiency"]) rows(t, [], () => [], why);
-  for (const b of ["#daily", "#routes"]) document.querySelector(b).replaceChildren(el("p", { class: "empty" }, why));
+  for (const b of ["#daily", "#routes"]) document.querySelector(b)?.replaceChildren(el("p", { class: "empty" }, why));
 }
 
 // the last numbers seen: this browser's own copy, or the one saved when the site was built
@@ -214,7 +219,8 @@ function show(s) {
     "Nothing verified yet.");
   rows("#blockers", s.blockers || [], b => [b.category || "–", b.kind, b.entity, `${fmt(b.open_bytes)} B`,
     `${fmt(b.open_functions)} of ${fmt(b.functions)}`], "None found.");
-  document.querySelector("#blockers-parked").textContent = Number.isFinite(s.parked)
+  const parked = document.querySelector("#blockers-parked");
+  if (parked) parked.textContent = Number.isFinite(s.parked)
     ? `Parked behind a blocker now: ${fmt(s.parked)} function${s.parked === 1 ? "" : "s"}.` : "";
   rows("#requeued", s.requeued || [], q => [q.place, q.why, ago(q.time)], "Nothing returned yet.");
   efficiency(s.efficiency);

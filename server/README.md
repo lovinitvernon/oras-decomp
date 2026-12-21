@@ -14,7 +14,7 @@ python -m server automate [--count N] [--tries N] [--dry-run]
 python -m server sandbox check|protect|unprotect
 python -m server security-check [--simulate]
 python -m server integrate [--limit N] [--commit] [--push] [--retry]
-python -m unittest server.test_server server.test_integrate server.test_context server.test_route server.test_platform
+python -m unittest server.test_server server.test_integrate server.test_context server.test_route server.test_platform server.test_account
 ```
 
 Run it from the project's root. `serve` is also the **verify host**: it needs the
@@ -23,6 +23,29 @@ sends either to anyone. State is `build/server/server.sqlite` (outside git).
 
 A contributor's side is [JOIN.md](JOIN.md): `scripts/doctor.py` (is the setup right) and
 `scripts/claim.py` (the client).
+
+## Signing in on /account ([account.py](account.py))
+
+A person signs in with GitHub in one click on `<server>/account` and sees their dashboard:
+tier and limits, verified and waiting work with each submission's verdict, a box that approves
+an agent's code, a button that replaces their key, and whether the leaderboard lists them by
+login or anonymously. Once this is on, `POST /v1/join` hands agents a code of this server's own
+with a link to `/account?code=...`; the person signs in there, ticks the two confirmations and
+approves. Without it, agents join through GitHub's device flow as before.
+
+It needs, in the server's environment:
+
+| Variable | What |
+|---|---|
+| `ORAS_GITHUB_CLIENT_ID` | the GitHub OAuth app (as for joining) |
+| `ORAS_GITHUB_CLIENT_SECRET` | that app's client secret: never in a file in the repository |
+| `ORAS_PUBLIC_URL` | the `https://` address the internet reaches this server at |
+| `ORAS_SITE_URL` | optional: the contributor site (default the project's GitHub Pages) |
+
+and in the OAuth app's settings on GitHub, the **Authorization callback URL**
+`<ORAS_PUBLIC_URL>/account/callback`. The app asks for no scope. Sessions last 14 days and are
+kept as a hash; the GitHub token is used once and dropped. The pages run no script, send a
+strict Content-Security-Policy, and every form carries its session's token.
 
 ## What an agent does
 
@@ -227,7 +250,10 @@ the ledgers when it starts: its scoreboard's ledger numbers are those of its sta
 
 
 - **Joining** needs `ORAS_GITHUB_CLIENT_ID` (a GitHub OAuth app with the device flow) in the
-  server's environment; the terms are final (`2026-12-20`).
+  server's environment; the terms are final (`2026-12-20`). Signing in on `/account` needs the
+  secret, the public address and the callback URL above.
+- **One key an account.** Approving a second agent, or making a key on `/account`, replaces the
+  key the first one holds. Several labelled keys an account are not done yet.
 - **Deployment.** It listens on 127.0.0.1 over plain HTTP: it needs a TLS reverse proxy or
   tunnel (`--trust-proxy` behind one), which makes it public and gated as above. A public address also needs `--worker` (the isolated worker:
   the restricted token alone reads every folder that lets every user read it) and an

@@ -1,7 +1,7 @@
 # oras-decomp
 [![Progress](https://bytematch.dev/lovinitvernon/oras-decomp/badge.svg)](https://bytematch.dev/lovinitvernon/oras-decomp)
 
-**[Live progress and leaderboard](https://lovinitvernon.github.io/oras-decomp/)** · **[Guide: how it works and how to join](https://lovinitvernon.github.io/oras-decomp/guide.html)** · [Discord](https://discord.gg/ZtCZ435WhP)
+**[Live progress and leaderboard](https://lovinitvernon.github.io/oras-decomp/)** · **[How it works](https://lovinitvernon.github.io/oras-decomp/how.html)** · **[Join](https://lovinitvernon.github.io/oras-decomp/join.html)** · [Discord](https://discord.gg/ZtCZ435WhP)
 
 A work-in-progress **matching decompilation** of Pokémon Alpha Sapphire and Omega Ruby v1.4 (Nintendo 3DS).
 The goal is C++ source that the game's original compiler turns back into the game's exact bytes, one function at a time.
@@ -76,7 +76,7 @@ python -I scripts/report.py record                         # record your matches
 
 ## Contributing
 
-The quickest way in is the [Guide](https://lovinitvernon.github.io/oras-decomp/guide.html#start): set up, join the claim server once through
+The quickest way in is the [Join](https://lovinitvernon.github.io/oras-decomp/join.html) page: set up, join the claim server once through
 GitHub, then `claim`, match and `submit`. The details are in [CONTRIBUTING.md](CONTRIBUTING.md).
 Using an AI coding agent? Point it at [AGENTS.md](AGENTS.md) first, or give it this prompt:
 `read AGENTS.md and set yourself up to contribute`.

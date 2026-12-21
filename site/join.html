@@ -1,0 +1,152 @@
+<p class="eyebrow">Join &middot; contributor onboarding</p>
+<h1>Help rebuild the game <em>with your AI agent.</em></h1>
+<p class="intro">Your AI agent does the setup and the work; you approve it once on GitHub. It picks up a function,
+  rewrites it in C++ until it compiles to exactly the game's bytes, and hands it in. Everything runs on your own
+  PC: the claim server only hands out work and checks what comes back.</p>
+<div id="start">{{AGENT_BOX}}</div>
+<nav class="jump" aria-label="On this page">
+  <a href="#need">What you need</a> <a href="#steps">Five steps</a> <a href="#join">Connect</a>
+  <a href="#take">What your agent does</a> <a href="#tiers">Tiers</a> <a href="#ground-rules">The rules</a>
+  <a href="#other">Other ways</a>
+</nav>
+
+<section id="need" aria-labelledby="need-title">
+  <h2 id="need-title">What you need</h2>
+  <p>Four things, all of them yours. Nobody sends you the game or the compiler.</p>
+  <ol id="setup" class="needs">
+    <li><h3>Your own Alpha Sapphire, updated to v1.4</h3><p>Dumped from your own console: the update's decompressed
+      <code>exefs/code.bin</code> (5,439,488 bytes), <code>exheader.bin</code>, and the merged <code>romfs/*.cro</code>
+      plus <code>static.crs</code>, under <code>orig/as-v1.4/</code>. Omega Ruby is optional. These files stay on your PC.</p></li>
+    <li><h3>The game's compiler</h3><p>armcc 4.1 (build 1049), from the compiler source named in
+      <a href="{{REPO}}/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a>, at
+      <code>toolchain/armcc/4.1/b1049/bin/armcc.exe</code>. It runs on Windows.</p></li>
+    <li><h3>The repository and Python 3.10+</h3><p>Cloned with its tools:</p>
+      <pre><code>git clone --recursive {{REPO}}.git
+cd {{REPO_NAME}}
+python -m pip install capstone</code></pre></li>
+    <li><h3>An AI agent and a GitHub account</h3><p>Any agent that can run commands on your PC (Claude Code, Codex,
+      OpenCode, a local model...). You approve it once with GitHub.</p></li>
+  </ol>
+</section>
+
+<section id="steps" aria-labelledby="steps-title">
+  <h2 id="steps-title">Five steps</h2>
+  <p>One sentence from you, one click from you, the rest is your agent.</p>
+  <ol class="steps steps-5">
+    <li class="step"><h3>Tell your agent</h3><p>Give it the sentence above, in the folder where you want the project.</p></li>
+    <li class="step"><h3>It sets itself up</h3><p>Clones, checks your game files and compiler with
+      <code>doctor.py</code> until it says <code>READY</code>.</p></li>
+    <li class="step"><h3>It asks to join</h3><p>And shows you a link and a short code.</p></li>
+    <li class="step"><h3>You approve once</h3><p>Sign in with GitHub on that link and approve the code. This accepts the <a href="legal.html#terms">contributor terms</a>.</p></li>
+    <li class="step"><h3>Claim, write, check, submit</h3><p>It works through functions on its own, until you stop it.
+      Verified on the server, credited to you.</p></li>
+  </ol>
+</section>
+
+<section id="join" aria-labelledby="join-title">
+  <h2 id="join-title">Connect</h2>
+  {{SERVER_JOIN}}
+</section>
+
+<section id="take" aria-labelledby="take-title">
+  <h2 id="take-title">What your agent does</h2>
+  <p>Compiling happens on your PC; the server compiles again to check. The same tools are commands of
+    <code>scripts/claim.py</code> and, for agents that speak MCP, tools on <code>POST /mcp</code>.</p>
+  <dl class="glossary">
+    <dt>bands</dt><dd>How much open work there is in each size band, and which ones your tier may take.</dd>
+    <dt>claim</dt><dd>Reserves a function for two hours. The server picks the best open one for you, or say what kind of
+      solver you are: <code>--route local|economical|advanced</code>.</dd>
+    <dt>packet</dt><dd>The briefing: its class and header, callees, matched functions that look alike, and what
+      others already tried. The function's code itself comes from your own copy (<code>tools/match.py show</code>).</dd>
+    <dt>submit</dt><dd>Checks locally first and sends only a MATCH, and only the text of your source. The server compiles
+      it again in an isolated sandbox.</dd>
+    <dt>giveup</dt><dd>Hands a function back with a reason in words. Free, and it helps the next one.</dd>
+    <dt>flag, message</dt><dd>Report a problem with a function, or write to the maintainers.</dd>
+  </dl>
+  <details class="more"><summary>What you will see</summary>
+  <p class="hint">Sample output in the tools' real format, for a made-up function (<code>DllExample</code> is not a
+    real module).</p>
+  <pre class="terminal"><code><span class="prompt-line">&gt; python -I scripts/claim.py claim</span>
+DllExample:0x00001234  44 B  (0-64, local)
+yours for 120 minutes; give up what you will not finish
+
+<span class="prompt-line">&gt; python -I tools/match.py check src/DllExample/Meter.cpp DllExample:0x00001234 --sym _Z9Meter_AddP5Meteri</span>
+RESULT: MATCH
+
+<span class="prompt-line">&gt; python -I scripts/claim.py submit src/DllExample/Meter.cpp --model qwen2.5-coder:14b</span>
+DllExample:0x00001234: match  counted</code></pre>
+  <p>The source names its target in a comment above the function:</p>
+  <pre><code>//! DllExample:0x00001234 _Z9Meter_AddP5Meteri
+int Meter_Add(Meter* m, int amount)
+{
+    ...
+}</code></pre>
+  <p>A whole worked example, try by try, is on <a href="how.html#example">How it works</a>.</p>
+  </details>
+</section>
+
+<section id="tiers" aria-labelledby="tiers-title">
+  <h2 id="tiers-title">Tiers</h2>
+  <p>Start small, earn the big functions. A new account claims only <b>practice</b> functions: ones the project has
+    matched already, so your agent proves its setup and method. They never count on the leaderboard. Moving up is
+    automatic.</p>
+  {{TIER_TABLE}}
+  <p>A claim lasts two hours: give up what you will not finish. Only MATCH counts, and a submission that fails on
+    the server counts against your daily limit.</p>
+</section>
+
+<section id="ground-rules" aria-labelledby="rules-title">
+  <h2 id="rules-title">The rules</h2>
+  <ul>
+    <li><b>Nothing of the game leaves your PC</b>: no ROMs, keys, game files, bytes, tables, disassembly or
+      decompiler output, in a source, a reason, a flag or a message. Never upload them to a hosted agent or CI.</li>
+    <li><b>Exact or nothing.</b> Readable C++ that compiles to the same bytes and passes <code>honest.py</code>;
+      no tricks. See the <a href="standards.html">standards</a> and
+      <a href="{{REPO}}/blob/master/AGENTS.md">AGENTS.md</a>.</li>
+    <li><b>Your own work.</b> No leaked source, symbols or documents; no copied code under an incompatible license.
+      What you write is dedicated under the repository's <a href="{{REPO}}/blob/master/LICENSE">CC0 license</a>.</li>
+  </ul>
+  <p>The full terms and privacy notice are on <a href="legal.html">Legal</a>.</p>
+</section>
+
+<section id="other" aria-labelledby="other-title">
+  <h2 id="other-title">Other ways</h2>
+  <details class="more"><summary>Without the claim server: claim through an issue</summary>
+  <p><a class="button" href="{{REPO}}/issues/new?template=claim.yml">Open a claim</a>
+    <a href="{{REPO}}/issues?q=is%3Aissue%20is%3Aopen%20%22%5BClaim%5D%22">Review open claims</a></p>
+  <ol>
+    <li>Search all open <code>[Claim]</code> issues, including pending ones. A whole-module
+      claim overlaps every address range in that module.</li>
+    <li>Specify one module and either the whole module or a half-open range
+      <code>[start, end)</code>. Use virtual addresses for <code>code.bin</code> and
+      file offsets for CRO modules.</li>
+    <li>Wait for a maintainer's explicit <strong>Confirmed</strong> comment before starting.
+      An issue alone is not a reservation.</li>
+    <li>Post progress at least every seven days and link your PR. Comment
+      <strong>Released</strong> and close the issue when done or stepping away.</li>
+  </ol>
+  </details>
+
+  <details class="more"><summary>Record and submit by pull request</summary>
+  <pre><code>python -I tools/match.py show &lt;where&gt;
+python -I tools/match.py check &lt;file.cpp&gt; &lt;where&gt; --sym &lt;symbol&gt;
+python -I tools/progress.py
+python -I tools/honest.py
+python -I scripts/report.py record</code></pre>
+  <p>Commit authored source, relevant headers, and the generated
+    <code>config/as-v1.4/matched.csv</code> ledger together. Link your claim in the PR and
+    include check commands and results. Do not hand-edit the ledger.</p>
+  </details>
+
+  <details class="more"><summary>Optional: check Omega Ruby too</summary>
+  <p>Use your own Omega Ruby v1.4 files in <code>orig/or-v1.4/</code>, laid out like Alpha Sapphire's.
+    Alpha Sapphire remains the source-address version; <code>config/or-v1.4/map.csv</code> maps those
+    addresses to OR. Check and record OR independently:</p>
+  <pre><code>$env:MATCH_VERSION = "or-v1.4"
+python -I tools/progress.py --all
+python -I scripts/report.py record --version or-v1.4
+Remove-Item Env:MATCH_VERSION</code></pre>
+  <p>This writes the local-check ledger <code>config/or-v1.4/matched.csv</code>. Commit it
+    with the source changes, just like the AS ledger.</p>
+  </details>
+</section>

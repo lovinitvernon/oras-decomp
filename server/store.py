@@ -104,6 +104,21 @@ CREATE TABLE IF NOT EXISTS requeue (     -- a function given back to the matchin
 """
 
 
+ACCOUNT_SCHEMA = """
+CREATE TABLE IF NOT EXISTS sessions (    -- a person signed in on /account
+    token TEXT PRIMARY KEY,          -- sha256 of the session cookie; the cookie itself is never kept
+    login TEXT NOT NULL,
+    csrf TEXT NOT NULL,              -- sent back by every form of that session
+    expires REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS oauth_states (    -- a sign-in on its way through GitHub
+    state TEXT PRIMARY KEY,          -- sha256 of the state GitHub sends back
+    expires REAL NOT NULL,
+    code TEXT                        -- an agent's code to fill in once signed in, if any
+);
+"""
+
+
 def digest(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
@@ -130,6 +145,15 @@ class Store:
             if column not in have:
                 self.db.execute(f"ALTER TABLE submissions ADD COLUMN {column} {kind}")
         self.db.executescript(BLOCKER_SCHEMA)
+        # the /account pages (server/account.py): a contributor may be listed anonymously; an agent's
+        # join may wait for a code of this server's own (user_code), approved by a signed-in login
+        if "anonymous" not in {r[1] for r in self.db.execute("PRAGMA table_info(users)")}:
+            self.db.execute("ALTER TABLE users ADD COLUMN anonymous INTEGER NOT NULL DEFAULT 0")
+        have = {r[1] for r in self.db.execute("PRAGMA table_info(joins)")}
+        for column in ("user_code", "approved"):
+            if column not in have:
+                self.db.execute(f"ALTER TABLE joins ADD COLUMN {column} TEXT")
+        self.db.executescript(ACCOUNT_SCHEMA)
         self.lock = threading.RLock()       # one writer: every method takes it
 
     def one(self, sql, *args):

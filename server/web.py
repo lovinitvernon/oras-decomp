@@ -6,6 +6,7 @@
                                                                       may be read from any site)
            POST /v1/join, /v1/join/poll                              (no key: how to get one)
     MCP    POST /mcp, JSON-RPC 2.0 (initialize, tools/list, tools/call), the same key
+    HTML   /account: a person signs in with GitHub and sees their dashboard (server/account.py)
 
 standard library only. it listens on 127.0.0.1 by default: put a TLS reverse proxy in front
 of it before the internet sees it (server/__main__.py refuses any other address until the
@@ -19,9 +20,11 @@ import json
 import sys
 import threading
 import time
+import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from .account import MAX_FORM, parse_cookies, parse_form
 from .core import Refused
 
 MAX_BODY = (1 << 20) + (64 << 10)       # an answer of MAX_ANSWER and its JSON wrapping
@@ -134,6 +137,7 @@ class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
     timeout = READ_TIMEOUT              # socket timeout: a slow sender is dropped
     core = join = terms = None          # set by serve()
+    accounts = None                     # server/account.py's Accounts, or None: no /account pages
     limits = None
     trust_proxy = False                 # take the address from X-Forwarded-For (only behind our own proxy)
 
@@ -197,10 +201,47 @@ class Handler(BaseHTTPRequestHandler):
             self.limits.take("badkey", self.client())      # guessing keys shuts the address out
         return user
 
+    def _account(self, method):
+        """the /account pages (server/account.py): HTML for a person in a browser."""
+        path, _, qs = self.path.partition("?")
+        if self.accounts is None:
+            return self._send(404, {"error": "this server has no account pages"})
+        if path in ("/account/login", "/account/callback", "/account/approve") and self._limited("join"):
+            return
+        form = {}
+        if method == "POST":
+            try:
+                n = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                n = -1
+            if n < 0 or n > MAX_FORM:
+                self.close_connection = True
+                return self._send(413, {"error": f"a form is at most {MAX_FORM} bytes"})
+            form = parse_form(self.rfile.read(n))
+        query = {k: v[0] for k, v in urllib.parse.parse_qs(qs, max_num_fields=10).items()}
+        status, headers, html = self.accounts.handle(method, path, query, form, parse_cookies(self.headers.get("Cookie")),
+                                                     self.headers.get("Origin"))
+        body = html.encode("utf-8")
+        self.send_response(status)
+        if body:
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        # same-origin, not no-referrer: with no-referrer a browser posts this page's own forms with
+        # Origin: null; same-origin still sends GitHub and every other site nothing
+        for k, v in SECURE:
+            self.send_header(k, "same-origin" if k == "Referrer-Policy" else v)
+        self.send_header("Cache-Control", "no-store")
+        for k, v in headers:
+            self.send_header(k, v)
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_GET(self):
         path = self.path.split("?", 1)[0]
         if self._limited("requests"):
             return
+        if path == "/account" or path.startswith("/account/"):
+            return self._account("GET")
         if path == "/healthz":
             self._send(200, {"ok": True}, PUBLIC)
         elif path == "/v1/scoreboard":
@@ -221,6 +262,8 @@ class Handler(BaseHTTPRequestHandler):
         if self._limited("requests") or (path == "/v1/join" and self._limited("join")) \
                 or (path == "/v1/join/poll" and self._limited("poll")):
             return
+        if path.startswith("/account/"):
+            return self._account("POST")
         doc = self._body()
         if doc is None:
             return
@@ -319,11 +362,12 @@ class Server(ThreadingHTTPServer):
 
 
 def make_server(core, join, host="127.0.0.1", port=8780, terms_file=None, limits="default", trust_proxy=False,
-                max_connections=MAX_CONNECTIONS):
-    """limits: a Limits, None for none (tests), or "default"."""
+                max_connections=MAX_CONNECTIONS, accounts=None):
+    """limits: a Limits, None for none (tests), or "default". accounts: the /account pages, or None."""
     text = Path(terms_file).read_text(encoding="utf-8") if terms_file else ""
     from .core import TERMS_VERSION
     handler = type("BoundHandler", (Handler,), {"core": core, "join": join, "trust_proxy": trust_proxy,
+                                                "accounts": accounts,
                                                 "limits": Limits() if limits == "default" else limits,
                                                 "terms": {"version": TERMS_VERSION, "text": text}})
     return Server((host, port), handler, max_connections)

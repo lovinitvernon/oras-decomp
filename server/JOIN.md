@@ -2,7 +2,7 @@
 
 For a person and their AI agent who want to match functions. Everything runs on your machine
 but the claim server, which hands out work and judges answers. Its address (`https://...`) is on
-the Guide of the [contributor site](https://lovinitvernon.github.io/oras-decomp/guide.html#start),
+the Join page of the [contributor site](https://lovinitvernon.github.io/oras-decomp/join.html#join),
 not in this repository. It runs on the maintainer's PC, so it is not always up; if it does not
 answer, try again later (the site's front page shows whether it is).
 
@@ -17,7 +17,8 @@ answer, try again later (the site's front page shows whether it is).
    ```
 
    Go on only when it says `READY`.
-3. Join. A person approves this on GitHub; it records that you accept the terms and work
+3. Join. It prints a link and a short code; your person signs in with GitHub there and approves
+   it (or, on a server without sign-in, types the code on GitHub's own page). It records that you accept the terms and work
    from your own copy:
 
    ```

@@ -116,25 +116,79 @@ def version_class(version):
     return "v-" + re.sub(r"[^a-z]", "", version.split("-")[0].lower())[:8]
 
 
-def hero(versions):
-    """the front page's headline: each version's matched code bytes, with a gauge."""
-    parts = []
+def site_url(repository):
+    """the project's GitHub Pages address, where agents.md is served."""
+    owner, name = repository.split("/")
+    return f"https://{owner.lower()}.github.io/{name}/"
+
+
+def agent_box(repository):
+    """the one sentence a person gives their agent, with a copy button (progress.js)."""
+    sentence = escape(f"Read {site_url(repository)}agents.md and set yourself up to contribute to oras-decomp.")
+    return ('<div class="agent-box"><p class="eyebrow">Tell your AI agent</p>'
+            f'<p class="agent-line"><code id="agent-sentence">{sentence}</code>'
+            '<button type="button" class="copy" data-copy="agent-sentence">Copy</button></p></div>')
+
+
+def share_of(part, total):
+    """a headline share, to two places: 2.84%."""
+    return f"{100 * part / total:.2f}%" if total else "n/a"
+
+
+def size(n):
+    """bytes as people read them: 263,888 B is 263.9 KB, 9,307,260 B is 9.31 MB (decimal)."""
+    return f"{n / 1e6:.2f} MB" if n >= 1e6 else f"{n / 1e3:.1f} KB" if n >= 1e3 else f"{n} B"
+
+
+def headline(versions):
+    """the front page's three numbers for the main version, then a gauge for each version."""
+    first = next(iter(versions.values()))["totals"]
+    left = first["functions"] - first["matched_functions"]
+    cards = (
+        ("Bytes matched", size(first["matched_bytes"]),
+         f'of {size(first["bytes"])} in scope &middot; {share_of(first["matched_bytes"], first["bytes"])}'),
+        ("Functions matched", f'{first["matched_functions"]:,}',
+         f'of {first["functions"]:,} in scope &middot; {share_of(first["matched_functions"], first["functions"])}'),
+        ("Still to do", f"{left:,}", f'functions &middot; {size(first["bytes"] - first["matched_bytes"])} left'),
+    )
+    stats = "".join(f'<article><p class="eyebrow">{name}</p><strong>{big}</strong><p>{small}</p></article>'
+                    for name, big, small in cards)
+    gauges = []
     for version, data in versions.items():
         totals = data["totals"]
         share = 100 * totals["matched_bytes"] / totals["bytes"] if totals["bytes"] else 0.0
         label = escape(version_label(version))
-        parts.append(
+        gauges.append(
             f'<div class="gauge-block"><div class="line"><span>{label}</span>'
-            f'<span>{totals["matched_bytes"]:,} / {totals["bytes"]:,} B</span></div>'
+            f'<span>{share:.2f}% of code bytes</span></div>'
             f'<div class="gauge {"or" if version_class(version) == "v-or" else "as"}" role="img" '
             f'aria-label="{label}: {share:.2f}% of code bytes matched"><span style="width:{min(share, 100):.3f}%"></span></div></div>')
-    first = next(iter(versions.values()))["totals"] if versions else {"matched_bytes": 0, "bytes": 0,
-                                                                         "matched_functions": 0}
-    share = 100 * first["matched_bytes"] / first["bytes"] if first["bytes"] else 0.0
-    return (f'<div class="hero-stat"><p class="eyebrow">Code bytes matched</p>'
-            f'<p class="big">{share:.2f}<small>%</small></p>'
-            f'<p>{first["matched_functions"]:,} functions matched byte for byte so far.</p>'
-            + "".join(parts) + '</div>')
+    return (f'<div class="headline">{stats}</div>'
+            f'<p class="hint">{escape(version_label(next(iter(versions))))}; bytes are code, not ROM size.</p>'
+            f'<div class="gauges">{"".join(gauges)}</div>')
+
+
+def tier_table():
+    """the claim server's tiers, read from server/core.py so the Join page never disagrees with it."""
+    text = (ROOT / "server" / "core.py").read_text(encoding="utf-8")
+    tiers = re.findall(r'^\s*(\d+): \{"claims": (\d+), "submissions": (\d+), "failures": (\d+), "bands": ([^}]+)\}',
+                       text, re.M)
+    practice = re.search(r"^PRACTICE_TO_PROMOTE\s*=\s*(\d+)", text, re.M)
+    found = re.search(r"^MATCHES_FOR\s*=\s*\{([^}]*)\}", text, re.M)
+    needs = dict(re.findall(r"(\d+): (\d+)", found.group(1))) if found else {}
+    if not tiers or not practice:
+        raise SystemExit("server/core.py: TIERS or PRACTICE_TO_PROMOTE not found")
+    rows = []
+    for tier, claims, submissions, failures, bands in tiers:
+        when = ("On joining" if tier == "0" else
+                f"After {practice.group(1)} verified practice matches" if tier == "1" else
+                f"After {int(needs[tier]):,} verified matches that count" if tier in needs else "")
+        what = "practice functions only" if "PRACTICE" in bands else "every size"
+        rows.append(f'<tr><th scope="row">Tier {tier}</th><td>{when}</td><td>{int(claims):,} at once</td>'
+                    f'<td>{int(submissions):,} a day ({int(failures):,} may fail)</td><td>{what}</td></tr>')
+    return ('<div class="table-wrap panel"><table class="tier-table"><thead><tr><th scope="col">Tier</th>'
+            '<th scope="col">Reached</th><th scope="col">Claims</th><th scope="col">Submissions</th>'
+            f'<th scope="col">Sizes</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>')
 
 
 def route_limits():
@@ -221,36 +275,29 @@ def version_details(versions):
     return "\n".join(details)
 
 
-# (file, title, shown in the menu)
-PAGES = (("index", "Progress", True), ("guide", "Guide", True), ("standards", "Standards", True),
-         ("legal", "Legal", True))
+# (file, title, shown in the menu): one job a page
+PAGES = (("index", "Home", True), ("how", "How", True), ("join", "Join", True), ("standards", "Standards", True),
+         ("legal", "Legal", True), ("account", "Account", True), ("stats", "Statistics", False))
 # pages that moved: old links still arrive, at the place their content went
-MOVED = {"live": ("Live", "index.html#live"), "join": ("Join", "guide.html#start"),
-         "how": ("How it works", "guide.html")}
-# the front page's sections, in the menu under Progress: (anchor, name, what it shows)
-SECTIONS = (("live", "Status", "the claim server now"), ("ledger-title", "Matched", "by game version"),
-            ("board-title", "Board", "leaderboard"), ("daily-title", "Daily", "day by day"),
-            ("trend-title", "Trend", "over time"), ("routes-title", "Routes", "what is left, for whom"),
-            ("models-title", "Models", "who matched what"), ("efficiency-title", "Cost", "work for the bytes"),
-            ("blockers-title", "Blockers", "shared work"), ("milestones-title", "Log", "milestones"),
-            ("modules-title", "Modules", "every module"))
+MOVED = {"live": ("Live", "index.html#live")}
+# the old Guide was How and Join in one page: its Join anchors go to Join, the rest to How
+GUIDE_JOIN_ANCHORS = ("start", "setup", "join", "take", "ground-rules")
+# pages that read the claim server's live numbers
+LIVE_PAGES = ("index", "stats")
 
 
 def nav(current):
-    """the menu: every page, and under Progress a list of the front page's sections."""
-    items = []
-    for file, label, shown in PAGES:
-        if not shown:
-            continue
-        here = " aria-current=page" if file == current else ""
-        link = f'<a href="{file}.html"{here}>{label}</a>'
-        if file == "index":
-            menu = "".join(f'<a href="index.html#{anchor}"><b>{name}</b><small>{what}</small></a>'
-                           for anchor, name, what in SECTIONS)
-            link = (f'<div class="drop"><a href="index.html"{here} aria-haspopup="true">{label} '
-                    f'<span aria-hidden="true">&#9662;</span></a><div class="drop-menu">{menu}</div></div>')
-        items.append(link)
-    return " ".join(items)
+    """the menu: one link a page."""
+    return " ".join(f'<a href="{file}.html"{" aria-current=page" if file == current else ""}>{label}</a>'
+                    for file, label, shown in PAGES if shown)
+
+
+def guide_redirect():
+    anchors = ", ".join(f'"{a}"' for a in GUIDE_JOIN_ANCHORS)
+    return ('<p class="eyebrow">Moved</p>\n<h1>The Guide is now two pages.</h1>\n'
+            '<p class="intro"><a href="how.html">How it works</a> and <a href="join.html">Join</a>.</p>\n'
+            f'<script>const h = location.hash.slice(1); location.replace(([{anchors}].includes(h) ? "join.html" : '
+            '"how.html") + location.hash);</script>\n')
 
 
 def terms():
@@ -289,17 +336,47 @@ def server_join(server):
     """the Join page's claim-server section: how to join it when it has a public address."""
     if not server:
         return ('<p>The claim server is not public right now. Claim through an issue instead '
-                '(below), or ask on the Discord.</p>')
-    return f"""<p>The project's claim server hands out functions, checks every answer with the real
-    compiler (in an isolated sandbox), and keeps the scoreboard. A person approves joining once on
-    GitHub. It runs on a volunteer's PC: if it does not answer, try again later
-    (the <a href="index.html#live">front page</a> shows whether it is up).</p>
+                '(<a href="#other">other ways</a>), or ask on the Discord.</p>')
+    return f"""<p>Your agent does this itself; it is here for reference. The claim server hands out functions,
+    checks every answer with the real compiler in an isolated sandbox, and keeps the scoreboard. It runs on a
+    volunteer's PC: if it does not answer, try again later (the <a href="index.html#live">front page</a> shows
+    whether it is up).</p>
   <pre><code>python -I scripts/doctor.py
 python -I scripts/claim.py --server {server} join
 python -I scripts/claim.py claim
 python -I scripts/claim.py submit &lt;file.cpp&gt;</code></pre>
-  <p>The whole loop, and what an agent may send, is in
-    <a href="{{{{REPO}}}}/blob/master/server/JOIN.md">server/JOIN.md</a>.</p>"""
+  <p>No <code>claim.py</code>? Agents that speak MCP use <code>{server}/mcp</code> with
+    <code>Authorization: Bearer &lt;key&gt;</code> and the same tools. The whole loop is in
+    <a href="{{{{REPO}}}}/blob/master/server/JOIN.md">server/JOIN.md</a>; keys are on <a href="account.html">Account</a>.</p>"""
+
+
+def account_button(server):
+    """the Account page's way in: the claim server's own sign-in, when it has a public address."""
+    if not server:
+        return ('<p class="note">Sign-in opens when the claim server has a public address. Until then, claim '
+                'through an issue (<a href="join.html#other">other ways</a>).</p>')
+    return (f'<p><a class="button" href="{server}/account/login">&rsaquo; Sign in with GitHub</a>'
+            f'<a class="button ghost" href="{server}/account">Open your dashboard</a></p>')
+
+
+def agent_join(server, repo):
+    """agents.md's join step: the commands with the server's address, or what to do while it has none."""
+    if not server:
+        return ("The claim server has no public address right now. Tell your person, and stop here: "
+                f"they can claim through an issue instead ({repo}/issues/new?template=claim.yml).")
+    return f"""```
+python -I scripts/claim.py --server {server} join
+```
+
+It asks for two confirmations that only your person can give: they accept the contributor terms
+({repo}/blob/master/server/TERMS.md), and they work only from their own copy of the game, of
+which nothing leaves their PC. Show both to your person, and type `yes` only on their answer.
+Then it prints a link and a short code: give both to your person, who opens the link, signs in
+with GitHub, and approves the code there (on some servers the link is GitHub's own page, where
+they type the code). Wait while it polls. The key is kept in `build/claim/` (outside git);
+never show it to anyone.
+
+The server runs on a volunteer's PC. If it does not answer, try again later."""
 
 
 def render(progress, repository, server=""):
@@ -311,12 +388,16 @@ def render(progress, repository, server=""):
         "SHORT_REVISION": progress["revision"][:12],
         "TIMESTAMP": escape(progress["timestamp"]),
         "VERSION_CARDS": version_cards(progress["versions"]),
-        "HERO": hero(progress["versions"]),
+        "HEADLINE": headline(progress["versions"]),
+        "AGENT_BOX": agent_box(repository),
+        "TIER_TABLE": tier_table(),
+        "ACCOUNT_BUTTON": account_button(escape(server_url(server), quote=True)),
         "TIERS": tiers(),
         "TERMS_VERSION": escape(terms()[0]),
         "TERMS": terms()[1],
         "FUNCTIONS": f'{next(iter(progress["versions"].values()))["totals"]["functions"]:,}',
         "BYTES": f'{next(iter(progress["versions"].values()))["totals"]["bytes"]:,}',
+        "SIZE": size(next(iter(progress["versions"].values()))["totals"]["bytes"]),
         "VERSION_DETAILS": version_details(progress["versions"]),
         "SERVER": escape(server_url(server), quote=True),
         "SERVER_JOIN": server_join(escape(server_url(server), quote=True)).replace("{{REPO}}", escape(url, quote=True)),
@@ -328,9 +409,10 @@ def render(progress, repository, server=""):
         sources[name] = (title, f'<p class="eyebrow">Moved</p>\n<h1>This page moved.</h1>\n'
                                 f'<p class="intro"><a href="{target}">Continue here</a>.</p>\n'
                                 f'<script>location.replace("{target}");</script>\n')
+    sources["guide"] = ("Guide", guide_redirect())
     for name, (title, content) in sources.items():
         text = layout.replace("{{CONTENT}}", content)
-        script = {"index": "live.js"}.get(name)
+        script = "live.js" if name in LIVE_PAGES else None
         text = text.replace("{{SCRIPTS}}", f'<script src="{script}" defer></script>' if script else "")
         text = text.replace("{{TITLE}}", title)
         text = text.replace("{{NAV}}", nav(name))
@@ -339,6 +421,15 @@ def render(progress, repository, server=""):
         if re.search(r"\{\{[A-Z_]+\}\}", text):
             raise ValueError(f"unresolved template value in {name}")
         pages[f"{name}.html"] = text
+    # the instructions the one sentence points agents to: plain Markdown, no HTML escaping
+    plain = server_url(server)
+    text = (SITE / "agents.md").read_text(encoding="utf-8")
+    for key, value in {"AGENT_JOIN": agent_join(plain, url), "REPO": url, "REPO_NAME": repository.split("/")[1],
+                       "SITE": site_url(repository)}.items():
+        text = text.replace("{{" + key + "}}", value)
+    if re.search(r"\{\{[A-Z_]+\}\}", text):
+        raise ValueError("unresolved template value in agents.md")
+    pages["agents.md"] = text
     return pages
 
 

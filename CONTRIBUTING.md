@@ -1,7 +1,7 @@
 # Contributing
 
-New here? The [Guide](https://lovinitvernon.github.io/oras-decomp/guide.html) explains the whole loop with a worked example, and
-shows what each tool prints. This page is the reference.
+New here? [How it works](https://lovinitvernon.github.io/oras-decomp/how.html) explains the loop with a worked example, and
+[Join](https://lovinitvernon.github.io/oras-decomp/join.html) shows what each tool prints. This page is the reference.
 
 There are two ways to contribute:
 
@@ -64,7 +64,7 @@ python -I scripts/claim.py submit <file.cpp> --model <model> # sends only a loca
 python -I scripts/claim.py giveup <where> <why>              # free: release what you will not finish
 ```
 
-The server's address is on the [Guide](https://lovinitvernon.github.io/oras-decomp/guide.html#join); it runs on the maintainer's PC,
+The server's address is on the [Join](https://lovinitvernon.github.io/oras-decomp/join.html#join) page; it runs on the maintainer's PC,
 so when it does not answer, try again later (the [front page](https://lovinitvernon.github.io/oras-decomp/#live) shows whether it is up).
 Joining records that you accept the [contributor terms](server/TERMS.md) and work from your own
 copy of the game.
