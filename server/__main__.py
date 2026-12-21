@@ -209,6 +209,7 @@ def main():
                     box = Worker()
                 except WorkerError as e:
                     sys.exit(f"the isolated worker cannot be set up ({e})")
+                stop_worker_on_close(box)
             elif not a.no_sandbox:
                 from .sandbox import Sandbox, SandboxError
                 try:
@@ -238,6 +239,29 @@ def main():
                 watch.close()
             if hasattr(box if not a.no_verify else None, "close"):
                 box.close()
+
+
+_CLOSE_HANDLERS = []                    # kept alive as long as the process: Windows calls them
+
+
+def stop_worker_on_close(worker):
+    """closing the console window (or logging off) ends the process within a few seconds and
+    skips `finally`: stop the worker's Windows Sandbox then, or it outlives the server and the
+    next start or security check finds Windows Sandbox in use. never waits on a running job."""
+    if sys.platform != "win32":
+        return
+    import ctypes
+    from . import worker as isolation
+
+    def on_event(kind):
+        if kind in (2, 5, 6):           # CTRL_CLOSE_EVENT, CTRL_LOGOFF_EVENT, CTRL_SHUTDOWN_EVENT
+            sid = worker.sid
+            if sid:
+                isolation._wsb("stop", "--id", sid, timeout=4)
+        return 0                        # and let Windows (or Python, for Ctrl+C) go on as usual
+    handler = ctypes.WINFUNCTYPE(ctypes.c_int, ctypes.c_uint)(on_event)
+    ctypes.windll.kernel32.SetConsoleCtrlHandler(handler, True)
+    _CLOSE_HANDLERS.append(handler)
 
 
 def strategy_targets():
