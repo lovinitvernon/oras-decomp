@@ -12,6 +12,8 @@ import re
 import shutil
 import subprocess
 import sys
+import urllib.request
+import time
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -219,7 +221,56 @@ def version_details(versions):
     return "\n".join(details)
 
 
-PAGES = (("index", "Progress"), ("live", "Live"), ("join", "Join"), ("standards", "Standards"))
+# (file, title, shown in the menu): live.html only forwards old links to the front page's live board
+PAGES = (("index", "Progress", True), ("how", "How it works", True), ("join", "Join", True),
+         ("standards", "Standards", True), ("legal", "Legal", True), ("live", "Live", False))
+# the front page's sections, in the menu under Progress: (anchor, name, what it shows)
+SECTIONS = (("live", "Status", "the claim server now"), ("ledger-title", "Matched", "by game version"),
+            ("board-title", "Board", "leaderboard"), ("daily-title", "Daily", "day by day"),
+            ("trend-title", "Trend", "over time"), ("routes-title", "Routes", "what is left, for whom"),
+            ("models-title", "Models", "who matched what"), ("efficiency-title", "Cost", "work for the bytes"),
+            ("blockers-title", "Blockers", "shared work"), ("milestones-title", "Log", "milestones"),
+            ("modules-title", "Modules", "every module"))
+
+
+def nav(current):
+    """the menu: every page, and under Progress a list of the front page's sections."""
+    items = []
+    for file, label, shown in PAGES:
+        if not shown:
+            continue
+        here = " aria-current=page" if file == current else ""
+        link = f'<a href="{file}.html"{here}>{label}</a>'
+        if file == "index":
+            menu = "".join(f'<a href="index.html#{anchor}"><b>{name}</b><small>{what}</small></a>'
+                           for anchor, name, what in SECTIONS)
+            link = (f'<div class="drop"><a href="index.html"{here} aria-haspopup="true">{label} '
+                    f'<span aria-hidden="true">&#9662;</span></a><div class="drop-menu">{menu}</div></div>')
+        items.append(link)
+    return " ".join(items)
+
+
+def terms():
+    """server/TERMS.md's version and numbered terms, as the Legal page shows them."""
+    text = (ROOT / "server" / "TERMS.md").read_text(encoding="utf-8")
+    version = re.search(r"Version `([^`]+)`", text)
+    items, current = [], None
+    for line in text.splitlines():
+        m = re.match(r"\d+\.\s+(.*)", line)
+        if m:
+            current = [m.group(1)]
+            items.append(current)
+        elif current is not None and line.startswith("   ") and line.strip():
+            current.append(line.strip())
+        elif not line.strip():
+            current = None
+    if not version or not items:
+        raise SystemExit("server/TERMS.md: no version or no numbered terms")
+    def inline(s):
+        s = escape(s)
+        s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+        return re.sub(r"`(.+?)`", r"<code>\1</code>", s)
+    return version.group(1), "".join(f"<li>{inline(' '.join(i))}</li>" for i in items)
 
 
 def server_url(server):
@@ -239,7 +290,7 @@ def server_join(server):
     return f"""<p>The project's claim server hands out functions, checks every answer with the real
     compiler (in an isolated sandbox), and keeps the scoreboard. A person approves joining once on
     GitHub. It runs on a volunteer's PC: if it does not answer, try again later
-    (<a href="live.html">Live</a> shows whether it is up).</p>
+    (the <a href="index.html#live">front page</a> shows whether it is up).</p>
   <pre><code>python -I scripts/doctor.py
 python -I scripts/claim.py --server {server} join
 python -I scripts/claim.py claim
@@ -259,28 +310,47 @@ def render(progress, repository, server=""):
         "VERSION_CARDS": version_cards(progress["versions"]),
         "HERO": hero(progress["versions"]),
         "TIERS": tiers(),
+        "TERMS_VERSION": escape(terms()[0]),
+        "TERMS": terms()[1],
+        "FUNCTIONS": f'{next(iter(progress["versions"].values()))["totals"]["functions"]:,}',
+        "BYTES": f'{next(iter(progress["versions"].values()))["totals"]["bytes"]:,}',
         "VERSION_DETAILS": version_details(progress["versions"]),
         "SERVER": escape(server_url(server), quote=True),
         "SERVER_JOIN": server_join(escape(server_url(server), quote=True)).replace("{{REPO}}", escape(url, quote=True)),
     }
     layout = (SITE / "layout.html").read_text(encoding="utf-8")
     pages = {}
-    for name, title in PAGES:
+    for name, title, _ in PAGES:
         text = layout.replace("{{CONTENT}}", (SITE / f"{name}.html").read_text(encoding="utf-8"))
-        script = {"live": "live.js", "index": "home.js"}.get(name)
+        script = {"index": "live.js"}.get(name)
         text = text.replace("{{SCRIPTS}}", f'<script src="{script}" defer></script>' if script else "")
         text = text.replace("{{TITLE}}", title)
-        nav = " ".join(
-            f'<a href="{file}.html"{" aria-current=page" if file == name else ""}>{label}</a>'
-            for file, label in PAGES
-        )
-        text = text.replace("{{NAV}}", nav)
+        text = text.replace("{{NAV}}", nav(name))
         for key, value in values.items():
             text = text.replace("{{" + key + "}}", value)
         if re.search(r"\{\{[A-Z_]+\}\}", text):
             raise ValueError(f"unresolved template value in {name}")
         pages[f"{name}.html"] = text
     return pages
+
+
+def snapshot(server, timeout=15):
+    """the claim server's public numbers now, for the front page to show when the server is down
+    (stats.json: {"fetched_at": unix time, "stats": GET /v1/stats}); None when it does not answer.
+    It never fails the build: a site without a snapshot just has no last known numbers yet."""
+    if not server:
+        return None
+    try:
+        with urllib.request.urlopen(f"{server_url(server)}/v1/stats", timeout=timeout) as answer:
+            if answer.status != 200:
+                return None
+            stats = json.loads(answer.read(4 * 1024 * 1024))
+        if not isinstance(stats, dict):
+            return None
+        return {"fetched_at": int(time.time()), "stats": stats}
+    except (OSError, ValueError) as e:
+        print(f"claim server snapshot skipped: {e}", file=sys.stderr)
+        return None
 
 
 def git(*args):
@@ -330,8 +400,11 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     for name, text in pages.items():
         (out / name).write_text(text, encoding="utf-8")
-    for name in ("style.css", "progress.js", "live.js", "home.js"):
+    for name in ("style.css", "progress.js", "live.js"):
         shutil.copyfile(SITE / name, out / name)
+    stats = snapshot(args.server)
+    if stats:
+        (out / "stats.json").write_text(json.dumps(stats) + "\n", encoding="utf-8")
     for name, data in (("progress.json", progress), ("history.json", history)):
         (out / name).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     (out / ".nojekyll").touch()

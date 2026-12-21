@@ -5,6 +5,8 @@ on:
     branches: [master]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"    # every 6 hours: refresh stats.json, the claim server's last known numbers
 
 permissions:
   contents: read
@@ -102,6 +104,10 @@ jobs:
             parents=(-p "$HISTORY_PARENT")
           fi
           blob=$(git hash-object -w build/history/history.json)
+          if [ -n "$HISTORY_PARENT" ] && [ "$(git rev-parse "$HISTORY_PARENT:history.json")" = "$blob" ]; then
+            echo "History unchanged (a scheduled refresh without new commits): nothing to persist."
+            exit 0
+          fi
           tree=$(printf '100644 blob %s\thistory.json\n' "$blob" | git mktree)
           commit=$(git commit-tree "$tree" "${parents[@]}" -m "Update contributor progress for $GITHUB_SHA")
           git push origin "$commit:refs/heads/progress-history"

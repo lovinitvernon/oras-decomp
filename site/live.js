@@ -187,11 +187,55 @@ function offline(why) {
   for (const b of ["#daily", "#routes"]) document.querySelector(b).replaceChildren(el("p", { class: "empty" }, why));
 }
 
+// the last numbers seen: this browser's own copy, or the one saved when the site was built
+const KEPT = "oras-decomp:last-stats";
+function keep(stats) {
+  try { localStorage.setItem(KEPT, JSON.stringify({ fetched_at: Math.floor(Date.now() / 1000), stats })); } catch (e) { /* private mode */ }
+}
+async function lastKnown() {
+  const found = [];
+  try { const k = JSON.parse(localStorage.getItem(KEPT) || "null"); if (k?.stats) found.push(k); } catch (e) { /* none */ }
+  try {
+    const r = await fetch("stats.json", { cache: "no-cache" });
+    if (r.ok) { const k = await r.json(); if (k?.stats) found.push(k); }
+  } catch (e) { /* none */ }
+  return found.sort((x, y) => (y.fetched_at || 0) - (x.fetched_at || 0))[0] || null;
+}
+
+function show(s) {
+  service(s);
+  daily(s.by_day || []);
+  rows("#board", s.leaderboard || [], (u, i) => [i + 1, u.login, `${fmt(u.bytes)} B`, fmt(u.matches), u.tier],
+    "No verified matches yet.");
+  rows("#models", s.by_model || [], m => [m.model, `${fmt(m.bytes)} B`, fmt(m.matches), fmt(m.submissions), pct(m.rate),
+    m.mean_matched_size ? `${fmt(m.mean_matched_size)} B` : "–"], "No submissions yet.");
+  routes(s.open_by_route || []);
+  rows("#recent", s.recent || [], v => [v.place, `${fmt(v.size)} B`, v.login, v.model, day(v.time), v.state],
+    "Nothing verified yet.");
+  rows("#blockers", s.blockers || [], b => [b.category || "–", b.kind, b.entity, `${fmt(b.open_bytes)} B`,
+    `${fmt(b.open_functions)} of ${fmt(b.functions)}`], "None found.");
+  document.querySelector("#blockers-parked").textContent = Number.isFinite(s.parked)
+    ? `Parked behind a blocker now: ${fmt(s.parked)} function${s.parked === 1 ? "" : "s"}.` : "";
+  rows("#requeued", s.requeued || [], q => [q.place, q.why, ago(q.time)], "Nothing returned yet.");
+  efficiency(s.efficiency);
+}
+
+async function fallback(kind, label, why) {
+  const k = await lastKnown();
+  if (!k) {
+    setStatus(kind, label, `${why} No earlier numbers are saved yet.`);
+    offline("Shown once the claim server has answered.");
+    return;
+  }
+  show(k.stats);
+  setStatus(kind, label, `${why} Showing the last known numbers, from ${ago(k.fetched_at)} ` +
+    `(${new Date(k.fetched_at * 1000).toLocaleString()}).`);
+}
+
 async function load() {
   milestones();
   if (!SERVER) {
-    setStatus("off", "not public yet", "The claim server has no public address yet; contributors' numbers appear here once it opens.");
-    offline("Not public yet.");
+    await fallback("off", "not public", "The claim server has no public address right now.");
     return;
   }
   try {
@@ -201,24 +245,10 @@ async function load() {
     clearTimeout(timer);
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const s = await r.json();
-    service(s);
-    daily(s.by_day || []);
-    rows("#board", s.leaderboard || [], (u, i) => [i + 1, u.login, `${fmt(u.bytes)} B`, fmt(u.matches), u.tier],
-      "No verified matches yet.");
-    rows("#models", s.by_model || [], m => [m.model, `${fmt(m.bytes)} B`, fmt(m.matches), fmt(m.submissions), pct(m.rate),
-      m.mean_matched_size ? `${fmt(m.mean_matched_size)} B` : "–"], "No submissions yet.");
-    routes(s.open_by_route || []);
-    rows("#recent", s.recent || [], v => [v.place, `${fmt(v.size)} B`, v.login, v.model, day(v.time), v.state],
-      "Nothing verified yet.");
-    rows("#blockers", s.blockers || [], b => [b.category || "–", b.kind, b.entity, `${fmt(b.open_bytes)} B`,
-      `${fmt(b.open_functions)} of ${fmt(b.functions)}`], "None found.");
-    document.querySelector("#blockers-parked").textContent = Number.isFinite(s.parked)
-      ? `Parked behind a blocker now: ${fmt(s.parked)} function${s.parked === 1 ? "" : "s"}.` : "";
-    rows("#requeued", s.requeued || [], q => [q.place, q.why, ago(q.time)], "Nothing returned yet.");
-    efficiency(s.efficiency);
+    show(s);
+    keep(s);
   } catch (e) {
-    setStatus("down", "offline", `The claim server did not answer (${e.name === "AbortError" ? "timed out" : e.message}).`);
-    offline("The claim server is offline.");
+    await fallback("down", "offline", `The claim server is not answering right now (${e.name === "AbortError" ? "timed out" : e.message}); it runs on a volunteer's PC.`);
   }
 }
 

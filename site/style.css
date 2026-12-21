@@ -46,6 +46,49 @@ footer { border-top: 1px solid var(--line); color: var(--faint); font-size: .85r
 .skip { position: absolute; left: 1rem; top: -5rem; padding: .5rem; background: var(--deep); z-index: 9; }
 .skip:focus { top: .5rem; }
 
+/* the section menu under Progress */
+.drop { position: relative; display: inline-block; }
+.drop-menu { display: none; position: absolute; top: 100%; left: 0; z-index: 10; min-width: 17rem; margin-top: .4rem;
+  padding: .4rem; background: #081224; border: 1px solid var(--line); border-radius: .7rem;
+  box-shadow: 0 20px 40px -20px #000; }
+.drop::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: .5rem; }
+.drop:hover .drop-menu, .drop:focus-within .drop-menu { display: block; }
+.drop-menu a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-radius: .45rem;
+  padding: .4rem .7rem; color: var(--ink); background: none; }
+.drop-menu a b { font-family: var(--mono); letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; color: var(--sapphire); }
+.drop-menu a small { color: var(--faint); font-size: .8rem; }
+.drop-menu a:hover, .drop-menu a:focus-visible { background: rgba(76, 178, 255, .12); }
+.jump { display: flex; flex-wrap: wrap; gap: .4rem; margin: -.4rem 0 2rem; }
+.jump a { font-family: var(--mono); font-size: .8rem; text-decoration: none; padding: .3rem .7rem;
+  border: 1px solid var(--line); border-radius: 2rem; color: var(--muted); }
+.jump a::before { content: "\2192\00a0"; color: var(--gold); }
+.jump a:hover { color: #fff; border-color: var(--sapphire); }
+:target { scroll-margin-top: 5rem; }
+section[id], h2[id] { scroll-margin-top: 5rem; }
+
+/* the How and Legal pages */
+.steps.steps-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1.4rem; padding: 1.2rem 1.4rem; margin: 1.2rem 0 .4rem;
+  background: var(--panel); border: 1px solid var(--line); border-radius: .9rem; }
+.compare .words { display: flex; gap: .35rem; margin: .4rem 0 0; font-size: 1.4rem; line-height: 1; }
+.compare div:first-child .words span { color: var(--sapphire); }
+.compare div:nth-child(2) .words span { color: #2fd39a; }
+.compare .verdict { grid-column: 1 / -1; margin: .4rem 0 0; color: var(--muted); }
+.tries { list-style: none; padding: 0; }
+.tries li { padding: .6rem .9rem; border-left: 3px solid var(--line); margin-bottom: .4rem; background: rgba(16, 31, 60, .45); border-radius: 0 .5rem .5rem 0; }
+.tries li:last-child { border-left-color: #2fd39a; }
+.callouts, .two { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
+.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.callout { padding: 1.1rem 1.2rem; background: var(--panel); border: 1px solid var(--line); border-radius: .9rem; border-top: 3px solid var(--gold); }
+.callout strong { font-family: var(--display); font-size: 1.15rem; }
+.callout p { margin: .4rem 0 0; color: var(--muted); font-size: .92rem; }
+.two .panel { padding: 1rem 1.3rem; }
+.two h3 { margin: .3rem 0 .5rem; }
+.glossary { display: grid; grid-template-columns: max-content 1fr; gap: .7rem 1.5rem; }
+.glossary dt { font-family: var(--mono); color: var(--gold); font-weight: 700; }
+.glossary dd { margin: 0; color: var(--muted); }
+.terms li { padding-left: .3rem; }
+
 /* type */
 h1, h2, h3 { font-family: var(--display); font-weight: 700; }
 h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.05; letter-spacing: -.02em; margin: .4rem 0 1.3rem; }
@@ -208,7 +251,10 @@ svg .bar:hover { opacity: 1; }
 @media (max-width: 900px) {
   .hero, .home-grid, .live-grid, .facts { grid-template-columns: 1fr; }
   .route-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .steps { grid-template-columns: 1fr; }
+  .steps, .steps.steps-5, .callouts, .two { grid-template-columns: 1fr; }
+  .glossary { grid-template-columns: 1fr; gap: .2rem; }
+  .glossary dd { margin-bottom: .6rem; }
+  .drop-menu { position: fixed; left: 1rem; right: 1rem; top: auto; min-width: 0; }
   .tiers ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tier:nth-child(3) { border-left: 0; }
 }
