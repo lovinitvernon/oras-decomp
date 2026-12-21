@@ -113,7 +113,14 @@ section[id], h2[id] { scroll-margin-top: 5rem; }
 .deps { display: flex; flex-wrap: wrap; gap: .45rem; align-content: flex-start; }
 .deps span { font-family: var(--mono); font-size: .85rem; padding: .3rem .6rem; border: 1px solid var(--ruby);
   border-radius: .35rem; color: #ffb3c1; background: rgba(255, 90, 120, .1); }
-.deps .fix { flex-basis: 100%; margin: .4rem 0 0; font-family: var(--mono); color: var(--gold); }
+.deps p { flex-basis: 100%; margin: .4rem 0 0; }
+.deps .fix { font: 700 .9rem var(--mono); color: var(--gold); background: transparent; border: 1px solid var(--gold);
+  border-radius: .4rem; padding: .45rem .9rem; cursor: pointer; }
+.deps .fix:hover { background: rgba(244, 200, 106, .12); }
+.deps span { transition: background .3s, border-color .3s, color .3s; }
+.deps span.ok { border-color: #2fd39a; color: #8ff0c9; background: rgba(47, 211, 154, .12); }
+.class-box .unknown.found { color: #8ff0c9; }
+.fix-note { color: #8ff0c9; font-size: .9rem; min-height: 1.2em; }
 .blueprint .caption { grid-column: 1 / -1; margin: 0; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em;
   text-transform: uppercase; color: var(--faint); }
 .fail-bars p { display: grid; grid-template-columns: 13rem 1fr 3.5rem; gap: 1rem; align-items: center; margin: .5rem 0; }

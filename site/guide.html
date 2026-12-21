@@ -125,12 +125,32 @@ int Meter_Add(Meter* m, int amount)
   value
   limit</code></pre>
     <div class="deps">
-      <span>Add &#10007;</span><span>Reset &#10007;</span><span>IsFull &#10007;</span><span>Drain &#10007;</span>
-      <span>Load &#10007;</span><span>Save &#10007;</span><span>Copy &#10007;</span>
-      <p class="fix">&rsaquo; fill in the missing field</p>
+      <span data-name="Add">Add &#10007;</span><span data-name="Reset">Reset &#10007;</span>
+      <span data-name="IsFull">IsFull &#10007;</span><span data-name="Drain">Drain &#10007;</span>
+      <span data-name="Load">Load &#10007;</span><span data-name="Save">Save &#10007;</span><span data-name="Copy">Copy &#10007;</span>
+      <p><button type="button" class="fix" aria-pressed="false">&rsaquo; fill in the missing field</button></p>
+      <p class="fix-note" role="status"></p>
     </div>
     <p class="caption">Illustration (made up): one blueprint and the functions that depend on it</p>
   </div>
+  <script>
+  (() => {   // the blueprint illustration: one fixed field and every function that needed it builds
+    const box = document.currentScript.previousElementSibling;
+    const button = box.querySelector(".fix"), field = box.querySelector(".unknown"), note = box.querySelector(".fix-note");
+    button.addEventListener("click", () => {
+      const fixed = button.getAttribute("aria-pressed") !== "true";
+      button.setAttribute("aria-pressed", String(fixed));
+      field.textContent = fixed ? "flags" : "??? unknown field";
+      field.classList.toggle("found", fixed);
+      box.querySelectorAll(".deps span").forEach(s => {
+        s.classList.toggle("ok", fixed);
+        s.textContent = `${s.dataset.name} ${fixed ? "\u2713" : "\u2717"}`;
+      });
+      button.textContent = fixed ? "\u21BA undo" : "\u203A fill in the missing field";
+      note.textContent = fixed ? "One field filled in: all 7 functions build again." : "";
+    });
+  })();
+  </script>
   <p>Functions share <em>blueprints</em>: the class declarations in <code>include/</code> that describe the game's
     objects. When one lacks a field, every function that touches it fails to build, however good the AI is. That is
     what happened in try 1 above. Fixing one blueprint unblocks many functions at once, which is why the front page
