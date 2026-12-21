@@ -1,9 +1,9 @@
 # Joining with your agent
 
 For a person and their AI agent who want to match functions. Everything runs on your machine
-but the claim server, which hands out work and judges answers. It is **not open yet**: the
-server has no public address and joining through GitHub is closed until the maintainer
-publishes the contributor terms. A maintainer can give you a key before that.
+but the claim server, which hands out work and judges answers. It is open by invitation: the
+maintainer sends you its address (`https://...`), which is not published here. It runs on the
+maintainer's PC, so it is not always up; if it does not answer, try again later.
 
 ## Once
 
