@@ -24,7 +24,7 @@ from .context import problems
 from .route import CATEGORY, ROUTES, Router, blocker_of
 from .work import BANDS, PRACTICE
 
-TERMS_VERSION = "draft-2026-12-20"      # server/TERMS.md; a new version asks everyone again
+TERMS_VERSION = "2026-12-20"      # server/TERMS.md; a new version asks everyone again
 CLAIM_SECONDS = 2 * 3600
 MAX_ANSWER = 1 << 20
 DAY = 86400
