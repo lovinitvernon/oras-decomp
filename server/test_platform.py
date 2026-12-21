@@ -7,6 +7,7 @@ import json
 import os
 import sys
 import tempfile
+import time
 import unittest
 import urllib.error
 import urllib.request
@@ -251,6 +252,38 @@ class PublicGateTests(unittest.TestCase):
         self.assertIn("changed", security.public_allowed(now=1001.0)[1][0])
         security.REPORT.write_text(json.dumps(dict(report, ok=False, rows=[{"requirement": "x", "ok": False}])))
         self.assertFalse(security.public_allowed(now=1001.0)[0])
+
+
+    def test_a_loopback_server_behind_a_proxy_is_public_and_gated(self):
+        good = {"time": 1000.0, "code": security.code_hash(), "ok": True, "rows": []}
+        self.assertIsNone(security.gate("127.0.0.1", False, False, False, True))       # plain local
+        self.assertTrue(security.exposed("127.0.0.1", True))
+        self.assertTrue(security.exposed("0.0.0.0", False))
+        refused = security.gate("127.0.0.1", True, True, True, True, now=1001.0)          # no report
+        self.assertIn("behind a proxy", refused)
+        security.REPORT.write_text(json.dumps(good))
+        self.assertIsNone(security.gate("127.0.0.1", True, True, True, True, now=1001.0))
+        self.assertIn("--public", security.gate("127.0.0.1", True, False, True, True, now=1001.0))
+        self.assertIn("--worker", security.gate("127.0.0.1", True, True, False, True, now=1001.0))
+        self.assertIn("verify host", security.gate("0.0.0.0", False, True, True, False, now=1001.0))
+        self.assertIn("7 days", security.gate("127.0.0.1", True, True, True, True,
+                                              now=1000.0 + security.MAX_AGE + 1))
+
+    def test_the_watchdog_stops_a_running_server_when_the_gate_lapses(self):
+        state, stopped, said = [True, []], [], []
+        dog = security.Watchdog(lambda: stopped.append(1), interval=0.01,
+                                check=lambda: tuple(state), log=said.append)
+        self.assertTrue(dog.tick())
+        self.assertEqual(stopped, [])
+        state[:] = [False, ["the last security check is more than 7 days old"]]
+        dog.start()
+        for _ in range(200):
+            if stopped:
+                break
+            time.sleep(0.01)
+        dog.close()
+        self.assertEqual(stopped, [1])
+        self.assertIn("7 days", said[0])
 
 
 @unittest.skipUnless(sys.platform == "win32", "the sandbox is Windows'")

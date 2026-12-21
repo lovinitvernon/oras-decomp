@@ -106,9 +106,14 @@ body limit, a read timeout against slow clients, a connection cap and security h
 whether the terms are final and joining is set up, and with `--simulate` the simulated
 contributors ([simulate.py](simulate.py): an honest one, include tricks, a compile bomb, a
 tier hog, a key guesser, a flooder, a slow client, an oversized body, and a scan of every
-stored answer for the game's bytes or disassembly). `serve` refuses an address other than
-loopback unless `--public` is given **and** a report of this code, younger than 7 days,
-passed every row. Public access stays off until the maintainer decides it.
+stored answer for the game's bytes or disassembly). `serve` refuses to be public unless
+`--public` and `--worker` are given **and** a report of this code, younger than 7 days,
+passed every row. Public means any address but loopback, *or* loopback behind a proxy or a
+tunnel (`--trust-proxy`, as with Tailscale Funnel), since the internet reaches it either way.
+While a public server runs, the gate is checked again every 10 minutes; when the report
+expires, fails, or no longer names the code on disk, the server stops (`security.Watchdog`).
+Run `security-check --simulate` again and restart it. [start-server.cmd](start-server.cmd)
+starts it this way (`serve --public --worker --trust-proxy`).
 
 ## Automation, blockers and efficiency
 
@@ -220,11 +225,10 @@ the ledgers when it starts: its scoreboard's ledger numbers are those of its sta
 ## Not done yet
 
 
-- **Joining is closed** until `ORAS_GITHUB_CLIENT_ID` names a GitHub OAuth app with the
-  device flow enabled, and until [TERMS.md](TERMS.md), a draft, is replaced. The device flow
-  is tested against a stand-in, never against GitHub.
-- **Deployment.** It listens on 127.0.0.1 over plain HTTP: it needs a TLS reverse proxy
-  (`--trust-proxy` behind one). A public address also needs `--worker` (the isolated worker:
+- **Joining** needs `ORAS_GITHUB_CLIENT_ID` (a GitHub OAuth app with the device flow) in the
+  server's environment; the terms are final (`2026-12-20`).
+- **Deployment.** It listens on 127.0.0.1 over plain HTTP: it needs a TLS reverse proxy or
+  tunnel (`--trust-proxy` behind one), which makes it public and gated as above. A public address also needs `--worker` (the isolated worker:
   the restricted token alone reads every folder that lets every user read it) and an
   independent test of the worker, recorded in `build/server/worker-review.txt` with the
   `worker code` hash `security-check` prints. Only Alpha Sapphire is checked on submit; Omega Ruby is checked at

@@ -23,6 +23,7 @@ does not start anything.
 import hashlib
 import json
 import os
+import threading
 import time
 from pathlib import Path
 
@@ -142,3 +143,61 @@ def public_allowed(now=None):
     if (now or time.time()) - report.get("time", 0) > MAX_AGE:
         why.append("the last security check is more than 7 days old")
     return not why, why
+
+
+WATCH_SECONDS = 600         # how often a running exposed server checks the gate again
+
+
+def exposed(host, trust_proxy):
+    """whether a server can be reached from beyond this machine: any address but loopback, or
+    loopback behind a proxy (--trust-proxy: a TLS proxy or a tunnel such as Tailscale Funnel
+    forwards the internet to it). either way it is public and needs the gate."""
+    return host not in LOOPBACK or bool(trust_proxy)
+
+
+def gate(host, trust_proxy, public, worker, verify, now=None):
+    """None when `serve` may start with these options; else the message it exits with."""
+    if not exposed(host, trust_proxy):
+        return None
+    allowed, why = public_allowed(now)
+    why = list(why)
+    if not public:
+        why.append("--public was not given")
+    if not worker:
+        why.append("it needs the isolated worker (--worker)")
+    if not verify:
+        why.append("it needs the verify host (not --no-verify)")
+    if not why:
+        return None
+    what = "a server behind a proxy is public: it" if host in LOOPBACK else "public deployment"
+    return f"refused: {what} needs a passing, current security check. " + "; ".join(why)
+
+
+class Watchdog:
+    """while an exposed server runs, the gate is checked again every `interval` seconds: a
+    report that expires, fails, or no longer names the code on disk stops the server (fail
+    closed; start it again after `security-check --simulate` passes)."""
+
+    def __init__(self, stop, interval=WATCH_SECONDS, check=public_allowed, log=print):
+        self.stop, self.interval, self.check, self.log = stop, interval, check, log
+        self.event = threading.Event()
+
+    def tick(self):
+        allowed, why = self.check()
+        if allowed:
+            return True
+        self.log("stopping: the public gate no longer holds: " + "; ".join(why))
+        self.stop()
+        return False
+
+    def run(self):
+        while not self.event.wait(self.interval):
+            if not self.tick():
+                return
+
+    def start(self):
+        threading.Thread(target=self.run, name="public-gate", daemon=True).start()
+        return self
+
+    def close(self):
+        self.event.set()
