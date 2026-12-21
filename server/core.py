@@ -34,9 +34,9 @@ REPORTED_MAX = {"tokens_in": 10**9, "tokens_out": 10**9, "seconds": 30 * DAY, "c
 # tier: (claims held at once, submissions a day, failed submissions a day, matches to reach it)
 TIERS = {
     0: {"claims": 2, "submissions": 20, "failures": 15, "bands": [PRACTICE]},
-    1: {"claims": 5, "submissions": 60, "failures": 40, "bands": None},
-    2: {"claims": 20, "submissions": 400, "failures": 250, "bands": None},
-    3: {"claims": 60, "submissions": 2000, "failures": 1200, "bands": None},
+    1: {"claims": 20, "submissions": 200, "failures": 120, "bands": None},
+    2: {"claims": 100, "submissions": 1000, "failures": 600, "bands": None},
+    3: {"claims": 300, "submissions": 5000, "failures": 3000, "bands": None},
 }
 # how a contributor appears in public numbers: their login, unless they chose anonymous on /account
 PUBLIC_NAME = "CASE WHEN anonymous THEN 'Anonymous contributor' ELSE login END"

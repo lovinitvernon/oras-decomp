@@ -443,7 +443,7 @@ async def join(inter: discord.Interaction):
                        where="one function's address, like 0x00123456")
 @app_commands.choices(route=[app_commands.Choice(name=r, value=r) for r in ROUTES])
 async def claim(inter: discord.Interaction, route: app_commands.Choice[str] | None = None,
-                amount: app_commands.Range[int, 1, 60] = 1, where: str | None = None):
+                amount: app_commands.Range[int, 1, 300] = 1, where: str | None = None):
     await do_claim(inter, route.value if route else None, where, amount)
 
 

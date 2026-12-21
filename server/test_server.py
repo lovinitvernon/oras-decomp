@@ -11,7 +11,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from server.core import CLAIM_SECONDS, PRACTICE_TO_PROMOTE, TERMS_VERSION, Core, Refused
+from server.core import CLAIM_SECONDS, PRACTICE_TO_PROMOTE, TERMS_VERSION, Core, TIERS, Refused
 from server.github import Join
 from server.store import Store
 from server.web import make_server
@@ -217,7 +217,7 @@ class SubmitTests(Base):
         self.user("ann")
         self.core.claim(self.u("ann"), where="0x00100000")
         self.verifier.next = {"status": "differ", "diffs": 1, "size": 64}
-        for _ in range(40):
+        for _ in range(TIERS[1]["failures"]):
             self.core.submit(self.u("ann"), "0x00100000", "x")
             self.store.run("UPDATE claims SET until = until + 10")
         with self.assertRaises(Refused):
