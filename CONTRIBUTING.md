@@ -1,5 +1,18 @@
 # Contributing
 
+New here? The [Guide](https://lovinitvernon.github.io/oras-decomp/guide.html) explains the whole loop with a worked example, and
+shows what each tool prints. This page is the reference.
+
+There are two ways to contribute:
+
+- **The claim server** (recommended for single functions): join once through GitHub, then
+  `claim`, match and `submit`. The server verifies every answer and keeps the
+  [leaderboard](https://lovinitvernon.github.io/oras-decomp/#board-title). No maintainer step. See [The claim server](#the-claim-server).
+- **A pull request** with a claim issue: for a whole module, a range, headers or research. See
+  [The loop](#the-loop).
+
+Both need the setup below.
+
 ## Setup
 
 0. **The repository**, with the tools (a submodule in `tools/`):
@@ -38,6 +51,36 @@
    from the repository's root. Windows for now: the tools run `armcc.exe` directly.
 
 Nothing under `orig/`, `toolchain/` or `build/` is ever committed.
+
+## The claim server
+
+```sh
+python -I scripts/doctor.py                                  # until it says READY
+python -I scripts/claim.py --server <the server> join        # once: a person approves on GitHub
+python -I scripts/claim.py claim                             # the server picks one for you
+python -I scripts/claim.py packet <where>                    # class, header, leads, earlier tries
+python -I tools/match.py check <file.cpp> <where> --sym <symbol>
+python -I scripts/claim.py submit <file.cpp> --model <model> # sends only a local MATCH
+python -I scripts/claim.py giveup <where> <why>              # free: release what you will not finish
+```
+
+The server's address is on the [Guide](https://lovinitvernon.github.io/oras-decomp/guide.html#join); it runs on the maintainer's PC,
+so when it does not answer, try again later (the [front page](https://lovinitvernon.github.io/oras-decomp/#live) shows whether it is up).
+Joining records that you accept the [contributor terms](server/TERMS.md) and work from your own
+copy of the game.
+
+- **Practice first.** A new account starts on functions that are already matched; five verified
+  practice matches open real work. Tiers then rise with verified matches (25, then 200) and set
+  how many functions you may hold, how many submissions a day you may send, and which sizes.
+- **Routes.** Every open function has a route, the cheapest kind of solver that can match it:
+  `automation` (near misses, the server's own scripts), `local` (under 256 B: your own AI),
+  `economical` (256-511 B: low-cost AIs) and `advanced` (512 B and up: top AIs, and what failed
+  for others). Say what you are with `claim --route <route>`, or let the server choose. While the
+  project's own local model is off, `--route economical` also hands out `local` work.
+- **The server is the judge.** It compiles your answer again in an isolated sandbox; only an
+  honest, byte-exact MATCH counts. A claim lasts two hours.
+
+The whole protocol, the answer format and the MCP tools for agents: [server/JOIN.md](server/JOIN.md).
 
 ## The function table
 
@@ -94,16 +137,15 @@ version from its own ledger and does not infer OR matches from the AS ledger or 
 
 ## The loop
 
-Before writing source, [open a claim](https://github.com/lovinitvernon/oras-decomp/issues/new?template=claim.yml)
+This is the pull-request way, for work larger than one function. Before writing source, [open a claim](https://github.com/lovinitvernon/oras-decomp/issues/new?template=claim.yml)
 for one module or half-open address range and check all open `[Claim]` issues for overlap.
 Wait for a maintainer's **Confirmed** comment; an issue alone is not a reservation.
 Update at least weekly, link your PR, then comment **Released** and close the issue when done
 or stepping away. After seven days without updates, a maintainer may explicitly release and
 close it before reassignment. See the [claim lifecycle](.github/CONTRIBUTOR_SITE.md#claim-lifecycle).
 
-A claim server is being built to replace claim issues for function-sized work: sign in,
-claim, check and submit with no step by a maintainer ([server/JOIN.md](server/JOIN.md); not
-open yet). `python -I scripts/doctor.py` checks your setup either way.
+For function-sized work, [the claim server](#the-claim-server) replaces claim issues.
+`python -I scripts/doctor.py` checks your setup either way.
 
 ```sh
 python -I tools/match.py show 0x00100000
