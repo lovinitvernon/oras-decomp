@@ -6,8 +6,8 @@ Written by `python -I scripts/status.py` from the ledgers, `docs/claims/` and `d
 
 | Version | Functions | Bytes of code | code.bin bytes | Module bytes |
 |---|---:|---:|---:|---:|
-| Alpha Sapphire v1.4 | 14,686 of 48,825 (30.08 %) | 265,124 of 9,307,212 (2.85 %) | 119,840 of 4,691,964 (2.55 %) | 145,284 of 4,615,248 (3.15 %) |
-| Omega Ruby v1.4 | 14,681 of 48,825 (30.07 %) | 265,080 of 9,307,260 (2.85 %) | 119,804 of 4,691,972 (2.55 %) | 145,276 of 4,615,288 (3.15 %) |
+| Alpha Sapphire v1.4 | 14,689 of 48,825 (30.08 %) | 266,468 of 9,307,212 (2.86 %) | 121,184 of 4,691,964 (2.58 %) | 145,284 of 4,615,248 (3.15 %) |
+| Omega Ruby v1.4 | 14,684 of 48,825 (30.07 %) | 266,424 of 9,307,260 (2.86 %) | 121,148 of 4,691,972 (2.58 %) | 145,276 of 4,615,288 (3.15 %) |
 
 Where the unmatched bytes are (Alpha Sapphire v1.4, by function size):
 
@@ -15,9 +15,9 @@ Where the unmatched bytes are (Alpha Sapphire v1.4, by function size):
 |---|---:|---:|---:|---:|
 | 0–64 B | 23,488 | 14,242 | 342,640 | 3.79 % |
 | 65–128 B | 7,737 | 385 | 700,008 | 7.74 % |
-| 129–256 B | 7,529 | 45 | 1,392,852 | 15.40 % |
-| 257–512 B | 5,870 | 10 | 2,104,772 | 23.28 % |
-| 513–1024 B | 2,858 | 3 | 2,019,862 | 22.34 % |
+| 129–256 B | 7,529 | 46 | 1,392,684 | 15.40 % |
+| 257–512 B | 5,870 | 11 | 2,104,504 | 23.28 % |
+| 513–1024 B | 2,858 | 4 | 2,018,954 | 22.33 % |
 | 1025 B and up | 1,343 | 1 | 2,481,954 | 27.45 % |
 
 ## Claims
@@ -28,11 +28,9 @@ Where the unmatched bytes are (Alpha Sapphire v1.4, by function size):
 
 ## Open decisions
 
-| Question | Who decides | Raised | File |
-|---|---|---|---|
-| May a function use `set=fpreg` when it copies no floats? | maintainer | 2026-12-21 | [0010-fpreg-without-float-copies.md](decisions/0010-fpreg-without-float-copies.md) |
+None.
 
-9 decided or dropped: see [decisions/](decisions/).
+10 decided or dropped: see [decisions/](decisions/).
 
 ## Blockers and next steps
 

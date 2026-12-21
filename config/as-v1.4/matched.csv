@@ -8308,6 +8308,7 @@ code.bin:0x00112090,Unk_main_vtable_005DE60CC2Ej,src/main/unsorted/Structors.cpp
 0x0012858C,sub_0012858C,src/main/generated/tiny_000.cpp,1dce7bc6bcc8a4a4
 0x00128768,sub_00128768,src/main/generated/tiny_000.cpp,9b8682b7a729feee
 0x0012877C,sub_0012877C,src/main/unsorted/Twins.cpp,a14774cd87233b8e
+0x001292C8,_ZN3gfl2ui6DeviceC1E,src/main/gfl/ui/Device.cpp,98641ab4806bd4d5
 0x0012A1D8,sub_0012A1D8,src/main/generated/tiny_000.cpp,ec1a3d5a326d8834
 0x0012A5AC,sub_0012A5AC,src/main/generated/tiny_000.cpp,1da1da821d187bee
 0x0012B2A0,sub_0012B2A0,src/main/generated/tiny_000.cpp,44dcc0bddbd99d32
@@ -10567,6 +10568,7 @@ code.bin:0x0033D9F4,sub_0033D9F4,src/main/unsorted/sub_0033D9F4.cpp,eab2dfebd245
 code.bin:0x0033DB80,sub_0033DB80,src/main/unsorted/sub_0033DB80.cpp,a00d86b93b5ad927
 0x0033DCAC,sub_0033DCAC,src/main/generated/tiny_002.cpp,381d25f0402c3167
 0x0033DE24,sub_0033DE24,src/main/generated/tiny_002.cpp,4fa74d372bff1f98
+0x0033E184,_ZN3app2ui6UIViewC1E,src/main/app/ui/UIView.cpp,93465d2a88ab98ec
 code.bin:0x0033E31C,sub_0033E31C,src/main/unsorted/sub_0033E31C.cpp,05bebbe41cc43236
 code.bin:0x0033E378,sub_0033E378,src/main/unsorted/sub_0033E378.cpp,61b33cb2ca9b5d83
 code.bin:0x0033E380,sub_0033E380,src/main/unsorted/sub_0033E380.cpp,bdfbaa1a0766dec5
@@ -11788,6 +11790,7 @@ code.bin:0x004107F0,sub_004107F0,src/main/unsorted/sub_004107F0.cpp,a1756e21e50d
 0x00411D30,sub_00411D30,src/main/generated/tiny_003.cpp,9eea43fd2e1ab521
 0x00412B28,sub_00412B28,src/main/generated/tiny_003.cpp,7eeffcac0e7eb22e
 0x004157AC,sub_004157AC,src/main/generated/tiny_003.cpp,d3b4d70b04e1f0d2
+0x00415A94,sub_00415A94,src/main/unsorted/sub_00415A94.cpp,60e5e33ba8f5270b
 0x00415B3C,sub_00415B3C,src/main/generated/tiny_003.cpp,c8e4449de0a5a330
 0x00415C84,sub_00415C84,src/main/generated/tiny_003.cpp,68f1a728fcbc7685
 0x00415F28,sub_00415F28,src/main/generated/tiny_003.cpp,f3cacc023cb57dcf

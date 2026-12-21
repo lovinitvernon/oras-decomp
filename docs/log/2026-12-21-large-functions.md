@@ -7,8 +7,9 @@ clean, no ledger row lost): `0x0014EF94` (532 B, fills a pokemon's data), `0x003
 steps the game data by elapsed units), `0x001EBBE4` (276 B, writes a photo's record). The
 descriptions are readings of the code, not names from the game.
 
-**Match only with `set=fpreg`, not recorded: 3 functions, 1,344 B**
-([decision 0010](../decisions/0010-fpreg-without-float-copies.md)).
+**Matched with `set=fpreg`: 3 functions, 1,344 B**, no float copies, recorded after
+[decision 0010](../decisions/0010-fpreg-without-float-copies.md) was approved: `0x001292C8` (908 B, `gfl::ui::Device` constructor),
+`0x0033E184` (268 B, `app::ui::UIView` constructor), `0x00415A94` (168 B).
 
 **Open** (words that differ, the better of the two flag sets):
 

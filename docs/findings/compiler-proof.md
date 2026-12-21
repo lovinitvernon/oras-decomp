@@ -53,8 +53,8 @@ this function needs it absent.
 ## Also seen without float copies (21 Dec 2026)
 
 Three functions with no float in them match only without the flag (4.1/b1049, both versions):
-`0x001292C8` (908 B), `0x0033E184` (268 B) and `0x00415A94` (168 B). They are not recorded: the
-rule below does not cover them. See [decision 0010](../decisions/0010-fpreg-without-float-copies.md).
+`0x001292C8` (908 B), `0x0033E184` (268 B) and `0x00415A94` (168 B). They are recorded with
+`set=fpreg` under [decision 0010](../decisions/0010-fpreg-without-float-copies.md).
 
 ## Open
 
@@ -78,8 +78,11 @@ and `python -I tools/match.py check <source> <where> --set fpreg` checks with it
 `tools/progress.py` (and so `scripts/report.py record`) reads `set=`; the tools change is
 in the fork's working tree, not yet on a branch or pinned.
 
-- Use `fpreg` only where the default set cannot give the game's float copies, and say so
-  in the source. It is one set for a whole function, never a way to try flags.
+- Use `fpreg` where the default set cannot give the game's float copies, or, without float
+  copies, only when all of this holds ([decision 0010](../decisions/0010-fpreg-without-float-copies.md)):
+  the whole function matches with it, the same source was checked with the default set and
+  differs, and `honest.py` is clean. Say why in a comment in the source. It is one set for a
+  whole function.
 - `scripts/runner.py verify` and `import` read `set=` too: each function is checked with the
   set its `//!` line names, the result row says which, and a name `flagsets.txt` does not
   have is an `error` of that function (an outsider's answer cannot bring its own flags).

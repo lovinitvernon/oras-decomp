@@ -1,9 +1,9 @@
 ---
-status: open
+status: decided
 decider: maintainer
 raised: 2026-12-21
 raised_by: Claude
-decided:
+decided: 2026-12-21
 ---
 # May a function use `set=fpreg` when it copies no floats?
 
@@ -20,7 +20,7 @@ Alpha Sapphire and Omega Ruby, `honest.py` clean, and differ with the default se
 | `0x00415A94` | 168 B | 13 of 42 words differ | MATCH |
 
 What differs with the default set is mostly which registers hold arguments and constants. The
-sources are not in `src/`; they wait in the author's private `build/large/src/`.
+three were matched but not recorded while this was open.
 
 Against reading this as "the game used `fpreg` everywhere": 74 recorded matches need the default
 set, and two open functions of the same batch (`0x001E7440`, `0x00318B74`) are closer with it.
@@ -37,4 +37,4 @@ is a source that is wrong but happens to match with one of the two sets; the com
 functions easy to find again.
 
 ## Decision
-(empty until decided)
+Option 2, approved by the maintainer on 21 Dec 2026. The three functions above are recorded with it.
