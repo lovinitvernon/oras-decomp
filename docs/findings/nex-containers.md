@@ -72,6 +72,17 @@ of line (`0x002A0D74`). Its `Find(key, &iterator)`, returning whether the key is
 
 The maps free their node buffers through `0x00160F18`, not `0x001609E0` as the header had it.
 
+## Larger keys and values
+
+The inserts in `TreeInsertLarge.cpp` depend on the exact type, not only on its size:
+
+- A **64-bit key** is a class around the value; a plain `u64` compares in another way.
+- A **sequence number** is `LogicalClockTmpl<u16, s16>`, with its vtable stored in the node.
+- A value **copied by a call** needs a declared copy constructor; a call by address from an inline
+  one is 56 instructions off.
+- NEX has **its own list class derived from `std::list`** (`qList`, a guessed name), as with the
+  maps: its copy constructor `0x0018E160` is 4 instructions off with a plain `std::list`.
+
 ## Maps that are known
 
 | Class | Map | Functions |
@@ -98,4 +109,9 @@ Each is read from the class's constructor, destructor or the member named in its
 - **The members marked open in the class files.** Most compare two 64-bit times or return a lookup's
   result in another register; the atomic releases (`0x0026C754`, `0x00227674`) look like inline
   assembly in the original headers.
-- Inserts with larger values: `0x0018FBEC`, `0x0055E400`, `0x005524C0`, `0x0016F538`.
+- **`0x0055D72C`, `0x0055E400`** (980 B, `ElectionTable`'s insert and a copy): 21 differences at the
+  right size. The key compares like `std::pair` (`<`, then `>`, then the second word); the value is
+  0x28 bytes and starts with a copy of the key. What is missing is how the value is copied.
+- **`0x0055192C`** (960 B, key: an `InetAddress` and a byte): 17 differences at the right size. The
+  address orders by `(address << 32) | port` as `s64`, and `==` compares the two fields.
+- `0x0018D2C8` (460 B), the user of the `SecurityContext` lists: see `TreeInsertLarge.cpp`.
