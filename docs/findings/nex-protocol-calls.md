@@ -66,7 +66,7 @@ entry `0x002997A8`.
   forbidden: [decision 0011](../decisions/0011-volatile-lock-state.md).
 - `0x00280102` in `functions.csv` also holds a call, but is not a function (106 bytes, odd address).
 
-## The constructors of the client protocols (22 Dec 2026, open: names)
+## The constructors of the client protocols (22 Dec 2026, matched)
 
 11 constructors of 204 bytes, one per class: `0x0016281C` Utility, `0x00163A20` Subscription, `0x00172FEC`
 MessageDelivery, `0x00271130` Rating, `0x00278B10` Ranking, `0x00287FEC` DataStore, `0x0028FBCC` MatchMaking,
@@ -90,5 +90,5 @@ What they do: `ClientProtocol(1)`; with an id other than 0, set the id, make a s
 
 The game has no copy of the setter left, so its source is in `src/main/inlined/nn/nex/ClientProtocol.cpp`
 ([decision 0012](../decisions/0012-setters-only-inlined-by-the-linker.md)). With it `0x001792BC` matches
-(`src/main/nn/nex/ProtocolTable.cpp`), and every word of the 11 is the game's in both versions. They are not
-recorded: each one calls itself, and its own name has no line in `symbols.txt` yet.
+(`src/main/nn/nex/ProtocolTable.cpp`), and so do the 11, in both versions (`src/main/nn/nex/*Client_ctor.cpp`). Each
+one calls itself, so its own name is in `symbols.txt` too.

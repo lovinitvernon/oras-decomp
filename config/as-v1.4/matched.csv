@@ -8569,10 +8569,12 @@ code.bin:0x0013F964,sub_0013F964,src/main/unsorted/sub_0013F964.cpp,8189f7fdae1a
 0x00160F8C,_ZN2nn3nex13NATPropertiesD1Ev,src/main/nn/nex/NATProperties.cpp,41afea6db7377c5b
 0x00161080,_ZN2nn3nex21GenerateEphemeralPortEv,src/main/nn/nex/NexUtil.cpp,e90aa051a328bac6
 0x001613F4,sub_001613F4,src/main/generated/tiny_000.cpp,1c7b92207f15194a
+0x0016281C,_ZN2nn3nex21UtilityProtocolClientC1Et,src/main/nn/nex/UtilityProtocolClient_ctor.cpp,10cbbd54a902c282
 0x00162A7C,_ZN2nn3nex18Unk_Protocol66936012sub_00162A7CEPNS0_15Unk_CallContextERKNS0_9Unk_ArrayIjEEPv,src/main/nn/nex/ProtocolCalls_00669360.cpp,49f20b4abefdc02e
 0x00162BD8,sub_00162BD8,src/main/generated/tiny_000.cpp,3be70880779ce3e2
 0x00162BDC,sub_00162BDC,src/main/generated/tiny_000.cpp,6bd70f55c734b90b
 0x00163460,_ZN2nn3nex18Unk_Protocol66936012sub_00163460EPNS0_15Unk_CallContextERKNS0_9Unk_ArrayIjEEPv,src/main/nn/nex/ProtocolCalls_00669360.cpp,8a3390ba26137b6a
+0x00163A20,_ZN2nn3nex26SubscriptionProtocolClientC1Et,src/main/nn/nex/SubscriptionProtocolClient_ctor.cpp,0ea375e1077e47ad
 code.bin:0x00163AEC,Unk_main_vtable_005D9D28C2Ev,src/main/unsorted/Structors.cpp,588a7569c405a506
 0x00163B9C,_ZN2nn3nex4DataC1Ev,src/main/nn/nex/Data.cpp,c13f5687a2231752
 0x00163EA4,sub_00163EA4,src/main/generated/tiny_000.cpp,43f676431a351273
@@ -8625,6 +8627,7 @@ code.bin:0x0016ACB8,sub_0016ACB8,src/main/unsorted/sub_0016ACB8.cpp,af15804c4b5c
 0x00171FCC,_ZN2nn3nex19CallContextRegister4FindEj,src/main/nn/nex/CallContextRegister.cpp,96d69ca0a547b440
 0x001722D0,sub_001722D0,src/main/generated/tiny_000.cpp,974fc60d5306af50
 0x00172FE8,sub_00172FE8,src/main/generated/tiny_000.cpp,e828f16e18faa7e8
+0x00172FEC,_ZN2nn3nex29MessageDeliveryProtocolClientC1Et,src/main/nn/nex/MessageDeliveryProtocolClient_ctor.cpp,ff479f75a1fb0ea2
 0x00173214,sub_00173214,src/main/generated/tiny_000.cpp,86942d3c10d0b758
 0x00173244,sub_00173244,src/main/generated/tiny_000.cpp,4be8e36b1e3e3398
 0x00173288,2nn3nex12PacketBufferD1Ev,src/main/generated/dtors_000_part_008_1.cpp,31c407bb21abdad3
@@ -9567,6 +9570,7 @@ code.bin:0x00270928,sub_00270928,src/main/unsorted/sub_00270928.cpp,865a0afa8a06
 0x0027102C,sub_0027102C,src/main/generated/tiny_001.cpp,e9e84e47257582b3
 0x00271030,sub_00271030,src/main/generated/tiny_001.cpp,95e709a086065bb9
 0x002710AC,_ZN2nn3nex20RatingProtocolClient12sub_002710ACEPNS0_9Unk_ReplyEPNS0_16Unk_ReplyContextE,src/main/nn/nex/ProtocolReplies.cpp,5a9891bdcb22f304
+0x00271130,_ZN2nn3nex20RatingProtocolClientC1Et,src/main/nn/nex/RatingProtocolClient_ctor.cpp,1c4562ec30600ddf
 0x002711FC,_ZN2nn3nex20RatingProtocolClientD0Ev,src/main/nn/nex/RatingProtocolClient.cpp,b4fffb747789d93f
 0x0027120C,sub_0027120C,src/main/generated/tiny_001.cpp,94cf90d20fe667fa
 0x00271210,sub_00271210,src/main/generated/tiny_001.cpp,07504f0c4cc0d39a
@@ -9609,6 +9613,7 @@ code.bin:0x00271E4C,sub_00271E4C,src/main/unsorted/sub_00271E4C.cpp,fb6fae160aeb
 0x002787CC,sub_002787CC,src/main/generated/tiny_001.cpp,57702f3e76b01fe0
 0x00278A88,_ZN2nn3nex21RankingProtocolClient12sub_00278A88EPNS0_9Unk_ReplyEPNS0_16Unk_ReplyContextE,src/main/nn/nex/ProtocolReplies.cpp,2c506d520e8c3283
 0x00278B0C,sub_00278B0C,src/main/generated/tiny_001.cpp,de2d58b5f3234358
+0x00278B10,_ZN2nn3nex21RankingProtocolClientC1Et,src/main/nn/nex/RankingProtocolClient_ctor.cpp,acf9f18859a73168
 0x00278BDC,_ZN2nn3nex21RankingProtocolClientD0Ev,src/main/nn/nex/RankingProtocolClient.cpp,c56c238a28d16802
 0x00278BEC,2nn3nex21RankingProtocolClientD1Ev,src/main/generated/dtors_000_part_008_1.cpp,0a726c7d1d40b019
 0x00278BF0,sub_00278BF0,src/main/generated/tiny_001.cpp,c12e9dd0ac5e2190
@@ -9752,6 +9757,7 @@ code.bin:0x0027D6A0,sub_0027D6A0,src/main/unsorted/sub_0027D6A0.cpp,ea4fe3e155bd
 0x00286DB0,sub_00286DB0,src/main/generated/tiny_001.cpp,ada25cda2b2f8b21
 0x00286DB4,sub_00286DB4,src/main/nn/nex/ReplyReaders.cpp,4f48c2234dd636f5
 0x00286E84,sub_00286E84,src/main/nn/nex/ReplyReaders.cpp,e45c2af395b4b8c6
+0x00287FEC,_ZN2nn3nex23DataStoreProtocolClientC1Et,src/main/nn/nex/DataStoreProtocolClient_ctor.cpp,b7d33f9317f605a1
 0x002880B8,_ZN2nn3nex23DataStoreProtocolClientD0Ev,src/main/nn/nex/DataStoreProtocolClient.cpp,4f3f6b10fac06038
 0x002880C8,2nn3nex23DataStoreProtocolClientD1Ev,src/main/generated/dtors_000_part_005_1.cpp,5c64c4a43076a313
 0x002880F4,sub_002880F4,src/main/generated/tiny_001.cpp,f1a9f43627077e48
@@ -9838,6 +9844,7 @@ code.bin:0x0028D3AC,sub_0028D3AC,src/main/unsorted/sub_0028D3AC.cpp,ae8e20b4b13e
 0x0028F6EC,_ZN2nn3nex18Unk_Protocol6693CC12sub_0028F6ECEPNS0_15Unk_CallContextEPvRKj,src/main/nn/nex/ProtocolCalls_006693CC.cpp,7d7ee7cc409184e7
 0x0028F808,_ZN2nn3nex25MatchMakingProtocolClient12sub_0028F808EPNS0_9Unk_ReplyEPNS0_16Unk_ReplyContextE,src/main/nn/nex/ProtocolReplies.cpp,22c11b1066291bea
 0x0028FB90,sub_0028FB90,src/main/nn/nex/ReplyReaders.cpp,fd51c6c6e9c2f653
+0x0028FBCC,_ZN2nn3nex25MatchMakingProtocolClientC1Et,src/main/nn/nex/MatchMakingProtocolClient_ctor.cpp,4b9e6571b9360ce7
 0x0028FC98,_ZN2nn3nex25MatchMakingProtocolClientD0Ev,src/main/nn/nex/MatchMakingProtocolClient.cpp,ec0e526a888323a7
 0x0028FCA8,2nn3nex25MatchMakingProtocolClientD1Ev,src/main/generated/dtors_000_part_005.cpp,1f8b3b8441068346
 0x0028FCAC,sub_0028FCAC,src/main/generated/tiny_001.cpp,596fa4e973d2bb50
@@ -9881,6 +9888,7 @@ code.bin:0x00290A24,sub_00290A24,src/main/unsorted/sub_00290A24.cpp,ede2a536ed04
 0x002916CC,sub_002916CC,src/main/generated/tiny_001.cpp,c771dcff5315490a
 0x002916D0,sub_002916D0,src/main/generated/tiny_001.cpp,057d34f7e1ddda7d
 0x002916D4,sub_002916D4,src/main/generated/tiny_001.cpp,0230176c1c6151a7
+0x002916D8,_ZN2nn3nex26NATTraversalProtocolClientC1Et,src/main/nn/nex/NATTraversalProtocolClient_ctor.cpp,d4bfd404aab3da40
 0x002917A4,_ZN2nn3nex26NATTraversalProtocolClientD0Ev,src/main/nn/nex/NATTraversalProtocolClient.cpp,bf4e86d98fca348e
 0x002917B4,2nn3nex26NATTraversalProtocolClientD1Ev,src/main/generated/dtors_000_part_007_1.cpp,b9f0a749f0f103d5
 0x002917B8,_ZN2nn3nex26SubscriptionProtocolClient12sub_002917B8EPNS0_9Unk_ReplyEPNS0_16Unk_ReplyContextE,src/main/nn/nex/ProtocolReplies.cpp,23bdad72ae07e4e8
@@ -9947,6 +9955,7 @@ code.bin:0x00294604,sub_00294604,src/main/unsorted/sub_00294604.cpp,aa7080aef5c0
 0x002948AC,_ZN2nn3nex18Unk_Protocol66947412sub_002948ACEPNS0_15Unk_CallContextEPvRKjRKNS0_10Unk_StringE,src/main/nn/nex/ProtocolCalls_00669474.cpp,5edf084022ddd38d
 0x002949D8,_ZN2nn3nex28MatchMakingProtocolExtClient12sub_002949D8EPNS0_9Unk_ReplyEPNS0_16Unk_ReplyContextE,src/main/nn/nex/ProtocolReplies.cpp,af3f42a2b094b09b
 0x00294A5C,sub_00294A5C,src/main/nn/nex/ReplyReaders.cpp,730f0340795f720b
+0x00294A98,_ZN2nn3nex28MatchMakingProtocolExtClientC1Et,src/main/nn/nex/MatchMakingProtocolExtClient_ctor.cpp,fb7dfab0d5b4e3c8
 0x00294B64,_ZN2nn3nex28MatchMakingProtocolExtClientD0Ev,src/main/nn/nex/MatchMakingProtocolExtClient.cpp,abf3cfb03e51a5f2
 0x00294B74,2nn3nex28MatchMakingProtocolExtClientD1Ev,src/main/generated/dtors_000_part_005.cpp,f3a01a43c1c390f6
 0x00294B78,sub_00294B78,src/main/generated/tiny_001.cpp,6c5f11cb71fe5033
@@ -10011,6 +10020,7 @@ code.bin:0x00298220,Unk_main_vtable_005D9F78D2Ev,src/main/unsorted/Structors.cpp
 0x0029C650,_ZN2nn3nex18Unk_Protocol66925C12sub_0029C650EPNS0_15Unk_CallContextERKNS0_16Unk_ObjectHolderEPvRKNS0_10Unk_StringES7_,src/main/nn/nex/ProtocolCalls_0066925C.cpp,44c0fd4db26bc282
 0x0029C79C,_ZN2nn3nex32MatchmakeExtensionProtocolClient12sub_0029C79CEPNS0_9Unk_ReplyEPNS0_16Unk_ReplyContextE,src/main/nn/nex/ProtocolReplies.cpp,a74ed610579ac2c0
 0x0029C820,sub_0029C820,src/main/generated/tiny_001.cpp,0b6d687d693e7877
+0x0029DD28,_ZN2nn3nex32MatchmakeExtensionProtocolClientC1Et,src/main/nn/nex/MatchmakeExtensionProtocolClient_ctor.cpp,17c27b18b0168522
 0x0029DDF4,_ZN2nn3nex32MatchmakeExtensionProtocolClientD0Ev,src/main/nn/nex/MatchmakeExtensionProtocolClient.cpp,e0ee3b46ebf9f36d
 0x0029DE04,2nn3nex32MatchmakeExtensionProtocolClientD1Ev,src/main/generated/dtors_000_part_005.cpp,345b2cc3fa0f8514
 code.bin:0x0029E220,Unk_main_vtable_005DA320D2Ev,src/main/unsorted/Structors.cpp,ae2632672c06e7c0
@@ -10073,6 +10083,7 @@ code.bin:0x0029F71C,sub_0029F71C,src/main/unsorted/sub_0029F71C.cpp,47e32830269e
 0x0029FC24,sub_0029FC24,src/main/generated/tiny_001.cpp,91f4219fee067e86
 0x0029FC28,sub_0029FC28,src/main/generated/tiny_001.cpp,88ebaac30b0ef671
 0x0029FC2C,_ZN2nn3nex40NATTraversalReportInternalProtocolClient12sub_0029FC2CEPNS0_9Unk_ReplyEPNS0_16Unk_ReplyContextE,src/main/nn/nex/ProtocolReplies.cpp,72459f5300baca38
+0x0029FCB0,_ZN2nn3nex40NATTraversalReportInternalProtocolClientC1Et,src/main/nn/nex/NATTraversalReportInternalProtocolClient_ctor.cpp,f26657caf283889b
 0x0029FD7C,_ZN2nn3nex40NATTraversalReportInternalProtocolClientD0Ev,src/main/nn/nex/NATTraversalReportInternalProtocolClient.cpp,6b443bbbea932342
 0x0029FD8C,2nn3nex40NATTraversalReportInternalProtocolClientD1Ev,src/main/generated/dtors_000_part_007_1.cpp,23c4b35585a77a6d
 0x0029FE48,sub_0029FE48,src/main/generated/tiny_001.cpp,89ce94e4c85ee0bd

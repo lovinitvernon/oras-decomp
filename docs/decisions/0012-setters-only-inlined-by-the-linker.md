@@ -41,4 +41,4 @@ shows the call in a comment. It is not a `//!` line, so nothing counts it. The r
 `tools/match.py`; the tests are in `tools/test_inlined_only.py`.
 
 Left out of the question above by mistake: each constructor also calls itself, so the 11 need their own names in
-`symbols.txt` too. Those are not approved yet.
+`symbols.txt` too. Approved by the maintainer the same day.
