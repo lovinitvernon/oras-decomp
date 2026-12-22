@@ -18,12 +18,13 @@ What to do with one:
 - The function exists: call it by its address name (the pokemon's id is `f_DllBattle_0007CA20`).
 - It does not: define it in `src/<program>/inlined/` under `// inlined: <symbol>`. Those of DllBattle are in
   `EventFactor.cpp`: the factor's number at `+0x38`, its word at `+0xC`, the flow's record at `+0x20`, three
-  half-words of the pokemon (`+0xC`, `+0x12`, `+0x14`) and its number of moves (`+0x152`).
+  half-words of the pokemon (`+0xC`, `+0x12`, `+0x14`), its number of moves (`+0x152`), its first word (`+0x0`) and
+  the byte at `+0x155`, and the factor's byte at `+0x3B`.
 
 Use it only where the sign is there. In one function it can be a coincidence; the number at `+0x38` shows it in 72.
 
 ## Battle event handlers
-76 matched (`src/DllBattle/unsorted/EventHandlers*.cpp`, types in `include/DllBattle/EventHandlers.h`). What made
+89 matched (`src/DllBattle/unsorted/EventHandlers*.cpp`, types in `include/DllBattle/EventHandlers.h`). What made
 them match:
 - A handler takes `(factor, flow, u8 pokemon, s32* work)`. With `u32 pokemon` the stores of it into a request come
   out in another order; `work` is compared as signed.
@@ -39,6 +40,8 @@ them match:
   `0x000B3204` is `0x000B1898`, `0x000CB850` and `0x000CE430` are `0x000CECFC`). The sign: the condition uses only
   scratch registers and the arguments are saved after it.
 - The order of a request's stores in the source shows in the bytes: try the permutations (a file can hold them all).
+- A condition in a `static` that ends `if (c) return true; return false;` gives other code than `return c;`
+  (`0x000CE79C`).
 - About half need `set=fpreg`.
 - Names of labels and types are guesses.
 
@@ -46,11 +49,26 @@ The module's import at `0x00000420` leads to `0x0015EC24` of the executable, the
 (`__aeabi_uidivmod`, in `symbols.txt`). The one at `0x00000A58` leads to the signed one at `0x0030093C`;
 `0x000BE0C0` still calls it by its address.
 
+## Battle panels
+
+The panels that show a pokemon call the same left-out functions, most often the one that returns the pokemon's
+first word. 12 matched (`src/DllBattle/unsorted/BattlePanel*.cpp`, types in `include/DllBattle/BattlePanels.h`), and
+two functions about factors (`EventFactors.cpp`). What made them match:
+
+- Six panels (`0x00053A54` and its twins) are one source with other places for the pokemon and the layout.
+- A step that takes `bool on` stores the 1 and then copies it for the next argument; with `u32 on` it is loaded twice.
+- A block that builds an object on the stack needs its own scope, or the constant before it moves.
+- Position by position a shifted function looks wholly wrong. Compare the two listings as aligned text instead:
+  `0x00093628` went from 144 differing words to a swap of two registers that way.
+
 ## Open
-- 92 functions with a call to a function that was left out: 56 in DllBattle, 19 in the executable, 7 in DllField.
+- 65 functions with a call to a function that was left out: 29 in DllBattle, 19 in the executable, 7 in DllField.
 - Handlers with the number at `+0x38`: `0x000C0648` (two saved registers are swapped), `0x0005051C` (saved
   registers), `0x000C28EC` (the game keeps a 1 in a register from before the comparisons), `0x000B9ACC` (the result
-  is copied before it is compared), `0x000CE79C` (a zero kept early), `0x000B5754` and `0x000B55F4` (not tried;
-  they read a table).
+  is copied before it is compared), `0x000B55F4` (a loop the compiler expands in another way).
 - `0x000B066C`: exact but for a duration (`0x79`) that seems to come from a replaced call. `0x000B55F4` shows the
   same constant with the same sign. Left open: a constant alone is weak evidence.
+- Close, by registers or order only: `0x000B8874` (2 words), `0x000414E8` and `0x000B9554` (4), `0x00093628` and its
+  twin `0x00093F8C` (two saved registers swapped, one load late), `0x000B2FAC` (three saved registers and one branch),
+  `0x000A30DC` (where one comparison is shared), `0x00053E18` (3).
+- `0x00059CBC` and `0x00092CE4` hold a second function after the first: the function table needs a start for each.
