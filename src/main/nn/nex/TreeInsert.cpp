@@ -1,11 +1,16 @@
 #include "nn/nex/MemAllocator.h"
 
-// The insertion step of the maps and sets NEX keeps, one instantiation for each type. The code
-// shows the size and the comparison of the key and the size of the value; that the value is a
-// pointer, and the Unk_ names (after the address), are guesses.
+// The insertion step of the maps and sets NEX keeps, one instantiation for each type, and the
+// insert(value) and operator[] of four of them, each after the step it calls. operator[] is
+// written as a function that indexes the map: the library defines it in the class, so it cannot
+// be instantiated by itself.
+//
+// The code shows the size and the comparison of the key and the size of the value; that the
+// value is a pointer, and the Unk_ names (after the address), are guesses.
 //
 // set=fpreg (docs/decisions/0010): with the default set the same source gives other code for
-// every function here; with fpreg all of them match whole.
+// the functions marked with it; with fpreg they match whole. The two operator[] match with
+// both, so they keep the default.
 
 namespace nn {
 namespace nex {
@@ -31,6 +36,8 @@ class Unk_Key_0055C038;
 typedef MapTree<u32, Unk_Value_0015E4DC*>::Type Map_0015E4DC;
 typedef MapTree<u32, Unk_Value_0017DA6C*>::Type Map_0017DA6C;
 typedef MapTree<u32, Unk_Value_0017DDE8*>::Type Map_0017DDE8;
+typedef std::map<u32, Unk_Value_0017DDE8*, std::less<u32>, MemAllocator<MapTree<u32, Unk_Value_0017DDE8*>::Value> >
+    StdMap_0017DDE8;
 typedef MapTree<u32, Unk_Value_005624E8*>::Type Map_005624E8;
 typedef MapTree<u32, Unk_Value_00563694*>::Type Map_00563694;
 typedef MapTree<u32, Unk_Value_005641A8*>::Type Map_005641A8;
@@ -39,6 +46,8 @@ typedef MapTree<u32, Unk_Value_005656D0*>::Type Map_005656D0;
 typedef MapTree<u32, Unk_Value_005661E4*>::Type Map_005661E4;
 typedef MapTree<u16, Unk_Value_00183A2C*>::Type Map_00183A2C;
 typedef MapTree<u16, Unk_Value_0018A03C*>::Type Map_0018A03C;
+typedef std::map<u16, Unk_Value_0018A03C*, std::less<u16>, MemAllocator<MapTree<u16, Unk_Value_0018A03C*>::Value> >
+    StdMap_0018A03C;
 typedef MapTree<u16, Unk_Value_00568310*>::Type Map_00568310;
 typedef MapTree<u8, Unk_Value_0055F6A8*>::Type Map_0055F6A8;
 typedef SetTree<Unk_Key_0017D700*>::Type Set_0017D700;
@@ -77,6 +86,9 @@ using namespace nn::nex;
 template Map_0015E4DC::iterator Map_0015E4DC::_C_insert(Map_0015E4DC::_C_link_t, Map_0015E4DC::_C_link_t,
     const Map_0015E4DC::value_type&);
 
+//! 0x0016F8D0 _ZN4__rw9__rb_treeIjSt4pairIKjPN2nn3nex18Unk_Value_0015E4DCEENS_11__select1stIS7_jEESt4lessIjENS4_12MemAllocatorIS7_EEE6insertERKS7_ set=fpreg
+template std::pair<Map_0015E4DC::iterator, bool> Map_0015E4DC::insert(const Map_0015E4DC::value_type&);
+
 //! 0x0017DA6C _ZN4__rw9__rb_treeIjSt4pairIKjPN2nn3nex18Unk_Value_0017DA6CEENS_11__select1stIS7_jEESt4lessIjENS4_12MemAllocatorIS7_EEE9_C_insertEPNS_17__rw_rb_tree_nodeISD_S7_jS9_EESH_RKS7_ set=fpreg
 template Map_0017DA6C::iterator Map_0017DA6C::_C_insert(Map_0017DA6C::_C_link_t, Map_0017DA6C::_C_link_t,
     const Map_0017DA6C::value_type&);
@@ -84,6 +96,9 @@ template Map_0017DA6C::iterator Map_0017DA6C::_C_insert(Map_0017DA6C::_C_link_t,
 //! 0x0017DDE8 _ZN4__rw9__rb_treeIjSt4pairIKjPN2nn3nex18Unk_Value_0017DDE8EENS_11__select1stIS7_jEESt4lessIjENS4_12MemAllocatorIS7_EEE9_C_insertEPNS_17__rw_rb_tree_nodeISD_S7_jS9_EESH_RKS7_ set=fpreg
 template Map_0017DDE8::iterator Map_0017DDE8::_C_insert(Map_0017DDE8::_C_link_t, Map_0017DDE8::_C_link_t,
     const Map_0017DDE8::value_type&);
+
+//! 0x0018D494 _Z12sub_0018D494RSt3mapIjPN2nn3nex18Unk_Value_0017DDE8ESt4lessIjENS1_12MemAllocatorISt4pairIKjS3_EEEERS8_
+StdMap_0017DDE8::mapped_type& sub_0018D494(StdMap_0017DDE8& map, const StdMap_0017DDE8::key_type& key) { return map[key]; }
 
 //! 0x005624E8 _ZN4__rw9__rb_treeIjSt4pairIKjPN2nn3nex18Unk_Value_005624E8EENS_11__select1stIS7_jEESt4lessIjENS4_12MemAllocatorIS7_EEE9_C_insertEPNS_17__rw_rb_tree_nodeISD_S7_jS9_EESH_RKS7_ set=fpreg
 template Map_005624E8::iterator Map_005624E8::_C_insert(Map_005624E8::_C_link_t, Map_005624E8::_C_link_t,
@@ -117,6 +132,9 @@ template Map_00183A2C::iterator Map_00183A2C::_C_insert(Map_00183A2C::_C_link_t,
 template Map_0018A03C::iterator Map_0018A03C::_C_insert(Map_0018A03C::_C_link_t, Map_0018A03C::_C_link_t,
     const Map_0018A03C::value_type&);
 
+//! 0x00183DA8 _Z12sub_00183DA8RSt3mapItPN2nn3nex18Unk_Value_0018A03CESt4lessItENS1_12MemAllocatorISt4pairIKtS3_EEEERS8_
+StdMap_0018A03C::mapped_type& sub_00183DA8(StdMap_0018A03C& map, const StdMap_0018A03C::key_type& key) { return map[key]; }
+
 //! 0x00568310 _ZN4__rw9__rb_treeItSt4pairIKtPN2nn3nex18Unk_Value_00568310EENS_11__select1stIS7_tEESt4lessItENS4_12MemAllocatorIS7_EEE9_C_insertEPNS_17__rw_rb_tree_nodeISD_S7_tS9_EESH_RKS7_ set=fpreg
 template Map_00568310::iterator Map_00568310::_C_insert(Map_00568310::_C_link_t, Map_00568310::_C_link_t,
     const Map_00568310::value_type&);
@@ -148,6 +166,9 @@ template Map_00557EB4::iterator Map_00557EB4::_C_insert(Map_00557EB4::_C_link_t,
 //! 0x00558B30 _ZN4__rw9__rb_treeIN2nn3nex13Unk_HandleKeyESt4pairIKS3_PNS2_18Unk_Value_00558B30EENS_11__select1stIS8_S3_EESt4lessIS3_ENS2_12MemAllocatorIS8_EEE9_C_insertEPNS_17__rw_rb_tree_nodeISE_S8_S3_SA_EESI_RKS8_ set=fpreg
 template Map_00558B30::iterator Map_00558B30::_C_insert(Map_00558B30::_C_link_t, Map_00558B30::_C_link_t,
     const Map_00558B30::value_type&);
+
+//! 0x005589C8 _ZN4__rw9__rb_treeIN2nn3nex13Unk_HandleKeyESt4pairIKS3_PNS2_18Unk_Value_00558B30EENS_11__select1stIS8_S3_EESt4lessIS3_ENS2_12MemAllocatorIS8_EEE6insertERKS8_ set=fpreg
+template std::pair<Map_00558B30::iterator, bool> Map_00558B30::insert(const Map_00558B30::value_type&);
 
 //! 0x00559680 _ZN4__rw9__rb_treeIN2nn3nex13Unk_HandleKeyESt4pairIKS3_PNS2_18Unk_Value_00559680EENS_11__select1stIS8_S3_EESt4lessIS3_ENS2_12MemAllocatorIS8_EEE9_C_insertEPNS_17__rw_rb_tree_nodeISE_S8_S3_SA_EESI_RKS8_ set=fpreg
 template Map_00559680::iterator Map_00559680::_C_insert(Map_00559680::_C_link_t, Map_00559680::_C_link_t,
