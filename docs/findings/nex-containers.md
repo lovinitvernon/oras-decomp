@@ -96,6 +96,13 @@ The inserts in `TreeInsertLarge.cpp` depend on the exact type, not only on its s
 | `BandwidthCounterMap` | +0xC, `u32` to a pointer | `0x00562EFC`, `0x00563658` |
 | `StationManager` | +0x3C, `u32` to a pointer | `0x00557818` |
 | `CallContextRegister` | +0x20, `u32` to `CallContext*` | `0x00171FCC`, `0x0018328C` |
+| `CallContextRegister`, `ThreadVariable<u32>` | +0x3C and +0x40, `u32` to `u32` | `0x001838EC`, `0x001899A4` |
+| `RoutingStream` | +8, address pair to time | `0x0055CA00`, `0x0055C3A4` |
+| `RoutingStream` | +0x24, address to time | `0x0055059C` |
+| `RoutingStream` (+0x80), `RelayStream` (+0x10) | +4, address to address and time left | `0x0018F728`, `0x00192404` |
+| `Router`'s table (+8) | +4, port to address; +0x20, address to port | `0x00567768`, `0x0056710C`; `0x00550D74`, `0x00550718` |
+| the ticket manager | +4, `u32` to ticket | `0x002282EC`, `0x005641A8` |
+| `0x002A85B8` | a local map, id to object | `0x00564524` |
 | `ProtocolRegistry` | +4, +0x20, `u16` to `Protocol*` | `0x0024F820` |
 | the job scheduler | +0x110, 64-bit time to `Job*` | `0x00144B78`, `0x005532C4`, `0x005533FC` |
 | `PRUDPStream` | +0x54, address and type to `PRUDPEndPoint*` | `0x00551290` |
@@ -111,10 +118,13 @@ Each is read from the class's constructor, destructor or the member named in its
   (`0x00272EB0`) and removing (`0x002730F8`) give 1628 B, so the library's own `insert` does not
   count as a use. With one, its destructor (`0x002732F4`) matches too. The second has its `==`
   (`0x0024F820`, matched), but only the map's destructor calls the erase, and then ours inlines it.
-- **1884 B:** `0x00563A10`, `0x00564524`; **312 B:** `0x00558890`; **320 B:** seven copies
-  (`0x001838EC`...). What is missing is the member that uses the comparison.
-  `UpdateContextMap`'s destructor (`0x00250714`) matches once something else in its file clears the
-  map.
+- **1884 B:** `0x00563A10`, the ticket manager's. Its callers are `0x00228764` (removes by key) and
+  `AuthenticationClient`'s destructor; no function was found that compares with `!=`. Erasing by
+  key does not count as a use: it gives 1900 B.
+- **320 B:** `0x00569A20`, called only by `UpdateContextMap`'s destructor (`0x00250714`), which
+  matches once something else in its file clears the map. **312 B:** `0x00558890`.
+- `0x0054FF40` (1628 B) comes out whole in `RoutingStream.cpp`, but `functions.csv` ends it after
+  166 bytes, so it cannot be counted.
 - **The members marked open in the class files.** Most compare two 64-bit times or return a lookup's
   result in another register; the atomic releases (`0x0026C754`, `0x00227674`) look like inline
   assembly in the original headers.
