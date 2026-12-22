@@ -5,7 +5,7 @@ The large red-black tree functions around `0x00182C30` and `0x0055xxxx` are the 
 `nn::nex::MemAllocator<T>` ([MemAllocator.h](../../include/nn/nex/MemAllocator.h)) instead of
 `std::allocator`. They need no other revision of the library's headers.
 
-## Matched (49 functions, 58,868 B, both versions)
+## Matched with one instantiation per copy (49 functions, 58,868 B, both versions)
 
 | Function | Copies | Flags | What it shows |
 |---|---|---|---|
@@ -46,10 +46,56 @@ Explicit instantiation of one member, with an opaque type per copy so each has i
 `operator[]` is defined in the class, so instantiating it emits nothing: write a function that
 indexes the map.
 
+## The iterator comparisons decide the code
+
+`erase` has several shapes for the same map type, and what picks one is **which comparisons of the
+map's iterators the same source file also uses** (with the same compiler, flags and allocator):
+
+| The file also uses | `erase(iterator)` | `erase(first, last)` calling it | `erase(first, last)`, inlined |
+|---|---|---|---|
+| neither | 1628 B | 340 B | 1900 B |
+| `!=` | 1628 B | 320 B | 1884 B |
+| `==` | 1632 B | (not seen in the game) | 1876 B |
+| both | 1632 B | 312 B | 1880 B |
+
+Checked with `u32`, `u16`, class and two-word keys, and with 13 compiler builds and about 1,500 flag
+and allocator variants, none of which moves a function from one row to another. So these copies
+match only in a file that has the map's real users. Instantiating a comparison on its own only to
+get the code is not accepted here ("code whose only reason is the compiler's output"): write the
+member that does the lookup or the loop, matched or marked open.
+
+NEX has **its own map class derived from `std::map`** (`qMap` in `MemAllocator.h`, the name is a
+guess). Destructors that destroy such a member are 2 instructions off with a plain `std::map` and
+match with the extra level (`0x0021A6BC`, `0x0028EA4C`), and the class's own destructor exists out
+of line (`0x002A0D74`). Its `Find(key, &iterator)`, returning whether the key is there, is what
+`0x0028E648` inlines: that function is 10 instructions off with a plain `find`.
+
+The maps free their node buffers through `0x00160F18`, not `0x001609E0` as the header had it.
+
+## Maps that are known
+
+| Class | Map | Functions |
+|---|---|---|
+| `ConfirmFaultyStationTable` | +4, class key to `Entry*` | `0x00558EAC`, `0x0055950C`, `0x00559644` |
+| `ConfirmFaultyStationTable::Entry` | +4, class key to `u8` | `0x005561B8`, `0x00556914`, `0x00556950` |
+| `ElectionTable` | +4, two words to 0x28 bytes | `0x0055CF58`, `0x0055D5B8`, `0x0055D6F0` |
+| `Selection` | +4, class key to a pointer | `0x00558230`, `0x00558890` |
+| `SelectionMaster` | +0x28, `u32` to `Selection*` | `0x00565A4C`, `0x005661A8` |
+| `ClientProtocolRequestBroker`, `RVClientCore` | +0x60, +0x28, `u16` to a pointer | `0x0056868C`, `0x002A0D74` |
+| `BandwidthCounterMap` | +0xC, `u32` to a pointer | `0x00562EFC`, `0x00563658` |
+| `StationManager` | +0x3C, `u32` to a pointer | `0x00557818` |
+| `PRUDPEndPoint` | +4, sequence number to a packet | `0x00551CEC`, `0x0055234C`, `0x00552484` |
+
+Each is read from the class's constructor, destructor or the member named in its source file.
+
 ## Open
 
-- **`erase`, 1632 B, 12 copies (`0x00144B78`...), with its callers of 312 and 320 B, and
-  `erase(first, last)`, 1884 B, 5 copies (`0x005561B8`...).** One instruction longer than ours,
-  other registers. Some belong to the class-key maps above. Tried: six forms of `destroy`, eight
-  keys (inline, inherited, member and out-of-line destructors), five values, both flag sets.
+- **1632 B:** `0x00144B78`, `0x0018328C`, `0x00551290`, `0x00552874`, `0x00561E4C`, `0x00568D28`;
+  **1884 B:** `0x00563A10`, `0x00564524`; **312 B:** `0x005532C4`, `0x00558890`; **320 B:** seven
+  copies (`0x001838EC`...). The code is known (table above); what is missing is the member that uses
+  the comparison. `DuplicationSpaceTable`'s destructor (`0x002732F4`) matches once its map has one,
+  and `UpdateContextMap`'s (`0x00250714`) once something else in its file clears the map.
+- **The members marked open in the class files.** Most compare two 64-bit times or return a lookup's
+  result in another register; the atomic releases (`0x0026C754`, `0x00227674`) look like inline
+  assembly in the original headers.
 - Inserts with larger values: `0x0018FBEC`, `0x0055E400`, `0x005524C0`, `0x0016F538`.
