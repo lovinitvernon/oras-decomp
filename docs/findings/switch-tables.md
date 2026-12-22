@@ -5,7 +5,7 @@ Scope: Alpha Sapphire v1.4, ARM functions of the whole program; the matches hold
 `tools/match.py` compares them since the fork's `ff4e8f5`. 1,436 entries hold a whole table (1,148,370 B);
 59 more are cut by the function table inside one (counted before the 115 ends in
 [module-copies.md](module-copies.md) were corrected). Matched: `src/main/gfl/grp/g3d/AnimationSlots.cpp`,
-`src/<program>/unsorted/SwitchValues.cpp` and `SwitchSteps.cpp`, and the battle panels in
+`src/<program>/unsorted/SwitchValues.cpp`, `SwitchSteps.cpp` and `SwitchCases*.cpp`, and the battle panels in
 `src/DllBattle/unsorted/PanelSteps_*.cpp`.
 
 ## What decides the code
@@ -25,6 +25,16 @@ Scope: Alpha Sapphire v1.4, ARM functions of the whole program; the matches hold
 - `x = v < 31 ? v : 31` gives `movhs`; `if (v >= 31) v = 31` gives `movhi`.
 - After 24 bits of bit fields the next `u8` goes into the same word; `u32 : 8;` keeps it out.
 
+- **Consecutive fields loaded with one `ldm` in the middle of an argument list** came from a pointer read into a
+  local first: `const u8* kind = step->unk_70;`, then `f(step, step->unk_14 + step->unk_18, *kind, ...)`. This one
+  local settles all ten 324-byte step functions of `DllContest`.
+- **One shared end `ldrb; cmp #1; movne r0, #0`** is `return object->done == true;` on a `bool` field. A `u8`
+  compared with 1 gives one case an end of its own.
+- **Tests that branch out one by one** (`cmp #0; beq; cmp #1; cmpne #6; bne`) are early returns; the same test as
+  one `if (a && (b || c || d))` is merged into fewer branches.
+- **A function that begins with `sub r0, #N` and repeats another one** is that function seen from a second base
+  class: `static_cast<Menu&>(*listener)` (a reference; a pointer would be tested for 0) and the same inlined body.
+
 ## What an inlined helper leaves behind
 
 - **An argument used twice in the helper** stays in a register: `mov r6, #0`, then `mov r3, r6` and `mov r1, r6`.
@@ -32,6 +42,11 @@ Scope: Alpha Sapphire v1.4, ARM functions of the whole program; the matches hold
   registers (r4 to r6) and constants are not shared across it. The battle panels set their mode like that:
   `f_DllBattle_00057564` is the function, `SetMode` in `include/DllBattle/PanelSteps.h` the inlined form.
 - **`mov r0, #0; strb` apart from other zeros** is a flag set through a helper with `on ? true : false`.
+  The same holds for `strh` with `on ? 1 : 0` (`0x003EC344`).
+- **A constant in r1 for both a store and the call after it** is a helper that passes the field it just set:
+  `object->mode = mode; f(target, object->mode);` (`DllBattle:0x0007419C`).
+- **A constant loaded before the test that guards its store** is a helper's `u8` parameter
+  (`DllBattleMatch:0x00011318`).
 - **The next store's constant in r1 instead of r0** came from a helper that returns its object, with the store
   on that result: `SetMode(panel, 0, 3)->number = 0x41`. Without it, 2 or 3 instructions are off in 20 panel functions.
 - **What else is in the file can change whether a helper is inlined.** With all panels in one file the compiler calls
@@ -54,3 +69,15 @@ Scope: Alpha Sapphire v1.4, ARM functions of the whole program; the matches hold
   `DllBattleVideoPlayer:0x0000B120`, `DllPCMenu:0x000017A4`, `DllSangoZukan:0x0001E208`,
   `DllPssMessageWindow:0x00001B3C`, `0x00379284`. Further off: `DllBattle:0x0008EB34`, `DllBox:0x0001DD9C`,
   `DllBag:0x00013FC8`, `0x002C7350`.
+- Tried on 22 Dec 2026, still off: `DllFieldEventEntranceIn:0x000019A4` (2: the data pointer stays in r0 and is
+  copied to r5), `0x00153438` (4: a byte is cut out before its bits), `DllPokeList:0x00001F80` (5: an index is
+  loaded once more), `DllTitle:0x0001CEB8` (6: a comparison with 0x4C that no case explains),
+  `DllPssRuleSelect:0x00000B2C` (7: two stores ours joins into one `stm`), `DllUSSecretBase:0x00008C5C` (8: how
+  a zero vector is built), `DllTownmap:0x00001D68` (order of the last two blocks), `0x003786AC` (order of the
+  blocks), `DllBattle:0x00037200` (reads a pointer twice), `0x001EEB5C`.
+- `DllField:0x00013D7C`, `DllField:0x00014FA8`, `DllPssPlaySelect:0x00000C48`: one family, an update that says
+  whether it still runs, inlined into its caller. The game keeps the same object in two registers.
+- `0x00497EF0` and `0x00498E48`: one loader with two sets of files; at best 30 lines off, all of it registers.
+- `DllBattle:0x00076B00` differs only by a last word that belongs to the next function. `0x004CB458` has the shape
+  of the matched `0x004CB0AC` but its entry ends too early. 43 of the unmatched entries of 40 to 420 bytes end
+  before the blocks their table points at.
