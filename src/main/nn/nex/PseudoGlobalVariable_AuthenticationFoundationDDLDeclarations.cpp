@@ -1,0 +1,16 @@
+#include "nn/nex/PseudoGlobalVariable_DDL.h"
+
+namespace nn {
+namespace nex {
+
+class AuthenticationFoundationDDLDeclarations : public DDLDeclarations {
+public:
+    AuthenticationFoundationDDLDeclarations();
+    virtual void vf2();
+};
+
+//! 0x00534498 _ZN2nn3nex20PseudoGlobalVariableINS0_39AuthenticationFoundationDDLDeclarationsEED1Ev set=fpreg
+template class PseudoGlobalVariable<AuthenticationFoundationDDLDeclarations>;
+
+}  // namespace nex
+}  // namespace nn

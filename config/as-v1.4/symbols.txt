@@ -262,3 +262,33 @@ _ZN4__rw9__rb_treeIN2nn3nex11InetAddressESt4pairIKS3_tENS_11__select1stIS6_S3_EE
 _ZN4__rw9__rb_treeIN2nn3nex11InetAddressESt4pairIKS3_tENS_11__select1stIS6_S3_EESt4lessIS3_ENS2_12MemAllocatorIS6_EEE8_C_eraseEPNS_17__rw_rb_tree_nodeISC_S6_S3_S8_EE = 0x00550EB4
 _ZN4__rw9__rb_treeIjSt4pairIKjPN2nn3nex10Unk_TicketEENS_11__select1stIS7_jEESt4lessIjENS4_12MemAllocatorIS7_EEE9_C_insertEPNS_17__rw_rb_tree_nodeISD_S7_jS9_EESH_RKS7_ = 0x005641A8
 _ZN4__rw9__rb_treeIjSt4pairIKjPN2nn3nex10Unk_TargetEENS_11__select1stIS7_jEESt4lessIjENS4_12MemAllocatorIS7_EEE8_C_eraseEPNS_17__rw_rb_tree_nodeISD_S7_jS9_EE = 0x00564C80
+
+# nn::nex::PseudoGlobalVariable<T> (docs/findings/nex-globals.md). the allocators: what its
+# AllocateInstances calls (names from that use; the compiler calls new T[n] the nothrow one)
+_ZN2nn3nex10RootObjectnaEj = code.bin:0x0020489C
+_ZnajRKSt9nothrow_t = code.bin:0x004F2DCC
+# destructors: slot 0 of the class's vtable
+_ZN2nn3nex24PseudoGlobalVariableRootD2Ev = code.bin:0x0028D3A0
+_ZN2nn3nex15DDLDeclarationsD2Ev = code.bin:0x00237B54
+# constructors: passed to the array constructor by AllocateInstances, and in ctors.csv
+_ZN2nn3nex21DOCoreDDLDeclarationsC1Ev = code.bin:0x0027232C
+_ZN2nn3nex21RatingDDLDeclarationsC1Ev = code.bin:0x00278BF4
+_ZN2nn3nex21STLExtDDLDeclarationsC1Ev = code.bin:0x00278C28
+_ZN2nn3nex22RankingDDLDeclarationsC1Ev = code.bin:0x0027CA54
+_ZN2nn3nex22UtilityDDLDeclarationsC1Ev = code.bin:0x0027D6FC
+_ZN2nn3nex24DataStoreDDLDeclarationsC1Ev = code.bin:0x0028A390
+_ZN2nn3nex25OnlineCoreDDLDeclarationsC1Ev = code.bin:0x0028FEA8
+_ZN2nn3nex26DupSpaceExtDDLDeclarationsC1Ev = code.bin:0x00290CE0
+_ZN2nn3nex27NATTraversalDDLDeclarationsC1Ev = code.bin:0x002940A4
+_ZN2nn3nex27SubscriptionDDLDeclarationsC1Ev = code.bin:0x0029424C
+_ZN2nn3nex28HealthServiceDDLDeclarationsC1Ev = code.bin:0x002947E0
+_ZN2nn3nex30SessionClockExtDDLDeclarationsC1Ev = code.bin:0x0029A520
+_ZN2nn3nex31HostMigrationExtDDLDeclarationsC1Ev = code.bin:0x0029B3C8
+_ZN2nn3nex31MessagingServiceDDLDeclarationsC1Ev = code.bin:0x0029C264
+_ZN2nn3nex33MatchMakingServiceDDLDeclarationsC1Ev = code.bin:0x0029E2A8
+_ZN2nn3nex33MatchmakeExtensionDDLDeclarationsC1Ev = code.bin:0x0029E2DC
+_ZN2nn3nex33ProtocolFoundationDDLDeclarationsC1Ev = code.bin:0x0029E310
+_ZN2nn3nex37NintendoAuthenticationDDLDeclarationsC1Ev = code.bin:0x0029F2F8
+_ZN2nn3nex38SecureConnectionServiceDDLDeclarationsC1Ev = code.bin:0x0029F3E0
+_ZN2nn3nex39AccountManagementServiceDDLDeclarationsC1Ev = code.bin:0x0029F414
+_ZN2nn3nex41NintendoProtocolFoundationDDLDeclarationsC1Ev = code.bin:0x0029FE4C
