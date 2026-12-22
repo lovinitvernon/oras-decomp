@@ -41,11 +41,10 @@ All class and member names are guesses.
   game does not. A call the linker replaced would explain the four, not the end; and
   `inlined()` in `tools/match.py` never accepts a VFP instruction for a call. No module has
   that constructor on its own (8 bytes, `vstmia` and a return).
-- **The module-control function of `nn::ro`**, 30 x 172 B, for example `DllBag:0x00014500`: a
-  `switch` of five cases over (argument, operation) and an error result. The best draft is 13
-  words off, some of which are the comparison's. Since 22 Dec 2026 the check sees the whole function ([switch-tables.md](switch-tables.md)). Three things stand in the way:
-  - 115 modules, `DllBackGround:0x0000466C` for one, have the same code as their last entry, and that entry is
-    88 bytes long: the function goes on past it, so the table's end is wrong there (22 Dec 2026);
-  - operation 0 stores a pool word that is 0 and has no relocation. An address left undefined
-    by a weak reference would look like that (not proven), and weak symbols are not allowed here;
-  - the default case loads `0x30000000` from the pool, where ours builds it with a `mov`.
+- **The module-control function of `nn::ro`**, 145 x 172 B, for example `DllBag:0x00014500`: a `switch` of
+  five cases over (argument, operation) and an error result. In 115 modules, `DllBackGround:0x0000466C` for
+  one, it is the last entry, and the function table ended it after 88 bytes; the ends are corrected in both
+  games (22 Dec 2026, owner-approved). A source now gives 40 of the 43 words. The other three are pool words
+  that the linker filled in without leaving a relocation: a symbol that is 0 (+0x8C) and two strings at
+  `0x30000000` (+0xA0, +0xA4), the address of a section that is not in the file. The check cannot accept them
+  as it stands: [decision 0013](../decisions/0013-words-fixed-by-the-linker.md).
