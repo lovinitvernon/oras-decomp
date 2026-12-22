@@ -9,6 +9,8 @@ build a `nn::nex::Message`, write the protocol's id and the method's number, wri
 where the results go, store the function that reads the reply in the protocol's table at
 `method number - 1`, then send. The table's address tells the protocol, so there is one file for each table.
 
+The functions that read the replies: [nex-replies.md](nex-replies.md).
+
 ## What the source must look like
 
 Found by compiling variants and comparing; each line below changed the code.
