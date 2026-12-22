@@ -63,5 +63,4 @@ this way, and the u64 one is not close yet.
   the throw-away one; an early return gives the first, `if`/`else` the second. The stack is also smaller than the
   game's.
 
-The 11 constructors of 204 bytes (`0x0016281C`, `0x00163A20`, `0x00172FEC`, ...) have one shape and are the next
-group here.
+The 11 constructors of 204 bytes (`0x0016281C`, ...) are in [nex-protocol-calls.md](nex-protocol-calls.md).

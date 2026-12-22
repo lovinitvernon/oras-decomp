@@ -65,3 +65,29 @@ entry `0x002997A8`.
   byte (`+0x2C`) is read twice in a row. Only a `volatile` field was found to do that, which is
   forbidden: [decision 0011](../decisions/0011-volatile-lock-state.md).
 - `0x00280102` in `functions.csv` also holds a call, but is not a function (106 bytes, odd address).
+
+## The constructors of the client protocols (22 Dec 2026, open: decision 0012)
+
+11 constructors of 204 bytes, one per class: `0x0016281C` Utility, `0x00163A20` Subscription, `0x00172FEC`
+MessageDelivery, `0x00271130` Rating, `0x00278B10` Ranking, `0x00287FEC` DataStore, `0x0028FBCC` MatchMaking,
+`0x002916D8` NATTraversal, `0x00294A98` MatchMakingExt, `0x0029DD28` MatchmakeExtension, `0x0029FCB0`
+NATTraversalReportInternal (the classes come from the vtable each one stores). They have the same code but for
+the vtable and the text of the error.
+
+What they do: `ClientProtocol(1)`; with an id other than 0, set the id, make a second object of the same class with id
+0, and register that one under the id (`0x001792BC`) with the object that NEX's core holds. What the source needs:
+
+- `set=fpreg`; with the default set 12 instructions differ.
+- The lookup in the instance table is inline: index 0 is the table's own set (+0x04), others come from the vector at
+  +0x44, a bad index reports line 0x49 and gives -1. The index is a local before the lookup. The object is in slot 13.
+- One file per class: a second use of the lookup in the same file makes it a call. The error's text must be
+  named inside the lookup (a template parameter does it); passed as an argument it takes a register early.
+- `RootObject::operator new` (`0x0018490C`) is `throw()`; the second object is tested for 0.
+- The `nop` after the second constructor comes from the compiler, not from a removed call.
+- The id is set by a call to a function of another file, `strh r1, [r0, #0x20]` and a return, whose instruction the
+  linker put in place of the call. `0x001792BC` shows it best: it saves registers around that store alone. About 30
+  ways to have the compiler inline the setter all store from the other registers.
+
+With that source every word is the game's in both versions but the one at +0x28, the setter. `match.py` knows this
+linker step, but takes the instruction from the callee's address, and the game has no copy of the setter left:
+[decision 0012](../decisions/0012-setters-only-inlined-by-the-linker.md).

@@ -31,6 +31,7 @@ Where the unmatched bytes are (Alpha Sapphire v1.4, by function size):
 | Question | Who decides | Raised | File |
 |---|---|---|---|
 | May the state byte of NEX's lock be declared `volatile`? | maintainer | 2026-12-22 | [0011-volatile-lock-state.md](decisions/0011-volatile-lock-state.md) |
+| May the checker accept a call to a one-instruction function that the game has no copy of? | maintainer | 2026-12-22 | [0012-setters-only-inlined-by-the-linker.md](decisions/0012-setters-only-inlined-by-the-linker.md) |
 
 10 decided or dropped: see [decisions/](decisions/).
 
