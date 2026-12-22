@@ -118,6 +118,18 @@ Each is read from the class's constructor, destructor or the member named in its
 `if`. Written inside the expressions, both give the right size and 18 differences. The same change
 takes `RoutingStream::Update` (`0x002268E4`) from 22 differences to 5.
 
+Tried on the other open members (22 Dec 2026):
+
+| Function | Named | Differences |
+|---|---|---|
+| `0x00293A0C` broker, removes a call | the core whose mutex it locks | 8 to 0, matched with `fpreg` |
+| `0x00219FD8` `ElectionTable`, drops the expired | the test, as a `bool` | 21 to 3 |
+| `0x002B28D0` `Selection::Remove` | a copy of the handle; the locked release is a member of the object | 21 to 5 |
+| `0x00293300` broker, finds a call | nothing helped | 13 |
+
+The last three have the right size and differ only in which registers hold two values. Other
+comparisons, signed times, small time classes and reference locals do not swap them.
+
 ## Open
 
 - **NEX's scoped lock** keeps a full frame when it leaves (`0x0017EA10`, `blne`, then `pop`), where

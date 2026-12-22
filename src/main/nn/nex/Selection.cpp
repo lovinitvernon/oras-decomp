@@ -43,6 +43,11 @@ private:
 struct Unk_SelectedObject {
     u8 unk_0[0x16];
     u16 m_references;
+
+    void Release() {
+        Unk_main_vtable_005DAC48 lock(&data_006699A4);
+        --m_references;
+    }
 };
 
 extern "C" void sub_00244DEC(Unk_SelectedObject* object, u32 unk_1);
@@ -69,10 +74,11 @@ Selection::~Selection() {
     }
 }
 
-// Open: 0x002B28D0. The game reads the handle once and passes a copy of it to vf3; ours reads it
-// again in the lookup, and the stack is laid out differently.
+// Open: 0x002B28D0, right size, 5 instructions off: the handle and the first node are in each
+// other's registers (ip and r3).
 bool Selection::Remove(const Unk_Handle& handle) {
-    ObjectMap::iterator it = m_objects.find(handle);
+    Unk_Handle key(handle);
+    ObjectMap::iterator it = m_objects.find(key);
     if (it == m_objects.end()) {
         sub_001788F4(data_00598F98, 0xc3, 0xa0000006, 0);
         return false;
@@ -80,8 +86,7 @@ bool Selection::Remove(const Unk_Handle& handle) {
     vf3(handle);
     Unk_SelectedObject* object = it->second;
     if (m_flags & 2) {
-        Unk_main_vtable_005DAC48 lock(&data_006699A4);
-        --object->m_references;
+        object->Release();
     }
     if (m_flags & 1) {
         sub_00244DEC(object, 0);

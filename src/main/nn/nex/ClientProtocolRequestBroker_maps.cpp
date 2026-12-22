@@ -102,7 +102,7 @@ RVClientCore::~RVClientCore() {
     sub_002A088C();
 }
 
-// Open: 0x00293300.
+// Open: 0x00293300, right size, 13 instructions off, all in the registers of the lookup.
 Unk_ProtocolCall* ClientProtocolRequestBroker::vf11(u16 id) {
     Unk_main_vtable_005DAC48 lock(&GetCore()->m_mutex);
     CallMap::iterator it = m_calls.find(id);
@@ -112,10 +112,10 @@ Unk_ProtocolCall* ClientProtocolRequestBroker::vf11(u16 id) {
     return it->second;
 }
 
-// Open: 0x00293A0C, eight instructions off: the game keeps the lookup's result in ip, ours moves
-// it to r0.
+//! 0x00293A0C _ZN2nn3nex27ClientProtocolRequestBroker4vf10Et set=fpreg
 bool ClientProtocolRequestBroker::vf10(u16 id) {
-    Unk_main_vtable_005DAC48 lock(&GetCore()->m_mutex);
+    Unk_Core* core = GetCore();
+    Unk_main_vtable_005DAC48 lock(&core->m_mutex);
     CallMap::iterator it = m_calls.find(id);
     if (it == m_calls.end()) {
         return true;

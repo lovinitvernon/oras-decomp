@@ -60,15 +60,15 @@ ElectionTable::~ElectionTable() {
     m_elections.clear();
 }
 
-// Open: 0x00219FD8. The calls and branches are the game's; the two 64-bit times are loaded in
-// other registers.
+// Open: 0x00219FD8, 3 instructions off: the two times' low words are in each other's registers.
 void ElectionTable::RemoveExpired() {
     ElectionMap::iterator it = m_elections.begin();
     while (it != m_elections.end()) {
         ElectionMap::value_type& entry = *it;
         u64 now;
         sub_00203AA0(&now);
-        if (entry.second.m_expiry < now) {
+        bool expired = entry.second.m_expiry < now;
+        if (expired) {
             m_elections.erase(it++);
         } else {
             ++it;
