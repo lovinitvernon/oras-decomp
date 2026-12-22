@@ -111,7 +111,26 @@ The inserts in `TreeInsertLarge.cpp` depend on the exact type, not only on its s
 
 Each is read from the class's constructor, destructor or the member named in its source file.
 
+## Loops over a map
+
+`0x00214B80` (296 B, drops a table's old addresses) matches with `fpreg`. What it needed was
+**named locals**, not another loop: the last time as a `u64`, and the test as a `bool` before the
+`if`. Written inside the expressions, both give the right size and 18 differences. The same change
+takes `RoutingStream::Update` (`0x002268E4`) from 22 differences to 5.
+
 ## Open
+
+- **NEX's scoped lock** keeps a full frame when it leaves (`0x0017EA10`, `blne`, then `pop`), where
+  armcc makes a tail call from every ordinary class we wrote. This holds back
+  `ThreadVariable<u32>`'s `0x0052E7F8` and `0x0052E698` (each 5 off, only the tail call) and
+  probably many other users; the smallest is `0x0017EB68` (60 B). One form gives the frame: a
+  release that clears the flag and returns it, and a destructor that tests the result and clears
+  the flag again. `0x0017EB68` is then 1 word off, its address literal, and `0x0052E7F8` has no
+  difference, both compared in drafts, not with `match.py`. It is **not used**: that test can never
+  be true, and nothing but the output speaks for it. `--exceptions` also gives the frame, but
+  makes other functions worse (78 of 164 matched NEX functions change).
+- **`0x00214EF4`** (316 B, removes an address from the table): right size, 21 differences. The game
+  reads the key's address and port in each turn of both searches; ours reads them once before.
 
 - **1632 B:** `0x00561E4C` (`DuplicationSpaceTable`, +0x14) and `0x00568D28` (`ProtocolRegistry`,
   +4 and +0x20). For the first no function of the game was found that compares with `==`: adding

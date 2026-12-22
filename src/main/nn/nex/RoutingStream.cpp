@@ -101,18 +101,20 @@ public:
     Unk_Time m_last_update;
 };
 
-// Open: 0x00214B80.
+//! 0x00214B80 _ZN2nn3nex16Unk_AddressTable6UpdateEv set=fpreg
 void Unk_AddressTable::Update() {
     Unk_Time now = sub_00178848();
-    u32 elapsed = static_cast<u32>(now.m_value - m_last_update.m_value);
+    u64 last = m_last_update.m_value;
+    u32 elapsed = static_cast<u32>(now.m_value - last);
     if (elapsed < 1000) {
         return;
     }
-    m_last_update = now;
+    m_last_update.m_value = now.m_value;
     EntryMap::iterator it = m_entries.begin();
     while (it != m_entries.end()) {
         EntryMap::value_type& entry = *it;
-        if (entry.second.m_time_left > elapsed) {
+        bool alive = entry.second.m_time_left > elapsed;
+        if (alive) {
             entry.second.m_time_left -= elapsed;
             ++it;
         } else {
@@ -159,24 +161,29 @@ extern Unk_RoutingSettings g_Unk_RoutingSettings;
 // Open: 0x00226BC0.
 RoutingStream::~RoutingStream() {}
 
-// Open: 0x002268E4.
+// Open: 0x002268E4, 5 instructions off: the second loop loads the time in two steps in the game.
 void RoutingStream::Update() {
     Unk_JobLock lock(m_mutex);
     Unk_Time now = sub_00178848();
     PairMap::iterator pair = m_pairs.begin();
     while (pair != m_pairs.end()) {
-        if (static_cast<s64>(now.m_value - pair->second) > g_Unk_RoutingSettings.m_life) {
+        u64& seen = pair->second;
+        s64 age = now.m_value - seen;
+        if (age > g_Unk_RoutingSettings.m_life) {
             m_pairs.erase(pair++);
         } else {
-            ++pair;
+            pair++;
         }
     }
     AddressMap::iterator address = m_addresses.begin();
     while (address != m_addresses.end()) {
-        if (static_cast<s64>(now.m_value - address->second) > g_Unk_RoutingSettings.m_life) {
+        AddressMap::value_type& entry = *address;
+        u64& seen = entry.second;
+        s64 age = now.m_value - seen;
+        if (age > g_Unk_RoutingSettings.m_life) {
             m_addresses.erase(address++);
         } else {
-            ++address;
+            address++;
         }
     }
 }
