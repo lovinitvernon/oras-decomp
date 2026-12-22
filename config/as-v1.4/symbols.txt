@@ -199,3 +199,8 @@ _ZN2nw3lyt16ResourceAccessorD1Ev = 0x00320E58
 __aeabi_vec_ctor_nocookie_nodtor = 0x0010018C
 # element constructor of 0x003A2E2C's vertex array: a lone `bx lr` (the class name is a guess)
 _ZN16Unk_Vertex3A2E2CC1Ev = 0x0017C060
+
+# nw::ut::MoveArray<T*>::PushBack, matched in src/main/nw/gfx/SceneTraverser.cpp (the item classes are guesses)
+_ZN2nw2ut9MoveArrayIPNS_3gfx5LightEE8PushBackERKS4_ = 0x0054104C
+_ZN2nw2ut9MoveArrayIPNS_3gfx5ModelEE8PushBackERKS4_ = 0x00541170
+_ZN2nw2ut9MoveArrayIPNS_3gfx9SceneNodeEE8PushBackERKS4_ = 0x00541374
