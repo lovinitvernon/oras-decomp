@@ -33,5 +33,5 @@ Option 2 (owner, 22 Dec 2026). A line of `symbols.txt` is `NAME = absolute:0x300
 source must only declare the symbol, and it is never the target of a call.
 
 Checked before the pin moved: the fork's tests and ten new ones; all 15,353 functions named in `src/`, in both
-games, with the old and the new check: no result differs. The lines themselves are not added yet: each needs the
-owner's OK. They are listed in [module-copies.md](../findings/module-copies.md).
+games, with the old and the new check: no result differs. Each line needs the owner's OK; the first
+seven were approved and added the same day ([module-copies.md](../findings/module-copies.md)).

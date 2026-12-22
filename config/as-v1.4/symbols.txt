@@ -345,3 +345,13 @@ _ZN2nn3nex32MatchmakeExtensionProtocolClientC1Et = code.bin:0x0029DD28
 _ZN2nn3nex40NATTraversalReportInternalProtocolClientC1Et = code.bin:0x0029FCB0
 # ARM C runtime: unsigned division (with remainder). DllBattle import veneer to 0x0015EC24 of the executable.
 __aeabi_uidivmod = DllBattle:0x00000420
+# nn::ro module control (docs/findings/module-copies.md): symbols the linker resolved to a fixed address, with no
+# relocation in the modules (decision 0013). a symbol that is 0, and two strings of a section the modules do not
+# hold; two modules have other strings before them. the names are guesses
+Unk_RoNone = absolute:0x00000000
+Unk_RoRemovedText0 = absolute:0x30000000
+Unk_RoRemovedText1 = absolute:0x30000026
+Unk_RoRemovedText0_DllKawaigari = absolute:0x30000065
+Unk_RoRemovedText1_DllKawaigari = absolute:0x3000008B
+Unk_RoRemovedText0_DllTitle = absolute:0x30000085
+Unk_RoRemovedText1_DllTitle = absolute:0x300000AB
