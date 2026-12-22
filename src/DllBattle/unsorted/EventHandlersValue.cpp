@@ -4,14 +4,14 @@
 // not settled: 2 to 4 give a pokemon, 0x31 a power (guesses, from how the values are used).
 
 //! DllBattle:0x000B6FDC f_DllBattle_000B6FDC
-extern "C" void f_DllBattle_000B6FDC(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, u32* work) {
+extern "C" void f_DllBattle_000B6FDC(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
         f_DllBattle_0006B618(0x59, factor->GetSubId() == 0x2E ? 0x2C9 : 0x2CA);
     }
 }
 
 //! DllBattle:0x000B9C8C f_DllBattle_000B9C8C
-extern "C" void f_DllBattle_000B9C8C(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, u32* work) {
+extern "C" void f_DllBattle_000B9C8C(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
         u32 move = factor->GetSubId();
         u32 value = f_DllBattle_00071668(0x1F);
@@ -21,7 +21,7 @@ extern "C" void f_DllBattle_000B9C8C(Unk_EventFactor* factor, Unk_Flow* flow, u8
 }
 
 //! DllBattle:0x000BA818 f_DllBattle_000BA818
-extern "C" void f_DllBattle_000BA818(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, u32* work) {
+extern "C" void f_DllBattle_000BA818(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) != pokemon) {
         return;
     }
@@ -57,7 +57,7 @@ extern "C" void f_DllBattle_000BA818(Unk_EventFactor* factor, Unk_Flow* flow, u8
 }
 
 //! DllBattle:0x000BE0C0 f_DllBattle_000BE0C0
-extern "C" void f_DllBattle_000BE0C0(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, u32* work) {
+extern "C" void f_DllBattle_000BE0C0(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) != pokemon) {
         return;
     }
@@ -81,7 +81,7 @@ extern "C" void f_DllBattle_000BE0C0(Unk_EventFactor* factor, Unk_Flow* flow, u8
 }
 
 //! DllBattle:0x000BE6BC f_DllBattle_000BE6BC
-extern "C" void f_DllBattle_000BE6BC(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, u32* work) {
+extern "C" void f_DllBattle_000BE6BC(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) != pokemon) {
         return;
     }
@@ -103,7 +103,7 @@ extern "C" void f_DllBattle_000BE6BC(Unk_EventFactor* factor, Unk_Flow* flow, u8
 }
 
 //! DllBattle:0x000BE758 f_DllBattle_000BE758 set=fpreg
-extern "C" void f_DllBattle_000BE758(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, u32* work) {
+extern "C" void f_DllBattle_000BE758(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
         void* record = flow->Get20();
         u16 move = factor->GetSubId();
@@ -114,7 +114,7 @@ extern "C" void f_DllBattle_000BE758(Unk_EventFactor* factor, Unk_Flow* flow, u8
 }
 
 //! DllBattle:0x000BFBE4 f_DllBattle_000BFBE4 set=fpreg
-extern "C" void f_DllBattle_000BFBE4(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, u32* work) {
+extern "C" void f_DllBattle_000BFBE4(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
         void* record = flow->Get20();
         u32 other;
@@ -136,7 +136,7 @@ extern "C" void f_DllBattle_000BFBE4(Unk_EventFactor* factor, Unk_Flow* flow, u8
 }
 
 //! DllBattle:0x000C1130 f_DllBattle_000C1130 set=fpreg
-extern "C" void f_DllBattle_000C1130(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, u32* work) {
+extern "C" void f_DllBattle_000C1130(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
         u32 type = f_DllBattle_00071668(0x12);
         u16 move = factor->GetSubId();
@@ -147,7 +147,7 @@ extern "C" void f_DllBattle_000C1130(Unk_EventFactor* factor, Unk_Flow* flow, u8
 }
 
 //! DllBattle:0x000C39EC f_DllBattle_000C39EC set=fpreg
-extern "C" void f_DllBattle_000C39EC(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, u32* work) {
+extern "C" void f_DllBattle_000C39EC(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(2) != pokemon) {
         return;
     }
@@ -164,7 +164,7 @@ extern "C" void f_DllBattle_000C39EC(Unk_EventFactor* factor, Unk_Flow* flow, u8
 }
 
 //! DllBattle:0x000C4614 f_DllBattle_000C4614
-extern "C" void f_DllBattle_000C4614(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, u32* work) {
+extern "C" void f_DllBattle_000C4614(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
         f_DllBattle_0004FE34(flow, 1);
         u16 move = factor->GetSubId();

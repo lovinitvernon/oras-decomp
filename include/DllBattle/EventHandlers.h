@@ -29,13 +29,16 @@ struct Unk_BattlePokemon {
     u16 Get0C() const;
     u16 Get12() const;
     u16 Get14() const;
+    u8 GetMoveCount() const;
 
-    u8 unk_0[0xc];
+    void* unk_0;
+    u8 unk_4[8];
     u16 unk_C;  // compared with species numbers
     u8 unk_E[4];
     u16 unk_12;  // the held item
     u16 unk_14;
-    u8 unk_16[0x13d];
+    u8 unk_16[0x13c];
+    u8 unk_152;  // how many moves
     u8 unk_153;  // the form
 };
 
@@ -52,7 +55,8 @@ struct Unk_Text {
 struct Unk_Request {
     u32 unk_0 : 23;
     u32 unk_0_23 : 1;
-    u32 unk_0_24 : 8;
+    u32 unk_0_24 : 1;
+    u32 unk_0_25 : 7;
 };
 
 struct Unk_RequestBytes : Unk_Request {
@@ -85,9 +89,15 @@ struct Unk_RequestItem : Unk_RequestValue {
     Unk_Text text;
 };
 
+// how long a condition lasts, packed in a word. A struct: the functions that make one return it by value, and
+// a request's is stored before the fields after it.
+struct Unk_Condition {
+    u32 raw;
+};
+
 struct Unk_RequestCondition : Unk_Request {
     u16 unk_4;  // the condition
-    u32 unk_8;  // how long it lasts
+    Unk_Condition unk_8;  // how long it lasts
     u8 unk_C;
     u8 unk_D;
     u8 unk_E;
@@ -99,6 +109,51 @@ struct Unk_RequestCondition : Unk_Request {
 struct Unk_RequestCure : Unk_RequestBytes {
     u8 unk_8[9];
     u8 unk_11;
+    u8 unk_12;
+    Unk_Text text;
+};
+
+struct Unk_RequestDamage : Unk_Request {
+    u16 unk_4;  // how much
+    u8 unk_6;   // the pokemon
+    u8 unk_7_0 : 1;
+    u8 unk_7_1 : 1;
+    u8 unk_7_2 : 6;
+    u16 unk_8;
+    u8 unk_A;
+    u8 unk_B;
+    Unk_Text text;
+};
+
+struct Unk_RequestEffect : Unk_RequestValue {
+    u8 unk_8[3];
+    u8 unk_B;
+    Unk_Text text;
+};
+
+struct Unk_RequestDelayed : Unk_RequestBytes {
+    u32 unk_8;
+    u32 unk_C;
+    u32 unk_10;
+    u8 unk_14[4];
+    u8 unk_18;
+};
+
+struct Unk_RequestMessage : Unk_Request {
+    Unk_Text text;
+    u8 unk_14[0x38];
+    u8 unk_4C;
+};
+
+struct Unk_RequestSwap : Unk_Request {
+    u8 unk_4;
+    u8 unk_5;
+    u16 unk_6;
+    Unk_Text text;
+};
+
+struct Unk_RequestPair : Unk_RequestBytes {
+    u16 unk_8;
 };
 
 extern "C" {
@@ -124,7 +179,7 @@ Unk_BattlePokemon* f_DllBattle_00058C4C(Unk_Flow* flow, u8 pokemon);
 u8 f_DllBattle_0007CA20(const Unk_BattlePokemon* pokemon);  // its id
 u32 f_DllBattle_0007A934(Unk_BattlePokemon* pokemon, u32 value);
 u32 f_DllBattle_0005BCEC(Unk_BattlePokemon* pokemon, u32 condition);
-u32 f_DllBattle_00050738(Unk_BattlePokemon* pokemon);
+u16 f_DllBattle_00050738(Unk_BattlePokemon* pokemon);
 u32 f_DllBattle_00050988(Unk_BattlePokemon* pokemon, u32 type);
 u32 f_DllBattle_00051230(Unk_BattlePokemon* pokemon, u32 share);
 u32 f_DllBattle_00051254(Unk_BattlePokemon* pokemon);
@@ -144,19 +199,55 @@ void f_DllBattle_0004FE34(Unk_Flow* flow, u32 value);
 void f_DllBattle_00050884(Unk_Flow* flow, u32 type, u32 pokemon);
 u32 f_DllBattle_00058B78(Unk_Flow* flow, u32 species, u32 item);
 u32 f_DllBattle_00058C98(Unk_Flow* flow);
-u32 f_DllBattle_00079690(Unk_Flow* flow, u32 pokemon);
+u8 f_DllBattle_00079690(Unk_Flow* flow, u32 pokemon);
+
+u16 f_DllBattle_000501B4(Unk_BattlePokemon* pokemon);
+u8 f_DllBattle_00050160(Unk_BattlePokemon* pokemon, u32 move);  // which of its moves it is; 4 is none
+u8 f_DllBattle_000510C0(Unk_BattlePokemon* pokemon, u8 slot);
+u32 f_DllBattle_00056258(Unk_BattlePokemon* pokemon);
+u32 f_DllBattle_00063DCC(Unk_BattlePokemon* pokemon);
+u32 f_DllBattle_0007399C(Unk_BattlePokemon* pokemon);
+u32 f_DllBattle_00075DB4(Unk_BattlePokemon* pokemon, u32 value);
+u32 f_DllBattle_00076DB0(Unk_BattlePokemon* pokemon);  // its types, five bits each
+u32 f_DllBattle_000D20CC(Unk_BattlePokemon* pokemon, u32 move);
+
+void f_DllBattle_0005063C(Unk_EventFactor* factor);
+u32 f_DllBattle_00087E64(Unk_EventFactor* factor);
+
+u8 f_DllBattle_0004FB5C(Unk_Flow* flow, u32 area, u8* list);
+u32 f_DllBattle_0004EE28(Unk_Flow* flow, u8 pokemon);
+u32 f_DllBattle_0004F5AC(Unk_Flow* flow, u8 first, u8 second, u16 move);
+u32 f_DllBattle_0004FE50(Unk_Flow* flow);
+u32 f_DllBattle_0004FF3C(Unk_Flow* flow);
+u32 f_DllBattle_0004FF5C(Unk_Flow* flow);
+u32 f_DllBattle_00050648(Unk_Flow* flow);
+u8* f_DllBattle_0005070C(Unk_Flow* flow, u32 size);
+u32 f_DllBattle_000509B4(Unk_Flow* flow, u8 pokemon);
+u32 f_DllBattle_00050AB4(Unk_Flow* flow, u8 pokemon);
+u8 f_DllBattle_00051284(Unk_Flow* flow, u8 position);  // the pokemon there
+u32 f_DllBattle_0006B98C(Unk_Flow* flow);
+void f_DllBattle_00071F64(Unk_Flow* flow, u8 effect, u8 position);
+
+u32 f_DllBattle_00000438(u16 move);
+u32 f_DllBattle_00000830(u16 move);
+u32 f_DllBattle_00001730(u32 item);
+u32 f_DllBattle_000506F8(u32 count);
+u32 f_DllBattle_00050744(u16 move);
+u32 f_DllBattle_0005065C(u16 move);
+u8 f_DllBattle_00073F0C(u32 rule, u32 position, u32 value);
+u32 f_DllBattle_000AD9C0(u32 move);
 
 s32 f_DllBattle_00000A58(s32 a, s32 b);
 u32 f_DllBattle_0004EF10(u32 value);
 u32 f_DllBattle_0004F8B8(u32* value, u32 move);
-u32 f_DllBattle_0004FDE8(u32 turns, u32 value);
+Unk_Condition f_DllBattle_0004FDE8(u32 turns, u32 value);
 u32 f_DllBattle_0004FEFC(u32 pokemon);
-u32 f_DllBattle_000502EC(u32 value);
+Unk_Condition f_DllBattle_000502EC(u32 value);
 u32 f_DllBattle_000504E4(u8 first, u8 second);
-u32 f_DllBattle_00050EB0(u32 item, u32 value);
-u32 f_DllBattle_000657BC(u32 condition);
+u32 f_DllBattle_00050EB0(u32 item, u8 param);  // a parameter of an item (guess)
+Unk_Condition f_DllBattle_000657BC(u32 condition);
 u32 f_DllBattle_0007A770(u32 pokemon);
-u32 f_DllBattle_0007CD74(u32 pokemon);
+Unk_Condition f_DllBattle_0007CD74(u32 pokemon);
 u32 f_DllBattle_000AD970(u16 move);
 }
 

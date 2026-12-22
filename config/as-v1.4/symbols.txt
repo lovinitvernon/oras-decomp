@@ -343,3 +343,5 @@ _ZN2nn3nex26NATTraversalProtocolClientC1Et = code.bin:0x002916D8
 _ZN2nn3nex28MatchMakingProtocolExtClientC1Et = code.bin:0x00294A98
 _ZN2nn3nex32MatchmakeExtensionProtocolClientC1Et = code.bin:0x0029DD28
 _ZN2nn3nex40NATTraversalReportInternalProtocolClientC1Et = code.bin:0x0029FCB0
+# ARM C runtime: unsigned division (with remainder). DllBattle import veneer to 0x0015EC24 of the executable.
+__aeabi_uidivmod = DllBattle:0x00000420

@@ -34,3 +34,8 @@ u16 Unk_BattlePokemon::Get12() const {
 u16 Unk_BattlePokemon::Get14() const {
     return unk_14;
 }
+
+// inlined: _ZNK17Unk_BattlePokemon12GetMoveCountEv
+u8 Unk_BattlePokemon::GetMoveCount() const {
+    return unk_152;
+}
