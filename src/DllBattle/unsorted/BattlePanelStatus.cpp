@@ -37,6 +37,7 @@ void f_DllBattle_000015F0(void* buttons, u32 index, u32);
 void f_DllBattle_00001600(void* buttons, u32 index, u32);
 void f_DllBattle_00001630(void*, void* layout, u32 pane, u32 item, void*);
 void f_DllBattle_00001D78(void*, void* layout, u32 pane, u32 ability);
+u32 f_DllBattle_00001A38(void* data, u32 value);
 void f_DllBattle_00001D80(void*, void* layout, u32 pane, u32 ability);
 void f_DllBattle_00092BB4(Unk_StatusPanel* panel);
 void f_DllBattle_00092D60(Unk_StatusPanel* panel);
@@ -128,4 +129,29 @@ extern "C" void f_DllBattle_00092D60(Unk_StatusPanel* panel) {
     ShowValue(panel);
     f_DllBattle_00093038(panel);
     f_DllBattle_000931B0(panel);
+}
+
+//! DllBattle:0x000931B0 f_DllBattle_000931B0 set=fpreg
+extern "C" void f_DllBattle_000931B0(Unk_StatusPanel* panel) {
+    f_DllBattle_0005811C(reinterpret_cast<Unk_Panel*>(panel), panel->unk_E0, 0x44, 0x46, 0);
+    Unk_BattlePokemon* user = panel->shown.mon;
+    void* data = user->Get0();
+    u32 hp = f_DllBattle_0007A934(user, 0xD);
+    u32 maxHp = f_DllBattle_0007A934(user, 0xE);
+    u32 attack = f_DllBattle_00001A38(data, 1);
+    u32 defense = f_DllBattle_00001A38(data, 2);
+    u32 third = f_DllBattle_00001A38(data, 3);
+    u32 fourth = f_DllBattle_00001A38(data, 4);
+    u32 fifth = f_DllBattle_00001A38(data, 5);
+    panel->ShowNumber(panel->unk_E0, 6, maxHp, 3, 1, 1);
+    panel->ShowNumber(panel->unk_E0, 4, hp, 3, 1, 1);
+    panel->ShowNumber(panel->unk_E0, 0xA, attack, 3, 1, 1);
+    panel->ShowNumber(panel->unk_E0, 0xE, defense, 3, 1, 1);
+    panel->ShowNumber(panel->unk_E0, 0x12, third, 3, 1, 1);
+    panel->ShowNumber(panel->unk_E0, 0x16, fourth, 3, 1, 1);
+    panel->ShowNumber(panel->unk_E0, 0x1A, fifth, 3, 1, 1);
+    u32 ratio = f_DllBattle_000009F8(hp, maxHp, 100);
+    f_DllBattle_000016E8(&panel->unk_4, panel->unk_E0, 4, 1, 1);
+    f_DllBattle_00001700(&panel->unk_4, panel->unk_E0, 4, 0);
+    f_DllBattle_000016F8(&panel->unk_4, panel->unk_E0, 4, ratio);
 }

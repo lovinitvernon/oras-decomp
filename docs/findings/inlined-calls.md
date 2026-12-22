@@ -76,4 +76,4 @@ two functions about factors (`EventFactors.cpp`). What made them match:
   on the stack, where the game does not share the constant 1 with the next step and the compiler does.
 - `0x000AC00C` and `0x000D2354`: drafted, right in the calls and conditions, about 50 lines of an aligned diff left.
   The first calls two more left-out functions (a byte store at `+0x1B`, a signed byte read at `+0x24`).
-- `0x00093038` holds a second function at `0x000931B0` (548 bytes), reached by the last branch of `0x00092D60`.
+- `0x00093038` held a second function, `0x000931B0`, now a start of its own and matched.

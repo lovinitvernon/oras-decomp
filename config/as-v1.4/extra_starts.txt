@@ -328,3 +328,4 @@ DllUSAreaFriendShip 00001834  # 00001550 ends before it; 1 reference from outsid
 # Second functions in one entry (22 Dec 2026, owner-approved): found while matching; a source matches from each to the next start, in both versions.
 DllBattle 00059E90  # 00059CBC ends before it; 2 references from outside (b at 00059638, b at 000599F8); it saves its registers first, and a source matches from here to the next start
 DllBattle 00092D60  # 00092CE4 (a tail call the linker removed) falls into it; no reference from outside; it saves its registers first, and a source matches from here to the next start
+DllBattle 000931B0  # 00093038 ends before it (its literal pool); a reference from outside (b at 00093034), and a source matches from here to the next start

@@ -303,6 +303,8 @@ consumer replay passed in eonRS (its roadmap records it).
 **Two starts in DllBattle (22 Dec 2026, owner-approved).** `0x00059E90` and `0x00092D60` are second functions in the
 entries of `0x00059CBC` and `0x00092CE4`. Two branches from outside reach the first; the second follows a tail call
 that the linker removed, so nothing refers to it. A source matches from each start to the next one in both games.
+A third one, `0x000931B0`, is the second function in the entry of `0x00093038`: that one ends with its literal pool,
+and the last branch of `0x00092D60` leads there. It matches in both games too.
 
 **Compiler revalidation (17 Dec 2026).** A full `tools/refresh.py --derive`
 on the corrected tables (1,617 s, then a settling pass of 137 s with no

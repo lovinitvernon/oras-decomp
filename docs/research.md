@@ -23,6 +23,7 @@ old baselines in [log/](log/). The rules for evidence: [evidence.md](findings/ev
 | NEX replies: the dispatchers and the functions that read a call's results | [findings/nex-replies.md](findings/nex-replies.md) |
 | Calls the linker replaced: the sign, the search, the battle's event handlers | [findings/inlined-calls.md](findings/inlined-calls.md) |
 | `0x005147BC` x 5, a sliding-window power function (open), and where `nop` comes from | [findings/window-power.md](findings/window-power.md) |
+| Functions with a jump table (`switch`): forms that match, open ones | [findings/switch-tables.md](findings/switch-tables.md) |
 | Copies every module carries: float globals, settings, the `nn::ro` control function | [findings/module-copies.md](findings/module-copies.md) |
 | Script bytecode (AMX), eonRS | [log/cycles.md](log/cycles.md) (Cycles 1–11); [foundation.md § AMX research](../scripts/foundation.md#amx-research-recovered-16-dec-2026); [decisions/0007](decisions/0007-amx-patches-to-eonrs.md) |
 

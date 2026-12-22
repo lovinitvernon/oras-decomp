@@ -43,9 +43,9 @@ All class and member names are guesses.
   that constructor on its own (8 bytes, `vstmia` and a return).
 - **The module-control function of `nn::ro`**, 30 x 172 B, for example `DllBag:0x00014500`: a
   `switch` of five cases over (argument, operation) and an error result. The best draft is 13
-  words off, some of which are the comparison's. Three things stand in the way:
-  - `tools/match.py` ends a function at the next function symbol, and the compiler puts one
-    (`__switch$$`) before each jump table, so the check sees 16 bytes of ours;
+  words off, some of which are the comparison's. Since 22 Dec 2026 the check sees the whole function ([switch-tables.md](switch-tables.md)). Three things stand in the way:
+  - 115 modules, `DllBackGround:0x0000466C` for one, have the same code as their last entry, and that entry is
+    88 bytes long: the function goes on past it, so the table's end is wrong there (22 Dec 2026);
   - operation 0 stores a pool word that is 0 and has no relocation. An address left undefined
     by a weak reference would look like that (not proven), and weak symbols are not allowed here;
   - the default case loads `0x30000000` from the pool, where ours builds it with a `mov`.
