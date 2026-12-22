@@ -44,7 +44,15 @@ All class and member names are guesses.
 - **The module-control function of `nn::ro`**, 145 x 172 B, for example `DllBag:0x00014500`: a `switch` of
   five cases over (argument, operation) and an error result. In 115 modules, `DllBackGround:0x0000466C` for
   one, it is the last entry, and the function table ended it after 88 bytes; the ends are corrected in both
-  games (22 Dec 2026, owner-approved). A source now gives 40 of the 43 words. The other three are pool words
-  that the linker filled in without leaving a relocation: a symbol that is 0 (+0x8C) and two strings at
-  `0x30000000` (+0xA0, +0xA4), the address of a section that is not in the file. The check cannot accept them
-  as it stands: [decision 0013](../decisions/0013-words-fixed-by-the-linker.md).
+  games (22 Dec 2026, owner-approved). The source is known.
+  Three pool words are symbols that the linker resolved to fixed addresses, with no relocation: one is 0
+  (+0x8C), two are strings 0x26 bytes apart in a section that is not in the file (+0xA0, +0xA4). The check can
+  compare them since [decision 0013](../decisions/0013-words-fixed-by-the-linker.md), once `symbols.txt` has
+  the lines. Tried on all copies without adding them (22 Dec 2026):
+  - 0, `0x30000000` and `0x30000026`: 108 copies match in Alpha Sapphire. Without the lines, none does;
+  - `DllKawaigari` has the strings at `0x30000065` and `0x3000008B`, `DllTitle` at `0x30000085` and
+    `0x300000AB`: with these four lines too, 110 match;
+  - Omega Ruby: two fewer, `DllSparring` and `DllSparringMenu`. The end of a table in the code segment moves
+    with the version, and the name with its address does not follow it;
+  - 35 modules, most of them `DllTest*`, have no empty function. The error case calls one twice, and the linker
+    replaced the calls: the check needs its name, and the game has no copy of it there.

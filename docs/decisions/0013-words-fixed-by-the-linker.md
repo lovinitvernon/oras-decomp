@@ -1,9 +1,9 @@
 ---
-status: open
+status: decided
 decider: maintainer
 raised: 2026-12-22
 raised_by: Claude
-decided:
+decided: 2026-12-22
 ---
 # May the check accept a pool word whose value the linker fixed without a relocation?
 
@@ -27,3 +27,11 @@ symbol the word stood for.
 Option 2. The value is still compared word for word, and the rule holds for any function, not for this one alone.
 
 ## Decision
+
+Option 2 (owner, 22 Dec 2026). A line of `symbols.txt` is `NAME = absolute:0x30000000`, in the tools fork's
+`feat/absolute-symbols`. The rule is stricter than the option asked for: the loader must not fill the word, the
+source must only declare the symbol, and it is never the target of a call.
+
+Checked before the pin moved: the fork's tests and ten new ones; all 15,353 functions named in `src/`, in both
+games, with the old and the new check: no result differs. The lines themselves are not added yet: each needs the
+owner's OK. They are listed in [module-copies.md](../findings/module-copies.md).
