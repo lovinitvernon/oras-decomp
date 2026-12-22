@@ -10,7 +10,30 @@ typedef unsigned long long u64;
 namespace nn {
 namespace nex {
 
-class Reader;
+// The bytes of a reply. The number's bytes are put together one by one, lowest first.
+class Unk_ReplyBuffer {
+public:
+    bool Has(u32 position, u32 size) const { return m_size - position >= size; }
+    void Load(u32 position, u32* value) const {
+        const u8* bytes = m_data + m_start + position;
+        *value = bytes[0] | (bytes[1] << 8) | (bytes[2] << 16) | (bytes[3] << 24);
+    }
+
+    u8 unk_0[0xc];
+    u8* m_data;
+    u32 m_size;
+    u32 unk_14;
+    u32 m_start;
+};
+
+class Reader {
+public:
+    virtual void Unk_Virtual0();
+
+    bool m_failed;
+    Unk_ReplyBuffer* m_buffer;
+    u32 m_position;
+};
 
 class Unk_ReplyContext {
 public:
@@ -366,6 +389,19 @@ struct Unk_Result001191FC {
 extern "C" void sub_00228CFC(Reader& reader, Unk_Result001191FC& value);
 inline void Get(Reader& reader, Unk_Result001191FC& value) { sub_00228CFC(reader, value); }
 
+// A number that is read in place, not by a function of its own.
+inline void ReadNumber(Reader* from, u32* to) {
+    Reader& reader = *from;
+    u32& value = *to;
+    if (reader.m_buffer->Has(reader.m_position, sizeof(u32))) {
+        reader.m_buffer->Load(reader.m_position, &value);
+        reader.m_position += sizeof(u32);
+        return;
+    }
+    reader.m_failed = true;
+    value = 0;
+}
+
 //! 0x00278754 sub_00278754
 extern "C" void sub_00278754(Reader& reader, Unk_ReplyContext* context) {
     ReadResult<Unk_Result002250B4>(reader, context, 0);
@@ -469,6 +505,19 @@ extern "C" void sub_00294A5C(Reader& reader, Unk_ReplyContext* context) {
 //! 0x0029AE00 sub_0029AE00
 extern "C" void sub_0029AE00(Reader& reader, Unk_ReplyContext* context) {
     ReadResult<Unk_Result001191FC>(reader, context, 0);
+}
+
+//! 0x0029B014 sub_0029B014
+extern "C" void sub_0029B014(Reader& reader, Unk_ReplyContext* context) {
+    u32* result = static_cast<u32*>(context->sub_001722D0(0));
+    if (result) {
+        u32& value = *result;
+        ReadNumber(&reader, &value);
+    } else {
+        u32 skipped[1];
+        u32& value = skipped[0];
+        ReadNumber(&reader, &value);
+    }
 }
 
 }  // namespace nex
