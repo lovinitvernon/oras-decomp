@@ -26618,7 +26618,7 @@ DllBackGround,000045B8,000045E4,44,arm,-,,,,,game?
 DllBackGround,000045E4,00004614,48,arm,-,,xy_system::bg::System,1,~System,game
 DllBackGround,00004614,00004640,44,arm,-,,xy_system::bg::System,0,~System,game
 DllBackGround,00004640,0000466C,44,arm,-,,,,,game?
-DllBackGround,0000466C,000046C4,88,arm,-,,,,,game?
+DllBackGround,0000466C,00004718,172,arm,-,,,,,game?
 DllBag,00000180,00000188,8,arm,stub,,,,,import
 DllBag,00000188,00000190,8,arm,stub,,,,,import
 DllBag,00000190,00000198,8,arm,stub,,,,,import
@@ -32572,7 +32572,7 @@ DllBattleHouseConnect,000011F8,000011FC,4,arm,-,,netapp::battle_house_connect::B
 DllBattleHouseConnect,000011FC,00001208,12,arm,-,,netapp::battle_house_connect::BattleHouseConnect,-36:0,,game
 DllBattleHouseConnect,00001208,0000120C,4,arm,-,,netapp::battle_house_connect::BattleHouseConnect,-36:1,,game
 DllBattleHouseConnect,0000120C,000012C0,180,arm,-,,,,,game?
-DllBattleHouseConnect,000012C0,00001318,88,arm,-,,,,,game?
+DllBattleHouseConnect,000012C0,0000136C,172,arm,-,,,,,game?
 DllBattleMatch,00000180,0000018C,12,arm,-,,nn::nex::ResultRange,1,vf1,sdk
 DllBattleMatch,0000018C,00000194,8,arm,stub,,,,,import
 DllBattleMatch,00000194,0000019C,8,arm,stub,,,,,import
@@ -33905,7 +33905,7 @@ DllBattlePartySelect,00001684,00001694,16,arm,-,,app::battle_party_select::ViewW
 DllBattlePartySelect,00001694,00001724,144,arm,-,,app::battle_party_select::ViewWork,-116:2,,game
 DllBattlePartySelect,00001724,000017D8,180,arm,-,,app::battle_party_select::ViewWork,-116:5,,game
 DllBattlePartySelect,000017D8,00001804,44,arm,-,,,,,game?
-DllBattlePartySelect,00001804,0000185C,88,arm,-,,,,,game?
+DllBattlePartySelect,00001804,000018B0,172,arm,-,,,,,game?
 DllBattleVideoPlayer,00000180,00000190,16,arm,stub,,,,,import
 DllBattleVideoPlayer,00000190,00000198,8,arm,stub,,,,,import
 DllBattleVideoPlayer,00000198,000001A0,8,arm,stub,,,,,import
@@ -34493,7 +34493,7 @@ DllBattleVideoSave,00001EAC,00001EE0,52,arm,-,,gfl::proc::BaseProcess,0,~BasePro
 DllBattleVideoSave,00001EE0,00001EE8,8,arm,-,,,,,game?
 DllBattleVideoSave,00001EE8,00001EF0,8,arm,-,,app::battle_video_save::Proc,6,vf6,game
 DllBattleVideoSave,00001EF0,00001FA4,180,arm,-,,,,,game?
-DllBattleVideoSave,00001FA4,00001FFC,88,arm,-,,,,,game?
+DllBattleVideoSave,00001FA4,00002050,172,arm,-,,,,,game?
 DllBox,00000180,00000188,8,arm,stub,,,,,import
 DllBox,00000188,00000190,8,arm,stub,,,,,import
 DllBox,00000190,00000198,8,arm,stub,,,,,import
@@ -35114,7 +35114,7 @@ DllBox,0001F614,0001F61C,8,arm,-,,,,,game?
 DllBox,0001F61C,0001F624,8,arm,-,,app::box::Proc,6,vf6,game
 DllBox,0001F624,0001F664,64,arm,-,,app::box::TouchBar,-132:0,,game
 DllBox,0001F664,0001F740,220,arm,-,,,,,game?
-DllBox,0001F740,0001F798,88,arm,-,,,,,game?
+DllBox,0001F740,0001F7EC,172,arm,-,,,,,game?
 DllBoxSearch,00000180,00000188,8,arm,stub,,,,,import
 DllBoxSearch,00000188,00000190,8,arm,stub,,,,,import
 DllBoxSearch,00000190,00000198,8,arm,stub,,,,,import
@@ -35307,7 +35307,7 @@ DllBoxSearch,000052B4,000052E8,52,arm,-,,gfl::proc::BaseProcess,0,~BaseProcess,g
 DllBoxSearch,000052E8,000052F0,8,arm,-,,app::box_search::Proc,6,vf6,game
 DllBoxSearch,000052F0,00005308,24,arm,-,,app::box_search::TouchBar,-132:0,,game
 DllBoxSearch,00005308,00005334,44,arm,-,,,,,game?
-DllBoxSearch,00005334,0000538C,88,arm,-,,,,,game?
+DllBoxSearch,00005334,000053E0,172,arm,-,,,,,game?
 DllColosseum,00000180,00000188,8,arm,stub,,,,,import
 DllColosseum,00000188,00000190,8,arm,stub,,,,,import
 DllColosseum,00000190,00000198,8,arm,stub,,,,,import
@@ -35584,7 +35584,7 @@ DllCommWait,00000D44,00000D78,52,arm,-,,netapp::comm_wait::ViewWork,6,~ViewWork,
 DllCommWait,00000D78,00000DA8,48,arm,-,,netapp::comm_wait::ViewWork,5,~ViewWork,game
 DllCommWait,00000DA8,00000DB0,8,arm,-,,netapp::comm_wait::Proc,6,vf6,game
 DllCommWait,00000DB0,00000DDC,44,arm,-,,,,,game?
-DllCommWait,00000DDC,00000E34,88,arm,-,,,,,game?
+DllCommWait,00000DDC,00000E88,172,arm,-,,,,,game?
 DllCommendation,00000180,00000188,8,arm,stub,,,,,import
 DllCommendation,00000188,00000190,8,arm,stub,,,,,import
 DllCommendation,00000190,00000198,8,arm,stub,,,,,import
@@ -35674,7 +35674,7 @@ DllCommendation,000011FC,00001204,8,arm,-,,app::commendation::Proc,6,vf6,game
 DllCommendation,00001204,00001234,48,arm,-,,app::commendation::View,-116:6,,game
 DllCommendation,00001234,0000125C,40,arm,-,,app::commendation::View,-116:0,,game
 DllCommendation,0000125C,00001288,44,arm,-,,,,,game?
-DllCommendation,00001288,000012E0,88,arm,-,,,,,game?
+DllCommendation,00001288,00001334,172,arm,-,,,,,game?
 DllConfig,00000180,00000188,8,arm,stub,,,,,import
 DllConfig,00000188,00000190,8,arm,stub,,,,,import
 DllConfig,00000190,00000198,8,arm,stub,,,,,import
@@ -36460,7 +36460,7 @@ DllContestCommon,000001A8,000001B0,8,arm,stub,,,,,import
 DllContestCommon,000001B0,0000038C,476,arm,-,,,,,game?
 DllContestCommon,0000038C,000003D8,76,arm,-,,,,,game?
 DllContestCommon,000003D8,0000043C,100,arm,-,,,,,game?
-DllContestCommon,0000043C,00000494,88,arm,-,,,,,game?
+DllContestCommon,0000043C,000004E8,172,arm,-,,,,,game?
 DllContestOhirome,00000180,00000188,8,arm,stub,,,,,import
 DllContestOhirome,00000188,00000190,8,arm,stub,,,,,import
 DllContestOhirome,00000190,000001A0,16,arm,stub,,,,,import
@@ -36805,12 +36805,12 @@ DllContestPhoto,000023DC,000023E0,4,arm,-,,contest::photo::View_Lower,-116:3,,ga
 DllContestPhoto,000023E0,000023E8,8,arm,-,,contest::PhotoProc,-32:2,,game
 DllContestPhoto,000023E8,000023F0,8,arm,-,,contest::PhotoProc,-32:1,,game
 DllContestPhoto,000023F0,000024A4,180,arm,-,,,,,game?
-DllContestPhoto,000024A4,000024FC,88,arm,-,,,,,game?
+DllContestPhoto,000024A4,00002550,172,arm,-,,,,,game?
 DllContestPortrait,00000180,000001D0,80,arm,-,,,,,game?
 DllContestPortrait,000001D0,00000204,52,arm,-,,,,,game?
 DllContestPortrait,00000204,00000210,12,arm,-,,,,,game?
 DllContestPortrait,00000210,00000214,4,arm,-,,,,,game?
-DllContestPortrait,00000214,0000026C,88,arm,-,,,,,game?
+DllContestPortrait,00000214,000002C0,172,arm,-,,,,,game?
 DllContestResult,00000180,00000188,8,arm,stub,,,,,import
 DllContestResult,00000188,00000190,8,arm,stub,,,,,import
 DllContestResult,00000190,00000198,8,arm,stub,,,,,import
@@ -37014,8 +37014,8 @@ DllContestResult,000032E8,000032F0,8,arm,-,,contest::ResultViewer,22,vf22,game
 DllContestResult,000032F0,0000331C,44,arm,-,,,,,game?
 DllContestResult,0000331C,000033C8,172,arm,-,,,,,game?
 DllContestResult,000033C8,000033CC,4,arm,-,,,,shared,game?
-DllDebugPokeMake,00000180,000001D8,88,arm,-,,,,,game?
-DllDebugProcLoop,00000180,000001D8,88,arm,-,,,,,game?
+DllDebugPokeMake,00000180,0000022C,172,arm,-,,,,,game?
+DllDebugProcLoop,00000180,0000022C,172,arm,-,,,,,game?
 DllDendouDemo,00000180,00000188,8,arm,stub,,,,,import
 DllDendouDemo,00000188,00000190,8,arm,stub,,,,,import
 DllDendouDemo,00000190,00000198,8,arm,stub,,,,,import
@@ -37260,7 +37260,7 @@ DllDendouDemo,00003A3C,00003A74,56,arm,-,,gfl::proc::BaseProcess,1,~BaseProcess,
 DllDendouDemo,00003A74,00003AA8,52,arm,-,,gfl::proc::BaseProcess,0,~BaseProcess,game
 DllDendouDemo,00003AA8,00003AB0,8,arm,-,,app::dendou_demo::Proc,6,vf6,game
 DllDendouDemo,00003AB0,00003C70,448,arm,-,,,,,game?
-DllDendouDemo,00003C70,00003CC8,88,arm,-,,,,,game?
+DllDendouDemo,00003C70,00003D1C,172,arm,-,,,,,game?
 DllDendouPC,00000180,00000188,8,arm,stub,,,,,import
 DllDendouPC,00000188,00000190,8,arm,stub,,,,,import
 DllDendouPC,00000190,00000198,8,arm,stub,,,,,import
@@ -37470,7 +37470,7 @@ DllDendouPC,00003268,0000329C,52,arm,-,,gfl::proc::BaseProcess,0,~BaseProcess,ga
 DllDendouPC,0000329C,000032A4,8,arm,-,,app::dendou_pc::Proc,6,vf6,game
 DllDendouPC,000032A4,000032CC,40,arm,-,,app::dendou_pc::TouchBar,-132:0,,game
 DllDendouPC,000032CC,000032F8,44,arm,-,,,,,game?
-DllDendouPC,000032F8,00003350,88,arm,-,,,,,game?
+DllDendouPC,000032F8,000033A4,172,arm,-,,,,,game?
 DllDialogCommon,00000180,00000188,8,arm,stub,,,,,import
 DllDialogCommon,00000188,00000190,8,arm,stub,,,,,import
 DllDialogCommon,00000190,00000198,8,arm,stub,,,,,import
@@ -37545,7 +37545,7 @@ DllDialogCommon,00000D10,00000D18,8,arm,-,,app::dialog::Proc,6,vf6,game
 DllDialogCommon,00000D18,00000D20,8,arm,-,,app::dialog::ViewWork,-116:6,,game
 DllDialogCommon,00000D20,00000DAC,140,arm,-,,app::dialog::ViewWork,-116:2,,game
 DllDialogCommon,00000DAC,00000DD8,44,arm,-,,,,,game?
-DllDialogCommon,00000DD8,00000E30,88,arm,-,,,,,game?
+DllDialogCommon,00000DD8,00000E84,172,arm,-,,,,,game?
 DllEggDemo,00000180,00000188,8,arm,stub,,,,,import
 DllEggDemo,00000188,00000190,8,arm,stub,,,,,import
 DllEggDemo,00000190,00000198,8,arm,stub,,,,,import
@@ -37699,7 +37699,7 @@ DllEggDemo,0000174C,00001780,52,arm,-,,gfl::proc::BaseProcess,0,~BaseProcess,gam
 DllEggDemo,00001780,00001788,8,arm,-,,,,,game?
 DllEggDemo,00001788,00001790,8,arm,-,,app::egg_demo::Proc,6,vf6,game
 DllEggDemo,00001790,000017BC,44,arm,-,,,,,game?
-DllEggDemo,000017BC,00001814,88,arm,-,,,,,game?
+DllEggDemo,000017BC,00001868,172,arm,-,,,,,game?
 DllEshop,00000180,00000188,8,arm,stub,,,,,import
 DllEshop,00000188,00000190,8,arm,stub,,,,,import
 DllEshop,00000190,00000198,8,arm,stub,,,,,import
@@ -37885,7 +37885,7 @@ DllEshop,00002820,00002824,4,arm,-,,netapp::eshop::EShopProc,-32:4,,game
 DllEshop,00002824,0000282C,8,arm,-,,netapp::eshop::EShopProc,-36:0,,game
 DllEshop,0000282C,00002834,8,arm,-,,netapp::eshop::EShopProc,-36:1,,game
 DllEshop,00002834,000028E8,180,arm,-,,,,,game?
-DllEshop,000028E8,00002940,88,arm,-,,,,,game?
+DllEshop,000028E8,00002994,172,arm,-,,,,,game?
 DllFatalErrorProc,00000180,00000188,8,arm,stub,,,,,import
 DllFatalErrorProc,00000188,00000190,8,arm,stub,,,,,import
 DllFatalErrorProc,00000190,00000198,8,arm,stub,,,,,import
@@ -37930,7 +37930,7 @@ DllFatalErrorProc,00000720,00000758,56,arm,-,,xy_system::error::FatalErrorProc,1
 DllFatalErrorProc,00000758,0000078C,52,arm,-,,xy_system::error::FatalErrorProc,0,vf0,game
 DllFatalErrorProc,0000078C,00000794,8,arm,-,,xy_system::error::FatalErrorProc,6,vf6,game
 DllFatalErrorProc,00000794,000007C0,44,arm,-,,,,,game?
-DllFatalErrorProc,000007C0,00000818,88,arm,-,,,,,game?
+DllFatalErrorProc,000007C0,0000086C,172,arm,-,,,,,game?
 DllField,00000180,00000188,8,arm,stub,,,,,import
 DllField,00000188,00000190,8,arm,stub,,,,,import
 DllField,00000190,00000198,8,arm,stub,,,,,import
@@ -46318,7 +46318,7 @@ DllField,000F0440,000F0448,8,arm,-,,N5field6mmodel19ActionCmdAnalogMoveILNS0_4Ac
 DllField,000F0448,000F0450,8,arm,-,,N5field6mmodel19ActionCmdAnalogMoveILNS0_4AcmdE72ELNS0_10DrawStatusE49EEE,2,vf2,game
 DllField,000F0450,000F0454,4,arm,-,,N5field6mmodel19ActionCmdAnalogMoveILNS0_4AcmdE73ELNS0_10DrawStatusE50EEE,2,vf2,game
 DllFieldDebug,00000180,000001AC,44,arm,-,,,,,game?
-DllFieldDebug,000001AC,00000204,88,arm,-,,,,,game?
+DllFieldDebug,000001AC,00000258,172,arm,-,,,,,game?
 DllFieldDemo,00000180,00000188,8,arm,stub,,,,,import
 DllFieldDemo,00000188,00000190,8,arm,stub,,,,,import
 DllFieldDemo,00000190,00000198,8,arm,stub,,,,,import
@@ -46498,7 +46498,7 @@ DllFieldDemo,00002198,000021CC,52,arm,-,,gfl::proc::BaseProcess,0,~BaseProcess,g
 DllFieldDemo,000021CC,000021D4,8,arm,-,,,,,game?
 DllFieldDemo,000021D4,000021DC,8,arm,-,,app::field_demo::Proc,6,vf6,game
 DllFieldDemo,000021DC,00002208,44,arm,-,,,,,game?
-DllFieldDemo,00002208,00002260,88,arm,-,,,,,game?
+DllFieldDemo,00002208,000022B4,172,arm,-,,,,,game?
 DllFieldEventContactEncount,00000180,000001E8,104,arm,-,,,,,game?
 DllFieldEventContactEncount,000001E8,000001F0,8,arm,stub,,,,,import
 DllFieldEventContactEncount,000001F0,000001F8,8,arm,stub,,,,,import
@@ -46539,7 +46539,7 @@ DllFieldEventContactEncount,00000614,00000624,16,arm,-,,field::EventContactEncou
 DllFieldEventContactEncount,00000624,00000628,4,arm,-,,field::EventContactEncount,0,vf0,game
 DllFieldEventContactEncount,00000628,000006E4,188,arm,-,,,,,game?
 DllFieldEventContactEncount,000006E4,00000710,44,arm,-,,,,,game?
-DllFieldEventContactEncount,00000710,00000768,88,arm,-,,,,,game?
+DllFieldEventContactEncount,00000710,000007BC,172,arm,-,,,,,game?
 DllFieldEventEntranceIn,00000180,00000188,8,arm,stub,,,,,import
 DllFieldEventEntranceIn,00000188,00000190,8,arm,stub,,,,,import
 DllFieldEventEntranceIn,00000190,00000198,8,arm,stub,,,,,import
@@ -46639,7 +46639,7 @@ DllFieldEventEntranceIn,00001A9C,00001AC0,36,arm,-,,field::EventEntranceInPerfor
 DllFieldEventEntranceIn,00001AC0,00001AD0,16,arm,-,,field::EventEntranceInPerformanceONLY_SCRIPT,1,vf1,game
 DllFieldEventEntranceIn,00001AD0,00001AD4,4,arm,-,,field::EventEntranceInPerformanceONLY_SCRIPT,0,vf0,game
 DllFieldEventEntranceIn,00001AD4,00001B00,44,arm,-,,,,,game?
-DllFieldEventEntranceIn,00001B00,00001B58,88,arm,-,,,,,game?
+DllFieldEventEntranceIn,00001B00,00001BAC,172,arm,-,,,,,game?
 DllFieldEventFishing,00000180,00000188,8,arm,stub,,,,,import
 DllFieldEventFishing,00000188,00000190,8,arm,stub,,,,,import
 DllFieldEventFishing,00000190,00000198,8,arm,stub,,,,,import
@@ -46737,7 +46737,7 @@ DllFieldEventFishing,00001A5C,00001C6C,528,arm,-,,field::EventFishing,4,vf4,game
 DllFieldEventFishing,00001C6C,00001C98,44,arm,-,,field::EventFishing,1,~EventFishing,game
 DllFieldEventFishing,00001C98,00001CC0,40,arm,-,,field::EventFishing,0,~EventFishing,game
 DllFieldEventFishing,00001CC0,00001CEC,44,arm,-,,,,,game?
-DllFieldEventFishing,00001CEC,00001D44,88,arm,-,,,,,game?
+DllFieldEventFishing,00001CEC,00001D98,172,arm,-,,,,,game?
 DllFieldEventFlash,00000180,00000188,8,arm,stub,,,,,import
 DllFieldEventFlash,00000188,00000190,8,arm,stub,,,,,import
 DllFieldEventFlash,00000190,00000198,8,arm,stub,,,,,import
@@ -46758,7 +46758,7 @@ DllFieldEventFlash,00000248,000003AC,356,arm,-,,field::EventFlash,4,vf4,game
 DllFieldEventFlash,000003AC,000003BC,16,arm,-,,field::EventFlash,1,vf1,game
 DllFieldEventFlash,000003BC,000003C0,4,arm,-,,field::EventFlash,0,vf0,game
 DllFieldEventFlash,000003C0,000003EC,44,arm,-,,,,,game?
-DllFieldEventFlash,000003EC,00000444,88,arm,-,,,,,game?
+DllFieldEventFlash,000003EC,00000498,172,arm,-,,,,,game?
 DllFieldEventPlayer,00000180,00000188,8,arm,stub,,,,,import
 DllFieldEventPlayer,00000188,00000190,8,arm,stub,,,,,import
 DllFieldEventPlayer,00000190,00000198,8,arm,stub,,,,,import
@@ -46948,7 +46948,7 @@ DllFieldEventPlayer,00003840,00003850,16,arm,-,,field::EventPlayerStealthyStepsO
 DllFieldEventPlayer,00003850,00003854,4,arm,-,,field::EventPlayerStealthyStepsOff,0,vf0,game
 DllFieldEventPlayer,00003854,0000385C,8,arm,-,,,,,game?
 DllFieldEventPlayer,0000385C,00003938,220,arm,-,,,,,game?
-DllFieldEventPlayer,00003938,00003990,88,arm,-,,,,,game?
+DllFieldEventPlayer,00003938,000039E4,172,arm,-,,,,,game?
 DllFieldEventPokeRideAction,00000180,00000188,8,arm,stub,,,,,import
 DllFieldEventPokeRideAction,00000188,00000190,8,arm,stub,,,,,import
 DllFieldEventPokeRideAction,00000190,00000198,8,arm,stub,,,,,import
@@ -47001,7 +47001,7 @@ DllFieldEventPokeRideAction,000007DC,000009FC,544,arm,-,,field::EventPokeRideAct
 DllFieldEventPokeRideAction,000009FC,00000A5C,96,arm,-,,field::EventPokeRideAction,1,~EventPokeRideAction,game
 DllFieldEventPokeRideAction,00000A5C,00000AB8,92,arm,-,,field::EventPokeRideAction,0,~EventPokeRideAction,game
 DllFieldEventPokeRideAction,00000AB8,00000AE4,44,arm,-,,,,,game?
-DllFieldEventPokeRideAction,00000AE4,00000B3C,88,arm,-,,,,,game?
+DllFieldEventPokeRideAction,00000AE4,00000B90,172,arm,-,,,,,game?
 DllFieldEventScreenEffect,00000180,00000188,8,arm,stub,,,,,import
 DllFieldEventScreenEffect,00000188,00000190,8,arm,stub,,,,,import
 DllFieldEventScreenEffect,00000190,00000198,8,arm,stub,,,,,import
@@ -47040,7 +47040,7 @@ DllFieldEventScreenEffect,00000320,000008E0,1472,arm,-,,field::EventScreenEffect
 DllFieldEventScreenEffect,000008E0,000008F0,16,arm,-,,field::EventScreenEffect,1,vf1,game
 DllFieldEventScreenEffect,000008F0,000008F4,4,arm,-,,field::EventScreenEffect,0,vf0,game
 DllFieldEventScreenEffect,000008F4,00000920,44,arm,-,,,,,game?
-DllFieldEventScreenEffect,00000920,00000978,88,arm,-,,,,,game?
+DllFieldEventScreenEffect,00000920,000009CC,172,arm,-,,,,,game?
 DllFieldEventSecretBaseMyBasePc,00000180,00000188,8,arm,stub,,,,,import
 DllFieldEventSecretBaseMyBasePc,00000188,00000190,8,arm,stub,,,,,import
 DllFieldEventSecretBaseMyBasePc,00000190,00000198,8,arm,stub,,,,,import
@@ -47321,7 +47321,7 @@ DllFieldEventSecretBaseMyBasePc,000067EC,000067FC,16,arm,-,,field::EventSecretBa
 DllFieldEventSecretBaseMyBasePc,000067FC,00006800,4,arm,-,,field::EventSecretBaseGoodsLayout,0,vf0,game
 DllFieldEventSecretBaseMyBasePc,00006800,00006808,8,arm,-,,field::secret_base::SecretBasePcProc,6,vf6,game
 DllFieldEventSecretBaseMyBasePc,00006808,000068D8,208,arm,-,,,,,game?
-DllFieldEventSecretBaseMyBasePc,000068D8,00006930,88,arm,-,,,,,game?
+DllFieldEventSecretBaseMyBasePc,000068D8,00006984,172,arm,-,,,,,game?
 DllFieldEventSecretBaseOthersBasePc,00000180,00000188,8,arm,stub,,,,,import
 DllFieldEventSecretBaseOthersBasePc,00000188,00000190,8,arm,stub,,,,,import
 DllFieldEventSecretBaseOthersBasePc,00000190,00000198,8,arm,stub,,,,,import
@@ -47406,7 +47406,7 @@ DllFieldEventSecretBaseOthersBasePc,00001DC0,00001DD0,16,arm,-,,field::EventSecr
 DllFieldEventSecretBaseOthersBasePc,00001DD0,00001DD4,4,arm,-,,field::EventSecretBaseOtherPc,0,vf0,game
 DllFieldEventSecretBaseOthersBasePc,00001DD4,00001DDC,8,arm,-,,field::secret_base::SecretBaseOtherPcProc,6,vf6,game
 DllFieldEventSecretBaseOthersBasePc,00001DDC,00001E40,100,arm,-,,,,,game?
-DllFieldEventSecretBaseOthersBasePc,00001E40,00001E98,88,arm,-,,,,,game?
+DllFieldEventSecretBaseOthersBasePc,00001E40,00001EEC,172,arm,-,,,,,game?
 DllFieldEventSkatePipe,00000180,00000188,8,arm,stub,,,,,import
 DllFieldEventSkatePipe,00000188,00000190,8,arm,stub,,,,,import
 DllFieldEventSkatePipe,00000190,00000198,8,arm,stub,,,,,import
@@ -47504,7 +47504,7 @@ DllFieldEventSkatePipe,000017C0,0000189C,220,arm,-,,field::EventSecretBaseGoodsK
 DllFieldEventSkatePipe,0000189C,000018AC,16,arm,-,,field::EventSecretBaseGoodsKuruKuruPanel,1,vf1,game
 DllFieldEventSkatePipe,000018AC,000018B0,4,arm,-,,field::EventSecretBaseGoodsKuruKuruPanel,0,vf0,game
 DllFieldEventSkatePipe,000018B0,000018DC,44,arm,-,,,,,game?
-DllFieldEventSkatePipe,000018DC,00001934,88,arm,-,,,,,game?
+DllFieldEventSkatePipe,000018DC,00001988,172,arm,-,,,,,game?
 DllFieldEventSlopeSlip,00000180,00000188,8,arm,stub,,,,,import
 DllFieldEventSlopeSlip,00000188,00000190,8,arm,stub,,,,,import
 DllFieldEventSlopeSlip,00000190,00000198,8,arm,stub,,,,,import
@@ -47553,7 +47553,7 @@ DllFieldEventSlopeSlip,00000924,00000A98,372,arm,-,,field::EventSecretBaseGoodsS
 DllFieldEventSlopeSlip,00000A98,00000AA8,16,arm,-,,field::EventSecretBaseGoodsSlopeSlip,1,vf1,game
 DllFieldEventSlopeSlip,00000AA8,00000AAC,4,arm,-,,field::EventSecretBaseGoodsSlopeSlip,0,vf0,game
 DllFieldEventSlopeSlip,00000AAC,00000AD8,44,arm,-,,,,,game?
-DllFieldEventSlopeSlip,00000AD8,00000B30,88,arm,-,,,,,game?
+DllFieldEventSlopeSlip,00000AD8,00000B84,172,arm,-,,,,,game?
 DllFieldEventTakinobori,00000180,00000188,8,arm,stub,,,,,import
 DllFieldEventTakinobori,00000188,00000190,8,arm,stub,,,,,import
 DllFieldEventTakinobori,00000190,00000198,8,arm,stub,,,,,import
@@ -47636,7 +47636,7 @@ DllFieldEventTakinobori,00002068,00002078,16,arm,-,,field::EventTakinobori,1,vf1
 DllFieldEventTakinobori,00002078,0000207C,4,arm,-,,field::EventTakinobori,0,vf0,game
 DllFieldEventTakinobori,0000207C,00002084,8,arm,-,,,,,game?
 DllFieldEventTakinobori,00002084,00002138,180,arm,-,,,,,game?
-DllFieldEventTakinobori,00002138,00002190,88,arm,-,,,,,game?
+DllFieldEventTakinobori,00002138,000021E4,172,arm,-,,,,,game?
 DllFriendEntry,00000180,00000190,16,arm,stub,,,,,import
 DllFriendEntry,00000190,00000198,8,arm,stub,,,,,import
 DllFriendEntry,00000198,000001A0,8,arm,stub,,,,,import
@@ -47787,7 +47787,7 @@ DllFriendEntry,0000296C,000029C0,84,arm,-,,netapp::friend_entry::ViewWork,5,~Vie
 DllFriendEntry,000029C0,000029C8,8,arm,-,,netapp::friend_entry::Proc,6,vf6,game
 DllFriendEntry,000029C8,00002A24,92,arm,-,,netapp::friend_entry::MainSystem,-4:0,,game
 DllFriendEntry,00002A24,00002A50,44,arm,-,,,,,game?
-DllFriendEntry,00002A50,00002AA8,88,arm,-,,,,,game?
+DllFriendEntry,00002A50,00002AFC,172,arm,-,,,,,game?
 DllGameClearSave,00000180,00000188,8,arm,stub,,,,,import
 DllGameClearSave,00000188,00000190,8,arm,stub,,,,,import
 DllGameClearSave,00000190,00000198,8,arm,stub,,,,,import
@@ -47862,7 +47862,7 @@ DllGameClearSave,00000D50,00000D88,56,arm,-,,gfl::proc::BaseProcess,1,~BaseProce
 DllGameClearSave,00000D88,00000DBC,52,arm,-,,gfl::proc::BaseProcess,0,~BaseProcess,game
 DllGameClearSave,00000DBC,00000DC4,8,arm,-,,app::game_clear_save::Proc,6,vf6,game
 DllGameClearSave,00000DC4,00000DF0,44,arm,-,,,,,game?
-DllGameClearSave,00000DF0,00000E48,88,arm,-,,,,,game?
+DllGameClearSave,00000DF0,00000E9C,172,arm,-,,,,,game?
 DllGameSync,00000180,00000188,8,arm,stub,,,,,import
 DllGameSync,00000188,00000190,8,arm,stub,,,,,import
 DllGameSync,00000190,00000198,8,arm,stub,,,,,import
@@ -48086,7 +48086,7 @@ DllGameSync,00003E10,00003E6C,92,arm,-,,netapp::gamesync::GameSyncProc,-36:3,,ga
 DllGameSync,00003E6C,00003E78,12,arm,-,,netapp::gamesync::GameSyncProc,-36:2,,game
 DllGameSync,00003E78,00003E84,12,arm,-,,netapp::gamesync::GameSyncProc,-36:0,,game
 DllGameSync,00003E84,00003F38,180,arm,-,,,,,game?
-DllGameSync,00003F38,00003F90,88,arm,-,,,,,game?
+DllGameSync,00003F38,00003FE4,172,arm,-,,,,,game?
 DllGift,00000180,00000188,8,arm,stub,,,,,import
 DllGift,00000188,00000190,8,arm,stub,,,,,import
 DllGift,00000190,00000198,8,arm,stub,,,,,import
@@ -48516,7 +48516,7 @@ DllGift,000097B0,000097C4,20,arm,-,,netapp::gift::WonderGiftRecv,-4:1,,game
 DllGift,000097C4,000097D8,20,arm,-,,netapp::gift::WonderGiftRecv,-4:2,,game
 DllGift,000097D8,000097EC,20,arm,-,,netapp::gift::WonderGiftRecv,-8:0,,game
 DllGift,000097EC,0000991C,304,arm,-,,,,,game?
-DllGift,0000991C,00009974,88,arm,-,,,,,game?
+DllGift,0000991C,000099C8,172,arm,-,,,,,game?
 DllGts,00000180,00000184,4,arm,-,,nn::nex::ResultRange,1,vf1,sdk
 DllGts,00000184,0000018C,8,arm,stub,,,,,import
 DllGts,0000018C,00000194,8,arm,stub,,,,,import
@@ -51815,7 +51815,7 @@ DllLangSelect,00001B9C,00001BD4,56,arm,-,,gfl::proc::BaseProcess,1,~BaseProcess,
 DllLangSelect,00001BD4,00001C08,52,arm,-,,gfl::proc::BaseProcess,0,~BaseProcess,game
 DllLangSelect,00001C08,00001C10,8,arm,-,,app::lang_select::Proc,6,vf6,game
 DllLangSelect,00001C10,00001C3C,44,arm,-,,,,,game?
-DllLangSelect,00001C3C,00001C94,88,arm,-,,,,,game?
+DllLangSelect,00001C3C,00001CE8,172,arm,-,,,,,game?
 DllLiveCup,00000180,00000190,16,arm,stub,,,,,import
 DllLiveCup,00000190,00000198,8,arm,stub,,,,,import
 DllLiveCup,00000198,000001A0,8,arm,stub,,,,,import
@@ -52266,7 +52266,7 @@ DllLiveCup,0000A5C0,0000A634,116,arm,-,,netapp::live_cup::proc::ProcInternetCupC
 DllLiveCup,0000A634,0000A638,4,arm,-,,netapp::live_cup::proc::ProcMenu,-76:2,,game
 DllLiveCup,0000A638,0000A714,220,arm,-,,netapp::live_cup::proc::ProcMenu,-76:1,,game
 DllLiveCup,0000A714,0000A7C8,180,arm,-,,,,,game?
-DllLiveCup,0000A7C8,0000A820,88,arm,-,,,,,game?
+DllLiveCup,0000A7C8,0000A874,172,arm,-,,,,,game?
 DllNumberInput,00000180,00000188,8,arm,stub,,,,,import
 DllNumberInput,00000188,00000190,8,arm,stub,,,,,import
 DllNumberInput,00000190,00000198,8,arm,stub,,,,,import
@@ -52369,7 +52369,7 @@ DllNumberInput,00001AAC,00001AE0,52,arm,-,,gfl::proc::BaseProcess,0,~BaseProcess
 DllNumberInput,00001AE0,00001AE8,8,arm,-,,app::number_input::Proc,6,vf6,game
 DllNumberInput,00001AE8,00001AFC,20,arm,-,,,,,game?
 DllNumberInput,00001AFC,00001B28,44,arm,-,,,,,game?
-DllNumberInput,00001B28,00001B80,88,arm,-,,,,,game?
+DllNumberInput,00001B28,00001BD4,172,arm,-,,,,,game?
 DllNuts,00000180,00000188,8,arm,stub,,,,,import
 DllNuts,00000188,00000190,8,arm,stub,,,,,import
 DllNuts,00000190,00000198,8,arm,stub,,,,,import
@@ -52812,10 +52812,10 @@ DllPCMenu,00002C24,00002C58,52,arm,-,,gfl::proc::BaseProcess,0,~BaseProcess,game
 DllPCMenu,00002C58,00002C60,8,arm,-,,,,,game?
 DllPCMenu,00002C60,00002C68,8,arm,-,,app::pc_menu::Proc,6,vf6,game
 DllPCMenu,00002C68,00002D1C,180,arm,-,,,,,game?
-DllPCMenu,00002D1C,00002D74,88,arm,-,,,,,game?
+DllPCMenu,00002D1C,00002DC8,172,arm,-,,,,,game?
 DllPhotoSaver,00000180,00000188,8,arm,-,,,,,game?
 DllPhotoSaver,00000188,0000023C,180,arm,-,,,,,game?
-DllPhotoSaver,0000023C,00000294,88,arm,-,,,,,game?
+DllPhotoSaver,0000023C,000002E8,172,arm,-,,,,,game?
 DllPhotoSaverSecretBase,00000180,00000188,8,arm,stub,,,,,import
 DllPhotoSaverSecretBase,00000188,00000190,8,arm,stub,,,,,import
 DllPhotoSaverSecretBase,00000190,00000198,8,arm,stub,,,,,import
@@ -52979,7 +52979,7 @@ DllPhotoSaverSecretBase,00002228,00002230,8,arm,-,,app::PhotoSaverProc,-32:1,,ga
 DllPhotoSaverSecretBase,00002230,00002290,96,arm,-,,app::PhotoSaverProc_SecretBase,-32:0,,game
 DllPhotoSaverSecretBase,00002290,00002310,128,arm,-,,app::PhotoSaverProc_SecretBase,-32:1,,game
 DllPhotoSaverSecretBase,00002310,000023C4,180,arm,-,,,,,game?
-DllPhotoSaverSecretBase,000023C4,0000241C,88,arm,-,,,,,game?
+DllPhotoSaverSecretBase,000023C4,00002470,172,arm,-,,,,,game?
 DllPhotoViewer,00000180,00000188,8,arm,stub,,,,,import
 DllPhotoViewer,00000188,00000190,8,arm,stub,,,,,import
 DllPhotoViewer,00000190,00000198,8,arm,stub,,,,,import
@@ -53102,7 +53102,7 @@ DllPhotoViewer,000014DC,000014E0,4,arm,-,,app::photo_viewer::PhotoViewerProc,-32
 DllPhotoViewer,000014E0,0000151C,60,arm,-,,app::photo_viewer::PhotoViewerProc,-36:0,,game
 DllPhotoViewer,0000151C,00001524,8,arm,-,,app::photo_viewer::PhotoViewerProc,-36:1,,game
 DllPhotoViewer,00001524,000015D8,180,arm,-,,,,,game?
-DllPhotoViewer,000015D8,00001630,88,arm,-,,,,,game?
+DllPhotoViewer,000015D8,00001684,172,arm,-,,,,,game?
 DllPoke3Select,00000180,00000184,4,arm,-,,app::poke3select::TransCurve,1,vf1,game
 DllPoke3Select,00000184,0000018C,8,arm,stub,,,,,import
 DllPoke3Select,0000018C,00000194,8,arm,stub,,,,,import
@@ -53840,7 +53840,7 @@ DllPokeList,00010844,0001085C,24,arm,-,,,,,game?
 DllPokeList,0001085C,00010910,180,arm,-,,,,,game?
 DllPokeList,00010910,000109BC,172,arm,-,,,,,game?
 DllPokeList,000109BC,000109C0,4,arm,-,,,,,game?
-DllPokeViewer,00000180,000001D8,88,arm,-,,,,,game?
+DllPokeViewer,00000180,0000022C,172,arm,-,,,,,game?
 DllPorocCase,00000180,00000184,4,arm,-,,app::poroc_case::MenuCursor,1,vf1,game
 DllPorocCase,00000184,0000018C,8,arm,stub,,,,,import
 DllPorocCase,0000018C,00000194,8,arm,stub,,,,,import
@@ -54573,7 +54573,7 @@ DllPssAssistPower,00002FEC,00002FF0,4,arm,-,,app::pss::assist_power::ViewWork,-1
 DllPssAssistPower,00002FF0,00002FF4,4,arm,-,,app::pss::assist_power::ViewWork,-124:3,,game
 DllPssAssistPower,00002FF4,00003000,12,arm,-,,app::pss::assist_power::MainSystem,-4:1,,game
 DllPssAssistPower,00003000,0000302C,44,arm,-,,,,,game?
-DllPssAssistPower,0000302C,00003084,88,arm,-,,,,,game?
+DllPssAssistPower,0000302C,000030D8,172,arm,-,,,,,game?
 DllPssCharaMenu,00000180,00000188,8,arm,stub,,,,,import
 DllPssCharaMenu,00000188,00000190,8,arm,stub,,,,,import
 DllPssCharaMenu,00000190,00000198,8,arm,stub,,,,,import
@@ -54787,7 +54787,7 @@ DllPssCharaMenu,000037DC,000037E4,8,arm,-,,app::pss::pss_charamenu::Proc,6,vf6,g
 DllPssCharaMenu,000037E4,00003808,36,arm,-,,app::pss::pss_charamenu::GraphicWork,-116:0,,game
 DllPssCharaMenu,00003808,00003814,12,arm,-,,app::pss::pss_charamenu::GraphicWork,-116:4,,game
 DllPssCharaMenu,00003814,000038C8,180,arm,-,,,,,game?
-DllPssCharaMenu,000038C8,00003920,88,arm,-,,,,,game?
+DllPssCharaMenu,000038C8,00003974,172,arm,-,,,,,game?
 DllPssConfig,00000180,00000188,8,arm,stub,,,,,import
 DllPssConfig,00000188,00000190,8,arm,stub,,,,,import
 DllPssConfig,00000190,00000198,8,arm,stub,,,,,import
@@ -54917,7 +54917,7 @@ DllPssConfig,00001C50,00001C58,8,arm,-,,app::pss::pss_config::Proc,6,vf6,game
 DllPssConfig,00001C58,00001D48,240,arm,-,,app::pss::pss_config::GraphicWork,-116:6,,game
 DllPssConfig,00001D48,00001D58,16,arm,-,,app::pss::pss_config::GraphicWork,-116:0,,game
 DllPssConfig,00001D58,00001E0C,180,arm,-,,,,,game?
-DllPssConfig,00001E0C,00001E64,88,arm,-,,,,,game?
+DllPssConfig,00001E0C,00001EB8,172,arm,-,,,,,game?
 DllPssFavorite,00000180,00000188,8,arm,stub,,,,,import
 DllPssFavorite,00000188,00000190,8,arm,stub,,,,,import
 DllPssFavorite,00000190,00000198,8,arm,stub,,,,,import
@@ -55051,7 +55051,7 @@ DllPssFavorite,00002080,00002088,8,arm,-,,app::pss::pss_favorite::Proc,6,vf6,gam
 DllPssFavorite,00002088,0000211C,148,arm,-,,app::pss::pss_favorite::GraphicWork,-116:6,,game
 DllPssFavorite,0000211C,000021A8,140,arm,-,,app::pss::pss_favorite::GraphicWork,-116:2,,game
 DllPssFavorite,000021A8,0000225C,180,arm,-,,,,,game?
-DllPssFavorite,0000225C,000022B4,88,arm,-,,,,,game?
+DllPssFavorite,0000225C,00002308,172,arm,-,,,,,game?
 DllPssIconSelect,00000180,00000188,8,arm,stub,,,,,import
 DllPssIconSelect,00000188,00000190,8,arm,stub,,,,,import
 DllPssIconSelect,00000190,00000198,8,arm,stub,,,,,import
@@ -55230,7 +55230,7 @@ DllPssIconSelect,00002F0C,00002FA0,148,arm,-,,app::pss::pss_icon_select::Graphic
 DllPssIconSelect,00002FA0,00002FC4,36,arm,-,,app::pss::pss_icon_select::MainSystem,-4:6,,game
 DllPssIconSelect,00002FC4,00002FD4,16,arm,-,,,,,game?
 DllPssIconSelect,00002FD4,00003088,180,arm,-,,,,,game?
-DllPssIconSelect,00003088,000030E0,88,arm,-,,,,,game?
+DllPssIconSelect,00003088,00003134,172,arm,-,,,,,game?
 DllPssMainMenu,00000180,00000188,8,arm,stub,,,,,import
 DllPssMainMenu,00000188,00000190,8,arm,stub,,,,,import
 DllPssMainMenu,00000190,00000198,8,arm,stub,,,,,import
@@ -55364,7 +55364,7 @@ DllPssMainMenu,0000229C,0000234C,176,arm,-,,app::pss::pss_mainmenu::GraphicWork,
 DllPssMainMenu,0000234C,0000236C,32,arm,-,,app::pss::pss_mainmenu::GraphicWork,-116:0,,game
 DllPssMainMenu,0000236C,00002378,12,arm,-,,app::pss::pss_mainmenu::GraphicWork,-116:4,,game
 DllPssMainMenu,00002378,0000242C,180,arm,-,,,,,game?
-DllPssMainMenu,0000242C,00002484,88,arm,-,,,,,game?
+DllPssMainMenu,0000242C,000024D8,172,arm,-,,,,,game?
 DllPssMessageWindow,00000180,00000188,8,arm,stub,,,,,import
 DllPssMessageWindow,00000188,00000190,8,arm,stub,,,,,import
 DllPssMessageWindow,00000190,00000198,8,arm,stub,,,,,import
@@ -55477,7 +55477,7 @@ DllPssMessageWindow,00001B3C,00001C04,200,arm,-,,app::pss::pss_message_window::G
 DllPssMessageWindow,00001C04,00001C14,16,arm,-,,app::pss::pss_message_window::GraphicWork,-116:0,,game
 DllPssMessageWindow,00001C14,00001C8C,120,arm,-,,app::pss::pss_message_window::GraphicWork,-116:2,,game
 DllPssMessageWindow,00001C8C,00001D40,180,arm,-,,,,,game?
-DllPssMessageWindow,00001D40,00001D98,88,arm,-,,,,,game?
+DllPssMessageWindow,00001D40,00001DEC,172,arm,-,,,,,game?
 DllPssPlaySelect,00000180,000001A8,40,arm,-,,app::pss::pss_play_select::MainSystem,2,vf2,game
 DllPssPlaySelect,000001A8,000001B0,8,arm,stub,,,,,import
 DllPssPlaySelect,000001B0,000001B8,8,arm,stub,,,,,import
@@ -55553,7 +55553,7 @@ DllPssPlaySelect,00000F14,00000F1C,8,arm,-,,app::pss::pss_play_select::Proc,6,vf
 DllPssPlaySelect,00000F1C,00000FA4,136,arm,-,,app::pss::pss_play_select::GraphicWork,-116:6,,game
 DllPssPlaySelect,00000FA4,00000FB4,16,arm,-,,app::pss::pss_play_select::GraphicWork,-116:0,,game
 DllPssPlaySelect,00000FB4,00001068,180,arm,-,,,,,game?
-DllPssPlaySelect,00001068,000010C0,88,arm,-,,,,,game?
+DllPssPlaySelect,00001068,00001114,172,arm,-,,,,,game?
 DllPssRuleSelect,00000180,00000188,8,arm,stub,,,,,import
 DllPssRuleSelect,00000188,00000190,8,arm,stub,,,,,import
 DllPssRuleSelect,00000190,00000198,8,arm,stub,,,,,import
@@ -55663,7 +55663,7 @@ DllPssRuleSelect,00002608,00002610,8,arm,-,,app::pss::pss_rule_select::Proc,6,vf
 DllPssRuleSelect,00002610,000026BC,172,arm,-,,app::pss::pss_rule_select::GraphicWork,-116:6,,game
 DllPssRuleSelect,000026BC,000026CC,16,arm,-,,app::pss::pss_rule_select::GraphicWork,-116:0,,game
 DllPssRuleSelect,000026CC,000026F8,44,arm,-,,,,,game?
-DllPssRuleSelect,000026F8,00002750,88,arm,-,,,,,game?
+DllPssRuleSelect,000026F8,000027A4,172,arm,-,,,,,game?
 DllPuzzle,00000180,00000188,8,arm,stub,,,,,import
 DllPuzzle,00000188,00000190,8,arm,stub,,,,,import
 DllPuzzle,00000190,00000198,8,arm,stub,,,,,import
@@ -56405,7 +56405,7 @@ DllRandomTrade,000044E8,00004604,284,arm,-,,netapp::randomtrade::Proc,0,~Proc,ga
 DllRandomTrade,00004604,0000460C,8,arm,-,,,,,game?
 DllRandomTrade,0000460C,00004614,8,arm,-,,netapp::randomtrade::Proc,6,vf6,game
 DllRandomTrade,00004614,000046F0,220,arm,-,,,,,game?
-DllRandomTrade,000046F0,00004748,88,arm,-,,,,,game?
+DllRandomTrade,000046F0,0000479C,172,arm,-,,,,,game?
 DllReport,00000180,00000188,8,arm,stub,,,,,import
 DllReport,00000188,00000190,8,arm,stub,,,,,import
 DllReport,00000190,00000198,8,arm,stub,,,,,import
@@ -56651,7 +56651,7 @@ DllReport,000030A0,000030A4,4,arm,-,,app::report::MainSystem,5,vf5,game
 DllReport,000030A4,000030AC,8,arm,-,,,,,game?
 DllReport,000030AC,000030B4,8,arm,-,,app::report::Proc,6,vf6,game
 DllReport,000030B4,00003168,180,arm,-,,,,,game?
-DllReport,00003168,000031C0,88,arm,-,,,,,game?
+DllReport,00003168,00003214,172,arm,-,,,,,game?
 DllSangoIntro,00000180,00000188,8,arm,stub,,,,,import
 DllSangoIntro,00000188,00000190,8,arm,stub,,,,,import
 DllSangoIntro,00000190,00000198,8,arm,stub,,,,,import
@@ -56982,7 +56982,7 @@ DllSangoIntro,00006E5C,00006E64,8,arm,-,,,,,game?
 DllSangoIntro,00006E64,00006E6C,8,arm,-,,app::sango_intro::IntroProc,6,vf6,game
 DllSangoIntro,00006E6C,00006E98,44,arm,-,,,,,game?
 DllSangoIntro,00006E98,00006F74,220,arm,-,,,,,game?
-DllSangoIntro,00006F74,00006FCC,88,arm,-,,,,,game?
+DllSangoIntro,00006F74,00007020,172,arm,-,,,,,game?
 DllSangoStaffroll,00000180,00000188,8,arm,stub,,,,,import
 DllSangoStaffroll,00000188,00000190,8,arm,stub,,,,,import
 DllSangoStaffroll,00000190,00000198,8,arm,stub,,,,,import
@@ -57248,7 +57248,7 @@ DllSangoStaffroll,000058D0,00005904,52,arm,-,,gfl::proc::BaseProcess,0,~BaseProc
 DllSangoStaffroll,00005904,0000590C,8,arm,-,,,,,game?
 DllSangoStaffroll,0000590C,00005914,8,arm,-,,app::sango_staffroll::StaffrollProc,6,vf6,game
 DllSangoStaffroll,00005914,00005940,44,arm,-,,,,,game?
-DllSangoStaffroll,00005940,00005998,88,arm,-,,,,,game?
+DllSangoStaffroll,00005940,000059EC,172,arm,-,,,,,game?
 DllSangoZukan,00000180,00000188,8,arm,stub,,,,,import
 DllSangoZukan,00000188,00000190,8,arm,stub,,,,,import
 DllSangoZukan,00000190,00000198,8,arm,stub,,,,,import
@@ -58525,7 +58525,7 @@ DllSecretBaseQR,00004028,000040CC,164,arm,-,,netapp::sbqr::SecretBaseQRProc,-32:
 DllSecretBaseQR,000040CC,000040F4,40,arm,-,,netapp::sbqr::SecretBaseQRProc,-36:0,,game
 DllSecretBaseQR,000040F4,000040FC,8,arm,-,,netapp::sbqr::SecretBaseQRProc,-36:1,,game
 DllSecretBaseQR,000040FC,000041B0,180,arm,-,,,,,game?
-DllSecretBaseQR,000041B0,00004208,88,arm,-,,,,,game?
+DllSecretBaseQR,000041B0,0000425C,172,arm,-,,,,,game?
 DllSequence,00000180,00000188,8,arm,stub,,,,,import
 DllSequence,00000188,00000190,8,arm,stub,,,,,import
 DllSequence,00000190,00000198,8,arm,stub,,,,,import
@@ -59818,7 +59818,7 @@ DllSequence,0001462C,00014630,4,arm,-,,,,shared,game?
 DllSequence,00014630,00014634,4,arm,-,,,,shared,game?
 DllSequence,00014634,00014638,4,arm,-,,,,shared,game?
 DllSequence,00014638,00014664,44,arm,-,,,,,game?
-DllSequence,00014664,000146BC,88,arm,-,,,,,game?
+DllSequence,00014664,00014710,172,arm,-,,,,,game?
 DllShinkaDemo,00000180,00000188,8,arm,stub,,,,,import
 DllShinkaDemo,00000188,00000190,8,arm,stub,,,,,import
 DllShinkaDemo,00000190,00000198,8,arm,stub,,,,,import
@@ -60078,7 +60078,7 @@ DllShinkaDemo,00003B20,00003B54,52,arm,-,,gfl::proc::BaseProcess,0,~BaseProcess,
 DllShinkaDemo,00003B54,00003B5C,8,arm,-,,,,,game?
 DllShinkaDemo,00003B5C,00003B64,8,arm,-,,app::shinka_demo::ShinkaDemo,6,vf6,game
 DllShinkaDemo,00003B64,00003C18,180,arm,-,,,,,game?
-DllShinkaDemo,00003C18,00003C70,88,arm,-,,,,,game?
+DllShinkaDemo,00003C18,00003CC4,172,arm,-,,,,,game?
 DllSkyTrip,00000180,00000188,8,arm,stub,,,,,import
 DllSkyTrip,00000188,00000190,8,arm,stub,,,,,import
 DllSkyTrip,00000190,00000198,8,arm,stub,,,,,import
@@ -60468,7 +60468,7 @@ DllSkyTrip,0000C7B4,0000C830,124,arm,-,,,,,game?
 DllSkyTrip,0000C830,0000C908,216,arm,-,,,,,game?
 DllSkyTrip,0000C908,0000C910,8,arm,-,,app::skyTrip::MainProc,6,vf6,game
 DllSkyTrip,0000C910,0000CBE4,724,arm,-,,,,,game?
-DllSkyTrip,0000CBE4,0000CC3C,88,arm,-,,,,,game?
+DllSkyTrip,0000CBE4,0000CC90,172,arm,-,,,,,game?
 DllSparring,00000180,00000188,8,arm,stub,,,,,import
 DllSparring,00000188,00000190,8,arm,stub,,,,,import
 DllSparring,00000190,00000198,8,arm,stub,,,,,import
@@ -61027,7 +61027,7 @@ DllSparring,00017340,00017354,20,arm,-,,actor::ActorBase,24,vf24,game
 DllSparring,00017354,00017368,20,arm,-,,actor::ActorBase,20,vf20,game
 DllSparring,00017368,0001737C,20,arm,-,,actor::ActorBase,25,vf25,game
 DllSparring,0001737C,00017458,220,arm,-,,,,,game?
-DllSparring,00017458,000174B0,88,arm,-,,,,,game?
+DllSparring,00017458,00017504,172,arm,-,,,,,game?
 DllSparringMenu,00000180,00000188,8,arm,stub,,,,,import
 DllSparringMenu,00000188,00000190,8,arm,stub,,,,,import
 DllSparringMenu,00000190,00000198,8,arm,stub,,,,,import
@@ -62163,7 +62163,7 @@ DllStrInput,00006994,000069C8,52,arm,-,,gfl::proc::BaseProcess,0,~BaseProcess,ga
 DllStrInput,000069C8,000069D0,8,arm,-,,,,,game?
 DllStrInput,000069D0,000069E4,20,arm,-,,app::strinput::Proc,6,vf6,game
 DllStrInput,000069E4,00006A98,180,arm,-,,,,,game?
-DllStrInput,00006A98,00006AF0,88,arm,-,,,,,game?
+DllStrInput,00006A98,00006B44,172,arm,-,,,,,game?
 DllSubScreenTutorial,00000180,00000188,8,arm,stub,,,,,import
 DllSubScreenTutorial,00000188,00000190,8,arm,stub,,,,,import
 DllSubScreenTutorial,00000190,00000198,8,arm,stub,,,,,import
@@ -62257,38 +62257,38 @@ DllSubScreenTutorial,00001350,00001358,8,arm,-,,app::sub_screen_tutorial::Proc,6
 DllSubScreenTutorial,00001358,000013EC,148,arm,-,,app::sub_screen_tutorial::View,-116:0,,game
 DllSubScreenTutorial,000013EC,000014CC,224,arm,-,,app::sub_screen_tutorial::View,-116:2,,game
 DllSubScreenTutorial,000014CC,000014F8,44,arm,-,,,,,game?
-DllSubScreenTutorial,000014F8,00001550,88,arm,-,,,,,game?
-DllTestAriizumi,00000180,000001D8,88,arm,-,,,,,game?
-DllTestHosaka,00000180,000001D8,88,arm,-,,,,,game?
+DllSubScreenTutorial,000014F8,000015A4,172,arm,-,,,,,game?
+DllTestAriizumi,00000180,0000022C,172,arm,-,,,,,game?
+DllTestHosaka,00000180,0000022C,172,arm,-,,,,,game?
 DllTestIchiraku,00000180,000001AC,44,arm,-,,,,,game?
-DllTestIchiraku,000001AC,00000204,88,arm,-,,,,,game?
-DllTestIkeda,00000180,000001D8,88,arm,-,,,,,game?
-DllTestIkuta,00000180,000001D8,88,arm,-,,,,,game?
-DllTestIshiguro,00000180,000001D8,88,arm,-,,,,,game?
-DllTestIto,00000180,000001D8,88,arm,-,,,,,game?
+DllTestIchiraku,000001AC,00000258,172,arm,-,,,,,game?
+DllTestIkeda,00000180,0000022C,172,arm,-,,,,,game?
+DllTestIkuta,00000180,0000022C,172,arm,-,,,,,game?
+DllTestIshiguro,00000180,0000022C,172,arm,-,,,,,game?
+DllTestIto,00000180,0000022C,172,arm,-,,,,,game?
 DllTestKawada,00000180,000001AC,44,arm,-,,,,,game?
-DllTestKawada,000001AC,00000204,88,arm,-,,,,,game?
-DllTestKosaka,00000180,000001D8,88,arm,-,,,,,game?
-DllTestMori,00000180,000001D8,88,arm,-,,,,,game?
-DllTestNCL,00000180,000001D8,88,arm,-,,,,,game?
+DllTestKawada,000001AC,00000258,172,arm,-,,,,,game?
+DllTestKosaka,00000180,0000022C,172,arm,-,,,,,game?
+DllTestMori,00000180,0000022C,172,arm,-,,,,,game?
+DllTestNCL,00000180,0000022C,172,arm,-,,,,,game?
 DllTestNagihashi,00000180,000001AC,44,arm,-,,,,,game?
-DllTestNagihashi,000001AC,00000204,88,arm,-,,,,,game?
-DllTestNakahiro,00000180,000001D8,88,arm,-,,,,,game?
-DllTestObata,00000180,000001D8,88,arm,-,,,,,game?
-DllTestOhhira,00000180,000001D8,88,arm,-,,,,,game?
-DllTestOhno,00000180,000001D8,88,arm,-,,,,,game?
-DllTestOnoue,00000180,000001D8,88,arm,-,,,,,game?
+DllTestNagihashi,000001AC,00000258,172,arm,-,,,,,game?
+DllTestNakahiro,00000180,0000022C,172,arm,-,,,,,game?
+DllTestObata,00000180,0000022C,172,arm,-,,,,,game?
+DllTestOhhira,00000180,0000022C,172,arm,-,,,,,game?
+DllTestOhno,00000180,0000022C,172,arm,-,,,,,game?
+DllTestOnoue,00000180,0000022C,172,arm,-,,,,,game?
 DllTestPGL,00000180,00000188,8,arm,-,,,,,game?
 DllTestPGL,00000188,0000023C,180,arm,-,,,,,game?
-DllTestPGL,0000023C,00000294,88,arm,-,,,,,game?
-DllTestSaita,00000180,000001D8,88,arm,-,,,,,game?
-DllTestSeqDemoView,00000180,000001D8,88,arm,-,,,,,game?
-DllTestSogabe,00000180,000001D8,88,arm,-,,,,,game?
+DllTestPGL,0000023C,000002E8,172,arm,-,,,,,game?
+DllTestSaita,00000180,0000022C,172,arm,-,,,,,game?
+DllTestSeqDemoView,00000180,0000022C,172,arm,-,,,,,game?
+DllTestSogabe,00000180,0000022C,172,arm,-,,,,,game?
 DllTestSuzuki,00000180,000001AC,44,arm,-,,,,,game?
-DllTestSuzuki,000001AC,00000204,88,arm,-,,,,,game?
-DllTestTamada,00000180,000001D8,88,arm,-,,,,,game?
-DllTestTaya,00000180,000001D8,88,arm,-,,,,,game?
-DllTestTomoya,00000180,000001D8,88,arm,-,,,,,game?
+DllTestSuzuki,000001AC,00000258,172,arm,-,,,,,game?
+DllTestTamada,00000180,0000022C,172,arm,-,,,,,game?
+DllTestTaya,00000180,0000022C,172,arm,-,,,,,game?
+DllTestTomoya,00000180,0000022C,172,arm,-,,,,,game?
 DllTitle,00000180,00000188,8,arm,stub,,,,,import
 DllTitle,00000188,00000190,8,arm,stub,,,,,import
 DllTitle,00000190,00000198,8,arm,stub,,,,,import
@@ -63524,7 +63524,7 @@ DllTradeDemo,00001AA8,00001ADC,52,arm,-,,gfl::proc::BaseProcess,0,~BaseProcess,g
 DllTradeDemo,00001ADC,00001AE4,8,arm,-,,,,,game?
 DllTradeDemo,00001AE4,00001AEC,8,arm,-,,app::trade_demo::Proc,6,vf6,game
 DllTradeDemo,00001AEC,00001B18,44,arm,-,,,,,game?
-DllTradeDemo,00001B18,00001B70,88,arm,-,,,,,game?
+DllTradeDemo,00001B18,00001BC4,172,arm,-,,,,,game?
 DllTradelist,00000180,00000188,8,arm,stub,,,,,import
 DllTradelist,00000188,00000190,8,arm,stub,,,,,import
 DllTradelist,00000190,00000198,8,arm,stub,,,,,import
@@ -64323,7 +64323,7 @@ DllTrainingAppManager,00000D30,00000D64,52,arm,-,,gfl::proc::BaseProcess,0,~Base
 DllTrainingAppManager,00000D64,00000D6C,8,arm,-,,,,,game?
 DllTrainingAppManager,00000D6C,00000D74,8,arm,-,,app::training::app_manager::Proc,6,vf6,game
 DllTrainingAppManager,00000D74,00000E28,180,arm,-,,,,,game?
-DllTrainingAppManager,00000E28,00000E80,88,arm,-,,,,,game?
+DllTrainingAppManager,00000E28,00000ED4,172,arm,-,,,,,game?
 DllTrialDownload,00000180,00000188,8,arm,stub,,,,,import
 DllTrialDownload,00000188,00000190,8,arm,stub,,,,,import
 DllTrialDownload,00000190,00000198,8,arm,stub,,,,,import
@@ -64600,7 +64600,7 @@ DllTrialDownload,00007098,000070A0,8,arm,-,,netapp::trial::TrialDownloadRecv,-4:
 DllTrialDownload,000070A0,000070A8,8,arm,-,,netapp::trial::TrialDownloadRecv,-4:2,,game
 DllTrialDownload,000070A8,000070BC,20,arm,-,,,,,game?
 DllTrialDownload,000070BC,000070E8,44,arm,-,,,,,game?
-DllTrialDownload,000070E8,00007140,88,arm,-,,,,,game?
+DllTrialDownload,000070E8,00007194,172,arm,-,,,,,game?
 DllTrialHouseResult,00000180,00000188,8,arm,stub,,,,,import
 DllTrialHouseResult,00000188,00000190,8,arm,stub,,,,,import
 DllTrialHouseResult,00000190,00000198,8,arm,stub,,,,,import
@@ -64737,7 +64737,7 @@ DllTrialHouseResult,00002648,00002680,56,arm,-,,gfl::proc::BaseProcess,1,~BasePr
 DllTrialHouseResult,00002680,000026B4,52,arm,-,,gfl::proc::BaseProcess,0,~BaseProcess,game
 DllTrialHouseResult,000026B4,000026BC,8,arm,-,,app::trial_house_result::Proc,6,vf6,game
 DllTrialHouseResult,000026BC,000026E8,44,arm,-,,,,,game?
-DllTrialHouseResult,000026E8,00002740,88,arm,-,,,,,game?
+DllTrialHouseResult,000026E8,00002794,172,arm,-,,,,,game?
 DllUSAreaBridge,00000180,00000188,8,arm,stub,,,,,import
 DllUSAreaBridge,00000188,00000190,8,arm,stub,,,,,import
 DllUSAreaBridge,00000190,00000198,8,arm,stub,,,,,import
@@ -64800,7 +64800,7 @@ DllUSAreaBridge,000022F4,00002398,164,arm,-,,,,,game?
 DllUSAreaBridge,00002398,0000239C,4,arm,-,,field::FieldUniqueSequenceBridge,1,vf1,game
 DllUSAreaBridge,0000239C,000023A0,4,arm,-,,field::FieldUniqueSequenceBridge,0,vf0,game
 DllUSAreaBridge,000023A0,000028AC,1292,arm,-,,,,,game?
-DllUSAreaBridge,000028AC,00002904,88,arm,-,,,,,game?
+DllUSAreaBridge,000028AC,00002958,172,arm,-,,,,,game?
 DllUSAreaFriendShip,00000180,00000188,8,arm,stub,,,,,import
 DllUSAreaFriendShip,00000188,00000190,8,arm,stub,,,,,import
 DllUSAreaFriendShip,00000190,00000198,8,arm,stub,,,,,import
@@ -64886,7 +64886,7 @@ DllUSAreaFriendShip,00002C88,00002E54,460,arm,-,,field::FieldFriendShipDemoChara
 DllUSAreaFriendShip,00002E54,00002E74,32,arm,-,,field::FieldFriendShipDemoCharacterWaitType,1,vf1,game
 DllUSAreaFriendShip,00002E74,00002E90,28,arm,-,,field::FieldFriendShipDemoCharacterWaitType,0,vf0,game
 DllUSAreaFriendShip,00002E90,00003A18,2952,arm,-,,,,,game?
-DllUSAreaFriendShip,00003A18,00003A70,88,arm,-,,,,,game?
+DllUSAreaFriendShip,00003A18,00003AC4,172,arm,-,,,,,game?
 DllUSAreaTenji,00000180,00000188,8,arm,stub,,,,,import
 DllUSAreaTenji,00000188,00000190,8,arm,stub,,,,,import
 DllUSAreaTenji,00000190,00000198,8,arm,stub,,,,,import
@@ -64911,7 +64911,7 @@ DllUSAreaTenji,00000344,0000035C,24,arm,-,,,,,game?
 DllUSAreaTenji,0000035C,00000360,4,arm,-,,field::FieldUniqueSequenceAreaTenji,1,vf1,game
 DllUSAreaTenji,00000360,00000364,4,arm,-,,field::FieldUniqueSequenceAreaTenji,0,vf0,game
 DllUSAreaTenji,00000364,00000390,44,arm,-,,,,,game?
-DllUSAreaTenji,00000390,000003E8,88,arm,-,,,,,game?
+DllUSAreaTenji,00000390,0000043C,172,arm,-,,,,,game?
 DllUSAreaWaterSurface,00000180,00000188,8,arm,stub,,,,,import
 DllUSAreaWaterSurface,00000188,00000190,8,arm,stub,,,,,import
 DllUSAreaWaterSurface,00000190,00000198,8,arm,stub,,,,,import
@@ -64954,7 +64954,7 @@ DllUSAreaWaterSurface,000009C0,00000AB4,244,arm,-,,,,,game?
 DllUSAreaWaterSurface,00000AB4,00000AD4,32,arm,-,,field::FieldUniqueSequenceAreaWaterSurface,1,~FieldUniqueSequenceAreaWaterSurface,game
 DllUSAreaWaterSurface,00000AD4,00000AF0,28,arm,-,,field::FieldUniqueSequenceAreaWaterSurface,0,~FieldUniqueSequenceAreaWaterSurface,game
 DllUSAreaWaterSurface,00000AF0,00000B1C,44,arm,-,,,,,game?
-DllUSAreaWaterSurface,00000B1C,00000B74,88,arm,-,,,,,game?
+DllUSAreaWaterSurface,00000B1C,00000BC8,172,arm,-,,,,,game?
 DllUSBigFourDragon,00000180,0000018C,12,arm,-,,field::FieldUniqueSequenceBigFourDragon,1,vf1,game
 DllUSBigFourDragon,0000018C,00000190,4,arm,-,,field::FieldUniqueSequenceBigFourDragon,13,vf13,game
 DllUSBigFourDragon,00000190,00000198,8,arm,-,,field::FieldUniqueSequenceBigFourDragon,11,vf11,game
@@ -64971,7 +64971,7 @@ DllUSBigFourDragon,000001C8,000001D0,8,arm,-,,field::FieldUniqueSequenceBigFourD
 DllUSBigFourDragon,000001D0,000001E8,24,arm,-,,,,,game?
 DllUSBigFourDragon,000001E8,000001EC,4,arm,-,,field::FieldUniqueSequenceBigFourDragon,0,vf0,game
 DllUSBigFourDragon,000001EC,00000218,44,arm,-,,,,,game?
-DllUSBigFourDragon,00000218,00000270,88,arm,-,,,,,game?
+DllUSBigFourDragon,00000218,000002C4,172,arm,-,,,,,game?
 DllUSContestMuseum,00000180,00000188,8,arm,stub,,,,,import
 DllUSContestMuseum,00000188,00000198,16,arm,stub,,,,,import
 DllUSContestMuseum,00000198,000001A0,8,arm,stub,,,,,import
@@ -65007,7 +65007,7 @@ DllUSContestMuseum,000006F8,00000800,264,arm,-,,,,,game?
 DllUSContestMuseum,00000800,00000868,104,arm,-,,field::FieldUniqueSequenceContestMuseum,1,~FieldUniqueSequenceContestMuseum,game
 DllUSContestMuseum,00000868,000008CC,100,arm,-,,field::FieldUniqueSequenceContestMuseum,0,~FieldUniqueSequenceContestMuseum,game
 DllUSContestMuseum,000008CC,000008F8,44,arm,-,,,,,game?
-DllUSContestMuseum,000008F8,00000950,88,arm,-,,,,,game?
+DllUSContestMuseum,000008F8,000009A4,172,arm,-,,,,,game?
 DllUSContestVenue,00000180,00000188,8,arm,stub,,,,,import
 DllUSContestVenue,00000188,00000198,16,arm,stub,,,,,import
 DllUSContestVenue,00000198,000001A0,8,arm,stub,,,,,import
@@ -65043,7 +65043,7 @@ DllUSContestVenue,000006E0,000007C0,224,arm,-,,,,,game?
 DllUSContestVenue,000007C0,00000828,104,arm,-,,field::FieldUniqueSequenceContestVenue,1,~FieldUniqueSequenceContestVenue,game
 DllUSContestVenue,00000828,0000088C,100,arm,-,,field::FieldUniqueSequenceContestVenue,0,~FieldUniqueSequenceContestVenue,game
 DllUSContestVenue,0000088C,000008B8,44,arm,-,,,,,game?
-DllUSContestVenue,000008B8,00000910,88,arm,-,,,,,game?
+DllUSContestVenue,000008B8,00000964,172,arm,-,,,,,game?
 DllUSGymElec,00000180,00000184,4,arm,-,,field::EventGymElecSetup,0,vf0,game
 DllUSGymElec,00000184,0000018C,8,arm,stub,,,,,import
 DllUSGymElec,0000018C,00000194,8,arm,stub,,,,,import
@@ -65139,7 +65139,7 @@ DllUSGymElec,00003EC4,00003FBC,248,arm,-,,,,,game?
 DllUSGymElec,00003FBC,0000402C,112,arm,-,,field::FieldUniqueSequenceGymElec,1,~FieldUniqueSequenceGymElec,game
 DllUSGymElec,0000402C,0000409C,112,arm,-,,field::FieldUniqueSequenceGymElec,0,~FieldUniqueSequenceGymElec,game
 DllUSGymElec,0000409C,000040C8,44,arm,-,,,,,game?
-DllUSGymElec,000040C8,00004120,88,arm,-,,,,,game?
+DllUSGymElec,000040C8,00004174,172,arm,-,,,,,game?
 DllUSGymEsper,00000180,00000188,8,arm,stub,,,,,import
 DllUSGymEsper,00000188,00000190,8,arm,stub,,,,,import
 DllUSGymEsper,00000190,00000198,8,arm,stub,,,,,import
@@ -65214,7 +65214,7 @@ DllUSGymEsper,00001288,00001318,144,arm,-,,,,,game?
 DllUSGymEsper,00001318,0000134C,52,arm,-,,field::FieldUniqueSequenceGymEsper,1,~FieldUniqueSequenceGymEsper,game
 DllUSGymEsper,0000134C,00001380,52,arm,-,,field::FieldUniqueSequenceGymEsper,0,~FieldUniqueSequenceGymEsper,game
 DllUSGymEsper,00001380,000013CC,76,arm,-,,,,,game?
-DllUSGymEsper,000013CC,00001424,88,arm,-,,,,,game?
+DllUSGymEsper,000013CC,00001478,172,arm,-,,,,,game?
 DllUSGymFighting,00000180,00000188,8,arm,stub,,,,,import
 DllUSGymFighting,00000188,00000190,8,arm,stub,,,,,import
 DllUSGymFighting,00000190,00000198,8,arm,stub,,,,,import
@@ -65265,7 +65265,7 @@ DllUSGymFighting,00000B98,00000C28,144,arm,-,,,,,game?
 DllUSGymFighting,00000C28,00000C5C,52,arm,-,,field::FieldUniqueSequenceGymFighting,1,~FieldUniqueSequenceGymFighting,game
 DllUSGymFighting,00000C5C,00000C90,52,arm,-,,field::FieldUniqueSequenceGymFighting,0,~FieldUniqueSequenceGymFighting,game
 DllUSGymFighting,00000C90,00000CBC,44,arm,-,,,,,game?
-DllUSGymFighting,00000CBC,00000D14,88,arm,-,,,,,game?
+DllUSGymFighting,00000CBC,00000D68,172,arm,-,,,,,game?
 DllUSGymFire,00000180,00000188,8,arm,stub,,,,,import
 DllUSGymFire,00000188,00000190,8,arm,stub,,,,,import
 DllUSGymFire,00000190,00000198,8,arm,stub,,,,,import
@@ -65344,7 +65344,7 @@ DllUSGymFire,000018C8,000019B4,236,arm,-,,,,,game?
 DllUSGymFire,000019B4,000019B8,4,arm,-,,field::FieldUniqueSequenceGymFire,1,vf1,game
 DllUSGymFire,000019B8,000019BC,4,arm,-,,field::FieldUniqueSequenceGymFire,0,vf0,game
 DllUSGymFire,000019BC,000019E8,44,arm,-,,,,,game?
-DllUSGymFire,000019E8,00001A40,88,arm,-,,,,,game?
+DllUSGymFire,000019E8,00001A94,172,arm,-,,,,,game?
 DllUSGymFlight,00000180,00000188,8,arm,stub,,,,,import
 DllUSGymFlight,00000188,00000190,8,arm,stub,,,,,import
 DllUSGymFlight,00000190,00000198,8,arm,stub,,,,,import
@@ -65428,7 +65428,7 @@ DllUSGymFlight,0000229C,00002388,236,arm,-,,,,,game?
 DllUSGymFlight,00002388,000023A8,32,arm,-,,field::FieldUniqueSequenceGymFlight,1,~FieldUniqueSequenceGymFlight,game
 DllUSGymFlight,000023A8,000023C4,28,arm,-,,field::FieldUniqueSequenceGymFlight,0,~FieldUniqueSequenceGymFlight,game
 DllUSGymFlight,000023C4,000025D0,524,arm,-,,,,,game?
-DllUSGymFlight,000025D0,00002628,88,arm,-,,,,,game?
+DllUSGymFlight,000025D0,0000267C,172,arm,-,,,,,game?
 DllUSGymWater,00000180,00000188,8,arm,stub,,,,,import
 DllUSGymWater,00000188,00000190,8,arm,stub,,,,,import
 DllUSGymWater,00000190,00000198,8,arm,stub,,,,,import
@@ -65541,7 +65541,7 @@ DllUSGymWater,00002564,000025E4,128,arm,-,,,,,game?
 DllUSGymWater,000025E4,00002604,32,arm,-,,field::FieldUniqueSequenceGymWater,1,~FieldUniqueSequenceGymWater,game
 DllUSGymWater,00002604,00002620,28,arm,-,,field::FieldUniqueSequenceGymWater,0,~FieldUniqueSequenceGymWater,game
 DllUSGymWater,00002620,00002740,288,arm,-,,,,,game?
-DllUSGymWater,00002740,00002798,88,arm,-,,,,,game?
+DllUSGymWater,00002740,000027EC,172,arm,-,,,,,game?
 DllUSMirror,00000180,00000188,8,arm,stub,,,,,import
 DllUSMirror,00000188,00000190,8,arm,stub,,,,,import
 DllUSMirror,00000190,00000198,8,arm,stub,,,,,import
@@ -65566,7 +65566,7 @@ DllUSMirror,00000388,000003AC,36,arm,-,,,,,game?
 DllUSMirror,000003AC,000003B0,4,arm,-,,field::FieldUniqueSequenceMirror,1,vf1,game
 DllUSMirror,000003B0,000003B4,4,arm,-,,field::FieldUniqueSequenceMirror,0,vf0,game
 DllUSMirror,000003B4,000003E0,44,arm,-,,,,,game?
-DllUSMirror,000003E0,00000438,88,arm,-,,,,,game?
+DllUSMirror,000003E0,0000048C,172,arm,-,,,,,game?
 DllUSPassage,00000180,00000184,4,arm,-,,field::EventBigFour,0,vf0,game
 DllUSPassage,00000184,0000018C,8,arm,stub,,,,,import
 DllUSPassage,0000018C,00000194,8,arm,stub,,,,,import
@@ -65675,7 +65675,7 @@ DllUSPassage,000026E0,000026F4,20,arm,-,,field::BigFourCameraDummyModel,0,vf0,ga
 DllUSPassage,000026F4,00002730,60,arm,-,,field::BigFourCameraDummyModel,2,vf2,game
 DllUSPassage,00002730,0000273C,12,arm,-,,field::BigFourCameraDummyModel,3,vf3,game
 DllUSPassage,0000273C,000027C4,136,arm,-,,,,,game?
-DllUSPassage,000027C4,0000281C,88,arm,-,,,,,game?
+DllUSPassage,000027C4,00002870,172,arm,-,,,,,game?
 DllUSPokecen,00000180,00000188,8,arm,stub,,,,,import
 DllUSPokecen,00000188,00000190,8,arm,stub,,,,,import
 DllUSPokecen,00000190,00000198,8,arm,stub,,,,,import
@@ -65729,7 +65729,7 @@ DllUSPokecen,000009FC,00000A5C,96,arm,-,,field::FieldUniqueSequencePokecen,1,~Fi
 DllUSPokecen,00000A5C,00000ABC,96,arm,-,,field::FieldUniqueSequencePokecen,0,~FieldUniqueSequencePokecen,game
 DllUSPokecen,00000ABC,00000AF8,60,arm,-,,,,,game?
 DllUSPokecen,00000AF8,00000B24,44,arm,-,,,,,game?
-DllUSPokecen,00000B24,00000B7C,88,arm,-,,,,,game?
+DllUSPokecen,00000B24,00000BD0,172,arm,-,,,,,game?
 DllUSR113,00000180,00000188,8,arm,stub,,,,,import
 DllUSR113,00000188,00000190,8,arm,stub,,,,,import
 DllUSR113,00000190,00000198,8,arm,stub,,,,,import
@@ -65785,7 +65785,7 @@ DllUSR113,00001318,00001390,120,arm,-,,,,,game?
 DllUSR113,00001390,000013B0,32,arm,-,,field::FieldUniqueSequenceOchiba,1,~FieldUniqueSequenceOchiba,game
 DllUSR113,000013B0,000013CC,28,arm,-,,field::FieldUniqueSequenceOchiba,0,~FieldUniqueSequenceOchiba,game
 DllUSR113,000013CC,000014D0,260,arm,-,,,,,game?
-DllUSR113,000014D0,00001528,88,arm,-,,,,,game?
+DllUSR113,000014D0,0000157C,172,arm,-,,,,,game?
 DllUSSecretBase,00000180,00000188,8,arm,stub,,,,,import
 DllUSSecretBase,00000188,00000190,8,arm,stub,,,,,import
 DllUSSecretBase,00000190,00000198,8,arm,stub,,,,,import
@@ -66515,7 +66515,7 @@ DllUSShrine,00000520,00000598,120,arm,-,,,,,game?
 DllUSShrine,00000598,0000059C,4,arm,-,,field::FieldUniqueSequenceShrine,1,vf1,game
 DllUSShrine,0000059C,000005A0,4,arm,-,,field::FieldUniqueSequenceShrine,0,vf0,game
 DllUSShrine,000005A0,000005CC,44,arm,-,,,,,game?
-DllUSShrine,000005CC,00000624,88,arm,-,,,,,game?
+DllUSShrine,000005CC,00000678,172,arm,-,,,,,game?
 DllVSDemo,00000180,00000188,8,arm,stub,,,,,import
 DllVSDemo,00000188,00000190,8,arm,stub,,,,,import
 DllVSDemo,00000190,00000198,8,arm,stub,,,,,import
@@ -66974,7 +66974,7 @@ DllWazaOboe,00006894,000068A0,12,arm,-,,app::wazaoboe::PokemonDrawer,-28:1,,game
 DllWazaOboe,000068A0,000068D0,48,arm,-,,app::wazaoboe::PokemonDrawer,-28:2,,game
 DllWazaOboe,000068D0,00006984,180,arm,-,,app::wazaoboe::PokemonDrawer,-28:0,,game
 DllWazaOboe,00006984,00006AC4,320,arm,-,,,,,game?
-DllWazaOboe,00006AC4,00006B1C,88,arm,-,,,,,game?
+DllWazaOboe,00006AC4,00006B70,172,arm,-,,,,,game?
 DllWazaOmoidashi,00000180,00000188,8,arm,stub,,,,,import
 DllWazaOmoidashi,00000188,00000190,8,arm,stub,,,,,import
 DllWazaOmoidashi,00000190,00000198,8,arm,stub,,,,,import
@@ -67256,6 +67256,6 @@ DllWazaOmoidashi,000058AC,000058C0,20,arm,-,,app::wazaomoidashi::SelectWazaProc,
 DllWazaOmoidashi,000058C0,000058CC,12,arm,-,,app::wazaomoidashi::SelectWazaProc,-56:0,,game
 DllWazaOmoidashi,000058CC,000058F8,44,arm,-,,app::wazaomoidashi::SelectWazaProc,-56:2,,game
 DllWazaOmoidashi,000058F8,00005A40,328,arm,-,,,,,game?
-DllWazaOmoidashi,00005A40,00005A98,88,arm,-,,,,,game?
+DllWazaOmoidashi,00005A40,00005AEC,172,arm,-,,,,,game?
 DllZkUtil,00000180,000001AC,44,arm,-,,,,,game?
-DllZkUtil,000001AC,00000204,88,arm,-,,,,,game?
+DllZkUtil,000001AC,00000258,172,arm,-,,,,,game?

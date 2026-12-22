@@ -306,6 +306,11 @@ that the linker removed, so nothing refers to it. A source matches from each sta
 A third one, `0x000931B0`, is the second function in the entry of `0x00093038`: that one ends with its literal pool,
 and the last branch of `0x00092D60` leads there. It matches in both games too.
 
+**The last function of 115 modules (22 Dec 2026, owner-approved).** The last entry of 115 modules,
+`DllBackGround:0x0000466C` for one, was 88 bytes long and stopped in front of a jump table's cases. The same code
+is a whole function of 172 bytes in 30 other modules, and all 115 go on with the same bytes, so their ends moved
+by 84 bytes in both games' tables ([module-copies.md](module-copies.md)).
+
 **Compiler revalidation (17 Dec 2026).** A full `tools/refresh.py --derive`
 on the corrected tables (1,617 s, then a settling pass of 137 s with no
 change) followed by `scripts/report.py record` for both versions: Alpha
