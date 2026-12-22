@@ -18,6 +18,7 @@ old baselines in [log/](log/). The rules for evidence: [evidence.md](findings/ev
 | Open `DIFFER` sources: lane A (anim blend, `field::Event…`, bit masks) | [findings/open-lane-a.md](findings/open-lane-a.md); claim [claims/gemini-lane-a-wip.md](claims/gemini-lane-a-wip.md) |
 | NEX memory: `RootObject::operator delete`, the kept-store destructors | [findings/nex-root-object-delete.md](findings/nex-root-object-delete.md) |
 | NEX maps and sets: `MemAllocator`, the library's tree functions | [findings/nex-containers.md](findings/nex-containers.md) |
+| Copies every module carries: float globals, settings, the `nn::ro` control function | [findings/module-copies.md](findings/module-copies.md) |
 | Script bytecode (AMX), eonRS | [log/cycles.md](log/cycles.md) (Cycles 1–11); [foundation.md § AMX research](../scripts/foundation.md#amx-research-recovered-16-dec-2026); [decisions/0007](decisions/0007-amx-patches-to-eonrs.md) |
 
 ## By topic
