@@ -308,3 +308,19 @@ code.bin 0027EA84  # 0027EA7C (an add to this and a call the linker removed) fal
 code.bin 0027F6FC  # 0027F6F4 (an add to this and a call the linker removed) falls into it; 1 reference from outside (b at 004F03CC); it saves its registers first, and a source matches from here to the next start
 code.bin 0027FE18  # 0027FE10 (an add to this and a call the linker removed) falls into it; 1 reference from outside (b at 004F0420); it saves its registers first, and a source matches from here to the next start
 code.bin 00299958  # 00299950 (an add to this and a call the linker removed) falls into it; no reference from outside; it saves its registers first, and a source matches from here to the next start
+
+# Direct branch targets past a body (22 Dec 2026): found by eonRS (DllBattle 000A36DC stopped a battle); each read in the disassembly and checked with scripts/inventory.py's walk.
+DllBag 0000316C  # 00002B48 ends before it; 2 references from outside (b at 000023DC, b at 000047FC); it walks to its own exit
+DllBattle 000A36DC  # 000A34B8 ends before it; 1 reference from outside (b at 000A2EEC); it walks to its own exit; called at run time (eonRS)
+DllBattle 000D1E2C  # 000D1E08 ends before it; 1 reference from outside (b at 000D2EB0); it walks to its own exit
+DllBattleMatch 0000C478  # 0000C36C ends before it; 2 references from outside (b at 00015C04, b at 0001B0F8); it walks to its own exit
+DllBox 00001818  # 000015D8 ends before it; 2 references from outside (b at 0000FEF8, b at 000131E0); it walks to its own exit
+DllBox 00001978  # 00001818 ends before it; 3 references from outside (b at 00002360, b at 0000CDAC, b at 000102C8); it walks to its own exit
+DllField 000773B8  # 000771D4 ends before it; 3 references from outside (b at 000A2560, b at 000A259C, b at 000A25BC); it walks to its own exit
+DllField 000775B0  # 000773B8 ends before it; 3 references from outside (b at 000A246C, b at 000A2488, b at 000A24AC); it walks to its own exit
+DllKawaigari 00041824  # 000416C4 ends before it; 1 reference from outside (b at 00042DE8); it walks to its own exit
+DllKawaigariArrange 00002D94  # 00002C80 ends before it; 1 reference from outside (b at 000057D8); it walks to its own exit
+DllSangoZukan 00028DC0  # 00028C88 ends before it; 1 reference from outside (b at 00029920); it walks to its own exit
+DllSangoZukan 00028EEC  # 00028DC0 ends before it; 1 reference from outside (b at 0002992C); it walks to its own exit
+DllSangoZukan 00029020  # 00028EEC ends before it; 1 reference from outside (b at 00029828); it walks to its own exit
+DllUSAreaFriendShip 00001834  # 00001550 ends before it; 1 reference from outside (b at 000011DC); it walks to its own exit

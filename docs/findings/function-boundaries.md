@@ -180,6 +180,23 @@ matches from each to the next start, in both versions. `ghidra_server.py starts`
 `functable.py --update`: 4 rows added, 4 hosts re-ended. Omega Ruby: 4 rows added to `map.csv`, and the hosts
 `0x0027EA7C` and `0x0027F6F4`, now 8 bytes, went from `moved` to `same`; `version_table.py or-v1.4` 0 problems.
 
+**Applied (22 Dec, for eonRS): 14 module starts that a direct branch reaches.** eonRS stopped in battle on
+DllBattle `0x000A36DC`; a scan for ARM `b`/`bl` targets that lie in an entry's span but past its body
+gave 17. 14 are starts: DllBag 1, DllBattle 2, DllBattleMatch 1, DllBox 2, DllField 2, DllKawaigari 1,
+DllKawaigariArrange 1, DllSangoZukan 3, DllUSAreaFriendShip 1. Each was read in the disassembly and
+passes the review's checks (`inventory.py`'s walk: the function before ends before it, it reaches an exit of
+its own, a branch from outside). 13 save registers first; DllBattle `0x000D1E2C` compares its argument
+before its `push`. DllField `0x000773B8` follows a tail call the linker removed. The other three, DllField
+`0x00128AD8`, `0x0013E790` and `0x0013E794`, are no targets: the "branches" are float constants in literal
+pools (0.0005 and 0.002) that decode as conditional branches, and all three lie past the code segment.
+Bodies come from a scratch Ghidra project of the 9 modules (`ghidra_import.py`, `ghidra_server.py starts` with
+every table start). `functable.py --update`: 14 rows added, 10 hosts re-ended; `classify.py` filled only the new
+rows' library. DllBag `0x00002B48` and DllSangoZukan `0x00028DC0` have a jump table whose words the loader
+fills: without them Ghidra stops at the jump (328 and 28 bytes), so the words were written first (`apply`,
+then `switches`: 1,448 and 276). DllBag `0x00002B48` had the short body before this change too. Omega Ruby: 14
+rows added to `map.csv`, all `same`; `version_table.py or-v1.4` 0 problems. No host is in a ledger, and both
+matched totals are unchanged.
+
 ## Alpha Sapphire v1.4 consumer follow-up
 
 eonRS reproduced missing native dispatch targets with the updated function

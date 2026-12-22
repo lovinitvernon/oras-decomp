@@ -26541,7 +26541,8 @@ DllBag,000029B4,00002A40,140,arm,-,,,,,game?,000029B4,same
 DllBag,00002A40,00002A80,64,arm,-,,,,,game?,00002A40,same
 DllBag,00002A80,00002B38,184,arm,-,,,,,game?,00002A80,same
 DllBag,00002B38,00002B48,16,arm,-,,,,,game?,00002B38,same
-DllBag,00002B48,000032A4,328,arm,-,,,,,game?,00002B48,same
+DllBag,00002B48,0000316C,1448,arm,-,,,,,game?,00002B48,same
+DllBag,0000316C,000032A4,312,arm,-,,,,,game?,0000316C,same
 DllBag,000032A4,0000335C,184,arm,-,,,,,game?,000032A4,same
 DllBag,0000335C,000037D4,1144,arm,-,,,,,game?,0000335C,same
 DllBag,000037D4,00003978,420,arm,-,,,,,game?,000037D4,same
@@ -29003,7 +29004,8 @@ DllBattle,000A2FF0,000A3018,40,arm,-,,btl::app::PokeList,4,vf4,game,000A2FF0,sam
 DllBattle,000A3018,000A30DC,196,arm,-,,,,,game?,000A3018,same
 DllBattle,000A30DC,000A3398,700,arm,-,,,,,game?,000A30DC,same
 DllBattle,000A3398,000A34B8,288,arm,-,,,,,game?,000A3398,same
-DllBattle,000A34B8,000A393C,544,arm,-,,,,,game?,000A34B8,same
+DllBattle,000A34B8,000A36DC,544,arm,-,,,,,game?,000A34B8,same
+DllBattle,000A36DC,000A393C,604,arm,-,,,,,game?,000A36DC,same
 DllBattle,000A393C,000A3A34,248,arm,-,,btl::app::PokeList,2,vf2,game,000A393C,same
 DllBattle,000A3A34,000A3A80,76,arm,-,,btl::app::PokeList,3,vf3,game,000A3A34,same
 DllBattle,000A3A80,000A3A90,16,arm,-,,btl::app::PokeList,1,vf1,game,000A3A80,same
@@ -30917,7 +30919,8 @@ DllBattle,000D16F4,000D1774,128,arm,-,,,,,game?,000D16F4,same
 DllBattle,000D1774,000D17D0,92,arm,-,,,,,game?,000D1774,same
 DllBattle,000D17D0,000D1DDC,1548,arm,-,,,,,game?,000D17D0,same
 DllBattle,000D1DDC,000D1E08,44,arm,-,,btl::BattleViewSystem,45,vf45,game,000D1DDC,same
-DllBattle,000D1E08,000D1E6C,36,arm,-,,,,,game?,000D1E08,same
+DllBattle,000D1E08,000D1E2C,36,arm,-,,,,,game?,000D1E08,same
+DllBattle,000D1E2C,000D1E6C,64,arm,-,,,,,game?,000D1E2C,same
 DllBattle,000D1E6C,000D1E74,8,arm,-,,btl::BattleViewSystem,32,vf32,game,000D1E6C,same
 DllBattle,000D1E74,000D1E9C,40,arm,-,,,,,game?,000D1E74,same
 DllBattle,000D1E9C,000D1F50,180,arm,-,,,,,game?,000D1E9C,same
@@ -31427,7 +31430,8 @@ DllBattleMatch,0000BF98,0000BFC0,40,arm,-,,netapp::battle_match::proc::ProcDigit
 DllBattleMatch,0000BFC0,0000BFFC,60,arm,-,,,,,game?,0000BFC0,same
 DllBattleMatch,0000BFFC,0000C2C0,708,arm,-,,netapp::battle_match::proc::ProcUpdateRatingbattle,9,vf9,game,0000BFFC,same
 DllBattleMatch,0000C2C0,0000C36C,172,arm,-,,netapp::battle_match::proc::ProcIllegalCheckServer,5,vf5,game,0000C2C0,same
-DllBattleMatch,0000C36C,0000C61C,264,arm,-,,,,,game?,0000C36C,same
+DllBattleMatch,0000C36C,0000C478,264,arm,-,,,,,game?,0000C36C,same
+DllBattleMatch,0000C478,0000C61C,420,arm,-,,,,,game?,0000C478,same
 DllBattleMatch,0000C61C,0000C900,740,arm,-,,,,,game?,0000C61C,same
 DllBattleMatch,0000C900,0000CD70,1136,arm,-,,netapp::battle_match::proc::ProcIntervalCheck,5,vf5,game,0000C900,same
 DllBattleMatch,0000CD70,0000CE24,180,arm,-,,,,,game?,0000CD70,same
@@ -32232,7 +32236,9 @@ DllBox,000011DC,00001350,372,arm,-,,,,,game?,000011DC,same
 DllBox,00001350,00001464,276,arm,-,,,,,game?,00001350,same
 DllBox,00001464,000015CC,360,arm,-,,,,,game?,00001464,same
 DllBox,000015CC,000015D8,12,arm,-,,,,,game?,000015CC,same
-DllBox,000015D8,00001AE4,572,arm,-,,,,,game?,000015D8,same
+DllBox,000015D8,00001818,572,arm,-,,,,,game?,000015D8,same
+DllBox,00001818,00001978,352,arm,-,,,,,game?,00001818,same
+DllBox,00001978,00001AE4,360,arm,-,,,,,game?,00001978,same
 DllBox,00001AE4,00001B98,180,arm,-,,,,,game?,00001AE4,same
 DllBox,00001B98,00001BFC,100,arm,-,,,,,game?,00001B98,same
 DllBox,00001BFC,00001CD0,212,arm,-,,,,,game?,00001BFC,same
@@ -36515,7 +36521,9 @@ DllField,00076A4C,00076E58,1036,arm,-,,,,,game?,00076A4C,same
 DllField,00076E58,00076F44,236,arm,-,,,,,game?,00076E58,same
 DllField,00076F44,00077120,476,arm,-,,,,,game?,00076F44,same
 DllField,00077120,000771D4,176,arm,-,,,,,game?,00077120,same
-DllField,000771D4,000776D4,484,arm,-,,,,,game?,000771D4,same
+DllField,000771D4,000773B8,484,arm,-,,,,,game?,000771D4,same
+DllField,000773B8,000775B0,500,arm,-,,,,,game?,000773B8,same
+DllField,000775B0,000776D4,292,arm,-,,,,,game?,000775B0,same
 DllField,000776D4,000776F4,32,arm,-,,,,,game?,000776D4,same
 DllField,000776F4,00077D98,1700,arm,-,,,,,game?,000776F4,same
 DllField,00077D98,00077E7C,228,arm,-,,field::PositionVector,14,vf14,game,00077D98,same
@@ -41669,7 +41677,8 @@ DllKawaigari,00041584,00041594,16,arm,-,,kawaigari::PawnTask,1,vf1,game,00041584
 DllKawaigari,00041594,00041598,4,arm,-,,kawaigari::PawnTask,0,vf0,game,00041594,same
 DllKawaigari,00041598,000416A8,272,arm,-,,,,,game?,00041598,same
 DllKawaigari,000416A8,000416C4,28,arm,-,,,,,game?,000416A8,same
-DllKawaigari,000416C4,00041A18,344,arm,-,,,,,game?,000416C4,same
+DllKawaigari,000416C4,00041824,344,arm,-,,,,,game?,000416C4,same
+DllKawaigari,00041824,00041A18,484,arm,-,,,,,game?,00041824,same
 DllKawaigari,00041A18,00041BB8,416,arm,-,,,,,game?,00041A18,same
 DllKawaigari,00041BB8,00042138,1408,arm,-,,,,,game?,00041BB8,same
 DllKawaigari,00042138,000429EC,2228,arm,-,,,,,game?,00042138,same
@@ -41719,7 +41728,8 @@ DllKawaigariArrange,000024E4,000025AC,200,arm,-,,,,,game?,000024E4,same
 DllKawaigariArrange,000025AC,0000264C,160,arm,-,,,,,game?,000025AC,same
 DllKawaigariArrange,0000264C,00002740,244,arm,-,,,,,game?,0000264C,same
 DllKawaigariArrange,00002740,00002C80,1336,arm,-,,,,,game?,00002740,same
-DllKawaigariArrange,00002C80,00002EAC,264,arm,-,,,,,game?,00002C80,same
+DllKawaigariArrange,00002C80,00002D94,264,arm,-,,,,,game?,00002C80,same
+DllKawaigariArrange,00002D94,00002EAC,280,arm,-,,,,,game?,00002D94,same
 DllKawaigariArrange,00002EAC,00002F80,212,arm,-,,,,,game?,00002EAC,same
 DllKawaigariArrange,00002F80,000030F8,376,arm,-,,,,,game?,00002F80,same
 DllKawaigariArrange,000030F8,00003384,652,arm,-,,,,,game?,000030F8,same
@@ -44433,7 +44443,10 @@ DllSangoZukan,00028A50,00028BA8,344,arm,-,,,,,game?,00028A50,same
 DllSangoZukan,00028BA8,00028BFC,84,arm,-,,zk_util::ArcBuf,1,~ArcBuf,game,00028BA8,same
 DllSangoZukan,00028BFC,00028C4C,80,arm,-,,zk_util::ArcBuf,0,~ArcBuf,game,00028BFC,same
 DllSangoZukan,00028C4C,00028C88,60,arm,-,,,,,game?,00028C4C,same
-DllSangoZukan,00028C88,00029160,308,arm,-,,,,,game?,00028C88,same
+DllSangoZukan,00028C88,00028DC0,308,arm,-,,,,,game?,00028C88,same
+DllSangoZukan,00028DC0,00028EEC,276,arm,-,,,,,game?,00028DC0,same
+DllSangoZukan,00028EEC,00029020,300,arm,-,,,,,game?,00028EEC,same
+DllSangoZukan,00029020,00029160,300,arm,-,,,,,game?,00029020,same
 DllSangoZukan,00029160,000293AC,588,arm,-,,,,,game?,00029160,same
 DllSangoZukan,000293AC,000296B4,776,arm,-,,,,,game?,000293AC,same
 DllSangoZukan,000296B4,00029710,92,arm,-,,,,,game?,000296B4,same
@@ -47684,7 +47697,8 @@ DllUSAreaFriendShip,000011E4,00001330,332,arm,-,,field::FieldUniqueSequenceAreaF
 DllUSAreaFriendShip,00001330,00001548,536,arm,-,,,,,game?,00001330,same
 DllUSAreaFriendShip,00001548,0000154C,4,arm,-,,field::FieldUniqueSequenceAreaFriendShip,1,vf1,game,00001548,same
 DllUSAreaFriendShip,0000154C,00001550,4,arm,-,,field::FieldUniqueSequenceAreaFriendShip,0,vf0,game,0000154C,same
-DllUSAreaFriendShip,00001550,00001C40,708,arm,-,,,,,game?,00001550,same
+DllUSAreaFriendShip,00001550,00001834,708,arm,-,,,,,game?,00001550,same
+DllUSAreaFriendShip,00001834,00001C40,1004,arm,-,,,,,game?,00001834,same
 DllUSAreaFriendShip,00001C40,00001C8C,76,arm,-,,,,,game?,00001C40,same
 DllUSAreaFriendShip,00001C8C,00001CD0,68,arm,-,,,,,game?,00001C8C,same
 DllUSAreaFriendShip,00001CD0,00001DBC,236,arm,-,,,,,game?,00001CD0,same
