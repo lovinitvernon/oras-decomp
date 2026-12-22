@@ -19,6 +19,7 @@ old baselines in [log/](log/). The rules for evidence: [evidence.md](findings/ev
 | NEX memory: `RootObject::operator delete`, the kept-store destructors | [findings/nex-root-object-delete.md](findings/nex-root-object-delete.md) |
 | NEX maps and sets: `MemAllocator`, the library's tree functions | [findings/nex-containers.md](findings/nex-containers.md) |
 | `PseudoGlobalVariable` and `TransVec`, two templates | [findings/nex-globals.md](findings/nex-globals.md) |
+| NEX remote calls: the 94 functions that send, and what their source must look like | [findings/nex-protocol-calls.md](findings/nex-protocol-calls.md) |
 | `0x005147BC` x 5, a sliding-window power function (open), and where `nop` comes from | [findings/window-power.md](findings/window-power.md) |
 | Copies every module carries: float globals, settings, the `nn::ro` control function | [findings/module-copies.md](findings/module-copies.md) |
 | Script bytecode (AMX), eonRS | [log/cycles.md](log/cycles.md) (Cycles 1–11); [foundation.md § AMX research](../scripts/foundation.md#amx-research-recovered-16-dec-2026); [decisions/0007](decisions/0007-amx-patches-to-eonrs.md) |

@@ -292,3 +292,4 @@ _ZN2nn3nex37NintendoAuthenticationDDLDeclarationsC1Ev = code.bin:0x0029F2F8
 _ZN2nn3nex38SecureConnectionServiceDDLDeclarationsC1Ev = code.bin:0x0029F3E0
 _ZN2nn3nex39AccountManagementServiceDDLDeclarationsC1Ev = code.bin:0x0029F414
 _ZN2nn3nex41NintendoProtocolFoundationDDLDeclarationsC1Ev = code.bin:0x0029FE4C
+_ZN2nn3nex7MessageC1Ev = code.bin:0x00163BB8

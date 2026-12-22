@@ -165,6 +165,15 @@ never applied alone.
 review and uncertain after the fix (the start after it is an unverified exclusion, so the walk
 reaches no exit before it). Each needs one boundary settled, not a new survey.
 
+**Applied (22 Dec, owner-approved): 28 code.bin starts behind an 8-byte start.** The entry begins with
+an add to `this` and a call the linker removed, then falls into a function with its own `push`
+([nex-protocol-calls.md](nex-protocol-calls.md)). 26 are called from outside and are starts in the
+independent Ghidra export; `0x00162A7C` and `0x00163460` are neither, and rest on a source that matches
+from there to the next start, in both versions. `ghidra_server.py starts` (2 made, 26 were there),
+`functable.py --update`: 28 rows added, 28 hosts re-ended; `classify.py` filled only the new rows'
+library. Omega Ruby: 28 rows added to `map.csv`, all `same`; `version_table.py or-v1.4` 0 problems. No
+host is in a ledger.
+
 ## Alpha Sapphire v1.4 consumer follow-up
 
 eonRS reproduced missing native dispatch targets with the updated function
