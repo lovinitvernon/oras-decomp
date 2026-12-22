@@ -5,7 +5,7 @@ Scope: Alpha Sapphire v1.4, ARM functions of the whole program; the matches hold
 `tools/match.py` compares them since the fork's `ff4e8f5`. 1,436 entries hold a whole table (1,148,370 B);
 59 more are cut by the function table inside one (counted before the 115 ends in
 [module-copies.md](module-copies.md) were corrected). Matched: `src/main/gfl/grp/g3d/AnimationSlots.cpp`,
-`src/<program>/unsorted/SwitchValues.cpp`, `SwitchSteps.cpp` and `SwitchCases*.cpp`, and the battle panels in
+`src/<program>/unsorted/SwitchValues.cpp`, `SwitchSteps.cpp`, `SwitchCases*.cpp` and `SwitchForms*.cpp`, and the battle panels in
 `src/DllBattle/unsorted/PanelSteps_*.cpp`.
 
 ## What decides the code
@@ -35,6 +35,22 @@ Scope: Alpha Sapphire v1.4, ARM functions of the whole program; the matches hold
 - **A function that begins with `sub r0, #N` and repeats another one** is that function seen from a second base
   class: `static_cast<Menu&>(*listener)` (a reference; a pointer would be tested for 0) and the same inlined body.
 
+- **Empty cases stand before the shared code after the `switch`**: `case 0: case 5: case 6: break;`. On `default` they
+  take the table away (`DllBag:0x0000B004`, `DllDendouPC:0x00002C18`).
+- **The order of the early returns** decides `moveq` or `movne`: `if (!a) { return B; } return A;`
+  (`DllField:0x000B4620`). Two tests with a `return 0;` each branch straight to the `pop`; joined with `||` they
+  branch to `mov r0, #0` (`DllField:0x0007C0D8`).
+- `if (x) { return true; } break;` in every case gives a `bne` to one shared `return false`; `return x;` does not
+  (`0x003C789C`).
+- **A third argument register that stays free** in a function that ends in a tail call is a parameter it only
+  passes on (`DllContestResult:0x00001204`).
+- `do { switch (...) { case 1: done = f(); break; ... } } while (!done);` keeps one call for each case; a helper that
+  returns the call's result has them joined (`DllSangoZukan:0x00015BB0`).
+- **A tail call to the function right after it** is a NOP in the game, `mov r0, r0` as the last instruction
+  (`DllHologramMail:0x000060F0`).
+- The order of locals decides registers: `lowest`, `total`, `highest` in `DllField:0x0005A28C`; alpha, blue, red,
+  green in `0x00503058`.
+
 ## What an inlined helper leaves behind
 
 - **An argument used twice in the helper** stays in a register: `mov r6, #0`, then `mov r3, r6` and `mov r1, r6`.
@@ -52,6 +68,12 @@ Scope: Alpha Sapphire v1.4, ARM functions of the whole program; the matches hold
 - **What else is in the file can change whether a helper is inlined.** With all panels in one file the compiler calls
   most of them instead, and `0x00098250` and `0x00098BA8` match only apart, so the panels have small sources.
 - A condition in a helper that returns 0 or a value gives `moveq rX, #0; beq`.
+- **A state number loaded before the test and kept across a call** is `WaitFade(step, 3)`, a helper with the next
+  state as its `u8` parameter; the same for a mode kept in r5 (`DllField:0x00012D50`, `DllDialogCommon:0x00000300`).
+- A value looked up from a `u16` parameter in a helper that returns it settles the registers of the whole lookup
+  (`DllBattle:0x000C0B10`).
+- A pointer to the data behind a header is `reinterpret_cast<const u32*>(header + 1)`, which gives `ldrh rX, [r2], #4`
+  (`DllBattle:0x000AB7B8`).
 
 ## Open
 
@@ -75,6 +97,14 @@ Scope: Alpha Sapphire v1.4, ARM functions of the whole program; the matches hold
   `DllPssRuleSelect:0x00000B2C` (7: two stores ours joins into one `stm`), `DllUSSecretBase:0x00008C5C` (8: how
   a zero vector is built), `DllTownmap:0x00001D68` (order of the last two blocks), `0x003786AC` (order of the
   blocks), `DllBattle:0x00037200` (reads a pointer twice), `0x001EEB5C`.
+- Functions of 290 to 340 bytes tried the same day. Two to five instructions off: `DllPssFavorite:0x000004E4` and
+  `DllHeading:0x00004B74` (a 0 is stored from r1 while r0 looks free), `DllField:0x00032BBC`,
+  `DllGameClearSave:0x00000330` (order of two constants), `DllGts:0x0000FA64`, `0x0033E640` (a byte flag through r1),
+  `0x004A0DA8` (a base address made earlier than ours). Seven to fifteen: `DllBattleMatch:0x00006B1C`,
+  `0x001EEA2C`, `DllSangoZukan:0x0001E678`, `DllBox:0x0001C948`, `DllBattle:0x0002646C`,
+  `DllContest:0x0000DA34`, `DllTradelist:0x0000B4A0`. Further off: `DllSkyTrip:0x0000BC14`, `0x004033A8`,
+  `DllGts:0x00017BB0`, `DllBattle:0x00037670`, `DllBattle:0x000372E8`, `DllBattleMatch:0x00007868`,
+  `DllField:0x000E8094`, `0x00395DAC`.
 - `DllField:0x00013D7C`, `DllField:0x00014FA8`, `DllPssPlaySelect:0x00000C48`: one family, an update that says
   whether it still runs, inlined into its caller. The game keeps the same object in two registers.
 - `0x00497EF0` and `0x00498E48`: one loader with two sets of files; at best 30 lines off, all of it registers.
