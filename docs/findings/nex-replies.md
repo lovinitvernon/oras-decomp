@@ -29,7 +29,7 @@ What the source must look like (each changed the code):
 | Readers | State |
 |---|---|
 | `0x0028FB90`, `0x00294A5C` (a flag) | matched, `src/main/nn/nex/ReplyReaders.cpp` |
-| 19 of 96 to 240 bytes: `0x00278754`, `0x0027FF80`, `0x00282290`, `0x00283668`, `0x0028416C`, `0x0029AE00`, `0x00286E84`, `0x002848B4`, `0x00285F44`, `0x002856A0`, `0x00285E7C`, `0x00285FF4`, `0x002836E0`, `0x00285768`, `0x00286DB4`, `0x00285C54`, `0x00286840`, `0x00286A10`, `0x00286920` | solved in both versions; wait for the constructors' and destructors' names in `symbols.txt` |
+| 19 of 96 to 240 bytes: `0x00278754`, `0x0027FF80`, `0x00282290`, `0x00283668`, `0x0028416C`, `0x0029AE00`, `0x00286E84`, `0x002848B4`, `0x00285F44`, `0x002856A0`, `0x00285E7C`, `0x00285FF4`, `0x002836E0`, `0x00285768`, `0x00286DB4`, `0x00285C54`, `0x00286840`, `0x00286A10`, `0x00286920` | matched, same file; the constructors and destructors they pass are in `symbols.txt` (22 Dec 2026, owner-approved; the class names are made from the constructor's address) |
 | `0x002810B8` | same source as `0x00282290`, but its entry ends 30 bytes early, at a row (`0x00281112`, thumb) that lies inside it |
 | `0x0029B014` (u32), `0x002847A8` (u64), `0x0029B0B4` | open: the number is put together from its bytes in a way not found yet |
 | 31 of 324 to 1,920 bytes | not tried: lists of results, read with a loop |
