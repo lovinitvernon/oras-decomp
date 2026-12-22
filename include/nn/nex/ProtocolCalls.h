@@ -53,7 +53,11 @@ inline Unk_Core* GetCoreDirect() {
 
 // What the caller waits on.
 struct Unk_CallContext {
+    bool sub_00170D2C();              // gives the call its number
     void sub_0016239C(void* result);  // adds a place for a result
+
+    u8 unk_0[0x44];
+    u32 m_callId;
 };
 
 class ByteStream {
@@ -61,6 +65,14 @@ public:
     ByteStream();
     virtual ~ByteStream();
     void sub_001797E4(const void* data, u32 size);  // appends
+    void sub_001735B0(bool request, u16 protocol);
+
+    void Append(const void* data, u32 size) { sub_001797E4(data, size); }
+
+    template <class T>
+    void Write(T value) {
+        Append(&value, sizeof(T));
+    }
 
     u8 unk_4[0x3c];
 };
@@ -72,16 +84,28 @@ public:
     void sub_001735A0(u16 protocol, bool request);
     bool sub_00163EE8(Unk_CallContext* context);
     void sub_00163ED0(u32 method);
+
+    // What 0x00163EE8 does, where the game has it inline.
+    bool Begin(Unk_CallContext* context) {
+        if (!context->sub_00170D2C()) {
+            return false;
+        }
+        Write<u32>(context->m_callId);
+        return true;
+    }
 };
 
 class Unk_ProtocolClient {
 public:
     bool sub_0016ACB8(u32 flags) const;
+    bool HasFlag(u32 flag) const { return (m_flags & flag) != 0; }
     bool sub_00161244(Unk_CallContext* context, Message* message);  // sends
 
     u8 unk_0[0x20];
     u16 m_id;
-    u8 unk_22[0x12];
+    u8 unk_22[0xa];
+    u32 m_flags;
+    u8 unk_30[4];
     bool unk_34;
 };
 

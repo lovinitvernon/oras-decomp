@@ -10,6 +10,7 @@ extern "C" void sub_0029C820();
 extern "C" void sub_0029D0F4();
 extern "C" void sub_0029C480();
 extern "C" void sub_0029D43C();
+extern "C" void sub_0029CB58();
 
 namespace nn {
 namespace nex {
@@ -20,8 +21,48 @@ inline void Put(Message& message, const Unk_ObjectHolder& holder) {
     data_0062F7A8->Write(&message, holder.m_object);
 }
 
+struct Unk_Part00250A3C;
+extern "C" void sub_00250A3C(Message& message, const Unk_Part00250A3C& value);
+inline void Put(Message& message, const Unk_Part00250A3C& value) { sub_00250A3C(message, value); }
+
+struct Unk_StringData {
+    u32 unk_0[2];
+};
+
+inline void Put(Message& message, const Unk_StringData& value) {
+    sub_0021936C(message, reinterpret_cast<const Unk_String&>(value));
+}
+
+struct Unk_Param29C484 {
+    virtual ~Unk_Param29C484();
+
+    Unk_Array<Unk_StringData> unk_4;
+    Unk_StringData unk_10;
+    Unk_StringData unk_18;
+    Unk_StringData unk_20;
+    Unk_StringData unk_28;
+    bool unk_30;
+    bool unk_31;
+    bool unk_32;
+    u32 unk_34;
+};
+
+inline void Put(Message& message, const Unk_Param29C484& value) {
+    message << value.unk_4;
+    sub_0021936C(message, reinterpret_cast<const Unk_String&>(value.unk_10));
+    sub_0021936C(message, reinterpret_cast<const Unk_String&>(value.unk_18));
+    sub_0021936C(message, reinterpret_cast<const Unk_String&>(value.unk_20));
+    sub_0021936C(message, reinterpret_cast<const Unk_String&>(value.unk_28));
+    sub_00160984(message, value.unk_30);
+    sub_00160984(message, value.unk_31);
+    sub_00160984(message, value.unk_32);
+    message.sub_001797E4(&value.unk_34, 4);
+}
+
 class Unk_Protocol66925C : public Unk_ProtocolClient {
 public:
+    bool sub_0029C484(Unk_CallContext* context, const Unk_Param29C484& a2,
+                      const Unk_Part00250A3C& a3, void* a4);
     bool sub_0029C650(Unk_CallContext* context, const Unk_ObjectHolder& a2, void* a3,
                       const Unk_String& a4, void* a5);
     bool Method19(Unk_CallContext* context, const u32& a2, const Unk_String& a3,
@@ -140,6 +181,29 @@ bool Unk_Protocol66925C::sub_0029C650(Unk_CallContext* context, const Unk_Object
         context->sub_0016239C(a5);
     }
     data_0066925C[5] = sub_0029D0F4;
+    if (unk_34 && sub_0016ACB8(0x10)) {
+        lock.sub_0017363C();
+    }
+    return sub_00161244(context, &request);
+}
+
+//! 0x0029C484 _ZN2nn3nex18Unk_Protocol66925C12sub_0029C484EPNS0_15Unk_CallContextERKNS0_15Unk_Param29C484ERKNS0_16Unk_Part00250A3CEPv set=fpreg
+bool Unk_Protocol66925C::sub_0029C484(Unk_CallContext* context, const Unk_Param29C484& a2,
+                                      const Unk_Part00250A3C& a3, void* a4) {
+    Unk_main_vtable_005DAC48 lock(&GetCoreDirect()->m_mutex);
+    Message request;
+    Message& message = request;
+    message.sub_001735A0(m_id, true);
+    if (!message.sub_00163EE8(context)) {
+        return false;
+    }
+    message.sub_00163ED0(4);
+    message << a2;
+    message << a3;
+    if (context) {
+        context->sub_0016239C(a4);
+    }
+    data_0066925C[3] = sub_0029CB58;
     if (unk_34 && sub_0016ACB8(0x10)) {
         lock.sub_0017363C();
     }
