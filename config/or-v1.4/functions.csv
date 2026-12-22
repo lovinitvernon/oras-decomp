@@ -27943,7 +27943,8 @@ DllBattle,000593F8,00059570,376,arm,-,,,,,game?,000593F8,same
 DllBattle,00059570,0005971C,428,arm,-,,,,,game?,00059570,same
 DllBattle,0005971C,00059AD8,956,arm,-,,,,,game?,0005971C,same
 DllBattle,00059AD8,00059CBC,484,arm,-,,,,,game?,00059AD8,same
-DllBattle,00059CBC,00059ECC,528,arm,-,,,,,game?,00059CBC,same
+DllBattle,00059CBC,00059E90,452,arm,-,,,,,game?,00059CBC,same
+DllBattle,00059E90,00059ECC,56,arm,-,,,,,game?,00059E90,same
 DllBattle,00059ECC,00059FDC,272,arm,-,,,,,game?,00059ECC,same
 DllBattle,00059FDC,0005A0FC,288,arm,-,,,,,game?,00059FDC,same
 DllBattle,0005A0FC,0005A1A8,172,arm,-,,,,,game?,0005A0FC,same
@@ -28788,7 +28789,8 @@ DllBattle,00092650,000928D8,648,arm,-,,,,,game?,00092650,same
 DllBattle,000928D8,00092BA0,712,arm,-,,btl::app::PokeStatus,3,vf3,game,000928D8,same
 DllBattle,00092BA0,00092BB4,20,arm,-,,btl::app::PokeStatus,4,vf4,game,00092BA0,same
 DllBattle,00092BB4,00092CE4,304,arm,-,,,,,game?,00092BB4,same
-DllBattle,00092CE4,00093038,852,arm,-,,btl::app::PokeStatus,6,vf6,game,00092CE4,same
+DllBattle,00092CE4,00092D60,124,arm,-,,btl::app::PokeStatus,6,vf6,game,00092CE4,same
+DllBattle,00092D60,00093038,728,arm,-,,,,,game?,00092D60,same
 DllBattle,00093038,000933D4,924,arm,-,,,,,game?,00093038,same
 DllBattle,000933D4,0009346C,152,arm,-,,btl::app::PokeStatus,2,vf2,game,000933D4,same
 DllBattle,0009346C,00093550,228,arm,-,,btl::app::PokeStatus,1,~PokeStatus,game,0009346C,same

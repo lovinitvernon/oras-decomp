@@ -52,7 +52,7 @@ The module's import at `0x00000420` leads to `0x0015EC24` of the executable, the
 ## Battle panels
 
 The panels that show a pokemon call the same left-out functions, most often the one that returns the pokemon's
-first word. 12 matched (`src/DllBattle/unsorted/BattlePanel*.cpp`, types in `include/DllBattle/BattlePanels.h`), and
+first word. 16 matched (`src/DllBattle/unsorted/BattlePanel*.cpp`, types in `include/DllBattle/BattlePanels.h`), and
 two functions about factors (`EventFactors.cpp`). What made them match:
 
 - Six panels (`0x00053A54` and its twins) are one source with other places for the pokemon and the layout.
@@ -62,7 +62,7 @@ two functions about factors (`EventFactors.cpp`). What made them match:
   `0x00093628` went from 144 differing words to a swap of two registers that way.
 
 ## Open
-- 65 functions with a call to a function that was left out: 29 in DllBattle, 19 in the executable, 7 in DllField.
+- 63 functions with a call to a function that was left out: 27 in DllBattle, 19 in the executable, 7 in DllField.
 - Handlers with the number at `+0x38`: `0x000C0648` (two saved registers are swapped), `0x0005051C` (saved
   registers), `0x000C28EC` (the game keeps a 1 in a register from before the comparisons), `0x000B9ACC` (the result
   is copied before it is compared), `0x000B55F4` (a loop the compiler expands in another way).
@@ -71,4 +71,9 @@ two functions about factors (`EventFactors.cpp`). What made them match:
 - Close, by registers or order only: `0x000B8874` (2 words), `0x000414E8` and `0x000B9554` (4), `0x00093628` and its
   twin `0x00093F8C` (two saved registers swapped, one load late), `0x000B2FAC` (three saved registers and one branch),
   `0x000A30DC` (where one comparison is shared), `0x00053E18` (3).
-- `0x00059CBC` and `0x00092CE4` hold a second function after the first: the function table needs a start for each.
+- `0x00053794` (twin of the matched `0x00056FD4`): exact but for the saved register that holds the slot, or for the
+  registers of the constants 1 and 2; no phrasing gave both. `0x00093038`: exact up to a call with seven arguments
+  on the stack, where the game does not share the constant 1 with the next step and the compiler does.
+- `0x000AC00C` and `0x000D2354`: drafted, right in the calls and conditions, about 50 lines of an aligned diff left.
+  The first calls two more left-out functions (a byte store at `+0x1B`, a signed byte read at `+0x24`).
+- `0x00093038` holds a second function at `0x000931B0` (548 bytes), reached by the last branch of `0x00092D60`.

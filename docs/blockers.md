@@ -30,6 +30,12 @@ what resolved it. Never delete one. Re-checked against `master` `e7648b1` on 16 
    source that calls `0x0010165A` differs on both: `tools/match.py` follows such stubs only in
    modules. Until it does, `report.py generate --strict --version or-v1.4` lists this one
    function (4 B). A fix belongs in the tools fork ([policy](findings/tools-fork-policy.md)).
+10. **No function with a jump table can be checked** (22 Dec). The compiler puts a symbol (`__switch$$`)
+   before each table, and `Object.body` in `tools/match.py` ends a function at the next function symbol. For a
+   draft of `DllBattle:0x000ABBAC` it compared 36 of our 656 bytes. 1,490 ARM functions
+   of Alpha Sapphire have such a table (1,178,592 B: 436 in the executable, 186 in DllBattle, 173 in DllField),
+   and none is recorded. The function's own symbol has the right size, so the check could pass over that symbol.
+   A fix belongs in the tools fork ([policy](findings/tools-fork-policy.md)).
 
 ## Resolved
 
