@@ -330,3 +330,5 @@ _ZN2nn3nex18Unk_Result0027A9B0D1Ev = code.bin:0x0027AA40
 _ZN2nn3nex18Unk_Result001C1770C1Ev = code.bin:0x001C1770
 _ZN2nn3nex18Unk_Result001C1770D1Ev = code.bin:0x00293DCC
 _ZN2nn3nex18Unk_Result001191FCC1Ev = code.bin:0x001191FC
+_ZN2nn3nex10RootObjectnwEj = code.bin:0x0018490C
+_ZN2nn3nex14ClientProtocolC1Ej = code.bin:0x00178D7C

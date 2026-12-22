@@ -1,9 +1,9 @@
 ---
-status: open
+status: decided
 decider: maintainer
 raised: 2026-12-22
 raised_by: Claude
-decided:
+decided: 2026-12-22
 ---
 # May the checker accept a call to a one-instruction function that the game has no copy of?
 
@@ -35,3 +35,10 @@ The change also needs two names in `symbols.txt`: `nn::nex::RootObject::operator
 constructor of `nn::nex::ClientProtocol` (`0x00178D7C`).
 
 ## Decision
+Option 2 and the two names, approved by the maintainer on 22 Dec 2026. As built: the source goes in
+`src/<program>/inlined/` (`main` for the executable), each function under a line `// inlined: <symbol>`, with what
+shows the call in a comment. It is not a `//!` line, so nothing counts it. The rule is `dropped()` in
+`tools/match.py`; the tests are in `tools/test_inlined_only.py`.
+
+Left out of the question above by mistake: each constructor also calls itself, so the 11 need their own names in
+`symbols.txt` too. Those are not approved yet.

@@ -6,14 +6,14 @@ Written by `python -I scripts/status.py` from the ledgers, `docs/claims/` and `d
 
 | Version | Functions | Bytes of code | code.bin bytes | Module bytes |
 |---|---:|---:|---:|---:|
-| Alpha Sapphire v1.4 | 15,076 of 48,857 (30.86 %) | 425,076 of 9,307,212 (4.57 %) | 261,548 of 4,691,964 (5.57 %) | 163,528 of 4,615,248 (3.54 %) |
-| Omega Ruby v1.4 | 15,075 of 48,857 (30.86 %) | 425,072 of 9,307,260 (4.57 %) | 261,544 of 4,691,972 (5.57 %) | 163,528 of 4,615,288 (3.54 %) |
+| Alpha Sapphire v1.4 | 15,077 of 48,857 (30.86 %) | 425,112 of 9,307,212 (4.57 %) | 261,584 of 4,691,964 (5.58 %) | 163,528 of 4,615,248 (3.54 %) |
+| Omega Ruby v1.4 | 15,076 of 48,857 (30.86 %) | 425,108 of 9,307,260 (4.57 %) | 261,580 of 4,691,972 (5.58 %) | 163,528 of 4,615,288 (3.54 %) |
 
 Where the unmatched bytes are (Alpha Sapphire v1.4, by function size):
 
 | Size | Functions | Matched | Unmatched bytes | Share of unmatched |
 |---|---:|---:|---:|---:|
-| 0–64 B | 23,519 | 14,249 | 342,676 | 3.86 % |
+| 0–64 B | 23,519 | 14,250 | 342,640 | 3.86 % |
 | 65–128 B | 7,737 | 432 | 695,768 | 7.83 % |
 | 129–256 B | 7,529 | 191 | 1,367,448 | 15.40 % |
 | 257–512 B | 5,873 | 134 | 2,064,024 | 23.24 % |
@@ -31,9 +31,8 @@ Where the unmatched bytes are (Alpha Sapphire v1.4, by function size):
 | Question | Who decides | Raised | File |
 |---|---|---|---|
 | May the state byte of NEX's lock be declared `volatile`? | maintainer | 2026-12-22 | [0011-volatile-lock-state.md](decisions/0011-volatile-lock-state.md) |
-| May the checker accept a call to a one-instruction function that the game has no copy of? | maintainer | 2026-12-22 | [0012-setters-only-inlined-by-the-linker.md](decisions/0012-setters-only-inlined-by-the-linker.md) |
 
-10 decided or dropped: see [decisions/](decisions/).
+11 decided or dropped: see [decisions/](decisions/).
 
 ## Blockers and next steps
 

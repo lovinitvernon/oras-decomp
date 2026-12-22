@@ -8655,6 +8655,7 @@ code.bin:0x0016ACB8,sub_0016ACB8,src/main/unsorted/sub_0016ACB8.cpp,86b3a164b466
 0x00177918,sub_00177918,src/main/unsorted/Twins.cpp,c8a4866feb34e7ad
 0x00177E04,sub_00177E04,src/main/generated/tiny_000.cpp,1c4db3d10832063e
 0x001781A8,sub_001781A8,src/main/generated/tiny_000.cpp,8c5249453e5f5070
+0x001792BC,_ZN2nn3nex17Unk_ProtocolTable12sub_001792BCEtPNS0_14ClientProtocolE,src/main/nn/nex/ProtocolTable.cpp,53505e12f1343f7d
 0x001797E4,sub_001797E4,src/main/generated/tiny_000.cpp,9deec78ae0576290
 0x00179A88,sub_00179A88,src/main/generated/tiny_000.cpp,7f33caaa38652ae2
 0x00179C74,sub_00179C74,src/main/generated/tiny_000.cpp,b7f6599885890962
