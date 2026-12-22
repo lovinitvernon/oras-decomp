@@ -153,19 +153,6 @@ non-slot `store; b delete` for the same vtable, whose identity is ambiguous.
 | code.bin:0x00500860 | differs | A copy of code.bin:0x004F9008, the same reason. |
 | code.bin:0x00500940 | differs | A copy of code.bin:0x004F9008, the same reason. |
 | code.bin:0x005014EC | differs | A copy of code.bin:0x004F9008, the same reason. |
-| code.bin:0x00182C30 | differs | The library's red-black tree `erase(iterator)` (`__rw::__rb_tree<...>::erase`, an `std::map`/`std::set` instantiation). The compiler's own `<map>` gives a function of the same size, 1628 bytes, and the same code, but 142 of 407 words use other registers (r6/r7, r5/r6/r7), for every key type, every 4.1 build, every flag and `_RWSTD_` define tried; 4.0 gives 1604 bytes. Most likely a slightly different revision of the library's headers. Its copies are instantiations for other types. |
-| code.bin:0x001899A4 | differs | A copy of code.bin:0x00182C30, the same reason. |
-| code.bin:0x00192404 | differs | A copy of code.bin:0x00182C30, the same reason. |
-| code.bin:0x00550718 | differs | A copy of code.bin:0x00182C30, the same reason. |
-| code.bin:0x00553438 | differs | A copy of code.bin:0x00182C30, the same reason. |
-| code.bin:0x00559B8C | differs | A copy of code.bin:0x00182C30, the same reason. |
-| code.bin:0x0055A590 | differs | A copy of code.bin:0x00182C30, the same reason. |
-| code.bin:0x0055C3A4 | differs | A copy of code.bin:0x00182C30, the same reason. |
-| code.bin:0x0055F04C | differs | A copy of code.bin:0x00182C30, the same reason. |
-| code.bin:0x00565038 | differs | A copy of code.bin:0x00182C30, the same reason. |
-| code.bin:0x0056710C | differs | A copy of code.bin:0x00182C30, the same reason. |
-| code.bin:0x00567C78 | differs | A copy of code.bin:0x00182C30, the same reason. |
-| code.bin:0x005693C4 | differs | A copy of code.bin:0x00182C30, the same reason. |
 | DllBattle:0x000B0E4C | differs | Ability handler (two f_DllBattle_00071668 checks, then f_DllBattle_00050DC0(0x32, 0x14CD)). Only the order of the three argument copies at the start differs (game: r3, r1, r2); six phrasings and parameter types tried. Its 17 twins wait on it. tools/local/permute.py, 1000 tries: no change. |
 | code.bin:0x002E9C24 | differs | Visitor: calls slot 15 on the visitor, then slot 4 on each child of an array read with one ldrd from a sub-object at +0x10. Our loops come out rotated (test first, no jump to the test) and keep the visitor in r6 from the start; eight forms tried (locals, while, inline list method, Begin/End). Its 13 twins wait on it. tools/local/permute.py, 1000 tries: no change. |
 | code.bin:0x00152980 | differs | ORs sub_0016B23C(+4) with an optional slot-7 call on the object at +8 when its byte at +4 is set. Same code, but the game keeps this in r4, the result in r5 and the arguments in r6/r7 where ours swaps them; seven forms tried. Its 10 twins wait on it. tools/local/permute.py, 1000 tries: no change. |
