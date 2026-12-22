@@ -4,7 +4,7 @@ Scope: Alpha Sapphire v1.4 and Omega Ruby v1.4, `code.bin`. Sources: `src/main/n
 shared part `include/nn/nex/ProtocolCalls.h`.
 
 Every function that calls the send routine `0x00161244` (95 of them, none matched before) is
-one remote call of a NEX client protocol. 78 match now (26,148 B, both versions). Each does the same: lock NEX's core (`nn::nex::ScopedCS`),
+one remote call of a NEX client protocol. 82 match now (27,736 B, both versions). Each does the same: lock NEX's core (`nn::nex::ScopedCS`),
 build a `nn::nex::Message`, write the protocol's id and the method's number, write the parameters, note
 where the results go, store the function that reads the reply in the protocol's table at
 `method number - 1`, then send. The table's address tells the protocol, so there is one file for each table.
@@ -37,17 +37,13 @@ Found by compiling variants and comparing; each line below changed the code.
 
 ## Functions behind an 8-byte start
 
-34 of the 95 are the second half of a `functions.csv` entry: the entry starts with an add to `this`
+36 of the 95 are the second half of a `functions.csv` entry: the entry starts with an add to `this`
 (0x18 or 0x10) and a call the linker removed, then the real function begins 8 bytes in, with its own
 `push`. `tools/tailstarts.py` does not list them. 28 were added to `extra_starts.txt` on 22 Dec 2026
-(owner-approved; see [function-boundaries.md](function-boundaries.md)). 6 are left, all open below:
-`0x00162598`, `0x0027FE18`, `0x00299958`, `0x00270B30`, `0x00270C94`, `0x00270ED4`.
-
-## Solved, waiting for a function start
-
-`0x0027EA84`, `0x0027F6FC`, `0x0027FE18` and `0x00299958` compile to the game's bytes in both versions, but
-each is the second half of a `functions.csv` entry (`0x0027EA7C`, `0x0027F6F4`, `0x0027FE10` + 8;
-`0x002997A8` + 0x1B0) and cannot be recorded without a line in `extra_starts.txt`.
+and four more after them (`0x0027EA84`, `0x0027F6FC`, `0x0027FE18`, `0x00299958`), owner-approved; see
+[function-boundaries.md](function-boundaries.md). The four left are the ones with the inline lock, open below:
+`0x00162598`, `0x00270B30`, `0x00270C94`, `0x00270ED4`. The 8 bytes before `0x00299958` are still inside the
+entry `0x002997A8`.
 
 ## Open
 

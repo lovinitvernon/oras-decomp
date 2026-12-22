@@ -8497,7 +8497,8 @@ code.bin,0027E80C,0027E818,12,arm,-,,nn::nex::DataStoreLogicServerClient,41,vf41
 code.bin,0027E818,0027E948,292,arm,-,,,,,sdk?
 code.bin,0027E948,0027E950,8,arm,-,,nn::nex::DataStoreLogicServerClient,46,vf46,sdk
 code.bin,0027E950,0027EA7C,288,arm,-,,,,,sdk?
-code.bin,0027EA7C,0027EC40,452,arm,-,,nn::nex::DataStoreLogicServerClient,26,vf26,sdk
+code.bin,0027EA7C,0027EA84,8,arm,-,,nn::nex::DataStoreLogicServerClient,26,vf26,sdk
+code.bin,0027EA84,0027EC40,432,arm,-,,,,,sdk?
 code.bin,0027EC40,0027EC48,8,arm,-,,nn::nex::DataStoreLogicServerClient,21,vf21,sdk
 code.bin,0027EC48,0027ED64,272,arm,-,,,,,sdk?
 code.bin,0027ED64,0027EED8,372,arm,-,,,,,sdk?
@@ -8509,7 +8510,8 @@ code.bin,0027F1C8,0027F428,608,arm,-,,,,,sdk?
 code.bin,0027F428,0027F5BC,404,arm,-,,,,,sdk?
 code.bin,0027F5BC,0027F5C4,8,arm,-,,nn::nex::DataStoreLogicServerClient,61,vf61,sdk
 code.bin,0027F5C4,0027F6F4,292,arm,-,,,,,sdk?
-code.bin,0027F6F4,0027F8FC,520,arm,-,,nn::nex::DataStoreLogicServerClient,56,vf56,sdk
+code.bin,0027F6F4,0027F6FC,8,arm,-,,nn::nex::DataStoreLogicServerClient,56,vf56,sdk
+code.bin,0027F6FC,0027F8FC,500,arm,-,,,,,sdk?
 code.bin,0027F8FC,0027F904,8,arm,-,,nn::nex::DataStoreLogicServerClient,55,vf55,sdk
 code.bin,0027F904,0027FA58,328,arm,-,,,,,sdk?
 code.bin,0027FA58,0027FA60,8,arm,-,,nn::nex::DataStoreLogicServerClient,62,vf62,sdk
@@ -8517,7 +8519,8 @@ code.bin,0027FA60,0027FBC4,344,arm,-,,,,,sdk?
 code.bin,0027FBC4,0027FBCC,8,arm,-,,nn::nex::DataStoreLogicServerClient,18,vf18,sdk
 code.bin,0027FBCC,0027FCEC,276,arm,-,,,,,sdk?
 code.bin,0027FCEC,0027FE10,292,arm,-,,,,,sdk?
-code.bin,0027FE10,0027FF80,368,arm,-,,nn::nex::DataStoreLogicServerClient,44,vf44,sdk
+code.bin,0027FE10,0027FE18,8,arm,-,,nn::nex::DataStoreLogicServerClient,44,vf44,sdk
+code.bin,0027FE18,0027FF80,348,arm,-,,,,,sdk?
 code.bin,0027FF80,0027FFF8,120,arm,-,,,,,sdk?
 code.bin,0027FFF8,00280020,40,arm,-,,,,,sdk?
 code.bin,00280020,00280022,2,arm,-,,,,,sdk?
@@ -9141,7 +9144,8 @@ code.bin,0029953C,002995D4,152,arm,-,,,,,sdk?
 code.bin,002995D4,002995FC,36,arm,-,,nn::nex::ProtocolRequestBrokerInterface,1,~ProtocolRequestBrokerInterface,sdk
 code.bin,002995FC,00299620,32,arm,-,,nn::nex::ProtocolRequestBrokerInterface,0,vf0,sdk
 code.bin,00299620,002997A8,392,arm,-,,,,,sdk?
-code.bin,002997A8,00299A68,704,arm,-,,,,,sdk?
+code.bin,002997A8,00299958,408,arm,-,,,,,sdk?
+code.bin,00299958,00299A68,260,arm,-,,,,,sdk?
 code.bin,00299A68,00299BAC,324,arm,-,,,,,sdk?
 code.bin,00299BAC,00299CF0,324,arm,-,,,,,sdk?
 code.bin,00299CF0,00299E4C,348,arm,-,,,,,sdk?

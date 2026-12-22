@@ -174,6 +174,12 @@ from there to the next start, in both versions. `ghidra_server.py starts` (2 mad
 library. Omega Ruby: 28 rows added to `map.csv`, all `same`; `version_table.py or-v1.4` 0 problems. No
 host is in a ledger.
 
+**Applied (22 Dec, owner-approved): four more of the same kind**, `0x0027EA84`, `0x0027F6FC`, `0x0027FE18` and
+`0x00299958`. The second and third are called from outside; the other two are only fallen into. A source
+matches from each to the next start, in both versions. `ghidra_server.py starts` (1 made, 3 were there),
+`functable.py --update`: 4 rows added, 4 hosts re-ended. Omega Ruby: 4 rows added to `map.csv`, and the hosts
+`0x0027EA7C` and `0x0027F6F4`, now 8 bytes, went from `moved` to `same`; `version_table.py or-v1.4` 0 problems.
+
 ## Alpha Sapphire v1.4 consumer follow-up
 
 eonRS reproduced missing native dispatch targets with the updated function

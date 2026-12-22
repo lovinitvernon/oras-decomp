@@ -304,3 +304,7 @@ code.bin 00282DC4  # 00282DBC (an add to this and a call the linker removed) fal
 code.bin 00282EE4  # 00282EDC (an add to this and a call the linker removed) falls into it; 1 reference from outside (b at 004F0648); it saves its registers first, and a source matches from here to the next start
 code.bin 00283014  # 0028300C (an add to this and a call the linker removed) falls into it; 1 reference from outside (b at 004F0650); it saves its registers first, and a source matches from here to the next start
 code.bin 00283154  # 0028314C (an add to this and a call the linker removed) falls into it; 1 reference from outside (b at 004F0658); it saves its registers first, and a source matches from here to the next start
+code.bin 0027EA84  # 0027EA7C (an add to this and a call the linker removed) falls into it; no reference from outside; it saves its registers first, and a source matches from here to the next start
+code.bin 0027F6FC  # 0027F6F4 (an add to this and a call the linker removed) falls into it; 1 reference from outside (b at 004F03CC); it saves its registers first, and a source matches from here to the next start
+code.bin 0027FE18  # 0027FE10 (an add to this and a call the linker removed) falls into it; 1 reference from outside (b at 004F0420); it saves its registers first, and a source matches from here to the next start
+code.bin 00299958  # 00299950 (an add to this and a call the linker removed) falls into it; no reference from outside; it saves its registers first, and a source matches from here to the next start

@@ -48,7 +48,10 @@ extern "C" void sub_00285768();
 extern "C" void sub_00284168();
 extern "C" void sub_0028426C();
 extern "C" void sub_002829B8();
+extern "C" void sub_00283264();
 extern "C" void sub_00283970();
+extern "C" void sub_0028416C();
+extern "C" void sub_00284964();
 extern "C" void sub_002854A8();
 extern "C" void sub_00286F1C();
 
@@ -460,12 +463,68 @@ inline void WriteIds(Message& message, const Unk_Array<u64>& ids) {
     }
 }
 
+struct Unk_Param27FE18 {
+    virtual ~Unk_Param27FE18();
+
+    void Write(Message* message) const {
+        const Unk_Array<u64>& ids = unk_4;
+        u32 size = ids.size();
+        message->sub_001797E4(&size, 4);
+        const u64* end = ids.m_end;
+        for (const u64* it = ids.m_begin; it != end; ++it) {
+            message->sub_001797E4(it, 8);
+        }
+    }
+
+    Unk_Array<u64> unk_4;
+};
+
+struct Unk_Part00250A3C;
+extern "C" void sub_00250A3C(Message& message, const Unk_Part00250A3C& value);
+inline void Put(Message& message, const Unk_Part00250A3C& value) { sub_00250A3C(message, value); }
+
+// Written as the 8 bytes that 0x004B1B08 makes of it.
+struct Unk_Date;
+extern "C" u64 sub_004B1B08(const Unk_Date* date);
+struct Unk_Date {
+    u32 unk_0[2];
+};
+
+inline void Put(Message& message, const Unk_Date& value) {
+    message << sub_004B1B08(&value);
+}
+
+struct Unk_Param27F6FC {
+    virtual ~Unk_Param27F6FC();
+
+    Unk_Param27EC48 unk_8;
+    Unk_Array<u32> unk_20;
+    u8 unk_2C;
+    u8 unk_2D;
+    Unk_Date unk_30;
+    Unk_Date unk_38;
+    u32 unk_40;
+};
+
+inline void Put(Message& message, const Unk_Param27F6FC& value) {
+    message << value.unk_8;
+    message << value.unk_20;
+    message.sub_001797E4(&value.unk_2C, 1);
+    message.sub_001797E4(&value.unk_2D, 1);
+    Put(message, value.unk_30);
+    Put(message, value.unk_38);
+    message << reinterpret_cast<const Unk_Part00250A3C&>(value.unk_40);
+}
+
 class Unk_Protocol669164 : public Unk_ProtocolClient {
 public:
     bool sub_0027E640(Unk_CallContext* context, const Unk_Array<u64>& a2,
                       const Unk_Array<Unk_Data297E8C>& a3, const bool& a4, void* a5);
+    bool sub_0027EA84(Unk_CallContext* context, const Unk_Param27EA84& a2);
     bool sub_0027F1C8(Unk_CallContext* context, const Unk_Array<u64>& a2,
                       const Unk_Array<Unk_Param27EA84>& a3, const bool& a4, void* a5);
+    bool sub_0027F6FC(Unk_CallContext* context, const Unk_Param27F6FC& a2, void* a3);
+    bool sub_0027FE18(Unk_CallContext* context, const Unk_Param27FE18& a2, void* a3);
     bool sub_0028016C(Unk_CallContext* context, const Unk_Param27E110& a2, void* a3, void* a4,
                       const u64& a5);
     bool sub_002837B0(Unk_CallContext* context, const Unk_Array<Unk_Param27DF48>& a2, void* a3,
@@ -1421,6 +1480,24 @@ bool Unk_Protocol669164::sub_0027E640(Unk_CallContext* context, const Unk_Array<
     return sub_00161244(context, &request);
 }
 
+//! 0x0027EA84 _ZN2nn3nex18Unk_Protocol66916412sub_0027EA84EPNS0_15Unk_CallContextERKNS0_15Unk_Param27EA84E set=fpreg
+bool Unk_Protocol669164::sub_0027EA84(Unk_CallContext* context, const Unk_Param27EA84& a2) {
+    Unk_main_vtable_005DAC48 lock(&GetCore()->m_mutex);
+    Message request;
+    Message& message = request;
+    message.sub_001735A0(m_id, true);
+    if (!message.sub_00163EE8(context)) {
+        return false;
+    }
+    message.sub_00163ED0(6);
+    a2.Write(&message);
+    data_00669164[5] = sub_00283264;
+    if (unk_34 && sub_0016ACB8(0x10)) {
+        lock.sub_0017363C();
+    }
+    return sub_00161244(context, &request);
+}
+
 //! 0x0027F1C8 _ZN2nn3nex18Unk_Protocol66916412sub_0027F1C8EPNS0_15Unk_CallContextERKNS0_9Unk_ArrayIyEERKNS4_INS0_15Unk_Param27EA84EEERKbPv set=fpreg
 bool Unk_Protocol669164::sub_0027F1C8(Unk_CallContext* context, const Unk_Array<u64>& a2,
                                       const Unk_Array<Unk_Param27EA84>& a3, const bool& a4,
@@ -1440,6 +1517,50 @@ bool Unk_Protocol669164::sub_0027F1C8(Unk_CallContext* context, const Unk_Array<
         context->sub_0016239C(a5);
     }
     data_00669164[6] = sub_00283970;
+    if (unk_34 && sub_0016ACB8(0x10)) {
+        lock.sub_0017363C();
+    }
+    return sub_00161244(context, &request);
+}
+
+//! 0x0027F6FC _ZN2nn3nex18Unk_Protocol66916412sub_0027F6FCEPNS0_15Unk_CallContextERKNS0_15Unk_Param27F6FCEPv set=fpreg
+bool Unk_Protocol669164::sub_0027F6FC(Unk_CallContext* context, const Unk_Param27F6FC& a2,
+                                      void* a3) {
+    Unk_main_vtable_005DAC48 lock(&GetCore()->m_mutex);
+    Message request;
+    Message& message = request;
+    message.sub_001735A0(m_id, true);
+    if (!message.sub_00163EE8(context)) {
+        return false;
+    }
+    message.sub_00163ED0(42);
+    message << a2;
+    if (context) {
+        context->sub_0016239C(a3);
+    }
+    data_00669164[41] = sub_0028416C;
+    if (unk_34 && sub_0016ACB8(0x10)) {
+        lock.sub_0017363C();
+    }
+    return sub_00161244(context, &request);
+}
+
+//! 0x0027FE18 _ZN2nn3nex18Unk_Protocol66916412sub_0027FE18EPNS0_15Unk_CallContextERKNS0_15Unk_Param27FE18EPv set=fpreg
+bool Unk_Protocol669164::sub_0027FE18(Unk_CallContext* context, const Unk_Param27FE18& a2,
+                                      void* a3) {
+    Unk_main_vtable_005DAC48 lock(&GetCore()->m_mutex);
+    Message request;
+    Message& message = request;
+    message.sub_001735A0(m_id, true);
+    if (!message.sub_00163EE8(context)) {
+        return false;
+    }
+    message.sub_00163ED0(28);
+    a2.Write(&message);
+    if (context) {
+        context->sub_0016239C(a3);
+    }
+    data_00669164[27] = sub_00284964;
     if (unk_34 && sub_0016ACB8(0x10)) {
         lock.sub_0017363C();
     }
