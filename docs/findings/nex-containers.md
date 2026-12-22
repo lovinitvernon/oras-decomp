@@ -95,17 +95,26 @@ The inserts in `TreeInsertLarge.cpp` depend on the exact type, not only on its s
 | `ClientProtocolRequestBroker`, `RVClientCore` | +0x60, +0x28, `u16` to a pointer | `0x0056868C`, `0x002A0D74` |
 | `BandwidthCounterMap` | +0xC, `u32` to a pointer | `0x00562EFC`, `0x00563658` |
 | `StationManager` | +0x3C, `u32` to a pointer | `0x00557818` |
+| `CallContextRegister` | +0x20, `u32` to `CallContext*` | `0x00171FCC`, `0x0018328C` |
+| `ProtocolRegistry` | +4, +0x20, `u16` to `Protocol*` | `0x0024F820` |
+| the job scheduler | +0x110, 64-bit time to `Job*` | `0x00144B78`, `0x005532C4`, `0x005533FC` |
+| `PRUDPStream` | +0x54, address and type to `PRUDPEndPoint*` | `0x00551290` |
+| a member of `PRUDPEndPoint` | +4, sequence number to a packet | `0x00552874` |
 | `PRUDPEndPoint` | +4, sequence number to a packet | `0x00551CEC`, `0x0055234C`, `0x00552484` |
 
 Each is read from the class's constructor, destructor or the member named in its source file.
 
 ## Open
 
-- **1632 B:** `0x00144B78`, `0x0018328C`, `0x00551290`, `0x00552874`, `0x00561E4C`, `0x00568D28`;
-  **1884 B:** `0x00563A10`, `0x00564524`; **312 B:** `0x005532C4`, `0x00558890`; **320 B:** seven
-  copies (`0x001838EC`...). The code is known (table above); what is missing is the member that uses
-  the comparison. `DuplicationSpaceTable`'s destructor (`0x002732F4`) matches once its map has one,
-  and `UpdateContextMap`'s (`0x00250714`) once something else in its file clears the map.
+- **1632 B:** `0x00561E4C` (`DuplicationSpaceTable`, +0x14) and `0x00568D28` (`ProtocolRegistry`,
+  +4 and +0x20). For the first no function of the game was found that compares with `==`: adding
+  (`0x00272EB0`) and removing (`0x002730F8`) give 1628 B, so the library's own `insert` does not
+  count as a use. With one, its destructor (`0x002732F4`) matches too. The second has its `==`
+  (`0x0024F820`, matched), but only the map's destructor calls the erase, and then ours inlines it.
+- **1884 B:** `0x00563A10`, `0x00564524`; **312 B:** `0x00558890`; **320 B:** seven copies
+  (`0x001838EC`...). What is missing is the member that uses the comparison.
+  `UpdateContextMap`'s destructor (`0x00250714`) matches once something else in its file clears the
+  map.
 - **The members marked open in the class files.** Most compare two 64-bit times or return a lookup's
   result in another register; the atomic releases (`0x0026C754`, `0x00227674`) look like inline
   assembly in the original headers.
