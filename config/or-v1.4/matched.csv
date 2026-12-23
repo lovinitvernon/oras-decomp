@@ -9048,6 +9048,7 @@ DllZkUtil:0x00000180,f_DllZkUtil_00000180,src/DllZkUtil/unsorted/f_DllZkUtil_000
 0x001076F0,sub_001076F0,src/main/generated/tiny_000.cpp,1c35cd1ad7e579d0
 0x00107714,sub_00107714,src/main/generated/tiny_000.cpp,9ff62b9823767af9
 0x00108D40,sub_00108D40,src/main/generated/tiny_000.cpp,5dd2697d60375f4e
+0x001094C4,_ZN10gamesystem9GameEventC2EP8Unk_Heap,src/main/gamesystem/GameEvent.cpp,36b2cd8967d44edd
 0x001094FC,sub_001094FC,src/main/unsorted/sub_001094FC.cpp,f645007c8c0957c9
 0x0010979C,sub_0010979C,src/main/generated/tiny_000.cpp,8f7e52b73511ca8a
 0x001097E8,sub_001097E8,src/main/generated/tiny_000.cpp,88c1bcb1b59aa65b
@@ -12213,6 +12214,7 @@ code.bin:0x0038001C,sub_0038001C,src/main/unsorted/sub_0038001C.cpp,35a681bf956d
 0x00380DCC,sub_00380DCC,src/main/generated/tiny_002.cpp,ea1e2a4f5ff78826
 0x00381CF4,_ZN3gfl3grp3g3d10H3dResBase19ReleaseMaterialAnimEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,69e013dde224a680
 0x00381F34,_ZN3gfl3grp3g3d10H3dResBase17ResetSkeletalAnimEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,ce425cfda40b7dd6
+0x00381F48,_ZN3gfl3grp3g3d18H3dResSkeletalAnimC2Ev,src/main/gfl/grp/g3d/H3dResSkeletalAnim_Constructor.cpp,5a2afb1a7f8739c8
 0x003821DC,_ZN3gfl3grp3g3d16PostEffectConfig5ResetEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,41fde291d89b458d
 0x00382704,_ZN12Unk_SettingsC1Ev,src/main/unsorted/Unk_Settings.cpp,93e3abe2f420c2c3
 0x00382BBC,_ZN3gfl3grp3g3d10H3dResBase19ResetVisibilityAnimEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,5c38582170f1470b

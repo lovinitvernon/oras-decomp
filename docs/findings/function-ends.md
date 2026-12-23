@@ -98,7 +98,7 @@ all programs found 113 (35,876 B): 61 in the executable, 28 in `DllField`, 24 in
 12 match. Open:
 - `DllField:0x0005BED4`, `0x00061D28`, `0x00059118`, `0x0005992C` make an event object. They need names for the base
   class's constructor and the vtables, which are in another module. 77 functions of `DllField` (27,392 B), none
-  matched, call that constructor (import `0x00000C20`).
+  matched, call that constructor (import `0x00000C20`). See [field-events.md](field-events.md).
 - `DllField:0x00055708` and `0x0005BE50`: a call of the vector's constructor, with one VFP instruction
   (`vstmia r0, {s0, s1, s2}`) in its place. `inlined()` never accepts one; [module-copies.md](module-copies.md)
   has nine more. With the constructor out of line, 15 of 37 and 7 of 33 words differ (fpreg), that call among them.
