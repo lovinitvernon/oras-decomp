@@ -10128,6 +10128,8 @@ code.bin:0x0024751C,sub_0024751C,src/main/unsorted/sub_0024751C.cpp,a317cabc7126
 code.bin:0x002482F0,sub_002482F0,src/main/unsorted/sub_002482F0.cpp,815b4903fea817ee
 0x0024AECC,_ZN7Unk_Job12sub_0024AECCEv,src/main/unsorted/sub_0024AECC.cpp,8518b92491231ccc
 0x0024B008,_ZN7Unk_Job12sub_0024B008Ev,src/main/unsorted/sub_0024B008.cpp,5b591500a504b2ee
+0x0024B990,_ZN7Unk_Job12sub_0024B990Ev,src/main/unsorted/sub_0024B990.cpp,8d3c8a608d76d5e8
+0x0024C4C0,_ZN7Unk_Job12sub_0024C4C0Ev,src/main/unsorted/sub_0024C4C0.cpp,07f5d48b370ecbde
 0x0024CCB4,_ZN2nn3nex16JobWaitForProbesD1Ev,src/main/nn/nex/JobWaitForProbes.cpp,51181914f27873c9
 0x0024CCC4,sub_0024CCC4,src/main/generated/tiny_001.cpp,90d869e701f08015
 0x0024CCE0,sub_0024CCE0,src/main/generated/tiny_001.cpp,f530c740b7018e05
@@ -10786,6 +10788,7 @@ code.bin:0x00294604,sub_00294604,src/main/unsorted/sub_00294604.cpp,387ef3c35252
 0x0029713C,sub_0029713C,src/main/generated/tiny_001.cpp,4746206c1b631822
 0x002976E0,_ZN2nn3nex29JobTicketManagerAcquireTicketD0Ev,src/main/nn/nex/JobTicketManagerAcquireTicket.cpp,ae7c61dd02df657c
 0x0029770C,_ZN2nn3nex29JobTicketManagerAcquireTicketD1Ev,src/main/nn/nex/JobTicketManagerAcquireTicket_dtor.cpp,b0c619697baf2262
+0x00297AA4,_ZN7Unk_Job12sub_00297AA4Ev,src/main/unsorted/sub_00297AA4.cpp,f2779574a21ecced
 0x00297DF4,_ZN2nn3nex29MessageDeliveryProtocolClient12sub_00297DF4EPNS0_9Unk_ReplyEPNS0_16Unk_ReplyContextE,src/main/nn/nex/ProtocolReplies.cpp,18b1453b13a9a4df
 0x00297E78,_ZN2nn3nex29MessageDeliveryProtocolClientD0Ev,src/main/nn/nex/MessageDeliveryProtocolClient.cpp,06634c21bb622cf5
 0x00297E88,2nn3nex29MessageDeliveryProtocolClientD1Ev,src/main/generated/dtors_000_part_006_1.cpp,f44a80297a9e9ad7
