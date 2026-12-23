@@ -73,8 +73,7 @@ public:
 //! 0x002B29EC _ZN2nn3nex9SelectionC1Eh set=fpreg
 Selection::Selection(u8 flags) : m_flags(flags) {}
 
-// Open: 0x002B2AA8. functions.csv cuts its second half off as a function of its own (0x002B2B00),
-// so it cannot be checked whole.
+// Open: 0x002B2AA8. The game calls Remove and the map's erase; the compiler inlines them here.
 Selection::~Selection() {
     while (m_objects.size() != 0) {
         Remove(m_objects.begin()->first);

@@ -154,8 +154,8 @@ comparisons, signed times, small time classes and reference locals do not swap t
   key does not count as a use: it gives 1900 B.
 - **320 B:** `0x00569A20`, called only by `UpdateContextMap`'s destructor (`0x00250714`), which
   matches once something else in its file clears the map. **312 B:** `0x00558890`.
-- `0x0054FF40` (1628 B) comes out whole in `RoutingStream.cpp`, but `functions.csv` ends it after
-  166 bytes, so it cannot be counted.
+- `0x0054FF40` (1628 B) is matched in `RoutingStream.cpp` since its end is right
+  ([function-ends.md](function-ends.md)).
 - **The members marked open in the class files.** Most compare two 64-bit times or return a lookup's
   result in another register; the atomic releases (`0x0026C754`, `0x00227674`) look like inline
   assembly in the original headers.

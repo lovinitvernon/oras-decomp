@@ -29,6 +29,7 @@ extern "C" Unk_ReplyReader data_00669360[];
 extern "C" Unk_ReplyReader data_00669474[];
 extern "C" Unk_ReplyReader data_00617C90[];
 extern "C" Unk_ReplyReader data_0066925C[];
+extern "C" Unk_ReplyReader data_00687EC0[];
 extern "C" Unk_ReplyReader data_00687EE0[];
 
 template <Unk_ReplyReader* readers, u32 count>
@@ -124,6 +125,16 @@ public:
 //! 0x002949D8 _ZN2nn3nex28MatchMakingProtocolExtClient12sub_002949D8EPNS0_9Unk_ReplyEPNS0_16Unk_ReplyContextE
 void MatchMakingProtocolExtClient::sub_002949D8(Unk_Reply* reply, Unk_ReplyContext* context) {
     ReadReply<data_00669474, 6>(reply, context);
+}
+
+class NATTraversalProtocolClient {
+public:
+    void sub_00291098(Unk_Reply* reply, Unk_ReplyContext* context);
+};
+
+//! 0x00291098 _ZN2nn3nex26NATTraversalProtocolClient12sub_00291098EPNS0_9Unk_ReplyEPNS0_16Unk_ReplyContextE
+void NATTraversalProtocolClient::sub_00291098(Unk_Reply* reply, Unk_ReplyContext* context) {
+    ReadReply<data_00687EC0, 7>(reply, context);
 }
 
 class MessageDeliveryProtocolClient {
