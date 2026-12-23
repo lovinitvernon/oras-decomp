@@ -6963,7 +6963,8 @@ code.bin,00235388,0023549C,276,arm,-,,,,,sdk?,00235388,same
 code.bin,0023549C,00235524,136,arm,-,,,,,sdk?,0023549C,same
 code.bin,00235524,002355B8,148,arm,-,,,,,sdk?,00235524,same
 code.bin,002355B8,002355F4,60,arm,-,,nn::nex::StreamBundling,1,~StreamBundling,sdk,002355B8,same
-code.bin,002355F4,002356B8,196,arm,-,,nn::nex::StreamBundling,0,~StreamBundling,sdk,002355F4,same
+code.bin,002355F4,0023561C,28,arm,-,,nn::nex::StreamBundling,0,~StreamBundling,sdk,002355F4,same
+code.bin,0023561C,002356B8,148,arm,-,,,,,,0023561C,same
 code.bin,002356B8,002356DC,36,arm,-,,,,,sdk?,002356B8,same
 code.bin,002356DC,00235700,36,arm,-,,,,,sdk?,002356DC,same
 code.bin,00235700,00235710,16,arm,-,,,,,sdk?,00235700,same
@@ -25239,8 +25240,7 @@ code.bin,005302C4,00530548,,arm,-,,N2nn3nex20PseudoGlobalVariableINS0_14StreamSe
 code.bin,00530548,00530550,8,arm,-,,N2nn3nex20PseudoGlobalVariableINS0_14StreamSettingsEEE,5,vf5,sdk,00530540,moved
 code.bin,00530550,00530558,8,arm,-,,N2nn3nex20PseudoGlobalVariableINS0_14StreamSettingsEEE,6,vf6,sdk,00530548,moved
 code.bin,00530558,005306EC,404,arm,-,,,,,sdk?,00530550,moved
-code.bin,005306EC,0053071C,48,arm,-,,N2nn3nex20PseudoGlobalVariableINS0_14StreamSettingsEEE,1,vf1,sdk,005306E4,moved
-code.bin,0053071C,005307EC,208,arm,-,,,,,sdk?,00530714,moved
+code.bin,005306EC,005307EC,228,arm,-,,N2nn3nex20PseudoGlobalVariableINS0_14StreamSettingsEEE,1,vf1,sdk,005306E4,moved
 code.bin,005307EC,005308D4,204,arm,-,,N2nn3nex20PseudoGlobalVariableINS0_14StreamSettingsEEE,0,vf0,sdk,005307E4,moved
 code.bin,005308D4,00530904,48,arm,-,,N2nn3nex20PseudoGlobalVariableINS0_21DOCoreDDLDeclarationsEEE,4,vf4,sdk,005308CC,moved
 code.bin,00530904,0053096C,104,arm,-,,N2nn3nex20PseudoGlobalVariableINS0_21DOCoreDDLDeclarationsEEE,3,vf3,sdk,005308FC,moved

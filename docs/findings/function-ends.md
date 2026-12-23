@@ -50,3 +50,8 @@ of an inlined function: the function that was inlined is an ordinary one, not ma
 `0x005343DC` and matches whole. It was left before because a table at `0x005B01D0` holds `0x00534349`. Omega Ruby's
 table holds the same number though the code there is 8 bytes later, so it does not point here. The tables now have
 48,352 counted functions.
+
+**Two more corrections** (owner-approved, 23 Dec 2026): the false start `0x00530714` is out, so `0x005306E4` ends
+at `0x005307E4`; `0x0023561C`, which `0x00426E14` branches to, is a function of its own, so `0x002355F4` ends
+there. Both hosts match; the count stays 48,352. **Open:** `0x00530020` ends at `0x005300E8`. The table has 12
+false starts inside it, `0x0053002E` to `0x00530092`; the source gives the same code up to that end.

@@ -161,6 +161,7 @@ private:
 CriticalSection::~CriticalSection() {
 }
 
+//! 0x002355F4 _ZN2nn3nex14StreamBundlingD1Ev
 StreamBundling::~StreamBundling() {
 }
 
@@ -284,6 +285,7 @@ namespace nn {
 namespace nex {
 
 //! 0x005307E4 _ZN2nn3nex20PseudoGlobalVariableINS0_14StreamSettingsEED1Ev set=fpreg
+//! 0x005306E4 _ZN2nn3nex20PseudoGlobalVariableINS0_14StreamSettingsEED0Ev set=fpreg
 //! 0x00530234 _ZN2nn3nex20PseudoGlobalVariableINS0_14StreamSettingsEE13FreeInstancesEv
 template class PseudoGlobalVariable<StreamSettings>;
 

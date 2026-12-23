@@ -6964,6 +6964,7 @@ code.bin,0023549C,0023549C,same
 code.bin,00235524,00235524,same
 code.bin,002355B8,002355B8,same
 code.bin,002355F4,002355F4,same
+code.bin,0023561C,0023561C,same
 code.bin,002356B8,002356B8,same
 code.bin,002356DC,002356DC,same
 code.bin,00235700,00235700,same
@@ -25243,7 +25244,6 @@ code.bin,00530540,00530548,moved
 code.bin,00530548,00530550,moved
 code.bin,00530550,00530558,moved
 code.bin,005306E4,005306EC,moved
-code.bin,00530714,0053071C,moved
 code.bin,005307E4,005307EC,moved
 code.bin,005308CC,005308D4,moved
 code.bin,005308FC,00530904,moved
