@@ -82,7 +82,7 @@ of them in the executable, DllBattle and DllField. For 247 of their 331 calls a 
 so its address is all a source needs. The search misses some: three of the seven functions known to have such a call
 do not show this sign. A `strd r2, r3` can be a 64-bit setter, but most are ordinary stores.
 
-Of about 100 tried, 32 matched. What made them match:
+Of about 100 tried, 31 matched. What made them match:
 
 - A load inside a loop can be a call too. `0x000C5144` and `0x00069DB4` of DllBattle matched when the loop's compare
   called `GetSubId`; written as a field, the loop has another shape.
@@ -98,8 +98,9 @@ Of about 100 tried, 32 matched. What made them match:
   swapped came out right. A `static inline` one changed nothing. Tried on 40 older near misses: it matched one and
   brought `0x0004F204` from 10 words to 2 and `0x0004F038` from 13 to 5.
 - Not a way: a `static` step that only passes its arguments on, or the whole body in one with its parameters in another
-  order. They bring several near misses closer, but nothing except the compiler's output speaks for them. The `GetView`
-  step of `DllUSSecretBase:0x0000B4D8` is one too: without it 4 words differ.
+  order. They bring several near misses closer, but nothing except the compiler's output speaks for them.
+  `DllUSSecretBase:0x0000B4D8` was recorded with such a step and taken out again: without it 4 words differ, two saved
+  registers.
 - A value masked to a byte only for a later call, not for the store before it: the field is signed (`0x001094FC`).
 - A loop over a linked list that works out the list's end each time round: an iterator class, with plain `static`
   functions that return the first and the end by value. With pointers the compiler takes the end out of the loop.
