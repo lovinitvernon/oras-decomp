@@ -138,3 +138,33 @@ extern "C" void f_DllBattle_000B4728(Unk_EventFactor* factor, Unk_Flow* flow, u8
     f_DllBattle_000511D8(&request->text, factor->GetSubId());
     f_DllBattle_0006D88C(flow, request);
 }
+
+// The next four: fpreg (docs/decisions/0010), as the default set was tried with the same source and differs;
+// the whole functions match with this one.
+//! DllBattle:0x000AEEDC f_DllBattle_000AEEDC set=fpreg
+extern "C" void f_DllBattle_000AEEDC(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
+    if (f_DllBattle_00071668(3) == pokemon && f_DllBattle_00071668(0x3A) == 1) {
+        f_DllBattle_0006B618(0x25, ItemParam(factor, 3));
+    }
+}
+
+//! DllBattle:0x000AFDF0 f_DllBattle_000AFDF0 set=fpreg
+extern "C" void f_DllBattle_000AFDF0(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
+    if (f_DllBattle_00071668(3) == pokemon && f_DllBattle_00071668(0x3A) == 2) {
+        f_DllBattle_0006B618(0x25, ItemParam(factor, 3));
+    }
+}
+
+//! DllBattle:0x000AFE64 f_DllBattle_000AFE64 set=fpreg
+extern "C" void f_DllBattle_000AFE64(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
+    if (f_DllBattle_00071668(3) == pokemon && f_DllBattle_00071668(0x3A) == 3) {
+        f_DllBattle_0006B618(0x25, ItemParam(factor, 3));
+    }
+}
+
+//! DllBattle:0x000B04C0 f_DllBattle_000B04C0 set=fpreg
+extern "C" void f_DllBattle_000B04C0(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
+    if (f_DllBattle_00071668(3) == pokemon && f_DllBattle_00071668(0x3A) == 4) {
+        f_DllBattle_0006B618(0x25, ItemParam(factor, 3));
+    }
+}

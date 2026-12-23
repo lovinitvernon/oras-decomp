@@ -507,6 +507,11 @@ extern "C" void sub_0029AE00(Reader& reader, Unk_ReplyContext* context) {
     ReadResult<Unk_Result001191FC>(reader, context, 0);
 }
 
+//! 0x0029AE64 sub_0029AE64
+extern "C" void sub_0029AE64(Reader& reader, Unk_ReplyContext* context) {
+    ReadFlag(reader, context, 0);
+}
+
 //! 0x0029B014 sub_0029B014
 extern "C" void sub_0029B014(Reader& reader, Unk_ReplyContext* context) {
     u32* result = static_cast<u32*>(context->sub_001722D0(0));
