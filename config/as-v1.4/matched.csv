@@ -10130,6 +10130,9 @@ code.bin:0x0024751C,sub_0024751C,src/main/unsorted/sub_0024751C.cpp,af063b44fece
 0x00247B48,sub_00247B48,src/main/generated/tiny_001.cpp,40c0d1ae643dd4e3
 0x002481E4,sub_002481E4,src/main/generated/tiny_001.cpp,58f4b62143cc1da5
 code.bin:0x002482F0,sub_002482F0,src/main/unsorted/sub_002482F0.cpp,9ee919c54daac418
+0x0024A744,_ZN7Unk_Job12sub_0024A744Ev,src/main/unsorted/sub_0024A744.cpp,945e15094c264ab5
+0x0024A920,_ZN7Unk_Job12sub_0024A920Ev,src/main/unsorted/sub_0024A920.cpp,ba19af530259c3b4
+0x0024ACE4,_ZN7Unk_Job12sub_0024ACE4Ev,src/main/unsorted/sub_0024ACE4.cpp,137522d107cd70b9
 0x0024AECC,_ZN7Unk_Job12sub_0024AECCEv,src/main/unsorted/sub_0024AECC.cpp,b2f33bc150416858
 0x0024B008,_ZN7Unk_Job12sub_0024B008Ev,src/main/unsorted/sub_0024B008.cpp,5526b7773b7944f7
 0x0024B990,_ZN7Unk_Job12sub_0024B990Ev,src/main/unsorted/sub_0024B990.cpp,ae65f201a69eb790
