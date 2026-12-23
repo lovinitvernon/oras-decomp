@@ -9619,6 +9619,7 @@ code.bin:0x001A4604,sub_001A4604,src/main/unsorted/sub_001A4604.cpp,f801e2b07d45
 0x001C15D0,sub_001C15D0,src/main/unsorted/sub_001C15D0.cpp,70ca10d49ac23c3d
 0x001C165C,sub_001C165C,src/main/unsorted/sub_001C165C.cpp,4fa554458f51ff47
 0x001C1748,sub_001C1748,src/main/unsorted/sub_001C1748.cpp,a3ae32f1c51aec41
+0x001C1B74,sub_001C1B74,src/main/unsorted/sub_001C1B74.cpp,659e25364a8e293f
 0x001C21FC,sub_001C21FC,src/main/generated/tiny_000.cpp,74845d0eeeac315c
 0x001C23A0,sub_001C23A0,src/main/generated/tiny_000.cpp,9694618250f62d9e
 0x001C3228,sub_001C3228,src/main/generated/tiny_000.cpp,be56372333e8bbc7
@@ -10200,12 +10201,15 @@ code.bin:0x00233B20,sub_00233B20,src/main/unsorted/sub_00233B20.cpp,af3cdd0dfb98
 0x00233EFC,sub_00233EFC,src/main/generated/tiny_001.cpp,6f203192f142b899
 0x00235000,sub_00235000,src/main/generated/tiny_001.cpp,d7f8458dd639bd1e
 0x00235700,sub_00235700,src/main/generated/tiny_001.cpp,a5be79fd8067cdb9
+0x00235AD4,_ZN2nn3nex14StreamSettingsD1Ev,src/main/nn/nex/PseudoGlobalVariable_StreamSettings.cpp,92aaa413ac906785
 0x002370A4,sub_002370A4,src/main/generated/tiny_001.cpp,cebfc80854434eac
 code.bin:0x002370A8,sub_002370A8,src/main/unsorted/sub_002370A8.cpp,abfc48798d9000af
 0x002370C0,_ZN2nn3nex14_DDL_GatheringD0Ev,src/main/nn/nex/_DDL_Gathering.cpp,7c61bdebfb278248
 0x002370E0,2nn3nex14_DDL_GatheringD1Ev,src/main/generated/dtors_000_part_006.cpp,e07f62571ce25420
 0x00237658,sub_00237658,src/main/generated/tiny_001.cpp,6ed1dd046223e87b
+0x00237914,_ZN2nn3nex15CriticalSectionD0Ev,src/main/nn/nex/PseudoGlobalVariable_StreamSettings.cpp,8b8d836994eb7d8f
 0x00237940,2nn3nex21ForcedCriticalSectionD1Ev,src/main/generated/dtors_000_part_005.cpp,ff13d983c6af52f5
+0x00237944,_ZN2nn3nex15CriticalSectionD1Ev,src/main/nn/nex/PseudoGlobalVariable_StreamSettings.cpp,ba7839e3bfb81b15
 0x00237B4C,sub_00237B4C,src/main/generated/tiny_001.cpp,b7e7f77a2c7a1ebc
 0x00237B50,sub_00237B50,src/main/generated/tiny_001.cpp,1a2e55a328fcee8e
 0x00237B54,sub_00237B54,src/main/generated/tiny_002.cpp,aacf0a1f2153248b
@@ -12764,6 +12768,7 @@ code.bin:0x003E4D0C,sub_003E4D0C,src/main/unsorted/sub_003E4D0C.cpp,5eeaba5bd7d2
 0x003E5D44,sub_003E5D44,src/main/unsorted/SwitchValues.cpp,4ca663d04c51e7eb
 0x003E6534,sub_003E6534,src/main/generated/tiny_003.cpp,5884e2f929982147
 0x003E6538,sub_003E6538,src/main/generated/tiny_003.cpp,5d4d6d0f56e2e61c
+0x003E6E60,_ZN5field16EventShopBuyCall13ThankYouState3vf3Ev,src/main/field/EventShopBuyCall_ThankYouState.cpp,3c8a1e00c15c765f
 0x003E6F90,sub_003E6F90,src/main/generated/tiny_003.cpp,ef33dfcedf6f13f2
 0x003E6F94,sub_003E6F94,src/main/generated/tiny_003.cpp,9dc3c2bfb9a62e5a
 0x003E70BC,sub_003E70BC,src/main/generated/tiny_003.cpp,ca8b3d04e8720c4e
@@ -13605,6 +13610,7 @@ code.bin:0x00450AE4,sub_00450AE4,src/main/unsorted/sub_00450AE4.cpp,2f1c00c21bd9
 0x004521C8,sub_004521C8,src/main/generated/tiny_004.cpp,9cabde05c8813b41
 0x004522B4,sub_004522B4,src/main/unsorted/Twins.cpp,c1b35dfe695c830f
 0x00453058,sub_00453058,src/main/generated/tiny_004.cpp,d6b49bccc2337145
+0x0045314C,sub_0045314C,src/main/unsorted/sub_0045314C.cpp,7a5ade9edbe1078f
 0x004532F4,sub_004532F4,src/main/generated/tiny_004.cpp,988ba8006ea3982f
 0x00453314,sub_00453314,src/main/generated/tiny_004.cpp,a1547e88678ae37a
 0x00453880,sub_00453880,src/main/generated/tiny_004.cpp,aff282e5715bfc4e
@@ -15778,6 +15784,7 @@ code.bin:0x005226B4,sub_005226B4,src/main/unsorted/sub_005226B4.cpp,d57e1de7b052
 0x0052B650,sub_0052B650,src/main/generated/tiny_006.cpp,4e29698dc717cd69
 0x0052B9D8,sub_0052B9D8,src/main/generated/tiny_006.cpp,75d80ecdc9d74ec3
 0x0052B9F4,sub_0052B9F4,src/main/generated/tiny_006.cpp,9a466f0a2ac380a9
+0x0052B9F8,_ZN2nn3nex10LiteBufferILi32EED0Ev,src/main/nn/nex/PseudoGlobalVariable_StreamSettings.cpp,e49b1bf2bf7e04e2
 0x0052BA10,sub_0052BA10,src/main/generated/tiny_006.cpp,e130cbcc9821a86d
 0x0052BA2C,sub_0052BA2C,src/main/generated/tiny_006.cpp,cc8f923078ab0e8f
 0x0052BA48,sub_0052BA48,src/main/generated/tiny_006.cpp,b71a2689dd34f3b4
@@ -15859,10 +15866,14 @@ code.bin:0x0052FC30,sub_0052FC30,src/main/unsorted/sub_0052FC30.cpp,77365e440998
 code.bin:0x0052FC38,sub_0052FC38,src/main/unsorted/sub_0052FC38.cpp,50456d9c79e2b6d9
 code.bin:0x0052FCBC,sub_0052FCBC,src/main/unsorted/sub_0052FCBC.cpp,ebb07d88aa1b2c4f
 code.bin:0x0052FCC4,sub_0052FCC4,src/main/unsorted/sub_0052FCC4.cpp,3c55895562f356e4
+0x0052FCCC,_ZN2nn3nex20PseudoGlobalVariableI18SendMultiParameterE13ResetInstanceEj,src/main/nn/nex/PseudoGlobalVariable_StreamSettings.cpp,138f9578bc7ea472
 code.bin:0x0052FF30,sub_0052FF30,src/main/unsorted/sub_0052FF30.cpp,a163ad744f02f87f
 code.bin:0x0052FF38,sub_0052FF38,src/main/unsorted/sub_0052FF38.cpp,d844c8e572249970
+0x0052FF40,_ZN2nn3nex20PseudoGlobalVariableI18SendMultiParameterED0Ev,src/main/nn/nex/PseudoGlobalVariable_StreamSettings.cpp,0fb666a23b41b6ee
+0x00530234,_ZN2nn3nex20PseudoGlobalVariableINS0_14StreamSettingsEE13FreeInstancesEv,src/main/nn/nex/PseudoGlobalVariable_StreamSettings.cpp,f2b219e41b319d36
 code.bin:0x00530540,sub_00530540,src/main/unsorted/sub_00530540.cpp,4d8aff230799b404
 code.bin:0x00530548,sub_00530548,src/main/unsorted/sub_00530548.cpp,e4aac1f4148b3007
+0x005307E4,_ZN2nn3nex20PseudoGlobalVariableINS0_14StreamSettingsEED1Ev,src/main/nn/nex/PseudoGlobalVariable_StreamSettings.cpp,0a1d10407368aa49
 0x005308CC,copyTemplate,src/main/unsorted/sub_005308CC.cpp,ded2c576d5544304
 0x005308FC,sub_005308FC,src/main/unsorted/sub_005308FC.cpp,36983735219dfa7d
 0x00530964,_ZN2nn3nex20PseudoGlobalVariableINS0_21DOCoreDDLDeclarationsEE17AllocateInstancesEv,src/main/nn/nex/PseudoGlobalVariable_DOCoreDDLDeclarations.cpp,6e14f3de5b1f5108

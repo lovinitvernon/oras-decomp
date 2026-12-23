@@ -32,9 +32,20 @@ two longer map functions of NEX (`0x005601BC`, `0x00562864`). Still open, neares
 - `0x002F7444`: 2 of 24 words with fpreg, the order of two arguments of a constructor.
 - `0x00250058`: 4 of 22 words, where a zero is loaded.
 - `0x004E8790`: 6 of 23 words, registers of a search loop.
+- `0x001143E8`: matches only with the same `return` written in two cases of a `switch`, so it is not recorded.
+- `0x00330780`: 12 of 83 words, registers. `0x00475E5C`: one store goes through a pointer to its field.
+- `0x005300E8`: 19 of 83 words with fpreg, where one address is worked out.
+- `0x0052FDCC`, `0x005302BC`: they inline the copy constructor of `nn::nex::CriticalSection`, which reads its
+  words again after writing them, as its other constructor `0x0018B1A0` does. `volatile` words (tried outside
+  `src/`, decision 0011) do not give these either, and `0x0052FCCC`, which matches, stops matching with them.
 - `0x00550EF0`: the insertion step of a set of `nn::nex::InetAddress`; the order compares the
   address and the port as one signed 64-bit number. 94 of 232 words, registers.
 
+The first from 300 bytes up (23 Dec 2026): `0x003E6E60`, `0x0045314C` and `0x001C1B74` match.
+
+**A constant kept in a register over a call** (`mov r8, #0x58 ... mov r1, r8`), or arguments set before the test
+of an inlined function: the function that was inlined is an ordinary one, not marked `inline`
+(`operator new` in `src/main/gfl/ui/Device.cpp`).
 **One more false start, `0x00534348`** (owner-approved, 23 Dec 2026): inside `0x0053430C`, which ends at
 `0x005343DC` and matches whole. It was left before because a table at `0x005B01D0` holds `0x00534349`. Omega Ruby's
 table holds the same number though the code there is 8 bytes later, so it does not point here. The tables now have
