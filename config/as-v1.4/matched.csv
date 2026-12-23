@@ -10082,6 +10082,7 @@ code.bin:0x002370A8,sub_002370A8,src/main/unsorted/sub_002370A8.cpp,bd7f50ee3389
 0x00238DCC,sub_00238DCC,src/main/generated/tiny_001.cpp,90a604720ad94264
 0x0023A154,_ZN7Unk_Job12sub_0023A154Ev,src/main/unsorted/sub_0023A154.cpp,9c427c48f6379913
 0x0023A288,_ZN7Unk_Job12sub_0023A288Ev,src/main/unsorted/sub_0023A288.cpp,dff10cbd034baa1c
+0x0023A344,_ZN7Unk_Job12sub_0023A344Ev,src/main/unsorted/sub_0023A344.cpp,ebe3a653ee6c66fb
 0x0023AD88,sub_0023AD88,src/main/generated/tiny_001.cpp,a949b5b35a0a8c75
 0x0023AEDC,sub_0023AEDC,src/main/generated/tiny_001.cpp,bc41b81e968992b6
 0x0023BD44,sub_0023BD44,src/main/generated/tiny_001.cpp,f2b8374297b6151b

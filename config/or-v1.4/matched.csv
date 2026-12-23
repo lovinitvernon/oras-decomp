@@ -10080,6 +10080,7 @@ code.bin:0x002370A8,sub_002370A8,src/main/unsorted/sub_002370A8.cpp,abfc48798d90
 0x00238DCC,sub_00238DCC,src/main/generated/tiny_001.cpp,1c43e9b5e26c7d4d
 0x0023A154,_ZN7Unk_Job12sub_0023A154Ev,src/main/unsorted/sub_0023A154.cpp,627ecf1c5ee96adc
 0x0023A288,_ZN7Unk_Job12sub_0023A288Ev,src/main/unsorted/sub_0023A288.cpp,1f1566edde0b4cca
+0x0023A344,_ZN7Unk_Job12sub_0023A344Ev,src/main/unsorted/sub_0023A344.cpp,ce10cf251485d47c
 0x0023AD88,sub_0023AD88,src/main/generated/tiny_001.cpp,2983fe0681bd3ad8
 0x0023AEDC,sub_0023AEDC,src/main/generated/tiny_001.cpp,258b73686ed1a6c5
 0x0023BD44,sub_0023BD44,src/main/generated/tiny_001.cpp,98d52efe914428ba
