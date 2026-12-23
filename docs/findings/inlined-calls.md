@@ -101,6 +101,9 @@ Of about 100 tried, 31 matched. What made them match:
   order. They bring several near misses closer, but nothing except the compiler's output speaks for them.
   `DllUSSecretBase:0x0000B4D8` was recorded with such a step and taken out again: without it 4 words differ, two saved
   registers.
+- Two functions with one body, the second moving `this` back first: one method that overrides a slot of a second base.
+  The compiler writes that copy itself, body and all, as `_ZThn<bytes>_N...`; both go above the one definition
+  (`DllPssConfig:0x00000B6C` and `0x00001C58`, `src/DllPssConfig/app/pss/pss_config/GraphicWork.cpp`).
 - A value masked to a byte only for a later call, not for the store before it: the field is signed (`0x001094FC`).
 - A loop over a linked list that works out the list's end each time round: an iterator class, with plain `static`
   functions that return the first and the end by value. With pointers the compiler takes the end out of the loop.

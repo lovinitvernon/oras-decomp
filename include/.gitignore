@@ -430,10 +430,8 @@
 /app/travelPokeDemo/trpk_Viewer.h
 /app/trial_house_result/Proc.h
 /app/ui/UIPlayerIcon.h
-/app/ui/UIResponder.h
 /app/ui/UITouchBarListener.h
 /app/ui/UITouchBarView.h
-/app/ui/UIView.h
 /app/util/Controller.h
 /app/util/G2DUtil.h
 /app/util/LytUtil.h
