@@ -19,5 +19,6 @@ public:
     virtual ~Manager();
 };
 //! 0x00430134 _ZN6gflnet7ManagerD0Ev
+//! 0x00430150 _ZN6gflnet7ManagerD1Ev
 Manager::~Manager() {}
 }

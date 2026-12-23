@@ -427,6 +427,11 @@ extern "C" void sub_00271034(Reader& reader, Unk_ReplyContext* context) {
     ReadResult<Unk_Result00264340>(reader, context, 0);
 }
 
+//! 0x002810B8 sub_002810B8
+extern "C" void sub_002810B8(Reader& reader, Unk_ReplyContext* context) {
+    ReadResult<Unk_Result0026950C>(reader, context, 0);
+}
+
 //! 0x00282290 sub_00282290
 extern "C" void sub_00282290(Reader& reader, Unk_ReplyContext* context) {
     ReadResult<Unk_Result0026950C>(reader, context, 0);

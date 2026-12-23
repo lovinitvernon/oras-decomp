@@ -9,6 +9,7 @@ public:
     virtual void vf2();
 };
 
+//! 0x005343EC _ZN2nn3nex20PseudoGlobalVariableINS0_39AuthenticationFoundationDDLDeclarationsEED0Ev set=fpreg
 //! 0x00534498 _ZN2nn3nex20PseudoGlobalVariableINS0_39AuthenticationFoundationDDLDeclarationsEED1Ev set=fpreg
 template class PseudoGlobalVariable<AuthenticationFoundationDDLDeclarations>;
 

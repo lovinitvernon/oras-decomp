@@ -11,6 +11,7 @@ namespace nn {
 namespace nex {
 
 class Unk_Value_00182C30;
+class Unk_Value_00562864;
 class Unk_Value_00553438;
 class Unk_Value_00559B8C;
 class Unk_Value_0055A590;
@@ -20,6 +21,7 @@ class Unk_Value_00567C78;
 class Unk_Value_005693C4;
 
 typedef MapTree<u32, Unk_Value_00182C30*>::Type Map_00182C30;
+typedef MapTree<u32, Unk_Value_00562864*>::Type Map_00562864;
 typedef MapTree<u32, Unk_Value_00553438*>::Type Map_00553438;
 typedef MapTree<u32, Unk_Value_00559B8C*>::Type Map_00559B8C;
 typedef MapTree<u32, Unk_Value_0055A590*>::Type Map_0055A590;
@@ -62,3 +64,5 @@ template Map_00567C78::iterator Map_00567C78::erase(Map_00567C78::iterator);
 
 //! 0x005693C4 _ZN4__rw9__rb_treeIjSt4pairIKjPN2nn3nex18Unk_Value_005693C4EENS_11__select1stIS7_jEESt4lessIjENS4_12MemAllocatorIS7_EEE5eraseENS_14__rw_tree_iterIS7_iPS7_RS7_NS_17__rw_rb_tree_nodeISD_S7_jS9_EEEE
 template Map_005693C4::iterator Map_005693C4::erase(Map_005693C4::iterator);
+//! 0x00562864 _ZN4__rw9__rb_treeIjSt4pairIKjPN2nn3nex18Unk_Value_00562864EENS_11__select1stIS7_jEESt4lessIjENS4_12MemAllocatorIS7_EEE5eraseENS_14__rw_tree_iterIS7_iPS7_RS7_NS_17__rw_rb_tree_nodeISD_S7_jS9_EEEE
+template Map_00562864::iterator Map_00562864::erase(Map_00562864::iterator);

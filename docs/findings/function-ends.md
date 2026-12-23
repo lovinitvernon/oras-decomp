@@ -20,3 +20,19 @@ from 48,608 to 48,353 counted functions. Matched with the new ends: `0x0015047C`
 
 **Left:** some 160 more functions that run into the next start. A table of pointers or code holds the start's
 address, or code in between stays unread, or the code is hand-written.
+
+## The functions tried first
+
+Of the 184, most of those up to 300 bytes were read on 23 Dec 2026. 25 of them match now, and
+two longer map functions of NEX (`0x005601BC`, `0x00562864`). Still open, nearest first:
+
+- `0x003B07FC`, `0x00363238`, `0x003332FC`, `0x00170A28`: match only with part or all of the body
+  in a helper that has no other reason, so they are not recorded.
+- `0x002B0000`: 2 of 41 words, the register of a flag that is set and then tested.
+- `0x002F7444`: 2 of 24 words with fpreg, the order of two arguments of a constructor.
+- `0x00250058`: 4 of 22 words, where a zero is loaded.
+- `0x004E8790`: 6 of 23 words, registers of a search loop.
+- `0x00127950`, `0x00331108`: all words agree; the base constructor `0x001364F0` has no name in
+  `symbols.txt`, so `tools/match.py` says `MATCH?`.
+- `0x00550EF0`: the insertion step of a set of `nn::nex::InetAddress`; the order compares the
+  address and the port as one signed 64-bit number. 94 of 232 words, registers.

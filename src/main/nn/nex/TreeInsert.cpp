@@ -50,6 +50,7 @@ typedef std::map<u16, Unk_Value_0018A03C*, std::less<u16>, MemAllocator<MapTree<
     StdMap_0018A03C;
 typedef MapTree<u16, Unk_Value_00568310*>::Type Map_00568310;
 typedef MapTree<u8, Unk_Value_0055F6A8*>::Type Map_0055F6A8;
+typedef MapTree<u8, u8>::Type Map_005601BC;
 typedef SetTree<Unk_Key_0017D700*>::Type Set_0017D700;
 typedef SetTree<Unk_Key_0055A224*>::Type Set_0055A224;
 typedef SetTree<Unk_Key_0055B524*>::Type Set_0055B524;
@@ -142,6 +143,10 @@ template Map_00568310::iterator Map_00568310::_C_insert(Map_00568310::_C_link_t,
 //! 0x0055F6A8 _ZN4__rw9__rb_treeIhSt4pairIKhPN2nn3nex18Unk_Value_0055F6A8EENS_11__select1stIS7_hEESt4lessIhENS4_12MemAllocatorIS7_EEE9_C_insertEPNS_17__rw_rb_tree_nodeISD_S7_hS9_EESH_RKS7_ set=fpreg
 template Map_0055F6A8::iterator Map_0055F6A8::_C_insert(Map_0055F6A8::_C_link_t, Map_0055F6A8::_C_link_t,
     const Map_0055F6A8::value_type&);
+
+//! 0x005601BC _ZN4__rw9__rb_treeIhSt4pairIKhhENS_11__select1stIS3_hEESt4lessIhEN2nn3nex12MemAllocatorIS3_EEE9_C_insertEPNS_17__rw_rb_tree_nodeISB_S3_hS5_EESF_RKS3_ set=fpreg
+template Map_005601BC::iterator Map_005601BC::_C_insert(Map_005601BC::_C_link_t, Map_005601BC::_C_link_t,
+    const Map_005601BC::value_type&);
 
 //! 0x0017D700 _ZN4__rw9__rb_treeIPN2nn3nex16Unk_Key_0017D700ES4_NS_7__identIS4_S4_EESt4lessIS4_ENS2_12MemAllocatorIS4_EEE9_C_insertEPNS_17__rw_rb_tree_nodeISA_S4_S4_S6_EESE_RKS4_ set=fpreg
 template Set_0017D700::iterator Set_0017D700::_C_insert(Set_0017D700::_C_link_t, Set_0017D700::_C_link_t,
