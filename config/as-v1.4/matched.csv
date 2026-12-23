@@ -13102,6 +13102,7 @@ code.bin:0x0040B000,sub_0040B000,src/main/unsorted/sub_0040B000.cpp,6c07e1a58db4
 code.bin:0x0040F5E8,Unk_main_vtable_005DF704D0Ev,src/main/unsorted/DeletingDtors.cpp,1a70b0a0140c2744
 0x0040F5EC,sub_0040F5EC,src/main/generated/tiny_003.cpp,ff4799fd494af5a2
 0x0040F724,sub_0040F724,src/main/generated/tiny_003.cpp,edcc88f49d9758f4
+0x00410074,sub_00410074,src/main/unsorted/sub_00410074.cpp,03e93540089adfb2
 0x004107C4,sub_004107C4,src/main/unsorted/sub_004107C4.cpp,9419d2ff0b45ef18
 0x004107D8,sub_004107D8,src/main/generated/tiny_003.cpp,e2d85c140944f111
 0x004107E4,sub_004107E4,src/main/generated/tiny_003.cpp,10b2ee2621d6c71d
@@ -13353,6 +13354,7 @@ code.bin:0x0042D780,Unk_main_vtable_005DFE10D0Ev,src/main/unsorted/DeletingDtors
 0x0042FDD4,sub_0042FDD4,src/main/generated/tiny_004.cpp,17598a2a052dcc2c
 0x0042FDD8,_ZN6gflnet4wifi17WifiConnectThreadD0Ev,src/main/gflnet/wifi/WifiConnectThread.cpp,1bbe806acc437431
 0x0042FDFC,_ZN6gflnet4wifi17WifiConnectThreadD1Ev,src/main/gflnet/wifi/WifiConnectThread.cpp,74b702dee437844d
+0x00430060,sub_00430060,src/main/unsorted/sub_00430060.cpp,8114176e5bd97dff
 0x00430108,sub_00430108,src/main/gflnet/Manager.cpp,7d6e9049d738e0c9
 0x00430134,_ZN6gflnet7ManagerD0Ev,src/main/gflnet/Manager_dtor.cpp,c6cfcb610417efba
 0x00430150,_ZN6gflnet7ManagerD1Ev,src/main/gflnet/Manager_dtor.cpp,75e2fc0d9d24ff9e
@@ -14123,6 +14125,7 @@ code.bin:0x00467BDC,sub_00467BDC,src/main/unsorted/sub_00467BDC.cpp,729997741ed8
 0x00471848,sub_00471848,src/main/generated/tiny_004.cpp,271e1d995bbe25a7
 0x00472314,sub_00472314,src/main/generated/tiny_004.cpp,cb251a656f08813b
 0x004725FC,sub_004725FC,src/main/generated/tiny_004.cpp,31620967ab1a2b16
+0x004759A4,sub_004759A4,src/main/unsorted/sub_004759A4.cpp,8717bef77121c86b
 0x00475C74,sub_00475C74,src/main/generated/tiny_004.cpp,5a00c15d2b1fb4c2
 0x00475E1C,sub_00475E1C,src/main/generated/tiny_004.cpp,6256397b7936852b
 0x00475E4C,sub_00475E4C,src/main/generated/tiny_004.cpp,f2a2ebe6f63c56ef
@@ -14469,6 +14472,7 @@ code.bin:0x004AFD00,sub_004AFD00,src/main/unsorted/sub_004AFD00.cpp,05fdfdbbc1ff
 code.bin:0x004AFD08,sub_004AFD08,src/main/unsorted/sub_004AFD08.cpp,e54156a3e1400757
 code.bin:0x004AFD38,sub_004AFD38,src/main/unsorted/sub_004AFD38.cpp,867d86119688ca61
 code.bin:0x004AFD8C,sub_004AFD8C,src/main/unsorted/sub_004AFD8C.cpp,717a92b9a9b84192
+0x004B0038,_ZN2nn3nex23_DDL_AuthenticationInfo3vf6EPNS0_7MessageE,src/main/nn/nex/_DDL_AuthenticationInfo_004B0038.cpp,679e6341bf6423ce
 0x004B00F4,sub_004B00F4,src/main/unsorted/Twins.cpp,c37916d14b381a88
 0x004B01D0,sub_004B01D0,src/main/unsorted/sub_004B01D0.cpp,32a45694452ff689
 code.bin:0x004B0220,sub_004B0220,src/main/unsorted/sub_004B0220.cpp,7319e97efbbe77f2
@@ -14691,6 +14695,7 @@ code.bin:0x004BF06C,sub_004BF06C,src/main/unsorted/sub_004BF06C.cpp,af8ec0181616
 0x004BFD60,sub_004BFD60,src/main/generated/tiny_005.cpp,8bfda231dcbbbecd
 code.bin:0x004BFF7C,sub_004BFF7C,src/main/unsorted/sub_004BFF7C.cpp,45f331990a03a4e1
 code.bin:0x004BFF84,sub_004BFF84,src/main/unsorted/sub_004BFF84.cpp,edd68c8df32b46e0
+0x004BFF8C,sub_004BFF8C,src/main/unsorted/sub_004BFF8C.cpp,f5530d00217dc4f8
 0x004C0074,sub_004C0074,src/main/unsorted/sub_004C0074.cpp,bf84c9541005c543
 0x004C0220,_ZN2nw3snd8internal21PlayerHeapDataManager7Handle3Ej,src/main/unsorted/PlayerHeapDataManager_004C0220.cpp,eb241aaebbfc905f
 0x004C027C,sub_004C027C,src/main/generated/tiny_005.cpp,69d815600291e9e4
@@ -15011,6 +15016,7 @@ code.bin:0x004CF3A8,sub_004CF3A8,src/main/unsorted/sub_004CF3A8.cpp,1fbfea40365e
 code.bin:0x004CF3B0,sub_004CF3B0,src/main/unsorted/sub_004CF3B0.cpp,1effb4cb5b568e1a
 0x004CF418,sub_004CF418,src/main/generated/tiny_005.cpp,46669c3befaf4b69
 0x004CF8C8,sub_004CF8C8,src/main/generated/tiny_005.cpp,c3ff08695069ad11
+0x004D0054,sub_004D0054,src/main/unsorted/sub_004D0054.cpp,7d76fdb0208db6bd
 0x004D0080,sub_004D0080,src/main/unsorted/Twins.cpp,dec999997f7fb3a4
 code.bin:0x004D0294,sub_004D0294,src/main/unsorted/sub_004D0294.cpp,c4a4d7aafa229e81
 code.bin:0x004D029C,sub_004D029C,src/main/unsorted/sub_004D029C.cpp,815a68084315783f

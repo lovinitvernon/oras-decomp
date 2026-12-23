@@ -64,3 +64,14 @@ those beside them, inside 22 functions; each function was walked to its end in b
 hid, or that stood inside another function, are in: `0x00410074`, `0x00430060`, `0x0049F820`, `0x0049FC00`,
 `0x004759C4`. **Open:** `0x004C0070` is ARM, but the table has it as Thumb, and `0x004C0074` is inside it. The tables
 now have 48,187 counted functions.
+
+**The 26 with new ends, first pass** (23 Dec 2026): `0x00410074`, `0x00430060`, `0x004759A4`, `0x004B0038`,
+`0x004BFF8C` and `0x004D0054` match. Near misses (words that differ, best form so far):
+- `0x0041FEE8`: 66 of 121, fpreg. A class made in place; its constructor takes the owner and the address of the
+  owner's member at +8, and the base's constructor sets the flag at +0x28. Left: the order of a few stores.
+- `0x0042FE14`: 69 of 147, fpreg. Left: a copy of `this` before the call of `0x003AB610`.
+- `0x0040FEA0`: 53 of 117. The two paths and the buffer (+0x34, +0x38) are structures passed by value; the calls of
+  one-instruction getters were replaced by the linker (`0x004B2ABC`, `0x004BEE0C`; the one at +0x28 has no copy left).
+- `0x004F0020`, with `0x0033114C` and `0x003311A4` (one destructor): the game keeps `this` in r4, ours does not.
+- `0x0044FFC4`, `0x0043FF50`: the shape is known, most words still differ.
+- `0x0053FF90` uses the VFP registers as only hand-written code does; `0x004CFFF4` may be the same.

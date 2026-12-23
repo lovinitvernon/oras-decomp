@@ -13099,6 +13099,7 @@ code.bin:0x0040B000,sub_0040B000,src/main/unsorted/sub_0040B000.cpp,4b95c1c776c2
 code.bin:0x0040F5E8,Unk_main_vtable_005DF704D0Ev,src/main/unsorted/DeletingDtors.cpp,9a82fb641265bd6a
 0x0040F5EC,sub_0040F5EC,src/main/generated/tiny_003.cpp,2a0d7a782ec16fe2
 0x0040F724,sub_0040F724,src/main/generated/tiny_003.cpp,4670f376bcf47706
+0x00410074,sub_00410074,src/main/unsorted/sub_00410074.cpp,b90427874464f475
 0x004107C4,sub_004107C4,src/main/unsorted/sub_004107C4.cpp,0ce6b16b19a8faa3
 0x004107D8,sub_004107D8,src/main/generated/tiny_003.cpp,276509898bbfec1f
 0x004107E4,sub_004107E4,src/main/generated/tiny_003.cpp,972db1401bc06192
@@ -13350,6 +13351,7 @@ code.bin:0x0042D780,Unk_main_vtable_005DFE10D0Ev,src/main/unsorted/DeletingDtors
 0x0042FDD4,sub_0042FDD4,src/main/generated/tiny_004.cpp,d480080cd50be046
 0x0042FDD8,_ZN6gflnet4wifi17WifiConnectThreadD0Ev,src/main/gflnet/wifi/WifiConnectThread.cpp,dea56a947fd1fcd7
 0x0042FDFC,_ZN6gflnet4wifi17WifiConnectThreadD1Ev,src/main/gflnet/wifi/WifiConnectThread.cpp,964691b531a417ae
+0x00430060,sub_00430060,src/main/unsorted/sub_00430060.cpp,a41a4e7d744655a1
 0x00430108,sub_00430108,src/main/gflnet/Manager.cpp,8bb3da1786fb8501
 0x00430134,_ZN6gflnet7ManagerD0Ev,src/main/gflnet/Manager_dtor.cpp,c03960b41fab321b
 0x00430150,_ZN6gflnet7ManagerD1Ev,src/main/gflnet/Manager_dtor.cpp,7e2d3692ec18c112
@@ -14120,6 +14122,7 @@ code.bin:0x00467BDC,sub_00467BDC,src/main/unsorted/sub_00467BDC.cpp,90a8fbf83861
 0x00471848,sub_00471848,src/main/generated/tiny_004.cpp,e0df11db180bb78d
 0x00472314,sub_00472314,src/main/generated/tiny_004.cpp,2beae4ff59292370
 0x004725FC,sub_004725FC,src/main/generated/tiny_004.cpp,086c3570dc6614ca
+0x004759A4,sub_004759A4,src/main/unsorted/sub_004759A4.cpp,1ac7377e0264e8c8
 0x00475C74,sub_00475C74,src/main/generated/tiny_004.cpp,4e8e027f1de483e3
 0x00475E1C,sub_00475E1C,src/main/generated/tiny_004.cpp,99ef77bcb07737d2
 0x00475E4C,sub_00475E4C,src/main/generated/tiny_004.cpp,688626741be9f49f
@@ -14466,6 +14469,7 @@ code.bin:0x004AFD00,sub_004AFD00,src/main/unsorted/sub_004AFD00.cpp,e39213d17c95
 code.bin:0x004AFD08,sub_004AFD08,src/main/unsorted/sub_004AFD08.cpp,849a22b7c3722bb6
 code.bin:0x004AFD38,sub_004AFD38,src/main/unsorted/sub_004AFD38.cpp,933ad3569d25f8cb
 code.bin:0x004AFD8C,sub_004AFD8C,src/main/unsorted/sub_004AFD8C.cpp,4fcffb269887de5e
+0x004B0038,_ZN2nn3nex23_DDL_AuthenticationInfo3vf6EPNS0_7MessageE,src/main/nn/nex/_DDL_AuthenticationInfo_004B0038.cpp,cbdfc83c2518afed
 0x004B00F4,sub_004B00F4,src/main/unsorted/Twins.cpp,a75e39863612ac81
 0x004B01D0,sub_004B01D0,src/main/unsorted/sub_004B01D0.cpp,9de4d350c40ec25a
 code.bin:0x004B0220,sub_004B0220,src/main/unsorted/sub_004B0220.cpp,785ed31bc66c983b
@@ -14688,6 +14692,7 @@ code.bin:0x004BF06C,sub_004BF06C,src/main/unsorted/sub_004BF06C.cpp,5c5e08e05dbd
 0x004BFD60,sub_004BFD60,src/main/generated/tiny_005.cpp,916a10dabcda26a5
 code.bin:0x004BFF7C,sub_004BFF7C,src/main/unsorted/sub_004BFF7C.cpp,e01c1a25930952f3
 code.bin:0x004BFF84,sub_004BFF84,src/main/unsorted/sub_004BFF84.cpp,d1ce3e0026289eda
+0x004BFF8C,sub_004BFF8C,src/main/unsorted/sub_004BFF8C.cpp,e86261b6b197e230
 0x004C0074,sub_004C0074,src/main/unsorted/sub_004C0074.cpp,406047a31adb6bee
 0x004C0220,_ZN2nw3snd8internal21PlayerHeapDataManager7Handle3Ej,src/main/unsorted/PlayerHeapDataManager_004C0220.cpp,2e58793e2e24575d
 0x004C027C,sub_004C027C,src/main/generated/tiny_005.cpp,7f1eb2cddbffd7c5
@@ -15008,6 +15013,7 @@ code.bin:0x004CF3A8,sub_004CF3A8,src/main/unsorted/sub_004CF3A8.cpp,f583c59a3ce1
 code.bin:0x004CF3B0,sub_004CF3B0,src/main/unsorted/sub_004CF3B0.cpp,acc7824fb9abdf25
 0x004CF418,sub_004CF418,src/main/generated/tiny_005.cpp,558adf220909f6ab
 0x004CF8C8,sub_004CF8C8,src/main/generated/tiny_005.cpp,0d1b10a2107da46c
+0x004D0054,sub_004D0054,src/main/unsorted/sub_004D0054.cpp,22bb0ba736a8b439
 0x004D0080,sub_004D0080,src/main/unsorted/Twins.cpp,25927b69c3463a4e
 code.bin:0x004D0294,sub_004D0294,src/main/unsorted/sub_004D0294.cpp,3732e7d5dabcb50d
 code.bin:0x004D029C,sub_004D029C,src/main/unsorted/sub_004D029C.cpp,d825d6365adcc91a
