@@ -446,3 +446,7 @@ DllTrainingAppManager 00000484  # 000002C8 ends before it; 1 reference from outs
 DllTrialDownload 00005744  # 000054FC ends before it; 2 references from outside (bl at 00001080, b at 000035CC); it walks to its own exit
 DllTrialHouseResult 00001848  # 00001578 ends before it; 2 references from outside (b at 000007B0, b at 00000CCC); it walks to its own exit
 DllUSGymFire 0000034C  # 00000334 ends before it; 1 reference from outside (b at 00000838); it walks to its own exit
+# 3 second functions inside entries with a jump table or a removed call (owner-approved, 22 Dec 2026)
+code.bin 00152C98  # 00152C90 (a load and a tail call the linker removed) falls into it; no reference from outside; its own jump table and exit follow, and a source matches from here to the next start
+DllBoxSearch 00004818  # 00004790 ends in a tail call the linker removed; 1 reference from outside (b at 00004454) and one from the entry before; it saves its registers first
+DllNuts 000012D0  # 000011C0 ends with a tail call to it (b at 000012C8) and its literal pool; it saves its registers first

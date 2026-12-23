@@ -132,8 +132,10 @@ smallest first; the ones left are listed below.
 - Not written yet: `0x001F9B78`, `0x00393BD0`, `0x0041B9B8`, `DllPssMessageWindow:0x000003DC`, `DllBattle:0x000D0434`,
   `DllContest:0x0000E7BC`, `DllBattle:0x00010A08`, `DllBattle:0x00010C5C`, `DllBattle:0x000359A4`,
   `DllField:0x000D2998`, `DllTrialDownload:0x000054FC`.
-- Three ranges seem to hold two functions each, with a second one starting inside: `0x00152C90` (at `0x00152C98`),
-  `DllBoxSearch:0x00004790` (at `0x00004818`), `DllNuts:0x000011C0` (at `0x000012D0`). The table is unchanged.
+- Three entries held two functions each and were split (owner-approved): `0x00152C98`, `DllBoxSearch:0x00004818` and
+  `DllNuts:0x000012D0` are starts now. Five of the six match; `DllNuts:0x000011C0` is open (which registers hold the
+  constants 1 and 2). In `0x00152C98` the kind had to be a template parameter of the lookup, not an argument, for
+  the constant 1 to be shared, and the lookup ends in a `?:`.
 - Left out: `0x00118054` (system instructions), `0x001F9D40` (a library assert), `0x00300E00`.
 
 ## Open

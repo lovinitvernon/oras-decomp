@@ -2098,7 +2098,8 @@ code.bin,00152BAC,00152BBC,16,arm,-,,,,,game?
 code.bin,00152BBC,00152BFC,64,arm,-,,,,,game?
 code.bin,00152BFC,00152C50,84,arm,-,,,,,game?
 code.bin,00152C50,00152C90,60,arm,-,,,,,game?
-code.bin,00152C90,00152E24,404,arm,-,,,,,game?
+code.bin,00152C90,00152C98,8,arm,-,,,,,game?
+code.bin,00152C98,00152E24,396,arm,-,,,,,game?
 code.bin,00152E24,00152EE0,188,arm,-,,,,,game?
 code.bin,00152EE0,00152EFC,28,arm,-,,,,,game?
 code.bin,00152EFC,00152F24,40,arm,-,,,,,game?
@@ -35184,7 +35185,8 @@ DllBoxSearch,00003FB0,000046C4,1812,arm,-,,,,,game?
 DllBoxSearch,000046C4,000046E4,32,arm,-,,app::box_search::MainSystem,5,~MainSystem,game
 DllBoxSearch,000046E4,00004700,24,arm,-,,app::box_search::MainSystem,4,~MainSystem,game
 DllBoxSearch,00004700,00004790,140,arm,-,,,,,game?
-DllBoxSearch,00004790,0000491C,384,arm,-,,,,,game?
+DllBoxSearch,00004790,00004818,136,arm,-,,,,,game?
+DllBoxSearch,00004818,0000491C,248,arm,-,,,,,game?
 DllBoxSearch,0000491C,00004A2C,272,arm,-,,,,,game?
 DllBoxSearch,00004A2C,00004D20,756,arm,-,,,,,game?
 DllBoxSearch,00004D20,00004E18,248,arm,-,,,,,game?
@@ -52360,7 +52362,8 @@ DllNuts,00000E34,00000FD4,416,arm,-,,,,,game?
 DllNuts,00000FD4,00001134,352,arm,-,,,,,game?
 DllNuts,00001134,0000117C,72,arm,-,,app::nuts2::BackgroundRear,1,~BackgroundRear,game
 DllNuts,0000117C,000011C0,64,arm,-,,app::nuts2::BackgroundRear,0,~BackgroundRear,game
-DllNuts,000011C0,000013F8,560,arm,-,,,,,game?
+DllNuts,000011C0,000012D0,268,arm,-,,,,,game?
+DllNuts,000012D0,000013F8,288,arm,-,,,,,game?
 DllNuts,000013F8,000017F8,1024,arm,-,,,,,game?
 DllNuts,000017F8,00001AB0,696,arm,-,,,,,game?
 DllNuts,00001AB0,00001B38,136,arm,-,,app::nuts2::BackgroundFront,1,~BackgroundFront,game

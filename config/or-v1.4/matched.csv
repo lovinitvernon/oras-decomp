@@ -2086,6 +2086,8 @@ DllBoxSearch:0x00002378,f_DllBoxSearch_00002378,src/DllBoxSearch/generated/tiny_
 DllBoxSearch:0x00003484,f_DllBoxSearch_00003484,src/DllBoxSearch/generated/tiny_000.cpp,f04c4c45f2fcdc74
 DllBoxSearch:0x000046C4,_ZN3app10box_search10MainSystemD0Ev,src/DllBoxSearch/app/box_search/MainSystem.cpp,4e7a96eae96da8e1
 DllBoxSearch:0x000046E4,_ZN3app10box_search10MainSystemD1Ev,src/DllBoxSearch/app/box_search/MainSystem_dtor.cpp,477943996d58cb35
+DllBoxSearch:0x00004790,f_DllBoxSearch_00004790,src/DllBoxSearch/unsorted/SettingChange_00004790.cpp,150fff321e8fe9db
+DllBoxSearch:0x00004818,f_DllBoxSearch_00004818,src/DllBoxSearch/unsorted/SettingChange_00004790.cpp,4a8104643fb205d2
 DllBoxSearch:0x00004FB0,f_DllBoxSearch_00004FB0,src/DllBoxSearch/unsorted/f_DllBoxSearch_00004FB0.cpp,89e8cbde3bb95a57
 DllBoxSearch:0x000051E4,f_DllBoxSearch_000051E4,src/DllBoxSearch/generated/tiny_000.cpp,29228b78e2c14ba6
 DllBoxSearch:0x000051F8,f_DllBoxSearch_000051F8,src/DllBoxSearch/generated/tiny_000.cpp,cb18614451487f1a
@@ -6018,6 +6020,7 @@ DllNumberInput:0x00001AFC,f_DllNumberInput_00001AFC,src/DllNumberInput/unsorted/
 DllNumberInput:0x00001B28,f_DllNumberInput_00001B28,src/DllNumberInput/nn/ro/ModuleControl.cpp,37332d4b1effa0d4
 DllNuts:0x00000CE4,f_DllNuts_00000CE4,src/DllNuts/generated/tiny_000.cpp,fc137463289b3fdf
 DllNuts:0x0000117C,_ZN3app5nuts214BackgroundRearD1Ev,src/DllNuts/app/nuts2/BackgroundRear.cpp,e4f52b79a169d48e
+DllNuts:0x000012D0,f_DllNuts_000012D0,src/DllNuts/unsorted/f_DllNuts_000012D0.cpp,17af2cc25e418a42
 DllNuts:0x00002DFC,f_DllNuts_00002DFC,src/DllNuts/generated/tiny_000.cpp,8486fbecc501a09a
 DllNuts:0x00002E00,f_DllNuts_00002E00,src/DllNuts/generated/tiny_000.cpp,bee7fe76490df4fb
 DllNuts:0x000031A8,f_DllNuts_000031A8,src/DllNuts/generated/tiny_000.cpp,894b5fd570871159
@@ -8949,6 +8952,8 @@ code.bin:0x0013F964,sub_0013F964,src/main/unsorted/sub_0013F964.cpp,d51779e92235
 0x00152B90,_ZNK2nn3nex9Flagged049GetIfFlagEv,src/main/nn/nex/NexCore.cpp,4a0aebdc143bc767
 0x00152BAC,_ZNK2nn3nex11PtrHolder085DerefEv,src/main/nn/nex/NexCore.cpp,417f7084bfe22ca1
 0x00152C50,sub_00152C50,src/main/unsorted/SwitchFunctions.cpp,7aabc1d80b6c5aa1
+0x00152C90,sub_00152C90,src/main/unsorted/IdLookup_00152C90.cpp,c420a4cd1350f734
+0x00152C98,sub_00152C98,src/main/unsorted/IdLookup_00152C90.cpp,37752ce22d473fc6
 0x00152F40,_ZN2nn3nex17LockedBlockReader10ReadByte14Ev,src/main/nn/nex/NexCore.cpp,ba142b9cb938ecd2
 0x00152F6C,_ZN2nn3nex17LockedBlockReader10ReadByte19Ev,src/main/nn/nex/NexCore.cpp,82bc5b02a486b369
 0x00152F98,_ZN2nn3nex17LockedBlockReader10ReadByte17Ev,src/main/nn/nex/NexCore.cpp,ea7f3afa3fed5520
