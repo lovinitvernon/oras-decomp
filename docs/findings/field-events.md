@@ -19,8 +19,8 @@ The class names are the game's (`vtables.csv`); every other name is a guess.
 
 ## State
 
-- 21 of the 27 functions that take nothing from another module match in both games in a trial that knew six names
-  (constructors) that `symbols.txt` does not have. They are not in `src/` until the owner approves the names.
+- 21 of the 27 functions that take nothing from another module match in both games (`src/DllField/field/`, one in
+  `app/battle_house/`), with six constructors named in `symbols.txt` (owner-approved, 23 Dec 2026).
 - Open: `DllField:0x0006146C`, `0x0001880C` (drafted, most words differ); `0x0005B8F4`, `0x00055060`, `0x0001F41C`,
   `0x00019564` (not drafted).
 - The other 50 (22,324 B) take a vtable or a global from another program, which the check never confirms:
