@@ -11666,6 +11666,8 @@ code.bin:0x00330DF4,Unk_main_vtable_005DC5ACD2Ev,src/main/unsorted/Structors.cpp
 0x00331070,_ZN2nw3snd8internal21PlayerHeapDataManager7Handle2Ejj,src/main/unsorted/PlayerHeapDataManager_00331070.cpp,cba1930fc8d87b2c
 0x003310DC,sub_003310DC,src/main/generated/tiny_002.cpp,1372a58a024d5361
 0x00331108,_ZN2nw3snd8internal21PlayerHeapDataManagerC1Ev,src/main/nw/snd/internal/PlayerHeapDataManager_ctor.cpp,19c41bbd37fd40e1
+0x0033114C,_ZN2nw3snd8internal21PlayerHeapDataManagerD0Ev,src/main/nw/snd/internal/PlayerHeapDataManager_dtor.cpp,cfb65b72b7b6f785
+0x003311A4,_ZN2nw3snd8internal21PlayerHeapDataManagerD1Ev,src/main/nw/snd/internal/PlayerHeapDataManager_dtor.cpp,38a59e4300a659fa
 0x00331458,sub_00331458,src/main/generated/tiny_002.cpp,63ba776d2ccabaec
 0x0033147C,sub_0033147C,src/main/generated/tiny_002.cpp,c138e83a5934553f
 code.bin:0x00331490,Unk_main_vtable_005DC62CD0Ev,src/main/unsorted/Structors.cpp,0c0b455f1f472be0
@@ -13840,6 +13842,7 @@ code.bin:0x00460ACC,sub_00460ACC,src/main/unsorted/sub_00460ACC.cpp,c5fff59f0a4c
 0x00460E70,sub_00460E70,src/main/generated/tiny_004.cpp,4f0cdcc1095633c2
 0x00460EA0,sub_00460EA0,src/main/generated/tiny_004.cpp,8d40b1a3ef466408
 0x00460F70,sub_00460F70,src/main/generated/tiny_004.cpp,071b0deb792b86cc
+0x0046108C,sub_0046108C,src/main/unsorted/sub_0046108C.cpp,7552dae853cc724b
 0x004613E4,sub_004613E4,src/main/generated/tiny_004.cpp,b553e9edcad654b7
 0x0046142C,sub_0046142C,src/main/generated/tiny_004.cpp,38f5f0277478254b
 code.bin:0x00461530,sub_00461530,src/main/unsorted/sub_00461530.cpp,a87f0a994a6dd088
@@ -14130,6 +14133,7 @@ code.bin:0x00467BDC,sub_00467BDC,src/main/unsorted/sub_00467BDC.cpp,729997741ed8
 0x00475E1C,sub_00475E1C,src/main/generated/tiny_004.cpp,6256397b7936852b
 0x00475E4C,sub_00475E4C,src/main/generated/tiny_004.cpp,f2a2ebe6f63c56ef
 0x004762A4,sub_004762A4,src/main/generated/tiny_004.cpp,4c4dc32f133ce7a6
+0x004762C0,sub_004762C0,src/main/unsorted/sub_004762C0.cpp,3089c71db0799ced
 0x00476308,sub_00476308,src/main/generated/tiny_004.cpp,fcc4c226ee1c494f
 0x00476B0C,sub_00476B0C,src/main/generated/tiny_004.cpp,c71d200660425d5f
 0x00476EB8,sub_00476EB8,src/main/generated/tiny_004.cpp,3fd3092481c96a67
@@ -15525,6 +15529,7 @@ code.bin:0x004EEB6C,sub_004EEB6C,src/main/unsorted/sub_004EEB6C.cpp,15a21206e0d9
 0x004EFF04,sub_004EFF04,src/main/unsorted/sub_004EFF04.cpp,106fb45b5de32c0a
 0x004EFF28,_ZThn12_N2nw3snd16SoundDataManager6DeleteEv,src/main/unsorted/SoundDataManager_004EFF28.cpp,01435225ef8455b8
 0x004EFF3C,sub_004EFF3C,src/main/generated/tiny_005.cpp,c1b5bed7e1699648
+0x004F0020,_ZThn12_N2nw3snd8internal21PlayerHeapDataManagerD1Ev,src/main/nw/snd/internal/PlayerHeapDataManager_dtor.cpp,69754dbee01656ac
 0x004F0074,_ZThn12_N6netapp3pss18PssBeaconResponder7Handle2Ej,src/main/unsorted/PssBeaconResponder_004F0074.cpp,7c2cf5f562ea24b8
 0x004F00B4,_ZThn12_N2nw3snd16SoundDataManager7Handle4Ej,src/main/unsorted/SoundDataManager_004BED50.cpp,08e5063aa8bc2375
 0x004F0118,sub_004F0118,src/main/generated/tiny_005.cpp,f40f1e9ced632642

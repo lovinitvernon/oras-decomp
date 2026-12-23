@@ -72,6 +72,16 @@ now have 48,187 counted functions.
 - `0x0042FE14`: 69 of 147, fpreg. Left: a copy of `this` before the call of `0x003AB610`.
 - `0x0040FEA0`: 53 of 117. The two paths and the buffer (+0x34, +0x38) are structures passed by value; the calls of
   one-instruction getters were replaced by the linker (`0x004B2ABC`, `0x004BEE0C`; the one at +0x28 has no copy left).
-- `0x004F0020`, with `0x0033114C` and `0x003311A4` (one destructor): the game keeps `this` in r4, ours does not.
 - `0x0044FFC4`, `0x0043FF50`: the shape is known, most words still differ.
 - `0x0053FF90` uses the VFP registers as only hand-written code does; `0x004CFFF4` may be the same.
+
+**Setters and getters the linker wrote over their calls, in older near misses** (23 Dec 2026). The sign is a load
+or store through r0 right after r0 was set up as if for a call (`add r0, r4, #n`, `mov r0, r5`). A scan of 82 open
+near misses found eight with it. Written as real calls of a function that is only that instruction:
+- `0x004F0020`, `0x0033114C`, `0x003311A4` (the destructor of `PlayerHeapDataManager`; setter `0x00364398`) and
+  `0x0046108C` (getter `0x0042215C`) match. So does `0x004762C0`, found on the way.
+- `0x00475E5C`: the setter (`0x003A7FE0`) is settled. Left, 10 of 87 words: the inlined copy of `0x0046FDF8`, which
+  reads its last table first. A local for that entry makes `0x0046FDF8` match alone, but gives other code in
+  `0x00475E5C`, so it is not the game's source and is not recorded.
+- `0x0025AC84` (getter of +0x1C), `0x00550EF0` (setter of +0xC, in the library's tree) and `0x0040FEA0` stay open.
+- 27 functions of 24 to 200 bytes that nobody has tried show the same sign.
