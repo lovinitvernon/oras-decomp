@@ -9376,6 +9376,7 @@ code.bin:0x0016ACB8,sub_0016ACB8,src/main/unsorted/sub_0016ACB8.cpp,af15804c4b5c
 0x00173214,sub_00173214,src/main/generated/tiny_000.cpp,86942d3c10d0b758
 0x00173244,sub_00173244,src/main/generated/tiny_000.cpp,4be8e36b1e3e3398
 0x00173288,2nn3nex12PacketBufferD1Ev,src/main/generated/dtors_000_part_008_1.cpp,31c407bb21abdad3
+0x00173464,sub_00173464,src/main/unsorted/sub_00173464.cpp,60703045c2737c7f
 0x00173A54,sub_00173A54,src/main/generated/tiny_000.cpp,7eb6cbea0d01604d
 0x00173A64,sub_00173A64,src/main/generated/tiny_000.cpp,c13ae9949d7738b9
 0x00174428,sub_00174428,src/main/generated/tiny_000.cpp,fc8a9e3eb935122b
@@ -9406,6 +9407,7 @@ code.bin:0x0016ACB8,sub_0016ACB8,src/main/unsorted/sub_0016ACB8.cpp,af15804c4b5c
 0x00177918,sub_00177918,src/main/unsorted/Twins.cpp,9947295a91a1d65b
 0x00177E04,sub_00177E04,src/main/generated/tiny_000.cpp,dade557f89a371fb
 0x001781A8,sub_001781A8,src/main/generated/tiny_000.cpp,fc5eaafbc3d035da
+0x00178FC0,_ZN2nn3nex15StepSequenceJob7SetStepERKNS1_4StepE,src/main/unsorted/StepSequenceJob_00178FC0.cpp,4bde16455c35bf23
 0x001792BC,_ZN2nn3nex17Unk_ProtocolTable12sub_001792BCEtPNS0_14ClientProtocolE,src/main/nn/nex/ProtocolTable.cpp,7c7d06d59199f8f1
 0x001797E4,sub_001797E4,src/main/generated/tiny_000.cpp,802e67892034dd6f
 0x00179A88,sub_00179A88,src/main/generated/tiny_000.cpp,e945a54b22b82b4c
@@ -10408,6 +10410,7 @@ code.bin:0x0027B550,sub_0027B550,src/main/unsorted/sub_0027B550.cpp,5599b705e22b
 code.bin:0x0027B558,sub_0027B558,src/main/unsorted/sub_0027B558.cpp,cd3914e1d5ef9823
 0x0027B560,sub_0027B560,src/main/generated/tiny_001.cpp,3af1a847d952ffb4
 0x0027B614,sub_0027B614,src/main/generated/tiny_001.cpp,02382883c4558408
+0x0027B618,_ZN7Unk_Job12sub_0027B618Ev,src/main/unsorted/sub_0027B618.cpp,98f4663ab6470d0c
 0x0027B868,sub_0027B868,src/main/generated/tiny_001.cpp,64ffa82c2ed105a5
 0x0027B86C,sub_0027B86C,src/main/generated/tiny_001.cpp,2350781796d3d107
 0x0027B870,sub_0027B870,src/main/generated/tiny_001.cpp,a4e88b5ee1b262af
@@ -10659,6 +10662,7 @@ code.bin:0x00292D50,Unk_main_vtable_005D9A1CD2Ev,src/main/unsorted/Structors.cpp
 0x00292D64,sub_00292D64,src/main/generated/tiny_001.cpp,faa68579673b8650
 0x00292D68,sub_00292D68,src/main/generated/tiny_001.cpp,d070bece22b2b651
 0x00292FD0,sub_00292FD0,src/main/generated/tiny_001.cpp,baf66ca21ddbdbf1
+0x00292FD4,_ZN2nn3nex26_DOC_HostMigrationNotifier12sub_00292FD4EP8Unk_Call,src/main/unsorted/_DOC_HostMigrationNotifier_00292FD4.cpp,97c659d31db906d5
 0x0029308C,sub_0029308C,src/main/generated/tiny_001.cpp,47164495f65ed7c7
 0x002930A0,sub_002930A0,src/main/generated/tiny_001.cpp,676a872258ba0d3a
 0x002930A4,sub_002930A4,src/main/generated/tiny_001.cpp,4558f796b5ec5117
@@ -10891,6 +10895,7 @@ code.bin:0x002A49D8,sub_002A49D8,src/main/unsorted/sub_002A49D8.cpp,160aa9b81b55
 0x002A49E0,sub_002A49E0,src/main/generated/tiny_001.cpp,8e9b2d313167355d
 0x002A4CB8,sub_002A4CB8,src/main/generated/tiny_001.cpp,b4c76780698f9da6
 0x002A4DB8,sub_002A4DB8,src/main/generated/tiny_001.cpp,a577b03b494bc100
+0x002A5818,_ZN7Unk_Job12sub_002A5818Ev,src/main/unsorted/sub_002A5818.cpp,1abd1b57bd872121
 0x002A58F0,sub_002A58F0,src/main/unsorted/sub_002A58F0.cpp,666b23a76ebe9257
 0x002A6694,sub_002A6694,src/main/unsorted/sub_002A6694.cpp,a86f80b047622769
 0x002AAE08,sub_002AAE08,src/main/generated/tiny_001.cpp,25fa4d9ae7c1c8b6
