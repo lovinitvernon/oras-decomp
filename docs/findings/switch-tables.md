@@ -5,7 +5,8 @@ Scope: Alpha Sapphire v1.4, ARM functions of the whole program; the matches hold
 `tools/match.py` compares them since the fork's `ff4e8f5`. 1,436 entries hold a whole table (1,148,370 B);
 59 more are cut by the function table inside one (counted before the 115 ends in
 [module-copies.md](module-copies.md) were corrected). Matched: `src/main/gfl/grp/g3d/AnimationSlots.cpp`,
-`src/<program>/unsorted/SwitchValues.cpp`, `SwitchSteps.cpp`, `SwitchCases*.cpp` and `SwitchForms*.cpp`, and the battle panels in
+`src/<program>/unsorted/SwitchValues.cpp`, `SwitchSteps.cpp`, `SwitchCases*.cpp`, `SwitchForms*.cpp` and
+`SwitchTables*.cpp`, and the battle panels in
 `src/DllBattle/unsorted/PanelSteps_*.cpp`.
 
 ## What decides the code
@@ -51,6 +52,15 @@ Scope: Alpha Sapphire v1.4, ARM functions of the whole program; the matches hold
 - The order of locals decides registers: `lowest`, `total`, `highest` in `DllField:0x0005A28C`; alpha, blue, red,
   green in `0x00503058`.
 
+- **`if (kind == 3) ... else if (kind == 1) ... else if (kind == 2)`** compares in the order of the source; a `switch`
+  without a table sorts its values (`DllBattleMatch:0x0000E74C`).
+- **Few values and still a table**: write the empty cases at the end too, `case 4: break;` (seen in
+  `DllField:0x000AEFD0`, which is still open for another reason).
+- **A shared `return` in the middle of the blocks** is `default: return X;` placed first (`0x004540C4`).
+- A value read through a pointer to a pointer before a check: `u8** save = field->unk_1C;` as a local
+  (`DllField:0x0006130C`).
+- A NOP between two branches is no difference: the compiler keeps two instructions between them.
+
 ## What an inlined helper leaves behind
 
 - **An argument used twice in the helper** stays in a register: `mov r6, #0`, then `mov r3, r6` and `mov r1, r6`.
@@ -74,6 +84,14 @@ Scope: Alpha Sapphire v1.4, ARM functions of the whole program; the matches hold
   (`DllBattle:0x000C0B10`).
 - A pointer to the data behind a header is `reinterpret_cast<const u32*>(header + 1)`, which gives `ldrh rX, [r2], #4`
   (`DllBattle:0x000AB7B8`).
+
+- **Flags set through a helper** (`AddFlags(&rows[i], 0x10)`) give the row's address first, then its flags
+  (`DllContest:0x0000D7DC`). A mode and a flag stored around a loop are one helper with both as parameters
+  (`DllField:0x000CD6C4`).
+- **A zero kept in a register over a call** is a helper with that zero as a parameter, which makes the call
+  and the stores (`DllPokeList:0x00002E68`). An integer 0 with a register of its own beside a kept 0 can be
+  `SetMode(false)` with `mode ? 1 : 0` (`DllVSDemo:0x000007F4`).
+- **A `switch` whose cases `return`, followed by common code** is a helper of its own (`0x0011FD38`).
 
 ## Open
 
@@ -111,3 +129,12 @@ Scope: Alpha Sapphire v1.4, ARM functions of the whole program; the matches hold
 - `DllBattle:0x00076B00` differs only by a last word that belongs to the next function. `0x004CB458` has the shape
   of the matched `0x004CB0AC` but its entry ends too early. 43 of the unmatched entries of 40 to 420 bytes end
   before the blocks their table points at.
+- Functions of 290 to 420 bytes tried the same day. One to five instructions off: `DllBox:0x0001DC14` (an index is
+  copied after its test, not before), `0x004C1F0C` (the same with a table), `DllBattle:0x0006228C` (a position stays
+  in r1), `DllField:0x000B497C` (an object is loaded before the call's argument), `DllField:0x0005C034`,
+  `DllField:0x000AEFD0`. Six to fifteen: `0x002C6A54`, `DllBox:0x0000EF94`, `DllBattle:0x000C04E0`,
+  `DllBattle:0x000D26E8`, `DllSubScreenTutorial:0x00000B0C`, `DllField:0x0002701C`, `DllBattleMatch:0x0000B904`,
+  `DllBattleMatch:0x00006988`, `DllLangSelect:0x00000714`, `0x003B4028`, `0x00339EF8`, `DllPorocCase:0x00009474`,
+  `DllField:0x00033C2C`. Further off: `DllDendouPC:0x00001DDC`, `DllBattleMatch:0x000127F8`,
+  `DllTradelist:0x00008304`, `DllContest:0x0000277C`, `0x00521944`, `0x0031F898`, `DllColosseum:0x00002E00`,
+  `DllBattleMatch:0x00014384`, `DllBattle:0x00031648`, `0x004CE4D8`, `DllBattle:0x000ACB7C`, `DllBattle:0x0003EB90`.
