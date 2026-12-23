@@ -93,6 +93,26 @@ Scope: Alpha Sapphire v1.4, ARM functions of the whole program; the matches hold
   `SetMode(false)` with `mode ? 1 : 0` (`DllVSDemo:0x000007F4`).
 - **A `switch` whose cases `return`, followed by common code** is a helper of its own (`0x0011FD38`).
 
+## After the table correction of 22 Dec 2026
+
+62 of the 263 unmatched functions with a corrected size now match, smallest first (up to 400 bytes).
+
+- Shapes that settled one of them: a tail that several cases share is an inline function that returns the value
+  (`DllBag:0x00004BCC`); a test with `&&` that falls into the next test instead of returning on its own
+  (`DllField:0x000E6CF4`); a virtual call's result kept in a `bool` before a constant is made (`0x0038CE64`).
+- `DllField:0x000E7240` and `0x0038CDCC` take a three-word structure by value: two whole numbers and a float. With
+  three floats and a constructor the compiler stops with an internal fault.
+- Open, one to five instructions off: `DllBattle:0x000CFEC4` (which case owns the shared store),
+  `DllBattle:0x00037434` (order of two arguments), `DllField:0x000E7240` (order of two stack arguments),
+  `DllField:0x00075E84` (the state is kept in r6), `0x0035C2BC`, `0x0036D1BC`, `DllBag:0x00004B18`,
+  `DllHologramMail:0x0000652C`, `DllBattle:0x000D17D0`; `0x0047B454` differs only in r4 and r5.
+- Open, six to fifteen: `DllField:0x000CD4E4`, `DllKawaigari:0x000429EC`, `DllKawaigari:0x00042AFC`,
+  `DllLangSelect:0x00000E68`, `DllTrialHouseResult:0x00001848`, `DllBattle:0x00076B00`, `DllBattle:0x00069DB4`,
+  `0x00371690`, `DllPuzzle:0x000078AC`, `DllBattle:0x000535EC`. Further off: `DllBattle:0x0000A208`,
+  `DllBattle:0x0003567C`, `DllSangoZukan:0x0002139C`, `0x00350FC0`, `0x004DE710`, `0x00393D9C`,
+  `DllBattleVideoPlayer:0x000018D8`, `0x0005D830`.
+- Left out: `0x00118054` (system instructions), `0x001F9D40` (a library assert), `0x00300E00`.
+
 ## Open
 
 - `DllBattle:0x000ABBAC` (two levels, 696 B): right in size and in the calls; the constants' registers and two
@@ -126,8 +146,6 @@ Scope: Alpha Sapphire v1.4, ARM functions of the whole program; the matches hold
 - `DllField:0x00013D7C`, `DllField:0x00014FA8`, `DllPssPlaySelect:0x00000C48`: one family, an update that says
   whether it still runs, inlined into its caller. The game keeps the same object in two registers.
 - `0x00497EF0` and `0x00498E48`: one loader with two sets of files; at best 30 lines off, all of it registers.
-- `DllBattle:0x00076B00` was 4 bytes too long: its last word is a function of its own, `0x00076BEC`, a tail call to the
-  next one. `0x004CB458` has the shape of the matched `0x004CB0AC`.
 - Functions of 290 to 420 bytes tried the same day. One to five instructions off: `DllBox:0x0001DC14` (an index is
   copied after its test, not before), `0x004C1F0C` (the same with a table), `DllBattle:0x0006228C` (a position stays
   in r1), `DllField:0x000B497C` (an object is loaded before the call's argument), `DllField:0x0005C034`,

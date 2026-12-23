@@ -10,13 +10,13 @@ struct Unk_Anim {
     virtual void v3();
     virtual void v4();
     virtual void v5();
-    virtual void v6();
+    virtual f32 v6();
     virtual void v7();
-    virtual void v8();
+    virtual f32 v8();
     virtual void v9();
-    virtual void v10();
+    virtual f32 v10();
     virtual void v11();
-    virtual void v12();
+    virtual f32 v12();
     virtual void v13();
     virtual u32 v14();
     virtual u32 v15();
@@ -161,6 +161,81 @@ static inline void SetOnAt(T* object, u32 index, u32 on) {
     if (object->anims != 0 && index < object->anims->count) {
         SetOn(&object->anims->slots[index], on != 0);
     }
+}
+
+static inline void Call13(Unk_AnimSlot* slot) {
+    switch (slot->kind) {
+    case 0:
+        break;
+    case 1:
+        slot->anim->v13();
+        break;
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        break;
+    }
+}
+
+static inline f32 Get6(Unk_AnimSlot* slot) {
+    switch (slot->kind) {
+    case 0:
+        break;
+    case 1:
+        return slot->anim->v6();
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        break;
+    }
+    return 0.0f;
+}
+
+static inline f32 Get8(Unk_AnimSlot* slot) {
+    switch (slot->kind) {
+    case 0:
+        break;
+    case 1:
+        return slot->anim->v8();
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        break;
+    }
+    return 0.0f;
+}
+
+static inline f32 Get10(Unk_AnimSlot* slot) {
+    switch (slot->kind) {
+    case 0:
+        break;
+    case 1:
+        return slot->anim->v10();
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        break;
+    }
+    return 0.0f;
+}
+
+static inline f32 Get12(Unk_AnimSlot* slot) {
+    switch (slot->kind) {
+    case 0:
+        break;
+    case 1:
+        return slot->anim->v12();
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+        break;
+    }
+    return 0.0f;
 }
 
 static inline bool Ask14(Unk_AnimSlot* slot) {
@@ -372,6 +447,55 @@ extern "C" bool sub_004CB4BC(Unk_Object90* model, u32 index) {
 //! 0x004CB5EC sub_004CB5EC
 extern "C" bool sub_004CB5EC(Unk_Object90* model, u32 index) {
     return AskAt16(model, index);
+}
+
+//! 0x0037DCE8 sub_0037DCE8
+extern "C" void sub_0037DCE8(Unk_AnimSlots* anims, u32 index) {
+    if (index < anims->count) {
+        Call13(&anims->slots[index]);
+    }
+}
+
+//! 0x00393B90 sub_00393B90
+extern "C" void sub_00393B90(Unk_Object8C* object) {
+    CallAt9(object, 0);
+}
+
+//! 0x004CB458 sub_004CB458
+extern "C" bool sub_004CB458(Unk_Object90* model, u32 index) {
+    return AskAt15(model, index);
+}
+
+//! 0x004CA2B4 sub_004CA2B4
+extern "C" f32 sub_004CA2B4(Unk_AnimSlots* anims, u32 index) {
+    if (index < anims->count) {
+        return Get12(&anims->slots[index]);
+    }
+    return 0.0f;
+}
+
+//! 0x004CA2FC sub_004CA2FC
+extern "C" f32 sub_004CA2FC(Unk_AnimSlots* anims, u32 index) {
+    if (index < anims->count) {
+        return Get8(&anims->slots[index]);
+    }
+    return 0.0f;
+}
+
+//! 0x004CA344 sub_004CA344
+extern "C" f32 sub_004CA344(Unk_AnimSlots* anims, u32 index) {
+    if (index < anims->count) {
+        return Get10(&anims->slots[index]);
+    }
+    return 0.0f;
+}
+
+//! 0x004CA38C sub_004CA38C
+extern "C" f32 sub_004CA38C(Unk_AnimSlots* anims, u32 index) {
+    if (index < anims->count) {
+        return Get6(&anims->slots[index]);
+    }
+    return 0.0f;
 }
 
 //! 0x003787B0 sub_003787B0
