@@ -283,6 +283,9 @@ _ZN2nn3nex21DOCoreDDLDeclarationsC1Ev = code.bin:0x0027232C
 _ZN2nn3nex21RatingDDLDeclarationsC1Ev = code.bin:0x00278BF4
 _ZN2nn3nex21STLExtDDLDeclarationsC1Ev = code.bin:0x00278C28
 _ZN2nn3nex22RankingDDLDeclarationsC1Ev = code.bin:0x0027CA54
+_ZN2nn3nex39AuthenticationFoundationDDLDeclarationsC1Ev = code.bin:0x0029F448
+# constructor: stores the class's table 005DC5AC; the two classes with it as a base call it at 0xC
+_ZN2nw3snd8internal18SoundArchiveLoaderC2Ev = code.bin:0x001364F0
 _ZN2nn3nex22UtilityDDLDeclarationsC1Ev = code.bin:0x0027D6FC
 _ZN2nn3nex24DataStoreDDLDeclarationsC1Ev = code.bin:0x0028A390
 _ZN2nn3nex25OnlineCoreDDLDeclarationsC1Ev = code.bin:0x0028FEA8

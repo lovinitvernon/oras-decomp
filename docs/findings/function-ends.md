@@ -23,7 +23,7 @@ address, or code in between stays unread, or the code is hand-written.
 
 ## The functions tried first
 
-Of the 184, most of those up to 300 bytes were read on 23 Dec 2026. 25 of them match now, and
+Of the 184, most of those up to 300 bytes were read on 23 Dec 2026. 27 of them match now, and
 two longer map functions of NEX (`0x005601BC`, `0x00562864`). Still open, nearest first:
 
 - `0x003B07FC`, `0x00363238`, `0x003332FC`, `0x00170A28`: match only with part or all of the body
@@ -32,7 +32,10 @@ two longer map functions of NEX (`0x005601BC`, `0x00562864`). Still open, neares
 - `0x002F7444`: 2 of 24 words with fpreg, the order of two arguments of a constructor.
 - `0x00250058`: 4 of 22 words, where a zero is loaded.
 - `0x004E8790`: 6 of 23 words, registers of a search loop.
-- `0x00127950`, `0x00331108`: all words agree; the base constructor `0x001364F0` has no name in
-  `symbols.txt`, so `tools/match.py` says `MATCH?`.
 - `0x00550EF0`: the insertion step of a set of `nn::nex::InetAddress`; the order compares the
   address and the port as one signed 64-bit number. 94 of 232 words, registers.
+
+**One more false start, `0x00534348`** (owner-approved, 23 Dec 2026): inside `0x0053430C`, which ends at
+`0x005343DC` and matches whole. It was left before because a table at `0x005B01D0` holds `0x00534349`. Omega Ruby's
+table holds the same number though the code there is 8 bytes later, so it does not point here. The tables now have
+48,352 counted functions.

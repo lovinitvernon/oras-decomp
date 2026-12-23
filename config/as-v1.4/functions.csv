@@ -25391,8 +25391,7 @@ code.bin,00534128,005341D4,172,arm,-,,N2nn3nex20PseudoGlobalVariableINS0_39Accou
 code.bin,005341D4,00534274,160,arm,-,,N2nn3nex20PseudoGlobalVariableINS0_39AccountManagementServiceDDLDeclarationsEEE,0,~N2nn3nex20PseudoGlobalVariableINS0_39AccountManagementServiceDDLDeclarationsEEE,sdk
 code.bin,00534274,005342A4,48,arm,-,,N2nn3nex20PseudoGlobalVariableINS0_39AuthenticationFoundationDDLDeclarationsEEE,4,vf4,sdk
 code.bin,005342A4,0053430C,104,arm,-,,N2nn3nex20PseudoGlobalVariableINS0_39AuthenticationFoundationDDLDeclarationsEEE,3,vf3,sdk
-code.bin,0053430C,00534348,60,arm,-,,N2nn3nex20PseudoGlobalVariableINS0_39AuthenticationFoundationDDLDeclarationsEEE,2,vf2,sdk
-code.bin,00534348,005343DC,148,thumb,-,,_GLOBAL__N__16_init_Default_cpp_3598f4c7::ExitHandler,1,vf1,sdk?
+code.bin,0053430C,005343DC,192,arm,-,,N2nn3nex20PseudoGlobalVariableINS0_39AuthenticationFoundationDDLDeclarationsEEE,2,vf2,sdk
 code.bin,005343DC,005343E4,8,arm,-,,N2nn3nex20PseudoGlobalVariableINS0_39AuthenticationFoundationDDLDeclarationsEEE,5,vf5,sdk
 code.bin,005343E4,005343EC,8,arm,-,,N2nn3nex20PseudoGlobalVariableINS0_39AuthenticationFoundationDDLDeclarationsEEE,6,vf6,sdk
 code.bin,005343EC,00534498,160,arm,-,,N2nn3nex20PseudoGlobalVariableINS0_39AuthenticationFoundationDDLDeclarationsEEE,1,vf1,sdk
