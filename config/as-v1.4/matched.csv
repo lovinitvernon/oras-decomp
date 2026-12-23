@@ -208,6 +208,9 @@ DllBattle:0x00034A04,f_DllBattle_00034A04,src/DllBattle/generated/tiny_000.cpp,b
 DllBattle:0x00034A08,f_DllBattle_00034A08,src/DllBattle/generated/tiny_000.cpp,1e757133b9a911ff
 DllBattle:0x00034BCC,f_DllBattle_00034BCC,src/DllBattle/generated/tiny_000.cpp,17f328bb60222153
 DllBattle:0x00034BD0,f_DllBattle_00034BD0,src/DllBattle/generated/tiny_000.cpp,4b77c7a5c09dd718
+DllBattle:0x000357D0,f_DllBattle_000357D0,src/DllBattle/unsorted/f_DllBattle_000357D0.cpp,3bc3c1c9c2f06663
+DllBattle:0x000359A4,f_DllBattle_000359A4,src/DllBattle/unsorted/f_DllBattle_000359A4.cpp,13bcaaaa40afc3dd
+DllBattle:0x00035BFC,f_DllBattle_00035BFC,src/DllBattle/unsorted/f_DllBattle_00035BFC.cpp,eb616a16de1236ff
 DllBattle:0x000367E4,f_DllBattle_000367E4,src/DllBattle/generated/tiny_000.cpp,950c1442c1c36f48
 DllBattle:0x000367E8,f_DllBattle_000367E8,src/DllBattle/generated/tiny_000.cpp,92d7860ce61d17a8
 DllBattle:0x000367EC,f_DllBattle_000367EC,src/DllBattle/unsorted/f_DllBattle_000367EC.cpp,13b26154613493a3
@@ -1456,6 +1459,8 @@ DllBattle:0x000CF714,f_DllBattle_000CF714,src/DllBattle/unsorted/f_DllBattle_000
 DllBattle:0x000CF99C,f_DllBattle_000CF99C,src/DllBattle/generated/tiny_000.cpp,e8f581640240cd69
 DllBattle:0x000CFCD4,Unk_DllBattle_vtable_000E5FC0D0Ev,src/DllBattle/unsorted/DeletingDtors.cpp,94ef5448e89c5ee2
 DllBattle:0x000CFCD8,f_DllBattle_000CFCD8,src/DllBattle/generated/tiny_000.cpp,33d24289f0010f0b
+DllBattle:0x000D0044,f_DllBattle_000D0044,src/DllBattle/unsorted/f_DllBattle_000D0044.cpp,2cf5e63dc4f74758
+DllBattle:0x000D0288,f_DllBattle_000D0288,src/DllBattle/unsorted/f_DllBattle_000D0288.cpp,5a635f309bb3e6b0
 DllBattle:0x000D0654,f_DllBattle_000D0654,src/DllBattle/generated/tiny_000.cpp,9fb9a0f0382711ac
 DllBattle:0x000D0658,f_DllBattle_000D0658,src/DllBattle/generated/tiny_000.cpp,09cecffce367a18c
 DllBattle:0x000D065C,f_DllBattle_000D065C,src/DllBattle/unsorted/f_DllBattle_000D065C.cpp,73b8f3fb57d471bf
@@ -12577,6 +12582,7 @@ code.bin:0x0041B650,sub_0041B650,src/main/unsorted/sub_0041B650.cpp,9fe5e54cbc09
 code.bin:0x0041B728,sub_0041B728,src/main/unsorted/sub_0041B728.cpp,ce44d8c4b4e7a469
 code.bin:0x0041B730,sub_0041B730,src/main/unsorted/sub_0041B730.cpp,f72a8f0a28f8bd15
 code.bin:0x0041B738,sub_0041B738,src/main/unsorted/sub_0041B738.cpp,928bc6a57c9c52a5
+0x0041B9B8,sub_0041B9B8,src/main/unsorted/sub_0041B9B8.cpp,c9a781bf0e8b02a7
 0x0041BBA0,sub_0041BBA0,src/main/generated/tiny_003.cpp,9d21248d9ea4c5ae
 0x0041BD24,sub_0041BD24,src/main/generated/tiny_003.cpp,9b0798ab1a302fd3
 0x0041BD28,sub_0041BD28,src/main/generated/tiny_003.cpp,acf8f4152ff504bf

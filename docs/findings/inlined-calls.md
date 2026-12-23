@@ -61,6 +61,20 @@ two functions about factors (`EventFactors.cpp`). What made them match:
 - Position by position a shifted function looks wholly wrong. Compare the two listings as aligned text instead:
   `0x00093628` went from 144 differing words to a swap of two registers that way.
 
+## Views of the lower screen
+
+Five functions of the battle's lower screen switch on what the player chose in a view, and read it with a getter the
+linker replaced: `DllBattle:0x000357D0`, `0x000359A4`, `0x00035BFC`, `0x000D0044` and `0x000D0288` (types in
+`include/DllBattle/SelectViews.h`, getters in `src/DllBattle/inlined/SelectViews.cpp`). The sign here is weaker, as
+the view is loaded to r0 and not copied there. What gives it away: the result is copied to another register before
+it is compared, or the view is loaded again for the next read. Also needed:
+
+- The step that sets the state is a plain `static` function, and the current view is set beside it, not in it. A
+  constant given to such a step is loaded each time; one assigned directly is shared by all cases.
+- A block of arguments is filled in a step of its own, or the constant before it moves.
+- `DllBattle:0x000D0434` has the same getter at `+0xD6`; open.
+- A setter with a 64-bit argument shows as `ldrd r2, r3` and `strd r2, r3` (`0x0042D768`).
+
 ## Open
 - 63 functions with a call to a function that was left out: 27 in DllBattle, 19 in the executable, 7 in DllField.
 - Handlers with the number at `+0x38`: `0x000C0648` (two saved registers are swapped), `0x0005051C` (saved
