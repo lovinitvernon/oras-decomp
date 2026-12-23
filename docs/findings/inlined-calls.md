@@ -104,8 +104,8 @@ Of about 100 tried, 31 matched. What made them match:
 - Two functions with one body, the second moving `this` back first: one method that overrides a slot of a second base.
   The compiler writes that copy itself, body and all, as `_ZThn<bytes>_N...`; both go above the one definition
   (`DllPssConfig:0x00000B6C` and `0x00001C58`, `src/DllPssConfig/app/pss/pss_config/GraphicWork.cpp`).
-  The game has 652 such copies; 294 are matched. Of the rest, 77 have a matched main method and
-  281 do not, or have no clear one. Where the main method stays in its own file, the copy alone gets the `//!` line
+  The game has 652 such copies; 320 are matched. Of the rest, 81 have a matched main method and
+  251 do not, or have no clear one. Where the main method stays in its own file, the copy alone gets the `//!` line
   (`src/DllLiveCup/unsorted/ProcLookBack_00009DDC.cpp`).
 - Still open, with matched main methods: the 27 copies of 36 bytes in DllBattleMatch (`0x00019DB4`) and 2 in DllGift
   (`0x0000970C`). Written like the main method, `this` and the kept argument swap registers. Only an extra local
