@@ -10465,8 +10465,10 @@ code.bin:0x0027B558,sub_0027B558,src/main/unsorted/sub_0027B558.cpp,5ab22d96d276
 0x0027B870,sub_0027B870,src/main/generated/tiny_001.cpp,c05fb01662291a7b
 0x0027B894,sub_0027B894,src/main/generated/tiny_001.cpp,43e9d6c45029fda9
 0x0027BA40,2nn3nex30JobProtocolCallContextCallbackD1Ev,src/main/generated/dtors_000_part_005.cpp,9bf6725a24e76847
+0x0027BA8C,_ZN7Unk_Job12sub_0027BA8CEjPKvbjj,src/main/unsorted/sub_0027BA8C.cpp,e18d615ccbf022b0
 0x0027BD54,_ZN2nn3nex22JobDataStoreFileServer7Handle5EPKhj,src/main/unsorted/JobDataStoreFileServer_0027BD54.cpp,18859d6798d80b40
 0x0027C1B8,_ZN2nn3nex22JobDataStoreFileServer7Handle4EP10Unk_Streamj,src/main/unsorted/JobDataStoreFileServer_0027C1B8.cpp,6ec079f8b99b8f83
+0x0027C274,_ZN7Unk_Job12sub_0027C274Ev,src/main/unsorted/sub_0027C274.cpp,dc92828bfd7f7f8c
 0x0027C9A8,sub_0027C9A8,src/main/generated/tiny_001.cpp,c503a3cf29ab08d5
 0x0027C9E0,_ZN2nn3nex22KeyedChecksumAlgorithmD1Ev,src/main/nn/nex/KeyedChecksumAlgorithm.cpp,012a0222d990283b
 code.bin:0x0027CA40,Unk_main_vtable_005D8AFCD2Ev,src/main/unsorted/Structors.cpp,e2ed51ab4aea07d7
@@ -15910,6 +15912,7 @@ code.bin:0x005361AC,sub_005361AC,src/main/unsorted/sub_005361AC.cpp,de272310333b
 0x0053AC78,_ZN2nn3nex38Unk_DataStoreLogicServerClientTemplate8Handle18Ejjjj,src/main/unsorted/Unk_DataStoreLogicServerClientTemplate_0053AC78.cpp,893b04e13ad3d513
 0x0053AF60,sub_0053AF60,src/main/generated/twins_001.cpp,b0e7797d2b76aeea
 0x0053B0C0,sub_0053B0C0,src/main/generated/twins_001.cpp,e14a3568fb643374
+0x0053B104,_ZN7Unk_Job12sub_0053B104EjjRK9Unk_Paramjbjjjjjjjj,src/main/unsorted/sub_0053B104.cpp,e6b2ea6c6d4e2492
 0x0053BA54,sub_0053BA54,src/main/generated/twins_001.cpp,433d72ab350b5178
 0x0053CC88,_ZN7Unk_Job12sub_0053CC88Ev,src/main/unsorted/sub_0053CC88.cpp,3a1a175cdba45412
 0x0053D568,sub_0053D568,src/main/generated/twins_001.cpp,ec0a697c86e12c9c
