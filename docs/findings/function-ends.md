@@ -57,4 +57,10 @@ there. Both hosts match; the count stays 48,352.
 
 **Twelve inside `0x00530020`** (owner-approved, 23 Dec 2026): `0x0053002E` to `0x00530092` are out, and it matches,
 ending at `0x005300E8`. Words such as `0x00530064` elsewhere are UTF-16 text ("dS"), not pointers, which is
-a way false starts between `0x00530000` and `0x0053007F` come about. The tables now have 48,340 counted functions.
+a way false starts between `0x00530000` and `0x0053007F` come about.
+
+**158 more of that kind** (owner-approved, 23 Dec 2026): starts at addresses that read as two UTF-16 letters, and
+those beside them, inside 22 functions; each function was walked to its end in both games. Five real starts they
+hid, or that stood inside another function, are in: `0x00410074`, `0x00430060`, `0x0049F820`, `0x0049FC00`,
+`0x004759C4`. **Open:** `0x004C0070` is ARM, but the table has it as Thumb, and `0x004C0074` is inside it. The tables
+now have 48,187 counted functions.
