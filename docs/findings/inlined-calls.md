@@ -104,14 +104,20 @@ Of about 100 tried, 31 matched. What made them match:
 - Two functions with one body, the second moving `this` back first: one method that overrides a slot of a second base.
   The compiler writes that copy itself, body and all, as `_ZThn<bytes>_N...`; both go above the one definition
   (`DllPssConfig:0x00000B6C` and `0x00001C58`, `src/DllPssConfig/app/pss/pss_config/GraphicWork.cpp`).
-  The game has 652 such copies; 253 are matched. Of the rest, 70 have a matched main method and
-  329 do not, or have no clear one. Where the main method stays in its own file, the copy alone gets the `//!` line
+  The game has 652 such copies; 273 are matched. Of the rest, 70 have a matched main method and
+  309 do not, or have no clear one. Where the main method stays in its own file, the copy alone gets the `//!` line
   (`src/DllLiveCup/unsorted/ProcLookBack_00009DDC.cpp`).
 - Still open, with matched main methods: the 27 copies of 36 bytes in DllBattleMatch (`0x00019DB4`) and 2 in DllGift
   (`0x0000970C`). Written like the main method, `this` and the kept argument swap registers. Only an extra local
   that holds `this` or the field's address matches, and it has no other reason, so it is not used.
   The 11 longer error handlers (`DllBattleMatch:0x000055A4`) match, but their copies have the same swap. An error
   code passed as a small `struct` by value does not change it.
+- A destructor that is also written for a second base (`src/DllPokeList/unsorted/SubDrawer_00010384.cpp`): one empty or
+  short `~X()`; each base gets its real number of virtual methods (the offset between the vtables). A `delete` of a
+  field in a small inline method (`Clear()`) loads the vtable first, as the game does; written in the destructor it
+  does not. Still open: most deleting versions, and the DllField `PssSubProc...` classes (`0x000B5B9C`), where the game
+  keeps `this` in `r0` ([foundation.md](../../scripts/foundation.md), about 30 more forms tried).
+  `DllConfig:0x000015BC` agrees, but the function table runs it into the next function, which starts at `0x00001620`.
 - `mov` of a constant that only a later `strbeq` uses, not `moveq`: the test and the store are a small inline setter
   with the constant as its argument (`src/DllBattleMatch/unsorted/ProcRating_00005144.cpp`).
 - A value masked to a byte only for a later call, not for the store before it: the field is signed (`0x001094FC`).
