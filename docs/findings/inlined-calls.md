@@ -107,8 +107,11 @@ The larger ones (217 to 336 bytes), off by registers only: `0x00181E60` (2 words
 
 Five entries held two functions; the second starts are entries of their own now (owner-approved): `0x003B2ADC`,
 `0x00175DE0`, `0x00175D30`, `0x003B1150`, `0x003B5854`. Six of the ten halves match. The other four (`0x00175DE0`,
-`0x00175D30`, `0x003B1108`, `0x003B1150`) are open; in the first three, two saved registers are swapped. `0x001FC8D4` looks like one
-more: it swaps its two arguments and falls into the function at `0x001FC8E4`. Not corrected.
+`0x00175D30`, `0x003B1108`, `0x003B1150`) are open; in the first three, two saved registers are swapped. A sixth entry,
+`0x001FC8D4`, swaps its two arguments and falls into `0x001FC8E4`, now also a start (owner-approved); the first half
+matches. The second finds the lowest start and highest end of a file's blocks, kind 0 apart from kinds 2 and 3. A draft
+has its size and order, with other saved registers and one branch turned round (38 of 66 words). It needs the size and
+the start in locals, the minimum by "set, then put back if the old one is lower", and kinds 2 and 3 written out twice.
 
 ## Open
 - 63 functions with a call to a function that was left out: 27 in DllBattle, 19 in the executable, 7 in DllField.

@@ -5937,7 +5937,8 @@ code.bin,001FC71C,001FC72C,16,arm,-,,,,,,001FC71C,same
 code.bin,001FC72C,001FC790,100,thumb,-,,,,,,001FC72C,same
 code.bin,001FC790,001FC854,196,arm,-,,,,,,001FC790,same
 code.bin,001FC854,001FC8D4,128,arm,-,,,,,,001FC854,same
-code.bin,001FC8D4,001FC9EC,280,arm,-,,,,,,001FC8D4,same
+code.bin,001FC8D4,001FC8E4,16,arm,-,,,,,,001FC8D4,same
+code.bin,001FC8E4,001FC9EC,264,arm,-,,,,,,001FC8E4,same
 code.bin,001FC9EC,001FCB60,372,arm,-,,,,,,001FC9EC,same
 code.bin,001FCB60,001FCBB8,88,arm,-,,,,,,001FCB60,same
 code.bin,001FCBB8,001FCC9C,228,arm,-,,,,,,001FCBB8,same

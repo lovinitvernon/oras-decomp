@@ -9511,6 +9511,7 @@ code.bin:0x001F6F00,sub_001F6F00,src/main/unsorted/sub_001F6F00.cpp,d40f0c130a4c
 0x001FC394,sub_001FC394,src/main/unsorted/sub_001FC394.cpp,9e198d716d88637d
 0x001FC3C8,sub_001FC3C8,src/main/unsorted/sub_001FC3C8.cpp,35541158b23bfcbc
 0x001FC470,sub_001FC470,src/main/generated/tiny_000.cpp,0fb58b502769af14
+0x001FC8D4,sub_001FC8D4,src/main/unsorted/sub_001FC8D4.cpp,821c13252482da73
 0x001FCF40,sub_001FCF40,src/main/generated/tiny_000.cpp,de26307388b2d9d9
 0x001FD04C,sub_001FD04C,src/main/generated/tiny_000.cpp,80b33fc22e744377
 0x001FF320,24Unk_main_vtable_005D4C40D0Ev,src/main/generated/dtors_000_part_000.cpp,8782d667205cc361

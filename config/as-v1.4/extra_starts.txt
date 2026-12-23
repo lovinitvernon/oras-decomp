@@ -456,3 +456,5 @@ code.bin 00175DE0  # 00175DAC ends before it with its own exit and a literal; 1 
 code.bin 003B1150  # 003B1108 ends before it with a tail call to it (b at 003B1144), its own exit and a literal; it saves its registers first and walks to its own exit
 code.bin 003B2ADC  # 003B2AB8 restores its registers and ends in a tail call the linker removed; no reference from outside; it saves its registers first and walks to its own exit
 code.bin 003B5854  # 003B57D4 restores its registers and ends in a tail call the linker removed; no reference from outside; it saves its registers first and walks to its own exits
+# 1 more of the same kind (owner-approved, 22 Dec 2026)
+code.bin 001FC8E4  # 001FC8D4 swaps its two arguments and ends in a tail call the linker removed; no reference from outside; it saves its registers first and walks to its own exit

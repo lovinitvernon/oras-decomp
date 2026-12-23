@@ -9509,6 +9509,7 @@ code.bin:0x001F6F00,sub_001F6F00,src/main/unsorted/sub_001F6F00.cpp,95be866542e4
 0x001FC394,sub_001FC394,src/main/unsorted/sub_001FC394.cpp,fcb10ee66d49c5e6
 0x001FC3C8,sub_001FC3C8,src/main/unsorted/sub_001FC3C8.cpp,05b4a82ade67d707
 0x001FC470,sub_001FC470,src/main/generated/tiny_000.cpp,fd4ee550d40d517a
+0x001FC8D4,sub_001FC8D4,src/main/unsorted/sub_001FC8D4.cpp,467ce5443c4e2da7
 0x001FCF40,sub_001FCF40,src/main/generated/tiny_000.cpp,6650588a3ab02cfe
 0x001FD04C,sub_001FD04C,src/main/generated/tiny_000.cpp,27a68dd431b262ef
 0x001FF320,24Unk_main_vtable_005D4C40D0Ev,src/main/generated/dtors_000_part_000.cpp,41a6c6066c111152
