@@ -5,6 +5,9 @@
 //
 // The map's erase is not written here: the library's templates emit it because a member uses the
 // map, and it matches only next to such a member (docs/findings/nex-containers.md).
+//
+// set=fpreg (docs/decisions/0010): the function marked with it differs with the default set and
+// matches whole with fpreg.
 
 struct t_00238DCC {  // a base known by its destructor
     virtual ~t_00238DCC();
@@ -24,7 +27,7 @@ public:
     qMap<u16, Unk_Value_00561E4C*> m_map;
 };
 
-// Open: 0x002732F4, the same code with fpreg; the check does not know the map functions it calls.
+//! 0x002732F4 _ZN2nn3nex21DuplicationSpaceTableD1Ev set=fpreg
 DuplicationSpaceTable::~DuplicationSpaceTable() {}
 
 // A member that uses the map; not an address of the game.

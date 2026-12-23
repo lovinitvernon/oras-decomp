@@ -172,6 +172,16 @@ struct Unk_Result0026950C {
 extern "C" void sub_0028DB00(Reader& reader, Unk_Result0026950C& value);
 inline void Get(Reader& reader, Unk_Result0026950C& value) { sub_0028DB00(reader, value); }
 
+struct Unk_Result00264340 {
+    Unk_Result00264340();
+    ~Unk_Result00264340();
+
+    u32 unk_0[12];
+};
+
+extern "C" void sub_00289E0C(Reader& reader, Unk_Result00264340& value);
+inline void Get(Reader& reader, Unk_Result00264340& value) { sub_00289E0C(reader, value); }
+
 struct Unk_Result002723A4 {
     Unk_Result002723A4();
     ~Unk_Result002723A4();
@@ -410,6 +420,11 @@ extern "C" void sub_00278754(Reader& reader, Unk_ReplyContext* context) {
 //! 0x0027FF80 sub_0027FF80
 extern "C" void sub_0027FF80(Reader& reader, Unk_ReplyContext* context) {
     ReadResult<Unk_Result00254278>(reader, context, 0);
+}
+
+//! 0x00271034 sub_00271034
+extern "C" void sub_00271034(Reader& reader, Unk_ReplyContext* context) {
+    ReadResult<Unk_Result00264340>(reader, context, 0);
 }
 
 //! 0x00282290 sub_00282290
