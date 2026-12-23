@@ -5678,6 +5678,7 @@ DllGts:0x000052D0,f_DllGts_000052D0,src/DllGts/generated/tiny_000.cpp,5324e3da00
 DllGts:0x000053F8,f_DllGts_000053F8,src/DllGts/generated/tiny_000.cpp,72015518f35807ad
 DllGts:0x000054D8,f_DllGts_000054D8,src/DllGts/generated/tiny_000.cpp,cb4b156b7f508a00
 DllGts:0x00005FF0,f_DllGts_00005FF0,src/DllGts/generated/tiny_000.cpp,52308410271baabe
+DllGts:0x00006B68,_ZN6netapp3gts15EnterMainSystem7Handle6EPK14Unk_ResultList,src/DllGts/unsorted/EnterMainSystem_00006B68.cpp,79450194772c9a4d
 DllGts:0x00006D10,f_DllGts_00006D10,src/DllGts/generated/tiny_000.cpp,dbc2678b2faf1dbe
 DllGts:0x00007584,f_DllGts_00007584,src/DllGts/generated/tiny_000.cpp,c097398324f0d66c
 DllGts:0x00007818,f_DllGts_00007818,src/DllGts/generated/tiny_000.cpp,d5acaf1a54c99922
@@ -5794,6 +5795,7 @@ DllGts:0x0001BE90,f_DllGts_0001BE90,src/DllGts/unsorted/f_DllGts_0001BE90.cpp,1b
 DllGts:0x0001BF2C,f_DllGts_0001BF2C,src/DllGts/unsorted/Twins.cpp,18602749fdb35c9c
 DllGts:0x0001BF3C,f_DllGts_0001BF3C,src/DllGts/unsorted/f_DllGts_0001BF3C.cpp,bb68f0c0b9abc1c4
 DllGts:0x0001C024,f_DllGts_0001C024,src/DllGts/generated/tiny_000.cpp,ee3cf0f6b4e50e16
+DllGts:0x0001C044,_ZThn12_N6netapp3gts15EnterMainSystem7Handle6EPK14Unk_ResultList,src/DllGts/unsorted/EnterMainSystem_00006B68.cpp,75a85927fb872786
 DllGts:0x0001C138,f_DllGts_0001C138,src/DllGts/generated/tiny_000.cpp,8ec711314ba9be10
 DllGts:0x0001C144,f_DllGts_0001C144,src/DllGts/generated/tiny_000.cpp,939f2dfcbad4d1a1
 DllGts:0x0001C150,f_DllGts_0001C150,src/DllGts/generated/tiny_000.cpp,6bb118295d693620
@@ -11612,6 +11614,7 @@ code.bin:0x003420C0,sub_003420C0,src/main/unsorted/sub_003420C0.cpp,b66fa123304c
 code.bin:0x00344360,sub_00344360,src/main/unsorted/sub_00344360.cpp,b8c915847eae77fa
 0x003444D0,_ZN3app3pss11pss_profile4ProcD1Ev,src/main/app/pss/pss_profile/Proc.cpp,74a6a2b3440443ee
 0x00344504,_ZN3app3pss11pss_profile7MenuBar7Handle6Ej,src/main/unsorted/MenuBar_00344504.cpp,8b8ed396928b4ff6
+0x00344760,_ZN3app3pss11pss_profile7MenuBar7Handle2Ej,src/main/unsorted/MenuBar_00344760.cpp,67c3341a9bf05e93
 0x00344A80,sub_00344A80,src/main/generated/tiny_002.cpp,c5ea981aa700a712
 0x00345168,sub_00345168,src/main/generated/tiny_002.cpp,071525ed43c57bdd
 0x00345174,sub_00345174,src/main/generated/tiny_002.cpp,8c42f2a73aa97b81
@@ -15202,7 +15205,9 @@ code.bin:0x004EEB38,sub_004EEB38,src/main/unsorted/sub_004EEB38.cpp,aa568fcfed2f
 0x004EEB54,sub_004EEB54,src/main/generated/tiny_005.cpp,393f5213f5b4d609
 code.bin:0x004EEB64,sub_004EEB64,src/main/unsorted/sub_004EEB64.cpp,c5aa1a81e5da9365
 code.bin:0x004EEB6C,sub_004EEB6C,src/main/unsorted/sub_004EEB6C.cpp,15a21206e0d9802f
+0x004EEFB4,_ZThn104_N2nn3nex26Unk_JobDataStoreGetObject17Handle4EP10Unk_Stream,src/main/unsorted/Unk_JobDataStoreGetObject1_005366CC.cpp,7da3c4c9a99bad1a
 0x004EF08C,_ZThn104_N17Unk_main_004EF08C6DeleteEv,src/main/unsorted/Unk_main_004EF08C_004EF08C.cpp,b1d120e4e9160a81
+0x004EF1CC,_ZThn104_N2nn3nex26Unk_JobDataStoreGetObject27Handle4EP10Unk_Stream,src/main/unsorted/Unk_JobDataStoreGetObject2_005375F4.cpp,8379f4ffd4f8f511
 0x004EF2A4,_ZThn104_N17Unk_main_004EF2A46DeleteEv,src/main/unsorted/Unk_main_004EF2A4_004EF2A4.cpp,966e35de8f02bf90
 0x004EF3AC,_ZThn104_N2nn3nex22JobDataStoreFileServer7Handle5EPKhj,src/main/unsorted/JobDataStoreFileServer_0027BD54.cpp,e6365e219797e705
 0x004EF74C,_ZThn104_N2nn3nex29JobDataStoreCheckNotification7Handle5EPKhj,src/main/unsorted/JobDataStoreCheckNotification_00296904.cpp,e9ab10b202cde848
@@ -15213,6 +15218,7 @@ code.bin:0x004EEB6C,sub_004EEB6C,src/main/unsorted/sub_004EEB6C.cpp,15a21206e0d9
 0x004EFB7C,sub_004EFB7C,src/main/generated/tiny_005.cpp,8a3f884bbddbf708
 0x004EFBB0,_ZThn116_N3app3pss11pss_profile11GraphicWork7Handle6Ej,src/main/unsorted/GraphicWork_004EFBB0.cpp,d4aa092dfd5cc4fd
 0x004EFCC0,_ZThn116_N3app3pss11pss_profile7MenuBar7Handle6Ej,src/main/unsorted/MenuBar_00344504.cpp,b778c08c0f0924a5
+0x004EFD08,_ZThn116_N3app3pss11pss_profile7MenuBar7Handle2Ej,src/main/unsorted/MenuBar_00344760.cpp,366f232d01788419
 0x004EFF28,_ZThn12_N2nw3snd16SoundDataManager6DeleteEv,src/main/unsorted/SoundDataManager_004EFF28.cpp,01435225ef8455b8
 0x004EFF3C,sub_004EFF3C,src/main/generated/tiny_005.cpp,c1b5bed7e1699648
 0x004F00B4,_ZThn12_N2nw3snd16SoundDataManager7Handle4Ej,src/main/unsorted/SoundDataManager_004BED50.cpp,08e5063aa8bc2375
@@ -15811,7 +15817,9 @@ code.bin:0x00536050,sub_00536050,src/main/unsorted/sub_00536050.cpp,de1f4af94b35
 0x005360A8,_ZN2nn3nex20PseudoGlobalVariableIjED1Ev,src/main/nn/nex/PseudoGlobalVariable_u32.cpp,77449634e93bcfbc
 code.bin:0x005361A4,sub_005361A4,src/main/unsorted/sub_005361A4.cpp,18eb3da2cc01214a
 code.bin:0x005361AC,sub_005361AC,src/main/unsorted/sub_005361AC.cpp,4719b35830ae4e51
+0x005366CC,_ZN2nn3nex26Unk_JobDataStoreGetObject17Handle4EP10Unk_Stream,src/main/unsorted/Unk_JobDataStoreGetObject1_005366CC.cpp,13650445da995a23
 0x005370BC,sub_005370BC,src/main/generated/twins_001.cpp,208824f74ddc4fdc
+0x005375F4,_ZN2nn3nex26Unk_JobDataStoreGetObject27Handle4EP10Unk_Stream,src/main/unsorted/Unk_JobDataStoreGetObject2_005375F4.cpp,6a2f4b1cb12c3570
 0x00538034,sub_00538034,src/main/generated/twins_001.cpp,c4f096d4e4ccbb7a
 0x005397CC,sub_005397CC,src/main/generated/tiny_006.cpp,69dab0723b9d62e3
 0x00539878,_ZN2nn3nex38Unk_DataStoreLogicServerClientTemplate8Handle11Ejjjj,src/main/unsorted/Unk_DataStoreLogicServerClientTemplate_00539878.cpp,123027ab1f61135b
