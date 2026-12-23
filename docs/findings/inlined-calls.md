@@ -104,12 +104,16 @@ Of about 100 tried, 31 matched. What made them match:
 - Two functions with one body, the second moving `this` back first: one method that overrides a slot of a second base.
   The compiler writes that copy itself, body and all, as `_ZThn<bytes>_N...`; both go above the one definition
   (`DllPssConfig:0x00000B6C` and `0x00001C58`, `src/DllPssConfig/app/pss/pss_config/GraphicWork.cpp`).
-  The game has 652 such copies; 197 are matched. About 376 wait for their main method and
-  50 have no clear main method. Where the main method stays in its own file, the copy alone gets the `//!` line
+  The game has 652 such copies; 253 are matched. Of the rest, 70 have a matched main method and
+  329 do not, or have no clear one. Where the main method stays in its own file, the copy alone gets the `//!` line
   (`src/DllLiveCup/unsorted/ProcLookBack_00009DDC.cpp`).
 - Still open, with matched main methods: the 27 copies of 36 bytes in DllBattleMatch (`0x00019DB4`) and 2 in DllGift
   (`0x0000970C`). Written like the main method, `this` and the kept argument swap registers. Only an extra local
   that holds `this` or the field's address matches, and it has no other reason, so it is not used.
+  The 11 longer error handlers (`DllBattleMatch:0x000055A4`) match, but their copies have the same swap. An error
+  code passed as a small `struct` by value does not change it.
+- `mov` of a constant that only a later `strbeq` uses, not `moveq`: the test and the store are a small inline setter
+  with the constant as its argument (`src/DllBattleMatch/unsorted/ProcRating_00005144.cpp`).
 - A value masked to a byte only for a later call, not for the store before it: the field is signed (`0x001094FC`).
 - A loop over a linked list that works out the list's end each time round: an iterator class, with plain `static`
   functions that return the first and the end by value. With pointers the compiler takes the end out of the loop.
