@@ -168,3 +168,10 @@ extern "C" void f_DllBattle_000B04C0(Unk_EventFactor* factor, Unk_Flow* flow, u8
         f_DllBattle_0006B618(0x25, ItemParam(factor, 3));
     }
 }
+
+//! DllBattle:0x000B0C1C f_DllBattle_000B0C1C set=fpreg
+extern "C" void f_DllBattle_000B0C1C(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
+    if (f_DllBattle_00071668(3) == pokemon && f_DllBattle_00071668(0x26) == 0) {
+        f_DllBattle_0006B618(0x27, static_cast<u8>(ItemParam(factor, 3)));
+    }
+}

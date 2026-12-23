@@ -32,10 +32,12 @@ struct Unk_DllBattle_00015EA4 {
 
     bool f_DllBattle_00015EA4(u32* state);
     bool f_DllBattle_00016F1C(u32* state);
+    bool f_DllBattle_00015F84(u32* state);
 };
 
 extern const Unk_DllBattle_00015EA4::StateFunc data_DllBattle_000DBF70[6];
 extern const Unk_DllBattle_00015EA4::StateFunc data_DllBattle_000DBFD0[6];
+extern const Unk_DllBattle_00015EA4::StateFunc data_DllBattle_000DC000[6];
 
 //! DllBattle:0x00015EA4 f_DllBattle_00015EA4
 bool Unk_DllBattle_00015EA4::f_DllBattle_00015EA4(u32* state) {
@@ -81,6 +83,34 @@ bool Unk_DllBattle_00015EA4::f_DllBattle_00016F1C(u32* state) {
         return true;
     }
     if ((this->*data_DllBattle_000DBFD0[*state])(&m_step)) {
+        m_step = 0;
+        ++(*state);
+    }
+    return false;
+}
+
+//! DllBattle:0x00015F84 f_DllBattle_00015F84
+bool Unk_DllBattle_00015EA4::f_DllBattle_00015F84(u32* state) {
+    u32 s = *state;
+    Unk_DllBattle_00015EA4_Info* info = m_info;
+    if (s == 0) {
+        m_814 = 2;
+        m_arr[0] = 0;
+        m_arr[1] = 1;
+        m_arr[2] = 0;
+        m_arr[3] = 1;
+        m_arr[4] = 0;
+        m_arr[5] = 1;
+        m_815 = info->m_4a;
+        m_816 = findIdx(m_815);
+        m_step = 0;
+        ++(*state);
+        return false;
+    }
+    if (s >= 6) {
+        return true;
+    }
+    if ((this->*data_DllBattle_000DC000[*state])(&m_step)) {
         m_step = 0;
         ++(*state);
     }

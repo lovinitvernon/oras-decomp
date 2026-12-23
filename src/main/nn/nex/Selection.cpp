@@ -6,6 +6,9 @@
 // The maps' own functions are not written here: the library's templates emit them because the
 // members below use the maps, and they match only next to such members
 // (docs/findings/nex-containers.md).
+//
+// set=fpreg (docs/decisions/0010): the function marked with it differs with the default set and
+// matches whole with fpreg.
 
 extern "C" u32 sub_001788F4(const char* text, u32 line, u32 code, u32 unk_3);  // logs an error
 extern "C" const char data_00598F98[];
@@ -54,6 +57,7 @@ extern "C" void sub_00244DEC(Unk_SelectedObject* object, u32 unk_1);
 
 class Selection : public RootObject {
 public:
+    explicit Selection(u8 flags);
     virtual ~Selection();
     virtual void vf2(Unk_Handle handle);
     virtual void vf3(Unk_Handle handle);
@@ -65,6 +69,9 @@ public:
     ObjectMap m_objects;
     u8 m_flags;
 };
+
+//! 0x002B29EC _ZN2nn3nex9SelectionC1Eh set=fpreg
+Selection::Selection(u8 flags) : m_flags(flags) {}
 
 // Open: 0x002B2AA8. functions.csv cuts its second half off as a function of its own (0x002B2B00),
 // so it cannot be checked whole.
