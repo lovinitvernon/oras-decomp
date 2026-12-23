@@ -2,8 +2,7 @@
 
 // A virtual destructor of a class with a second base. The compiler writes it again for that base: the copy
 // first moves `this` back by 16 bytes.
-// Not matched yet, from the same source: 0x00001550 (the game keeps `this` in another register there) and
-// 0x000015BC (the code agrees; the function table gives it 404 bytes, ours is 100).
+// Not matched yet, from the same source: 0x00001550 (the game keeps `this` in another register there).
 // Class names are the game's, except the Unk_ ones; the fields, sizes and method names are guesses.
 
 extern "C" {
@@ -53,6 +52,7 @@ public:
     Unk_Object* unk_1C;
 };
 
+//! DllConfig:0x000015BC _ZN3app6config11SettingListD1Ev
 //! DllConfig:0x00003948 _ZThn16_N3app6config11SettingListD1Ev
 //! DllConfig:0x000038E0 _ZThn16_N3app6config11SettingListD0Ev
 SettingList::~SettingList() {

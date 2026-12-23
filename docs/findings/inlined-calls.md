@@ -117,7 +117,9 @@ Of about 100 tried, 31 matched. What made them match:
   field in a small inline method (`Clear()`) loads the vtable first, as the game does; written in the destructor it
   does not. Still open: most deleting versions, and the DllField `PssSubProc...` classes (`0x000B5B9C`), where the game
   keeps `this` in `r0` ([foundation.md](../../scripts/foundation.md), about 30 more forms tried).
-  `DllConfig:0x000015BC` agrees, but the function table runs it into the next function, which starts at `0x00001620`.
+- `0x0011E1DC` (264 B) is open: it looks up two entries by number and sets each to a value, or to 0. A `Set(id, value)`
+  that finds the entry through `+4`, `+4`, `+0xC` has the calls right, but the game copies the table and the number
+  once more. 54 forms tried (the lookup as a method or `static`, the steps to the table as getters).
 - `mov` of a constant that only a later `strbeq` uses, not `moveq`: the test and the store are a small inline setter
   with the constant as its argument (`src/DllBattleMatch/unsorted/ProcRating_00005144.cpp`).
 - A value masked to a byte only for a later call, not for the store before it: the field is signed (`0x001094FC`).

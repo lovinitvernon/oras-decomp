@@ -117,7 +117,7 @@ the new rows. Omega Ruby: master's `map.csv` with this delta (3 dropped, 117 add
 Functions **48,561 → 48,675** in both versions. No matched function's extent changes: none of
 the 117 hosts and none of the 3 exclusion hosts is in a ledger.
 
-**Held back: 4 verified starts** (`0x0011E1DC`, `0x001242E0`, `0x001487F0`, `0x0014FE54`): it or
+**Held back: 3 verified starts** (`0x001242E0`, `0x001487F0`, `0x0014FE54`): it or
 the function before ends in a tail call into the middle of another table function, so Ghidra
 counts that code in its body and `functable.py` refuses a body that runs past the next start.
 They wait for the tail-call targets' boundaries (themselves unverified starts) or a tools change
@@ -319,9 +319,9 @@ Bodies come from the walk (no Ghidra server). Both games split alike; `version_t
 `DllContest:0x000028F4` and `DllField:0x00053BDC` (a case of each is in the ledger), and `0x003E7178`,
 `DllBattle:0x00040110`, `DllField:0x000B0F14` (a second start that nothing refers to).
 
-**Nine more second functions (22 Dec, owner-approved):** `0x00152C98` (after a removed tail call; no reference),
-DllBoxSearch `0x00004818`, DllNuts `0x000012D0` (branched to), and six in [inlined-calls](inlined-calls.md).
-Hosts re-ended; Omega Ruby has all 9, 0 problems.
+**Eleven more second functions (22 Dec, owner-approved):** `0x00152C98` (after a removed tail call; no reference),
+DllBoxSearch `0x00004818`, DllNuts `0x000012D0` (branched to), six in [inlined-calls](inlined-calls.md), `0x0011E1DC`
+and DllConfig `0x00001620`. Omega Ruby has all 11.
 
 **Compiler revalidation (17 Dec 2026).** A full `tools/refresh.py --derive`
 on the corrected tables (1,617 s, then a settling pass of 137 s with no

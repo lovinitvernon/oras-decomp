@@ -920,7 +920,8 @@ code.bin,0011DC68,0011DE0C,420,arm,-,,,,,game?
 code.bin,0011DE0C,0011E0FC,752,arm,-,,,,,game?
 code.bin,0011E0FC,0011E160,100,arm,-,,,,,game?
 code.bin,0011E160,0011E1D0,112,arm,-,,,,,game?
-code.bin,0011E1D0,0011E2E4,276,arm,-,,,,,game?
+code.bin,0011E1D0,0011E1DC,8,arm,-,,,,,game?
+code.bin,0011E1DC,0011E2E4,264,arm,-,,,,,game?
 code.bin,0011E2E4,0011E378,148,arm,-,,,,,game?
 code.bin,0011E378,0011E3A4,44,arm,-,,,,,game?
 code.bin,0011E3A4,0011E9DC,1592,arm,-,,,,,game?
@@ -35728,7 +35729,8 @@ DllConfig,000006CC,00000F88,2236,arm,-,,,,,game?
 DllConfig,00000F88,0000140C,1156,arm,-,,,,,game?
 DllConfig,0000140C,00001550,324,arm,-,,,,,game?
 DllConfig,00001550,000015BC,108,arm,-,,app::config::SettingList,1,~SettingList,game
-DllConfig,000015BC,00001750,404,arm,-,,app::config::SettingList,0,~SettingList,game
+DllConfig,000015BC,00001620,96,arm,-,,app::config::SettingList,0,~SettingList,game
+DllConfig,00001620,00001750,296,arm,-,,,,,game?
 DllConfig,00001750,00001898,328,arm,-,,,,,game?
 DllConfig,00001898,000019C8,304,arm,-,,,,,game?
 DllConfig,000019C8,00001ABC,244,arm,-,,app::config::SettingList,2,vf2,game

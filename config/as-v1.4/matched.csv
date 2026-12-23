@@ -2241,6 +2241,8 @@ DllCommendation:0x000011C8,Unk_DllCommendation_vtable_00002264D2Ev,src/DllCommen
 DllCommendation:0x000011FC,f_DllCommendation_000011FC,src/DllCommendation/unsorted/f_DllCommendation_000011FC.cpp,091c3c4f0c97159e
 DllCommendation:0x0000125C,f_DllCommendation_0000125C,src/DllCommendation/unsorted/f_DllCommendation_0000125C.cpp,0eb200bc43766848
 DllCommendation:0x00001288,f_DllCommendation_00001288,src/DllCommendation/nn/ro/ModuleControl.cpp,33a218d28396e2e1
+DllConfig:0x000015BC,_ZN3app6config11SettingListD1Ev,src/DllConfig/unsorted/SettingList_00003948.cpp,e091f22818f8412b
+DllConfig:0x00001620,_ZN17Unk_Class0000162020f_DllConfig_00001620Ejji,src/DllConfig/unsorted/f_DllConfig_00001620.cpp,e10dc8efb24bd747
 DllConfig:0x00002908,f_DllConfig_00002908,src/DllConfig/unsorted/f_DllConfig_00002908.cpp,0290e662ed7e9cd2
 DllConfig:0x00002FBC,_ZN3app6config6ParamsD1Ev,src/DllConfig/unsorted/Params_00002FBC.cpp,c3ab8d4819a2272b
 DllConfig:0x0000302C,f_DllConfig_0000302C,src/DllConfig/generated/tiny_000.cpp,5740b525fe3d8946
@@ -2250,8 +2252,8 @@ DllConfig:0x00003868,f_DllConfig_00003868,src/DllConfig/generated/tiny_000.cpp,d
 DllConfig:0x0000386C,Unk_DllConfig_vtable_0000468CD0Ev,src/DllConfig/unsorted/Unk_DllConfig_vtable_0000468C.cpp,6a980b1727becf71
 DllConfig:0x000038A4,Unk_DllConfig_vtable_0000468CD2Ev,src/DllConfig/unsorted/Unk_DllConfig_vtable_0000468C.cpp,14ed8e56685ef7d1
 DllConfig:0x000038D8,f_DllConfig_000038D8,src/DllConfig/unsorted/f_DllConfig_000038D8.cpp,3f157bb6b7b48317
-DllConfig:0x000038E0,_ZThn16_N3app6config11SettingListD0Ev,src/DllConfig/unsorted/SettingList_00003948.cpp,e0de75e797bef815
-DllConfig:0x00003948,_ZThn16_N3app6config11SettingListD1Ev,src/DllConfig/unsorted/SettingList_00003948.cpp,4d266649829ba080
+DllConfig:0x000038E0,_ZThn16_N3app6config11SettingListD0Ev,src/DllConfig/unsorted/SettingList_00003948.cpp,0004fbc7129da9a7
+DllConfig:0x00003948,_ZThn16_N3app6config11SettingListD1Ev,src/DllConfig/unsorted/SettingList_00003948.cpp,e4368a4309ceef1c
 DllConfig:0x000039AC,_ZThn32_N3app6config7ProcessD0Ev,src/DllConfig/unsorted/Process_000039E8.cpp,473d268bc72f474d
 DllConfig:0x000039E8,_ZThn32_N3app6config7ProcessD1Ev,src/DllConfig/unsorted/Process_000039E8.cpp,b69fb29129f64a79
 DllConfig:0x00003A94,_ZThn8_N3app6config6ParamsD1Ev,src/DllConfig/unsorted/Params_00002FBC.cpp,544df668f4d43347
@@ -8945,6 +8947,7 @@ code.bin:0x00112090,Unk_main_vtable_005DE60CC2Ej,src/main/unsorted/Structors.cpp
 0x0011CF24,sub_0011CF24,src/main/generated/tiny_000.cpp,a1427cf230649e06
 0x0011D70C,sub_0011D70C,src/main/generated/tiny_000.cpp,bc28a8733840c8d8
 0x0011DA5C,sub_0011DA5C,src/main/generated/tiny_000.cpp,f32439c7157bf1b5
+0x0011E1D0,sub_0011E1D0,src/main/unsorted/sub_0011E1D0.cpp,e39d928ec7aa5940
 0x0011EC58,sub_0011EC58,src/main/unsorted/sub_0011EC58.cpp,9a9ba941a10500ef
 0x0011EC64,sub_0011EC64,src/main/unsorted/sub_0011EC64.cpp,5d05a45ae2e1b0f8
 0x0011ED58,sub_0011ED58,src/main/generated/tiny_000.cpp,eefa62b9d7602f22
