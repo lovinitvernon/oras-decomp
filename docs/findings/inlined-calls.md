@@ -82,7 +82,7 @@ of them in the executable, DllBattle and DllField. For 247 of their 331 calls a 
 so its address is all a source needs. The search misses some: three of the seven functions known to have such a call
 do not show this sign. A `strd r2, r3` can be a 64-bit setter, but most are ordinary stores.
 
-Of about 100 tried, 31 matched. What made them match:
+Of about 100 tried, 32 matched. What made them match:
 
 - A load inside a loop can be a call too. `0x000C5144` and `0x00069DB4` of DllBattle matched when the loop's compare
   called `GetSubId`; written as a field, the loop has another shape.
@@ -94,8 +94,12 @@ Of about 100 tried, 31 matched. What made them match:
 - A number copied for no visible reason is an argument the callee ignores or takes in r1 (`0x003B57D4`, `0x00478A2C`).
 - The registers of two values can also depend on which part of the function is a step of its own: `0x0034359C`
   matched with its first choice in one, and `0x00181E60` came within 2 words with its loop in one.
-- A field read again and again through a plain `static` getter (`0x001688D4`, `DllUSSecretBase:0x0000B4D8`): saved
-  registers that were swapped came out right. A `static inline` one changed nothing.
+- A field read again and again through a plain `static` getter (`0x001688D4`, `0x00342AFC`): saved registers that were
+  swapped came out right. A `static inline` one changed nothing. Tried on 40 older near misses: it matched one and
+  brought `0x0004F204` from 10 words to 2 and `0x0004F038` from 13 to 5.
+- Not a way: a `static` step that only passes its arguments on, or the whole body in one with its parameters in another
+  order. They bring several near misses closer, but nothing except the compiler's output speaks for them. The `GetView`
+  step of `DllUSSecretBase:0x0000B4D8` is one too: without it 4 words differ.
 - A value masked to a byte only for a later call, not for the store before it: the field is signed (`0x001094FC`).
 - A loop over a linked list that works out the list's end each time round: an iterator class, with plain `static`
   functions that return the first and the end by value. With pointers the compiler takes the end out of the loop.
@@ -114,7 +118,7 @@ The larger ones (217 to 336 bytes), off by registers only: `0x00181E60` (2 words
 
 Also close: `0x0043D828` and `0x0012084C`, the same list loop (2 words each: the end is in r0, not r1), `0x0040ED94`
 (2: where one local lies on the stack; its twin `0x0040EED4` was 8 off at the last test they shared), `0x003DD040`,
-`0x00342AFC`, `0x0012DC58`, `0x00464DA4` and `DllField:0x00051808` (7, mostly saved registers), `0x00411AA4` (12),
+`0x0012DC58`, `0x00464DA4` and `DllField:0x00051808` (7, mostly saved registers), `0x00411AA4` (12),
 `0x00434290` (15), `0x0043C8A8` (18). `0x003D0A0C` is nearly `0x003DD040`, but needs two left-out getters (`+0x7C0`,
 `+0x7C4`) that no source defines yet.
 
