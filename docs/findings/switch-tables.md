@@ -2,9 +2,9 @@
 
 Scope: Alpha Sapphire v1.4, ARM functions of the whole program; the matches hold in both games (22 Dec 2026).
 
-`tools/match.py` compares them since the fork's `ff4e8f5`. 1,436 entries hold a whole table (1,148,370 B);
-59 more are cut by the function table inside one (counted before the 115 ends in
-[module-copies.md](module-copies.md) were corrected). Matched: `src/main/gfl/grp/g3d/AnimationSlots.cpp`,
+`tools/match.py` compares them since the fork's `ff4e8f5`. 1,495 ARM entries held a table on
+22 Dec 2026; 147 places around them were cut or joined wrongly and are corrected
+([function-boundaries.md](function-boundaries.md)). Matched: `src/main/gfl/grp/g3d/AnimationSlots.cpp`,
 `src/<program>/unsorted/SwitchValues.cpp`, `SwitchSteps.cpp`, `SwitchCases*.cpp`, `SwitchForms*.cpp` and
 `SwitchTables*.cpp`, and the battle panels in
 `src/DllBattle/unsorted/PanelSteps_*.cpp`.
@@ -126,9 +126,8 @@ Scope: Alpha Sapphire v1.4, ARM functions of the whole program; the matches hold
 - `DllField:0x00013D7C`, `DllField:0x00014FA8`, `DllPssPlaySelect:0x00000C48`: one family, an update that says
   whether it still runs, inlined into its caller. The game keeps the same object in two registers.
 - `0x00497EF0` and `0x00498E48`: one loader with two sets of files; at best 30 lines off, all of it registers.
-- `DllBattle:0x00076B00` differs only by a last word that belongs to the next function. `0x004CB458` has the shape
-  of the matched `0x004CB0AC` but its entry ends too early. 43 of the unmatched entries of 40 to 420 bytes end
-  before the blocks their table points at.
+- `DllBattle:0x00076B00` was 4 bytes too long: its last word is a function of its own, `0x00076BEC`, a tail call to the
+  next one. `0x004CB458` has the shape of the matched `0x004CB0AC`.
 - Functions of 290 to 420 bytes tried the same day. One to five instructions off: `DllBox:0x0001DC14` (an index is
   copied after its test, not before), `0x004C1F0C` (the same with a table), `DllBattle:0x0006228C` (a position stays
   in r1), `DllField:0x000B497C` (an object is loaded before the call's argument), `DllField:0x0005C034`,

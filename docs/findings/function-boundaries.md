@@ -311,6 +311,14 @@ and the last branch of `0x00092D60` leads there. It matches in both games too.
 is a whole function of 172 bytes in 30 other modules, and all 115 go on with the same bytes, so their ends moved
 by 84 bytes in both games' tables ([module-copies.md](module-copies.md)).
 
+**Around jump tables (22 Dec 2026, owner-approved).** 147 places: 116 starts added, 393 removed. Each function with a
+table was walked through its branches and cases to its exits. Removed: cases, code the function before runs through
+(29 false Thumb starts) and pool words, with no ARM branch from outside; the independent Ghidra export has none of
+them. Added: code behind another function's end that is branched or pointed to from outside; Ghidra has few of these.
+Bodies come from the walk (no Ghidra server). Both games split alike; `version_table.py` 0 problems. Left:
+`DllContest:0x000028F4` and `DllField:0x00053BDC` (a case of each is in the ledger), and `0x003E7178`,
+`DllBattle:0x00040110`, `DllField:0x000B0F14` (a second start that nothing refers to).
+
 **Compiler revalidation (17 Dec 2026).** A full `tools/refresh.py --derive`
 on the corrected tables (1,617 s, then a settling pass of 137 s with no
 change) followed by `scripts/report.py record` for both versions: Alpha
