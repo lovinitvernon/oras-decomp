@@ -692,3 +692,16 @@ code.bin 00562C46  # inside 00562864: not on a 4-byte boundary, so no ARM code e
 code.bin 005787E0  # inside 00578430: the code before runs into it; 00578430 is closed at 005789C8, with every word before it reached or read, in both games; no branch from outside
 code.bin 00534348  # inside 0053430C: the code before runs into it; 0053430C is closed at 005343DC, with every word before it reached or read, in both games; the source gives the same code up to there. The table 005B01D0 holds 00534349 in both games, though this code is 8 bytes later in Omega Ruby, so it does not point here
 code.bin 00530714  # inside 005306E4: the code before runs into it; 005306E4 is closed at 005307E4, with every word before it reached or read, in both games; no branch or pointer to it; the source gives the same code up to there
+# 12 inside one destructor (owner-approved, 23 Dec 2026); words of UTF-16 text look like pointers to some of them
+code.bin 0053002E  # inside 00530020: 00530020 is closed at 005300E8, with every word before it reached or read, in both games; no branch from outside; the source gives the same code up to there
+code.bin 00530040  # inside 00530020: 00530020 is closed at 005300E8, with every word before it reached or read, in both games; no branch from outside; the source gives the same code up to there
+code.bin 00530044  # inside 00530020: 00530020 is closed at 005300E8, with every word before it reached or read, in both games; no branch from outside; the source gives the same code up to there
+code.bin 0053004A  # inside 00530020: 00530020 is closed at 005300E8, with every word before it reached or read, in both games; no branch from outside; the source gives the same code up to there
+code.bin 00530052  # inside 00530020: 00530020 is closed at 005300E8, with every word before it reached or read, in both games; no branch from outside; the source gives the same code up to there
+code.bin 00530054  # inside 00530020: 00530020 is closed at 005300E8, with every word before it reached or read, in both games; no branch from outside; the source gives the same code up to there
+code.bin 00530060  # inside 00530020: 00530020 is closed at 005300E8, with every word before it reached or read, in both games; no branch from outside; the source gives the same code up to there
+code.bin 00530064  # inside 00530020: 00530020 is closed at 005300E8, with every word before it reached or read, in both games; no branch from outside; the source gives the same code up to there
+code.bin 00530072  # inside 00530020: 00530020 is closed at 005300E8, with every word before it reached or read, in both games; no branch from outside; the source gives the same code up to there
+code.bin 00530074  # inside 00530020: 00530020 is closed at 005300E8, with every word before it reached or read, in both games; no branch from outside; the source gives the same code up to there
+code.bin 00530076  # inside 00530020: 00530020 is closed at 005300E8, with every word before it reached or read, in both games; no branch from outside; the source gives the same code up to there
+code.bin 00530092  # inside 00530020: 00530020 is closed at 005300E8, with every word before it reached or read, in both games; no branch from outside; the source gives the same code up to there

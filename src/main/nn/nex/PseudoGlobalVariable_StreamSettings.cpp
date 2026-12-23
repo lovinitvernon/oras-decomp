@@ -289,6 +289,7 @@ namespace nex {
 //! 0x00530234 _ZN2nn3nex20PseudoGlobalVariableINS0_14StreamSettingsEE13FreeInstancesEv
 template class PseudoGlobalVariable<StreamSettings>;
 
+//! 0x00530020 _ZN2nn3nex20PseudoGlobalVariableI18SendMultiParameterED1Ev
 //! 0x0052FF40 _ZN2nn3nex20PseudoGlobalVariableI18SendMultiParameterED0Ev
 //! 0x0052FCCC _ZN2nn3nex20PseudoGlobalVariableI18SendMultiParameterE13ResetInstanceEj set=fpreg
 template class PseudoGlobalVariable<SendMultiParameter>;

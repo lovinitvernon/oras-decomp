@@ -53,5 +53,8 @@ table holds the same number though the code there is 8 bytes later, so it does n
 
 **Two more corrections** (owner-approved, 23 Dec 2026): the false start `0x00530714` is out, so `0x005306E4` ends
 at `0x005307E4`; `0x0023561C`, which `0x00426E14` branches to, is a function of its own, so `0x002355F4` ends
-there. Both hosts match; the count stays 48,352. **Open:** `0x00530020` ends at `0x005300E8`. The table has 12
-false starts inside it, `0x0053002E` to `0x00530092`; the source gives the same code up to that end.
+there. Both hosts match; the count stays 48,352.
+
+**Twelve inside `0x00530020`** (owner-approved, 23 Dec 2026): `0x0053002E` to `0x00530092` are out, and it matches,
+ending at `0x005300E8`. Words such as `0x00530064` elsewhere are UTF-16 text ("dS"), not pointers, which is
+a way false starts between `0x00530000` and `0x0053007F` come about. The tables now have 48,340 counted functions.
