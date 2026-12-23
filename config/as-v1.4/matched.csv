@@ -10132,6 +10132,7 @@ code.bin:0x0024751C,sub_0024751C,src/main/unsorted/sub_0024751C.cpp,af063b44fece
 code.bin:0x002482F0,sub_002482F0,src/main/unsorted/sub_002482F0.cpp,9ee919c54daac418
 0x0024A744,_ZN7Unk_Job12sub_0024A744Ev,src/main/unsorted/sub_0024A744.cpp,945e15094c264ab5
 0x0024A920,_ZN7Unk_Job12sub_0024A920Ev,src/main/unsorted/sub_0024A920.cpp,ba19af530259c3b4
+0x0024AB10,_ZN7Unk_Job12sub_0024AB10Ev,src/main/unsorted/sub_0024AB10.cpp,c3ede88831d155de
 0x0024ACE4,_ZN7Unk_Job12sub_0024ACE4Ev,src/main/unsorted/sub_0024ACE4.cpp,137522d107cd70b9
 0x0024AECC,_ZN7Unk_Job12sub_0024AECCEv,src/main/unsorted/sub_0024AECC.cpp,b2f33bc150416858
 0x0024B008,_ZN7Unk_Job12sub_0024B008Ev,src/main/unsorted/sub_0024B008.cpp,5526b7773b7944f7
@@ -10794,6 +10795,7 @@ code.bin:0x00294604,sub_00294604,src/main/unsorted/sub_00294604.cpp,aa7080aef5c0
 0x00296350,sub_00296350,src/main/generated/tiny_001.cpp,1421bbc0fcac0c22
 0x0029655C,sub_0029655C,src/main/generated/tiny_001.cpp,28afe85209ada59b
 0x00296560,sub_00296560,src/main/generated/tiny_001.cpp,536a95769d5079e9
+0x002965CC,_ZN7Unk_Job12sub_002965CCEjjjjRK10Unk_StringjyjjjjPbb,src/main/unsorted/sub_002965CC.cpp,993438332bfe9611
 0x00296904,_ZN2nn3nex29JobDataStoreCheckNotification7Handle5EPKhj,src/main/unsorted/JobDataStoreCheckNotification_00296904.cpp,c8e65dfe348e3e69
 0x002969B4,sub_002969B4,src/main/generated/tiny_001.cpp,680e0f8931e46b6c
 0x0029712C,_ZN2nn3nex29JobDataStoreCheckNotification6DeleteEv,src/main/unsorted/JobDataStoreCheckNotification_0029712C.cpp,5bfab51ea8f86949
