@@ -82,7 +82,7 @@ of them in the executable, DllBattle and DllField. For 247 of their 331 calls a 
 so its address is all a source needs. The search misses some: three of the seven functions known to have such a call
 do not show this sign. A `strd r2, r3` can be a 64-bit setter, but most are ordinary stores.
 
-Of about 78 tried, 27 matched. What made them match:
+Of about 100 tried, 31 matched. What made them match:
 
 - A load inside a loop can be a call too. `0x000C5144` and `0x00069DB4` of DllBattle matched when the loop's compare
   called `GetSubId`; written as a field, the loop has another shape.
@@ -94,6 +94,13 @@ Of about 78 tried, 27 matched. What made them match:
 - A number copied for no visible reason is an argument the callee ignores or takes in r1 (`0x003B57D4`, `0x00478A2C`).
 - The registers of two values can also depend on which part of the function is a step of its own: `0x0034359C`
   matched with its first choice in one, and `0x00181E60` came within 2 words with its loop in one.
+- A field read again and again through a plain `static` getter (`0x001688D4`, `DllUSSecretBase:0x0000B4D8`): saved
+  registers that were swapped came out right. A `static inline` one changed nothing.
+- A value masked to a byte only for a later call, not for the store before it: the field is signed (`0x001094FC`).
+- A loop over a linked list that works out the list's end each time round: an iterator class, with plain `static`
+  functions that return the first and the end by value. With pointers the compiler takes the end out of the loop.
+- A call of an empty function was replaced too, and there are about 1,000 of those. `0x001094FC` has one; its source
+  names the nearest, which is a guess. The arguments (a number and a text) look like a debug print.
 
 Written, and mostly off only by which registers hold two values: `0x004195F4`, `0x00437784`, `0x004376DC`, `0x004C4D84`,
 `0x00342D50`, `0x00342DB8`, `0x00175F38`, `0x004C04B4`, DllBattle `0x0006D5D0`, `0x000BDDCC`, `0x000B9080`,
@@ -102,8 +109,14 @@ instruction off: the number 0x79 comes from a replaced call that returns a const
 The larger ones (217 to 336 bytes), off by registers only: `0x00181E60` (2 words), `0x00433B30` (4), `0x00342C40` (12),
 `0x00340CFC` (15), DllBattle `0x0002BE70` (7), `0x000BA2E8` (11), `0x0006FB18` (12), `0x0009938C` and its twins
 `0x0009D734` and `0x0009E9D8` (13), `0x000BEAA8` (23), `0x000C1800` (25). Further off: `0x0031DB3C`, `0x0031DC54`,
-`0x0031DD6C`, `0x0044353C`, DllBattle `0x0004F39C`, DllField `0x0006832C`, `0x00028930`. `0x003E5308` and
+`0x0031DD6C`, `0x0044353C`, `0x0040EC4C`, `0x00448250`, `0x00234A9C`, `0x00439208`, `0x0043620C`, DllBattle `0x0004F39C`, DllField `0x0006832C`, `0x00028930`. `0x003E5308` and
 `DllField:0x0002B30C` seem to need getters that were left out (`+0x1E8`, `+0x1AC`).
+
+Also close: `0x0043D828` and `0x0012084C`, the same list loop (2 words each: the end is in r0, not r1), `0x0040ED94`
+(2: where one local lies on the stack; its twin `0x0040EED4` was 8 off at the last test they shared), `0x003DD040`,
+`0x00342AFC`, `0x0012DC58`, `0x00464DA4` and `DllField:0x00051808` (7, mostly saved registers), `0x00411AA4` (12),
+`0x00434290` (15), `0x0043C8A8` (18). `0x003D0A0C` is nearly `0x003DD040`, but needs two left-out getters (`+0x7C0`,
+`+0x7C4`) that no source defines yet.
 
 Five entries held two functions; the second starts are entries of their own now (owner-approved): `0x003B2ADC`,
 `0x00175DE0`, `0x00175D30`, `0x003B1150`, `0x003B5854`. Six of the ten halves match. The other four (`0x00175DE0`,
