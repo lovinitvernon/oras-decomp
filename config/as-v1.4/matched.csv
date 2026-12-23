@@ -10240,6 +10240,7 @@ code.bin:0x002546D4,sub_002546D4,src/main/unsorted/sub_002546D4.cpp,ea8b6d3672fd
 0x0025E980,_ZN2nn3nex18JobTerminateDOCoreD1Ev,src/main/nn/nex/JobTerminateDOCore.cpp,2944aefaeb07a57c
 0x0025E9C0,_ZN7Unk_Job12sub_0025E9C0Ev,src/main/unsorted/sub_0025E9C0.cpp,199e4299281dc12d
 0x0025EA34,_ZN7Unk_Job12sub_0025EA34Ev,src/main/unsorted/sub_0025EA34.cpp,2f1b0741ae8372c7
+0x0025EF24,_ZN7Unk_Job12sub_0025EF24Ev,src/main/unsorted/sub_0025EF24.cpp,4270b9a4f45fad7c
 0x0025F07C,_ZN7Unk_Job12sub_0025F07CEv,src/main/unsorted/sub_0025F07C.cpp,8f2e297e2d26f972
 0x0025F12C,_ZN7Unk_Job12sub_0025F12CEv,src/main/unsorted/sub_0025F12C.cpp,3fe2e8e5c1c2626d
 0x0025F184,_ZN7Unk_Job12sub_0025F184Ev,src/main/unsorted/sub_0025F184.cpp,fab71ed5d1bad416
@@ -10561,6 +10562,7 @@ code.bin:0x0027D6A0,sub_0027D6A0,src/main/unsorted/sub_0027D6A0.cpp,ea4fe3e155bd
 0x002880C8,2nn3nex23DataStoreProtocolClientD1Ev,src/main/generated/dtors_000_part_005_1.cpp,5c64c4a43076a313
 0x002880F4,sub_002880F4,src/main/generated/tiny_001.cpp,f1a9f43627077e48
 0x00288100,_ZN7Unk_Job12sub_00288100E9Unk_Error,src/main/unsorted/sub_00288100.cpp,ca7fd49db5cd9b07
+0x00288FF0,_ZN7Unk_Job12sub_00288FF0Ev,src/main/unsorted/sub_00288FF0.cpp,57ea6f835a53dda8
 0x00289754,_ZN7Unk_Job12sub_00289754Ev,src/main/unsorted/sub_00289754.cpp,15ab8a9c914a9a8f
 0x0028994C,sub_0028994C,src/main/generated/tiny_001.cpp,80f521a285d0e25a
 0x002899C4,_ZN2nn3nex23MessagingProtocolClient12sub_002899C4EPNS0_9Unk_ReplyEPNS0_16Unk_ReplyContextE,src/main/nn/nex/ProtocolReplies.cpp,940c6171fc2aee83
@@ -10820,6 +10822,7 @@ code.bin:0x00298220,Unk_main_vtable_005D9F78D2Ev,src/main/unsorted/Structors.cpp
 0x0029B3F4,sub_0029B3F4,src/main/generated/tiny_001.cpp,69446f6ac0f55684
 0x0029B3F8,sub_0029B3F8,src/main/generated/tiny_001.cpp,17d7d77af961ae14
 0x0029B404,_ZN7Unk_Job12sub_0029B404E9Unk_Error,src/main/unsorted/sub_0029B404.cpp,f1d06faf29836cdb
+0x0029C15C,_ZN7Unk_Job12sub_0029C15CEv,src/main/unsorted/sub_0029C15C.cpp,49089cc69aa421c7
 0x0029C260,sub_0029C260,src/main/generated/tiny_001.cpp,727098d03e8c4b48
 0x0029C280,sub_0029C280,src/main/unsorted/sub_0029C280.cpp,9bcc94dbb061254e
 0x0029C290,sub_0029C290,src/main/generated/tiny_001.cpp,7bc1b62a6f4c6470
