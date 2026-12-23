@@ -10403,6 +10403,7 @@ code.bin:0x00271E4C,sub_00271E4C,src/main/unsorted/sub_00271E4C.cpp,fb6fae160aeb
 0x00273758,sub_00273758,src/main/generated/tiny_001.cpp,2f11dceff66af576
 0x00273CD4,_ZN2nn3nex21JobCheckNATProperties12sub_00273CD4Ev,src/main/unsorted/JobCheckNATProperties_00273CD4.cpp,58145a4bfd318388
 0x002741A4,_ZN2nn3nex21JobCheckNATPropertiesD1Ev,src/main/nn/nex/JobCheckNATProperties.cpp,c85a72e075d28c65
+0x002741B4,_ZN7Unk_Job12sub_002741B4EjjPKvjj,src/main/unsorted/sub_002741B4.cpp,2a8032e9d3dba188
 0x00274714,_ZN7Unk_Job12sub_00274714Ev,src/main/unsorted/sub_00274714.cpp,8bc6bc01dd635884
 0x00275D6C,_ZN7Unk_Job12sub_00275D6CEv,src/main/unsorted/sub_00275D6C.cpp,db381d02049d1614
 0x00275E04,_ZN7Unk_Job12sub_00275E04Ev,src/main/unsorted/sub_00275E04.cpp,ece63c620c23fcb8
@@ -10620,6 +10621,7 @@ code.bin:0x0028A41C,Unk_main_vtable_005D9164D2Ev,src/main/unsorted/Structors.cpp
 0x0028AAE8,_ZN2nn3nex24JobBackEndServicesLogoutD0Ev,src/main/nn/nex/JobBackEndServicesLogout.cpp,2b767fbbf6c658a5
 0x0028AB0C,_ZN2nn3nex24JobBackEndServicesLogoutD1Ev,src/main/nn/nex/JobBackEndServicesLogout_dtor.cpp,08b1d5f702e4ad53
 code.bin:0x0028B65C,sub_0028B65C,src/main/unsorted/sub_0028B65C.cpp,c311d748b23dfa2d
+0x0028BA10,_ZN7Unk_Job12sub_0028BA10EjjRK9Unk_ParamjbjjjjjPKhb,src/main/unsorted/sub_0028BA10.cpp,6ecf5d8faa4e3ea2
 0x0028BF1C,_ZN7Unk_Job12sub_0028BF1CEv,src/main/unsorted/sub_0028BF1C.cpp,c243908d7583fce3
 0x0028C820,_ZN2nn3nex24JobRetrieveGameAuthTokenD0Ev,src/main/nn/nex/JobRetrieveGameAuthToken.cpp,b01a5ece1946ba52
 0x0028C844,_ZN2nn3nex24JobRetrieveGameAuthTokenD1Ev,src/main/nn/nex/JobRetrieveGameAuthToken_dtor.cpp,04b8d59aef024ca8
@@ -15888,9 +15890,11 @@ code.bin:0x00536050,sub_00536050,src/main/unsorted/sub_00536050.cpp,de1f4af94b35
 0x005360A8,_ZN2nn3nex20PseudoGlobalVariableIjED1Ev,src/main/nn/nex/PseudoGlobalVariable_u32.cpp,77449634e93bcfbc
 code.bin:0x005361A4,sub_005361A4,src/main/unsorted/sub_005361A4.cpp,18eb3da2cc01214a
 code.bin:0x005361AC,sub_005361AC,src/main/unsorted/sub_005361AC.cpp,4719b35830ae4e51
+0x00536284,_ZN7Unk_Job12sub_00536284EjjRK9Unk_Paramjbjjjjjjjbj,src/main/unsorted/sub_00536284.cpp,866ed03224cb2869
 0x005366CC,_ZN2nn3nex26Unk_JobDataStoreGetObject17Handle4EP10Unk_Stream,src/main/unsorted/Unk_JobDataStoreGetObject1_005366CC.cpp,13650445da995a23
 0x00536E60,_ZN7Unk_Job12sub_00536E60Ev,src/main/unsorted/sub_00536E60.cpp,a3d7ea1a1cf0c71a
 0x005370BC,sub_005370BC,src/main/generated/twins_001.cpp,208824f74ddc4fdc
+0x0053715C,_ZN7Unk_Job12sub_0053715CEjjRK9Unk_Paramjbjjjjjjjbj,src/main/unsorted/sub_0053715C.cpp,157645444bc8ff6c
 0x005375F4,_ZN2nn3nex26Unk_JobDataStoreGetObject27Handle4EP10Unk_Stream,src/main/unsorted/Unk_JobDataStoreGetObject2_005375F4.cpp,6a2f4b1cb12c3570
 0x00537D98,_ZN7Unk_Job12sub_00537D98Ev,src/main/unsorted/sub_00537D98.cpp,19091981d92311e9
 0x00538034,sub_00538034,src/main/generated/twins_001.cpp,c4f096d4e4ccbb7a
