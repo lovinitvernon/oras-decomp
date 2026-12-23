@@ -9856,6 +9856,8 @@ code.bin:0x00206228,sub_00206228,src/main/unsorted/sub_00206228.cpp,f3d262e7a06f
 0x002068F4,sub_002068F4,src/main/generated/tiny_000.cpp,f1523c099ee6db6d
 0x002069D4,sub_002069D4,src/main/generated/tiny_000.cpp,ff4b1305b81b5451
 0x00206A6C,_ZN2nn3nex11IsADOFilterD0Ev,src/main/nn/nex/IsADOFilter.cpp,b99db4294950bd12
+0x00206F0C,_ZN7Unk_Job12sub_00206F0CEv,src/main/unsorted/sub_00206F0C.cpp,4eab7560002164ba
+0x00207094,_ZN7Unk_Job12sub_00207094Ev,src/main/unsorted/sub_00207094.cpp,1d7a64417a4d5b52
 0x002076F4,_ZN2nn3nex11JobCTRLogin12sub_002076F4Ev,src/main/unsorted/JobCTRLogin_002076F4.cpp,aa694e4c07af0029
 0x002078C4,sub_002078C4,src/main/generated/tiny_000.cpp,41b11ad25e693ac8
 code.bin:0x0020797C,sub_0020797C,src/main/unsorted/sub_0020797C.cpp,9359413ad9fb80ca
@@ -15886,8 +15888,10 @@ code.bin:0x005361AC,sub_005361AC,src/main/unsorted/sub_005361AC.cpp,de272310333b
 0x005375F4,_ZN2nn3nex26Unk_JobDataStoreGetObject27Handle4EP10Unk_Stream,src/main/unsorted/Unk_JobDataStoreGetObject2_005375F4.cpp,c411f737afe6d571
 0x00537D98,_ZN7Unk_Job12sub_00537D98Ev,src/main/unsorted/sub_00537D98.cpp,ec992bd0b69fcf4d
 0x00538034,sub_00538034,src/main/generated/twins_001.cpp,51664069e4cb13f2
+0x005380DC,_ZN7Unk_Job12sub_005380DCEjjRK9Unk_ParamjbjjjjjjPKvb,src/main/unsorted/sub_005380DC.cpp,00a56299bbc8e96c
 0x00538660,_ZN7Unk_Job12sub_00538660Ev,src/main/unsorted/sub_00538660.cpp,68e42fd5975871f2
 0x00538774,_ZN7Unk_Job12sub_00538774Ev,src/main/unsorted/sub_00538774.cpp,cf8252b347858c13
+0x00538C48,_ZN7Unk_Job12sub_00538C48EjjRK9Unk_ParamjbjjjjjjPKvb,src/main/unsorted/sub_00538C48.cpp,6f90c99a14bee1c5
 0x005391E4,_ZN7Unk_Job12sub_005391E4Ev,src/main/unsorted/sub_005391E4.cpp,9a9a8d695dacc935
 0x005392F8,_ZN7Unk_Job12sub_005392F8Ev,src/main/unsorted/sub_005392F8.cpp,30625ed1c371bde4
 0x005397CC,sub_005397CC,src/main/generated/tiny_006.cpp,db5fa01b0f12c0ad
