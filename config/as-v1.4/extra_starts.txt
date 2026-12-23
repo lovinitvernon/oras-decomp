@@ -450,3 +450,9 @@ DllUSGymFire 0000034C  # 00000334 ends before it; 1 reference from outside (b at
 code.bin 00152C98  # 00152C90 (a load and a tail call the linker removed) falls into it; no reference from outside; its own jump table and exit follow, and a source matches from here to the next start
 DllBoxSearch 00004818  # 00004790 ends in a tail call the linker removed; 1 reference from outside (b at 00004454) and one from the entry before; it saves its registers first
 DllNuts 000012D0  # 000011C0 ends with a tail call to it (b at 000012C8) and its literal pool; it saves its registers first
+# 5 second functions inside entries, found by their calls to one-instruction functions (owner-approved, 22 Dec 2026)
+code.bin 00175D30  # 00175CEC ends before it with its own exits and a constant; 1 reference from outside (b at 001688C8); it saves its registers first and walks to its own exit
+code.bin 00175DE0  # 00175DAC ends before it with its own exit and a literal; 1 reference from outside (b at 001689B0); it saves its registers first and walks to its own exit
+code.bin 003B1150  # 003B1108 ends before it with a tail call to it (b at 003B1144), its own exit and a literal; it saves its registers first and walks to its own exit
+code.bin 003B2ADC  # 003B2AB8 restores its registers and ends in a tail call the linker removed; no reference from outside; it saves its registers first and walks to its own exit
+code.bin 003B5854  # 003B57D4 restores its registers and ends in a tail call the linker removed; no reference from outside; it saves its registers first and walks to its own exits

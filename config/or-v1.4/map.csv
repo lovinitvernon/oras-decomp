@@ -2749,7 +2749,9 @@ code.bin,00175BDC,00175BDC,same
 code.bin,00175C90,00175C90,same
 code.bin,00175CE0,00175CE0,same
 code.bin,00175CEC,00175CEC,same
+code.bin,00175D30,00175D30,same
 code.bin,00175DAC,00175DAC,same
+code.bin,00175DE0,00175DE0,same
 code.bin,00175E5C,00175E5C,same
 code.bin,00175E90,00175E90,same
 code.bin,00175EF0,00175EF0,same
@@ -15221,6 +15223,7 @@ code.bin,003B1020,003B1020,same
 code.bin,003B1088,003B1088,same
 code.bin,003B10EC,003B10EC,moved
 code.bin,003B1108,003B1108,moved
+code.bin,003B1150,003B1150,moved
 code.bin,003B11CC,003B11CC,same
 code.bin,003B1230,003B1230,same
 code.bin,003B1290,003B1290,moved
@@ -15261,6 +15264,7 @@ code.bin,003B2A18,003B2A18,same
 code.bin,003B2A48,003B2A48,same
 code.bin,003B2A80,003B2A80,same
 code.bin,003B2AB8,003B2AB8,same
+code.bin,003B2ADC,003B2ADC,same
 code.bin,003B2B0C,003B2B0C,same
 code.bin,003B2BBC,003B2BBC,same
 code.bin,003B2C14,003B2C14,same
@@ -15351,6 +15355,7 @@ code.bin,003B5754,003B5754,same
 code.bin,003B575C,003B575C,same
 code.bin,003B5764,003B5764,same
 code.bin,003B57D4,003B57D4,moved
+code.bin,003B5854,003B5854,moved
 code.bin,003B5898,003B5898,same
 code.bin,003B58CC,003B58CC,same
 code.bin,003B5958,003B5958,same

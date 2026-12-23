@@ -82,7 +82,7 @@ of them in the executable, DllBattle and DllField. For 247 of their 331 calls a 
 so its address is all a source needs. The search misses some: three of the seven functions known to have such a call
 do not show this sign. A `strd r2, r3` can be a 64-bit setter, but most are ordinary stores.
 
-Of 50 tried, 22 matched. What made them match:
+Of about 78 tried, 27 matched. What made them match:
 
 - A load inside a loop can be a call too. `0x000C5144` and `0x00069DB4` of DllBattle matched when the loop's compare
   called `GetSubId`; written as a field, the loop has another shape.
@@ -91,15 +91,24 @@ Of 50 tried, 22 matched. What made them match:
 - Two saved registers are swapped: rarely, a `static` step that takes the value (`0x0048ABFC`) or the locals declared
   before they are set, in another order (`DllField:0x0005FE6C`). `set=fpreg` changed none of them.
 - A load that the compiler moves over an addition is a field, not a call (`0x001FAF74`).
+- A number copied for no visible reason is an argument the callee ignores or takes in r1 (`0x003B57D4`, `0x00478A2C`).
+- The registers of two values can also depend on which part of the function is a step of its own: `0x0034359C`
+  matched with its first choice in one, and `0x00181E60` came within 2 words with its loop in one.
 
 Written, and mostly off only by which registers hold two values: `0x004195F4`, `0x00437784`, `0x004376DC`, `0x004C4D84`,
 `0x00342D50`, `0x00342DB8`, `0x00175F38`, `0x004C04B4`, DllBattle `0x0006D5D0`, `0x000BDDCC`, `0x000B9080`,
 `0x0004F204`, `0x0004F038`, DllField `0x00053F54`, `0x00059D74`, `0x00058A18`. `DllBattle:0x000B066C` is one
 instruction off: the number 0x79 comes from a replaced call that returns a constant, and no such function is left.
-`0x001FAF74` differs in no byte; its call of the C runtime's division has no name in the executable yet.
+The larger ones (217 to 336 bytes), off by registers only: `0x00181E60` (2 words), `0x00433B30` (4), `0x00342C40` (12),
+`0x00340CFC` (15), DllBattle `0x0002BE70` (7), `0x000BA2E8` (11), `0x0006FB18` (12), `0x0009938C` and its twins
+`0x0009D734` and `0x0009E9D8` (13), `0x000BEAA8` (23), `0x000C1800` (25). Further off: `0x0031DB3C`, `0x0031DC54`,
+`0x0031DD6C`, `0x0044353C`, DllBattle `0x0004F39C`, DllField `0x0006832C`, `0x00028930`. `0x003E5308` and
+`DllField:0x0002B30C` seem to need getters that were left out (`+0x1E8`, `+0x1AC`).
 
-Entries that hold two functions, with the second start: `0x003B2AB8` (`0x003B2ADC`), `0x00175DAC` (`0x00175DE0`),
-`0x00175CEC` (`0x00175D30`), `0x003B1108` (`0x003B1150`), `0x003B57D4` (`0x003B5854`). Not corrected yet.
+Five entries held two functions; the second starts are entries of their own now (owner-approved): `0x003B2ADC`,
+`0x00175DE0`, `0x00175D30`, `0x003B1150`, `0x003B5854`. Six of the ten halves match. The other four (`0x00175DE0`,
+`0x00175D30`, `0x003B1108`, `0x003B1150`) are open; in the first three, two saved registers are swapped. `0x001FC8D4` looks like one
+more: it swaps its two arguments and falls into the function at `0x001FC8E4`. Not corrected.
 
 ## Open
 - 63 functions with a call to a function that was left out: 27 in DllBattle, 19 in the executable, 7 in DllField.

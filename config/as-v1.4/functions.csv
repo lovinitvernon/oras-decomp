@@ -2748,8 +2748,10 @@ code.bin,00175A58,00175BDC,388,arm,-,,,,,sdk?
 code.bin,00175BDC,00175C90,180,arm,-,,,,,sdk?
 code.bin,00175C90,00175CE0,80,arm,-,,,,,sdk?
 code.bin,00175CE0,00175CEC,12,arm,-,,,,,sdk?
-code.bin,00175CEC,00175DAC,192,arm,-,,,,,sdk?
-code.bin,00175DAC,00175E5C,176,arm,-,,,,,sdk?
+code.bin,00175CEC,00175D30,64,arm,-,,,,,sdk?
+code.bin,00175D30,00175DAC,124,arm,-,,,,,sdk?
+code.bin,00175DAC,00175DE0,48,arm,-,,,,,sdk?
+code.bin,00175DE0,00175E5C,124,arm,-,,,,,sdk?
 code.bin,00175E5C,00175E90,52,arm,-,,,,,sdk?
 code.bin,00175E90,00175EF0,96,arm,-,,,,,sdk?
 code.bin,00175EF0,00175F38,72,arm,-,,,,,sdk?
@@ -15219,7 +15221,8 @@ code.bin,003B0FC0,003B1020,96,arm,-,,pml::personal::PersonalDataCache,0,~Persona
 code.bin,003B1020,003B1088,104,arm,-,,pml::personal::WazaOboeDataCache,1,~WazaOboeDataCache,game
 code.bin,003B1088,003B10EC,100,arm,-,,pml::personal::WazaOboeDataCache,0,~WazaOboeDataCache,game
 code.bin,003B10EC,003B1108,28,arm,-,,,,,game?
-code.bin,003B1108,003B11CC,196,arm,-,,,,,game?
+code.bin,003B1108,003B1150,68,arm,-,,,,,game?
+code.bin,003B1150,003B11CC,124,arm,-,,,,,game?
 code.bin,003B11CC,003B1230,100,arm,-,,pml::personal::EvolutionTableCache,1,~EvolutionTableCache,game
 code.bin,003B1230,003B1290,96,arm,-,,pml::personal::EvolutionTableCache,0,~EvolutionTableCache,game
 code.bin,003B1290,003B12A0,16,arm,-,,,,,game?
@@ -15259,7 +15262,8 @@ code.bin,003B28E8,003B2A18,304,arm,-,,,,,game?
 code.bin,003B2A18,003B2A48,48,arm,-,,,,,game?
 code.bin,003B2A48,003B2A80,56,arm,-,,,,,game?
 code.bin,003B2A80,003B2AB8,56,arm,-,,,,,game?
-code.bin,003B2AB8,003B2B0C,84,arm,-,,,,,game?
+code.bin,003B2AB8,003B2ADC,36,arm,-,,,,,game?
+code.bin,003B2ADC,003B2B0C,48,arm,-,,,,,game?
 code.bin,003B2B0C,003B2BBC,176,arm,-,,,,,game?
 code.bin,003B2BBC,003B2C14,88,arm,-,,,,,game?
 code.bin,003B2C14,003B2CD0,188,arm,-,,,,,game?
@@ -15349,7 +15353,8 @@ code.bin,003B5738,003B5754,28,arm,-,,,,,game?
 code.bin,003B5754,003B575C,8,arm,-,,,,,game?
 code.bin,003B575C,003B5764,8,arm,-,,,,,game?
 code.bin,003B5764,003B57D4,112,arm,-,,,,,game?
-code.bin,003B57D4,003B5898,196,arm,-,,,,,game?
+code.bin,003B57D4,003B5854,128,arm,-,,,,,game?
+code.bin,003B5854,003B5898,68,arm,-,,,,,game?
 code.bin,003B5898,003B58CC,52,arm,-,,,,,game?
 code.bin,003B58CC,003B5958,140,arm,-,,,,,game?
 code.bin,003B5958,003B5994,60,arm,-,,,,,game?
