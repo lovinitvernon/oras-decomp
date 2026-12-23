@@ -84,4 +84,11 @@ near misses found eight with it. Written as real calls of a function that is onl
   reads its last table first. A local for that entry makes `0x0046FDF8` match alone, but gives other code in
   `0x00475E5C`, so it is not the game's source and is not recorded.
 - `0x0025AC84` (getter of +0x1C), `0x00550EF0` (setter of +0xC, in the library's tree) and `0x0040FEA0` stay open.
-- 27 functions of 24 to 200 bytes that nobody has tried show the same sign.
+- 27 functions of 24 to 200 bytes that nobody had tried show the same sign; 18 of them match now. Open:
+  - `0x003FE2FC` matches only with its one line moved into a helper that nothing else shows: not recorded.
+  - `0x0024CA2C`: 2 of 37 words, the order of the two sides of one comparison (in the loop and before it).
+  - `0x00363280`: 4 of 45, fpreg, with the body that matches in `0x0036154C`: two registers swapped.
+  - `0x001E7308` (8 of 28, fpreg), `0x004093F8` (17 of 47, fpreg), `0x00450C10` and `0x0045170C` (8 of 24, fpreg).
+  - `0x001001B0`: its last call is of the function right after it, so the linker took the branch out and put a
+    change to Thumb there; the checker does not model that.
+  - `0x0033A420`: not drafted, needs a name for the constructor `0x00162530`.
