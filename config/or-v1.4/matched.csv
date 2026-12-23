@@ -5390,6 +5390,7 @@ DllGift:0x00004D9C,f_DllGift_00004D9C,src/DllGift/unsorted/Twins.cpp,b6e1f2453ba
 DllGift:0x000052B0,f_DllGift_000052B0,src/DllGift/unsorted/SwitchForms.cpp,e4be209693269db5
 DllGift:0x0000602C,f_DllGift_0000602C,src/DllGift/generated/tiny_000.cpp,fa6c4b5f70f844c4
 DllGift:0x00006030,f_DllGift_00006030,src/DllGift/generated/tiny_000.cpp,f2e65218e33b88c6
+DllGift:0x00007894,f_DllGift_00007894,src/DllGift/unsorted/SwitchFunctionsLarge.cpp,9df8b3b0bce11cb4
 DllGift:0x00009334,f_DllGift_00009334,src/DllGift/unsorted/f_DllGift_00009334.cpp,e76bc85ea33188cd
 DllGift:0x00009640,f_DllGift_00009640,src/DllGift/unsorted/f_DllGift_00009640.cpp,8424b0f719e3c63b
 DllGift:0x00009648,f_DllGift_00009648,src/DllGift/unsorted/f_DllGift_00009648.cpp,c9b24f3487b4d2ac
@@ -6527,6 +6528,7 @@ DllPuzzle:0x00001E3C,_ZN3app6puzzle2BgD1Ev,src/DllPuzzle/app/puzzle/Bg.cpp,8085c
 DllPuzzle:0x0000444C,f_DllPuzzle_0000444C,src/DllPuzzle/generated/tiny_000.cpp,977b3f9349dcf7ae
 DllPuzzle:0x00004AF4,_ZN3app6puzzle5PieceD0Ev,src/DllPuzzle/app/puzzle/Piece.cpp,69e356a3b4933b8a
 DllPuzzle:0x00004B14,_ZN3app6puzzle5PieceD1Ev,src/DllPuzzle/app/puzzle/Piece_dtor.cpp,50328d9a17426c01
+DllPuzzle:0x00007A0C,f_DllPuzzle_00007A0C,src/DllPuzzle/unsorted/SwitchFunctionsLarge.cpp,b38aab1cb59e3e4f
 DllPuzzle:0x00008660,f_DllPuzzle_00008660,src/DllPuzzle/unsorted/f_DllPuzzle_00008660.cpp,0d84e14f85ed2fb7
 DllPuzzle:0x00009980,f_DllPuzzle_00009980,src/DllPuzzle/generated/tiny_000.cpp,61c567410b49b3e7
 DllPuzzle:0x0000A68C,f_DllPuzzle_0000A68C,src/DllPuzzle/unsorted/f_DllPuzzle_0000A68C.cpp,13c918f22796cb4a
@@ -6612,6 +6614,7 @@ DllSangoIntro:0x00000DC4,f_DllSangoIntro_00000DC4,src/DllSangoIntro/generated/ti
 DllSangoIntro:0x00000DDC,f_DllSangoIntro_00000DDC,src/DllSangoIntro/generated/tiny_000.cpp,70f2736a15e17f07
 DllSangoIntro:0x00003F28,f_DllSangoIntro_00003F28,src/DllSangoIntro/generated/tiny_000.cpp,7b9de56475d6b560
 DllSangoIntro:0x00003F2C,f_DllSangoIntro_00003F2C,src/DllSangoIntro/unsorted/SwitchFunctions.cpp,34e8c78b6d5902c6
+DllSangoIntro:0x0000425C,f_DllSangoIntro_0000425C,src/DllSangoIntro/unsorted/SwitchFunctionsLarge.cpp,a278f2eef0f0ea8f
 DllSangoIntro:0x00004798,f_DllSangoIntro_00004798,src/DllSangoIntro/unsorted/f_DllSangoIntro_00004798.cpp,25b2d855f6200355
 DllSangoIntro:0x00004E0C,f_DllSangoIntro_00004E0C,src/DllSangoIntro/unsorted/f_DllSangoIntro_00004E0C.cpp,1f06d9f34e64c759
 DllSangoIntro:0x00004E38,f_DllSangoIntro_00004E38,src/DllSangoIntro/unsorted/f_DllSangoIntro_00004E38.cpp,2df2fb9f995bc2f8
@@ -7933,6 +7936,8 @@ DllTrainerCase:0x00003FA0,f_DllTrainerCase_00003FA0,src/DllTrainerCase/unsorted/
 DllTrainerCase:0x00003FA8,f_DllTrainerCase_00003FA8,src/DllTrainerCase/unsorted/f_DllTrainerCase_00003FA8.cpp,c7f7fdeefa6175a4
 DllTrainerCase:0x00003FB0,f_DllTrainerCase_00003FB0,src/DllTrainerCase/unsorted/f_DllTrainerCase_00003FB0.cpp,1c19d46e16266c93
 DllTrainingAppManager:0x000002C0,f_DllTrainingAppManager_000002C0,src/DllTrainingAppManager/unsorted/SwitchFunctions.cpp,ee8f949c37b89d9d
+DllTrainingAppManager:0x000002C8,f_DllTrainingAppManager_000002C8,src/DllTrainingAppManager/unsorted/SwitchFunctionsLarge.cpp,c4d65f195b42a6d2
+DllTrainingAppManager:0x00000484,f_DllTrainingAppManager_00000484,src/DllTrainingAppManager/unsorted/SwitchFunctionsLarge.cpp,71581807b5c31dfb
 DllTrainingAppManager:0x000006DC,f_DllTrainingAppManager_000006DC,src/DllTrainingAppManager/generated/tiny_000.cpp,50a9743d20a5fa00
 DllTrainingAppManager:0x000006F8,f_DllTrainingAppManager_000006F8,src/DllTrainingAppManager/generated/tiny_000.cpp,fc2e134d666eeec9
 DllTrainingAppManager:0x00000720,f_DllTrainingAppManager_00000720,src/DllTrainingAppManager/unsorted/f_DllTrainingAppManager_00000720.cpp,13836047f892be1a
@@ -9079,6 +9084,7 @@ code.bin:0x0016ACB8,sub_0016ACB8,src/main/unsorted/sub_0016ACB8.cpp,86b3a164b466
 0x00176988,sub_00176988,src/main/generated/tiny_001.cpp,4242c6f4bdf07eb8
 0x00176994,sub_00176994,src/main/generated/tiny_000.cpp,a0a0f8cc03394659
 0x00176CF0,sub_00176CF0,src/main/generated/tiny_000.cpp,028c0e0a77a861dd
+0x00176FC4,sub_00176FC4,src/main/unsorted/SwitchFunctionsLarge.cpp,13c022cd6d183e53
 0x001771EC,sub_001771EC,src/main/generated/tiny_000.cpp,d6e9f969eed7abc6
 0x0017727C,sub_0017727C,src/main/generated/tiny_000.cpp,1cb915f0431e2cf6
 0x001776D0,sub_001776D0,src/main/generated/tiny_000.cpp,67ffd7da184598a1
@@ -11403,6 +11409,7 @@ code.bin:0x0035A6F0,sub_0035A6F0,src/main/unsorted/sub_0035A6F0.cpp,9387c8d71723
 code.bin:0x0035B3C8,sub_0035B3C8,src/main/unsorted/sub_0035B3C8.cpp,5bfcc260122d732e
 0x0035B3D0,sub_0035B3D0,src/main/generated/tiny_002.cpp,9362efb42b3ff156
 0x0035B840,sub_0035B840,src/main/unsorted/SwitchSteps.cpp,ad10a1c2b5b2120d
+0x0035C118,sub_0035C118,src/main/unsorted/SwitchFunctionsLarge.cpp,cac72d3e4ce6e7fd
 0x0035C6B8,sub_0035C6B8,src/main/generated/tiny_002.cpp,67ba52fb55e7bb86
 0x0035C6BC,sub_0035C6BC,src/main/generated/tiny_002.cpp,cbc79f02b59fedbe
 0x0035C7F8,sub_0035C7F8,src/main/generated/tiny_002.cpp,63c2ea91edc18304

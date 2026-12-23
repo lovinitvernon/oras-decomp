@@ -95,7 +95,8 @@ Scope: Alpha Sapphire v1.4, ARM functions of the whole program; the matches hold
 
 ## After the table correction of 22 Dec 2026
 
-62 of the 263 unmatched functions with a corrected size now match, smallest first (up to 400 bytes).
+69 of the 263 unmatched functions with a corrected size now match. Those of up to 600 bytes have been tried once,
+smallest first; the ones left are listed below.
 
 - Shapes that settled one of them: a tail that several cases share is an inline function that returns the value
   (`DllBag:0x00004BCC`); a test with `&&` that falls into the next test instead of returning on its own
@@ -111,6 +112,28 @@ Scope: Alpha Sapphire v1.4, ARM functions of the whole program; the matches hold
   `0x00371690`, `DllPuzzle:0x000078AC`, `DllBattle:0x000535EC`. Further off: `DllBattle:0x0000A208`,
   `DllBattle:0x0003567C`, `DllSangoZukan:0x0002139C`, `0x00350FC0`, `0x004DE710`, `0x00393D9C`,
   `DllBattleVideoPlayer:0x000018D8`, `0x0005D830`.
+- Shapes from the functions of 401 to 600 bytes: a value loaded before the constants of a call is a local at the start
+  of an inline function that is given the owning object (`DllPuzzle:0x00007A0C`); one loaded after a constant is an
+  inline function's reference parameter (`DllTrainingAppManager:0x00000484`); a cut-off value is a byte set in both
+  arms of the test (`DllSangoIntro:0x0000425C`); a structure of whole numbers comes back through memory, one of four
+  floats in registers (`0x0035C118`). Empty cases can turn compares into a jump table (`DllBattleMatch:0x00016504`).
+- 401 to 512 bytes, open. Close: `DllBattle:0x00035BFC` (5: the switch value is copied to another register),
+  `DllField:0x000E7054` (8: order of two stack arguments), `DllBattle:0x00059930` (9: order of three arguments),
+  `DllField:0x000E86BC`,
+  `DllBattle:0x000357D0`, `DllPssIconSelect:0x000007F8` (the constant 1 is not shared). Further off:
+  `DllBattle:0x00027368`, `DllKawaigari:0x00041BB8`, `DllPuzzle:0x00004F44`, `DllUSGymElec:0x0000248C`,
+  `DllBattle:0x000D0288`, `DllBattleMatch:0x00016504`, `DllBattle:0x00063DE8`, `0x0049B0D8`, `0x004A1E6C`,
+  `0x003A1E5C`, `DllKawaigari:0x00042138`, `DllField:0x000E7E70`.
+- 513 to 600 bytes, open. Close: `DllFieldEventEntranceIn:0x00000CCC` (differs only in r6 and r7),
+  `DllBox:0x000100C4` (6: a constant made too early). Further off: `DllBattle:0x0005971C`,
+  `DllPssIconSelect:0x000009B8`, `DllGts:0x00007A10`, `DllBattle:0x000D0044`, `DllPssIconSelect:0x00000C00`,
+  `0x00127FB8`, and one family, `DllField:0x000E6744`, `0x000E6E24`, `0x000E7C5C`, `0x000E8870`: each case keeps its
+  own copy of two handlers, which ours merges.
+- Not written yet: `0x001F9B78`, `0x00393BD0`, `0x0041B9B8`, `DllPssMessageWindow:0x000003DC`, `DllBattle:0x000D0434`,
+  `DllContest:0x0000E7BC`, `DllBattle:0x00010A08`, `DllBattle:0x00010C5C`, `DllBattle:0x000359A4`,
+  `DllField:0x000D2998`, `DllTrialDownload:0x000054FC`.
+- Three ranges seem to hold two functions each, with a second one starting inside: `0x00152C90` (at `0x00152C98`),
+  `DllBoxSearch:0x00004790` (at `0x00004818`), `DllNuts:0x000011C0` (at `0x000012D0`). The table is unchanged.
 - Left out: `0x00118054` (system instructions), `0x001F9D40` (a library assert), `0x00300E00`.
 
 ## Open
