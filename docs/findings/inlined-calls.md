@@ -75,6 +75,32 @@ it is compared, or the view is loaded again for the next read. Also needed:
 - `DllBattle:0x000D0434` has the same getter at `+0xD6`; open.
 - A setter with a 64-bit argument shows as `ldrd r2, r3` and `strd r2, r3` (`0x0042D768`).
 
+## The weaker signs, searched in the whole program (22 Dec 2026)
+
+A result loaded from r0 to r0 and then moved out of r0 at once: 247 open functions show it, most
+of them in the executable, DllBattle and DllField. For 247 of their 331 calls a function with that body exists,
+so its address is all a source needs. The search misses some: three of the seven functions known to have such a call
+do not show this sign. A `strd r2, r3` can be a 64-bit setter, but most are ordinary stores.
+
+Of 50 tried, 22 matched. What made them match:
+
+- A load inside a loop can be a call too. `0x000C5144` and `0x00069DB4` of DllBattle matched when the loop's compare
+  called `GetSubId`; written as a field, the loop has another shape.
+- The getter's value is an argument of a call that comes after another call: take that other result to a local first
+  (`0x0016A394`, `DllField:0x0005C32C`).
+- Two saved registers are swapped: rarely, a `static` step that takes the value (`0x0048ABFC`) or the locals declared
+  before they are set, in another order (`DllField:0x0005FE6C`). `set=fpreg` changed none of them.
+- A load that the compiler moves over an addition is a field, not a call (`0x001FAF74`).
+
+Written, and mostly off only by which registers hold two values: `0x004195F4`, `0x00437784`, `0x004376DC`, `0x004C4D84`,
+`0x00342D50`, `0x00342DB8`, `0x00175F38`, `0x004C04B4`, DllBattle `0x0006D5D0`, `0x000BDDCC`, `0x000B9080`,
+`0x0004F204`, `0x0004F038`, DllField `0x00053F54`, `0x00059D74`, `0x00058A18`. `DllBattle:0x000B066C` is one
+instruction off: the number 0x79 comes from a replaced call that returns a constant, and no such function is left.
+`0x001FAF74` differs in no byte; its call of the C runtime's division has no name in the executable yet.
+
+Entries that hold two functions, with the second start: `0x003B2AB8` (`0x003B2ADC`), `0x00175DAC` (`0x00175DE0`),
+`0x00175CEC` (`0x00175D30`), `0x003B1108` (`0x003B1150`), `0x003B57D4` (`0x003B5854`). Not corrected yet.
+
 ## Open
 - 63 functions with a call to a function that was left out: 27 in DllBattle, 19 in the executable, 7 in DllField.
 - Handlers with the number at `+0x38`: `0x000C0648` (two saved registers are swapped), `0x0005051C` (saved

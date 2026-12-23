@@ -108,7 +108,7 @@ smallest first; the ones left are listed below.
   `DllField:0x00075E84` (the state is kept in r6), `0x0035C2BC`, `0x0036D1BC`, `DllBag:0x00004B18`,
   `DllHologramMail:0x0000652C`, `DllBattle:0x000D17D0`; `0x0047B454` differs only in r4 and r5.
 - Open, six to fifteen: `DllField:0x000CD4E4`, `DllKawaigari:0x000429EC`, `DllKawaigari:0x00042AFC`,
-  `DllLangSelect:0x00000E68`, `DllTrialHouseResult:0x00001848`, `DllBattle:0x00076B00`, `DllBattle:0x00069DB4`,
+  `DllLangSelect:0x00000E68`, `DllTrialHouseResult:0x00001848`, `DllBattle:0x00076B00`,
   `0x00371690`, `DllPuzzle:0x000078AC`, `DllBattle:0x000535EC`. Further off: `DllBattle:0x0000A208`,
   `DllBattle:0x0003567C`, `DllSangoZukan:0x0002139C`, `0x00350FC0`, `0x004DE710`, `0x00393D9C`,
   `DllBattleVideoPlayer:0x000018D8`, `0x0005D830`.
