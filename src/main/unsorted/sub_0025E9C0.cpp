@@ -1,0 +1,68 @@
+#include "types.h"
+
+// A step of a NEX job. StepSequenceJob and Step are the game's names; every other name and the
+// fields are guesses. sub_00178FC0 gives the job its next step.
+// data_00598954 is one source file's list of step methods, read here by index.
+
+typedef unsigned long long u64;
+
+namespace nn {
+namespace nex {
+
+class RootObject {};
+
+class Unk_Time {
+public:
+    u64 unk_0;
+};
+
+extern "C" Unk_Time sub_00178848();
+
+class StepSequenceJob {
+public:
+    typedef void (StepSequenceJob::*Unk_Method)();
+
+    class Step : public RootObject {
+    public:
+        Step(Unk_Method method, const char* name) : unk_4(method), unk_C(name) {}
+        virtual ~Step() {}
+
+        Unk_Method unk_4;
+        const char* unk_C;
+    };
+
+    void sub_00178FC0(const Step& step);
+
+    u8 pad_0[0x40];
+    Unk_Time unk_40;
+    u8 pad_48[4];
+    Step unk_4C;
+};
+
+}
+}
+
+typedef nn::nex::StepSequenceJob::Step Step;
+typedef nn::nex::StepSequenceJob::Unk_Method Unk_Method;
+extern "C" const Unk_Method data_00598954[];
+
+extern "C" u32 sub_00171F48();
+class Unk_Game;
+extern "C" Unk_Game* sub_001712AC(void*, u32, u32);
+extern u8 data_0066AB78[];
+
+class Unk_Game {
+public:
+    virtual ~Unk_Game();
+};
+
+class Unk_Job : public nn::nex::StepSequenceJob {
+public:
+    void sub_0025E9C0();
+};
+
+//! 0x0025E9C0 _ZN7Unk_Job12sub_0025E9C0Ev
+void Unk_Job::sub_0025E9C0() {
+    delete sub_001712AC(data_0066AB78, 4, sub_00171F48());
+    sub_00178FC0(Step(data_00598954[111], ""));
+}
