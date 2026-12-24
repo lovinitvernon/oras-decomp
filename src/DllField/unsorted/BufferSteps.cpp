@@ -93,7 +93,12 @@ void f_DllField_0008F530(Unk_Place* place, f32 x, f32 z);
 void f_DllField_0008F6EC(Unk_Place* place, void* a1, Unk_Map* map);
 void f_DllField_00090314(Unk_Place* place, void* a1, Unk_Map* map);
 
+bool f_DllField_000821D8(Unk_BufferStep* step);
 bool f_DllField_000822C8(u8 direction);
+s32 f_DllField_000830D8(Unk_BufferStep* step, u32 a1);
+void f_DllField_00000328(u32 a0, u32 a1, s32 a2, u32 a3);
+void f_DllField_00000330(u32 a0, u32 a1, u32 a2);
+u32 f_DllField_00002238(Unk_Character* character);
 void f_DllField_00081BE4(Unk_BufferStep* step, u8 direction, u32 a2, u32 a3, s8 frames);
 void f_DllField_0008212C(Unk_BufferStep* step, u8 direction, s32 a2, u32 a3, u32 a4, u32 a5);
 void f_DllField_00082534(Unk_BufferStep* step, u8 direction, u32 a2, u32 a3);
@@ -159,6 +164,12 @@ struct Unk_WorkWait {
     s16 m_wait;
 };
 
+struct Unk_WorkKind {
+    u8 unk_0;
+    u8 unk_1;
+    u8 m_kind;
+};
+
 struct Unk_WorkTurn {
     u16 unk_0;
     u16 m_direction;
@@ -208,6 +219,11 @@ struct Unk_WorkFollow {
     u16 unk_22;
     Unk_Pose unk_24;
 };
+
+// the part of a length that one frame covers
+static inline f32 GetRate(f32 length, u32 frames) {
+    return length / static_cast<f32>(frames);
+}
 
 static inline void Scale(Vec3* out, const Vec3& v, f32 scale) {
     out->x = v.x * scale;
@@ -299,12 +315,14 @@ struct Unk_BufferStep {
     s32 Step_0004879C();
     s32 Step_00048A4C();
     s32 Step_00048B0C();
+    s32 Step_00048DCC();
     s32 Step_00049258();
     s32 Step_000492A8();
     void Step_00049C94(void* target, u16 a1, u16 a2, u16 a3);
     s32 Step_00049FAC();
     s32 Step_0004A074();
     s32 Step_0004A0F0();
+    s32 Step_0004A14C();
     s32 Step_0004A208();
     s32 Step_0004A54C();
     s32 Step_0004A598();
@@ -1148,6 +1166,27 @@ s32 Unk_BufferStep::Step_00048B0C() {
     return 1;
 }
 
+//! DllField:0x00048DCC _ZN14Unk_BufferStep13Step_00048DCCEv set=fpreg
+s32 Unk_BufferStep::Step_00048DCC() {
+    bool a = f_DllField_000822C8(m_direction);
+    bool b = f_DllField_000821D8(this);
+    u32 frames;
+    if (a && b) {
+        frames = 0x1B;
+    } else if (a || b) {
+        frames = 0x17;
+    } else {
+        frames = 0x10;
+    }
+    Vec3 v;
+    f_DllField_00001D20(reinterpret_cast<void*>(m_direction), &v);
+    Scale(&v, v, GetRate(16.0f, frames));
+    f_DllField_00000C68(m_character, v);
+    f_DllField_00001F00(m_character, 0x9B);
+    f_DllField_0008212C(this, m_direction, frames, 0, 0, 1);
+    return 1;
+}
+
 //! DllField:0x00049258 _ZN14Unk_BufferStep13Step_00049258Ev
 s32 Unk_BufferStep::Step_00049258() {
     Unk_WorkPlace* work = GetWork<Unk_WorkPlace>();
@@ -1245,6 +1284,24 @@ s32 Unk_BufferStep::Step_0004A0F0() {
     f_DllField_00001D30(m_character, 4);
     f_DllField_00001D30(m_character, 0x1000000);
     return 1;
+}
+
+//! DllField:0x0004A14C _ZN14Unk_BufferStep13Step_0004A14CEv
+s32 Unk_BufferStep::Step_0004A14C() {
+    if (GetWork<Unk_WorkKind>()->m_kind == 0x10) {
+        switch (f_DllField_00002238(m_character)) {
+        case 0:
+            f_DllField_00000328(0xA001B, 0, -1, 0);
+            break;
+        case 1:
+            f_DllField_00000328(0xA003B, 0, -1, 0);
+            break;
+        default:
+            f_DllField_00000330(0, 0, 0);
+            break;
+        }
+    }
+    return f_DllField_000830D8(this, 1);
 }
 
 //! DllField:0x0004A208 _ZN14Unk_BufferStep13Step_0004A208Ev
