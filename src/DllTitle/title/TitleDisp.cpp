@@ -108,6 +108,10 @@ void f_DllTitle_000006D0(void* self);
 void f_DllTitle_000006D8(void* self);
 void f_DllTitle_000006F0(void* scene, void* graphics, void* node, void* target, void* target2, u32 layer, u32 a);
 void f_DllTitle_00000700(void* scene, void* graphics, void* node, void* target, u32 layer, u32 a);
+void f_DllTitle_000006E0(void* self, void* graphics, void* node);
+void f_DllTitle_000006E8(void* self, void* graphics);
+void f_DllTitle_000006F8(void* scene, void* graphics, u32 a, void* node, u32 layer, u32 b);
+void f_DllTitle_00000708(void* scene, void* graphics, u32 a, void* node, u32 b);
 void f_DllTitle_00000808(u32 a, u32 b, u32 c);
 void f_DllTitle_00000810(void* self);
 void f_DllTitle_00000818(void* self);
@@ -263,6 +267,36 @@ extern "C" void f_DllTitle_00017EA8(TitleDisp* self) {
     f_DllTitle_000006C8(self->m_renderer);
     f_DllTitle_000006D0(self->m_renderer);
     f_DllTitle_000006D8(self->m_renderer);
+}
+
+static inline void* GetNode(Unk_TitleModel* model) {
+    Unk_TitleNode* node = model->GetNode();
+    return node->unk_94 != 0 ? node->unk_94 : node;
+}
+
+// Matches with fpreg only: with the default set the same source differs (decision 0010).
+//! DllTitle:0x00017FDC f_DllTitle_00017FDC set=fpreg
+extern "C" void f_DllTitle_00017FDC(TitleDisp* self) {
+    void* targets = f_DllTitle_00000668(self->m_graphics);
+    void* left = f_DllTitle_00000678(targets, f_DllTitle_00000670(self->m_graphics, 0));
+    void* right = f_DllTitle_00000678(targets, f_DllTitle_00000670(self->m_graphics, 2));
+    void* scene = self->m_renderer->GetScene();
+    f_DllTitle_000006E0(self->unk_5C, self->m_graphics, self->m_model->GetNode());
+    f_DllTitle_000006E8(self->m_model, self->m_graphics);
+    f_DllTitle_000006F0(scene, self->m_graphics, self->m_model->GetNode(), left, right, 3, 0);
+    f_DllTitle_000006F0(scene, self->m_graphics, self->m_model->GetNode(), left, right, 4, 0);
+    void* lower = f_DllTitle_00000678(targets, f_DllTitle_00000670(self->m_graphics, 1));
+    void* scene2;
+    {
+        t_DllTitle_00000748* renderer = self->m_renderer;
+        scene2 = renderer->m_scene;
+    }
+    void* node = GetNode(self->m_model2);
+    f_DllTitle_000006F8(scene2, self->m_graphics, 1, node, 12, 0);
+    f_DllTitle_00000700(scene2, self->m_graphics, self->m_model2->GetNode(), lower, 8, 0);
+    node = GetNode(self->m_model2);
+    f_DllTitle_00000708(scene2, self->m_graphics, 1, node, 0);
+    f_DllTitle_00000700(scene2, self->m_graphics, self->m_model2->GetNode(), lower, 9, 0);
 }
 
 namespace gfl {
