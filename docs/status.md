@@ -6,8 +6,8 @@ Written by `python -I scripts/status.py` from the ledgers, `docs/claims/` and `d
 
 | Version | Functions | Bytes of code | code.bin bytes | Module bytes |
 |---|---:|---:|---:|---:|
-| Alpha Sapphire v1.4 | 17,288 of 48,187 (35.88 %) | 702,408 of 9,316,872 (7.54 %) | 335,476 of 4,691,964 (7.15 %) | 366,932 of 4,624,908 (7.93 %) |
-| Omega Ruby v1.4 | 17,285 of 48,187 (35.87 %) | 702,060 of 9,316,920 (7.54 %) | 335,472 of 4,691,972 (7.15 %) | 366,588 of 4,624,948 (7.93 %) |
+| Alpha Sapphire v1.4 | 17,293 of 48,187 (35.89 %) | 703,164 of 9,316,872 (7.55 %) | 335,476 of 4,691,964 (7.15 %) | 367,688 of 4,624,908 (7.95 %) |
+| Omega Ruby v1.4 | 17,290 of 48,187 (35.88 %) | 702,816 of 9,316,920 (7.54 %) | 335,472 of 4,691,972 (7.15 %) | 367,344 of 4,624,948 (7.94 %) |
 
 Where the unmatched bytes are (Alpha Sapphire v1.4, by function size):
 
@@ -15,16 +15,16 @@ Where the unmatched bytes are (Alpha Sapphire v1.4, by function size):
 |---|---:|---:|---:|---:|
 | 0–64 B | 22,985 | 15,052 | 297,176 | 3.45 % |
 | 65–128 B | 7,518 | 1,079 | 613,852 | 7.13 % |
-| 129–256 B | 7,550 | 744 | 1,271,136 | 14.76 % |
+| 129–256 B | 7,550 | 749 | 1,270,380 | 14.75 % |
 | 257–512 B | 5,912 | 317 | 2,014,986 | 23.39 % |
-| 513–1024 B | 2,889 | 55 | 2,000,538 | 23.22 % |
-| 1025 B and up | 1,333 | 41 | 2,416,776 | 28.05 % |
+| 513–1024 B | 2,889 | 55 | 2,000,538 | 23.23 % |
+| 1025 B and up | 1,333 | 41 | 2,416,776 | 28.06 % |
 
 ## Claims
 
 | Owner | Scope | Branch | Since | Now | File |
 |---|---|---|---|---|---|
-| Gauge | open functions up to 128 bytes without a recorded try in DllSequence, DllUSSecretBase, DllSangoZukan, DllSparring, DllPokeList and DllBattleMatch; later all of DllNuts and DllTitle | match/short-methods | 2026-12-24 | the title screen in DllTitle: the main step 0x18184, then the set-up 0x175D8 (open ones below); after that the longer functions of DllNuts | [gauge-short-methods.md](claims/gauge-short-methods.md) |
+| Gauge | open functions up to 128 bytes without a recorded try in DllSequence, DllUSSecretBase, DllSangoZukan, DllSparring, DllPokeList and DllBattleMatch; later all of DllNuts and DllTitle | match/short-methods | 2026-12-24 | the longer functions of DllNuts, smallest first; later the title screen's main step 0x18184 and its set-up 0x175D8 (open ones below) | [gauge-short-methods.md](claims/gauge-short-methods.md) |
 | Gemini | 21 open DIFFER sources (MoveModel, AnimBlendOp*, field::Event…, bics/IsMaskOn) | wip/open-record-anim-dllfield | 2026-12-15 | (not recorded; carried over from docs/research.md when it was split) | [gemini-lane-a-wip.md](claims/gemini-lane-a-wip.md) |
 
 ## Open decisions

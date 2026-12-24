@@ -4,7 +4,7 @@ branch: match/short-methods
 worktree: oras-decomp.worktrees/short-methods
 since: 2026-12-24
 scope: open functions up to 128 bytes without a recorded try in DllSequence, DllUSSecretBase, DllSangoZukan, DllSparring, DllPokeList and DllBattleMatch; later all of DllNuts and DllTitle
-next: the title screen in DllTitle: the main step 0x18184, then the set-up 0x175D8 (open ones below); after that the longer functions of DllNuts
+next: the longer functions of DllNuts, smallest first; later the title screen's main step 0x18184 and its set-up 0x175D8 (open ones below)
 ---
 # Short virtual methods
 
@@ -61,8 +61,10 @@ Open in DllBattleMatch, tried on 24 Dec with both flag sets:
 - `0xEB04` (one comparison the other way round), `0x1A894` (the first copy matches).
 - `0x1915C`: every instruction is the same, the 64-bit shift it calls has no name yet.
 
-DllNuts, 24 December: 18 functions, and the rules in `docs/findings/berry-picker.md`.
+DllNuts, 24 December: 23 functions, and the rules in `docs/findings/berry-picker.md`.
 
+- Close, all with `set=fpreg` (words off): `0x3DF0` (2) and `0x4F04` (9), which are registers only, and `0x2554` (11: also
+  the order of three constants).
 - Not tried: `0x7BEC`, the constructor of `Process`: the base constructor it calls (import `0x6F8`) has no name.
 
 Open in DllTitle, 24 December (words off, best set). The game's own code is the title screen
