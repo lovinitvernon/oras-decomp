@@ -1,8 +1,9 @@
 ---
-status: open
+status: decided
 decider: maintainer
 raised: 2026-12-24
 raised_by: Claude
+decided: 2026-12-24
 ---
 # May the checker accept a call that the linker replaced with one VFP load or store?
 
@@ -47,3 +48,12 @@ Not shown: the linker itself was not run (it is not in the toolchain), so the ru
 Option 2. The risk is a source that calls such a function where the game's compiler wrote the instruction itself. The
 rules of 0012 limit it: the instruction must be exactly the callee's, and a source must say what shows the call (here,
 the arguments moved to s0 to s2, and `lr` saved where nothing is called).
+
+## Decision
+Option 2, approved by the maintainer on 2026-12-24. `single_transfer()` in `tools/match.py` (62fb14c) accepts a load or
+store of single registers, not relative to pc; double registers, arithmetic, `vmov` and conditional instructions are
+still refused. Synthetic tests are in `tools/test_inlined_only.py`. All recorded matches of both games were checked
+again: none lost.
+
+The vector is `Unk_Vector3` (`include/Unk_Vector3.h`), its constructor `src/<program>/inlined/Vector3.cpp`, once per
+program that needs it. The three functions above match with it.

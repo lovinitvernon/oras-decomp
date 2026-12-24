@@ -38,8 +38,8 @@ All class and member names are guesses.
   `0x00500428`. The arguments are placed in s0 to s2 and values kept in s16 to s18, as around a
   call, but a `vstmia` stands in each call's place. With an out-of-line constructor 8 of 55
   words differ: the four calls, and the end, where ours makes the last one a tail call and the
-  game does not. A call the linker replaced would explain the four, not the end; and
-  `inlined()` in `tools/match.py` never accepts a VFP instruction for a call. No module has
+  game does not. The check accepts the four
+  since 24 Dec 2026 ([decision 0015](../decisions/0015-inlined-vfp-instructions.md)); the end is still open. No module has
   that constructor on its own (8 bytes, `vstmia` and a return).
 - **The module-control function of `nn::ro`**, 145 x 172 B, for example `DllBag:0x00014500`: a `switch` of
   five cases over (argument, operation) and an error result. In 115 modules, `DllBackGround:0x0000466C` for

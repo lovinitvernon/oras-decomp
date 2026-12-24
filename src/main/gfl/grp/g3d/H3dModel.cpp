@@ -1,3 +1,4 @@
+#include "Unk_Vector3.h"
 #include "Vec3.h"
 #include "types.h"
 
@@ -67,6 +68,7 @@ struct H3dModel {
     void SetMatFieldE2(u32 matIdx, u8 val);
     u8 GetTevCombineAlpha(u32 matIdx, u32 stageIdx) const;
     void SetPosE8(const Vec3* v);
+    void SetPosE8(f32 x, f32 y, f32 z);
 };
 
 struct H3dModelPair {
@@ -172,6 +174,11 @@ u8 H3dModel::GetTevCombineAlpha(u32 matIdx, u32 stageIdx) const {
 //! 0x0039B580 _ZN3gfl3grp3g3d8H3dModel8SetPosE8EPK4Vec3
 void H3dModel::SetPosE8(const Vec3* v) {
     m_posE8 = *v;
+}
+
+//! 0x0039B594 _ZN3gfl3grp3g3d8H3dModel8SetPosE8Efff
+void H3dModel::SetPosE8(f32 x, f32 y, f32 z) {
+    m_posE8 = Unk_Vector3(x, y, z);
 }
 
 } // namespace g3d

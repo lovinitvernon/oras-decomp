@@ -100,7 +100,8 @@ all programs found 113 (35,876 B): 61 in the executable, 28 in `DllField`, 24 in
   class's constructor and the vtables, which are in another module. 77 functions of `DllField` (27,392 B), none
   matched, call that constructor (import `0x00000C20`). See [field-events.md](field-events.md).
 - `DllField:0x00055708` and `0x0005BE50`: a call of the vector's constructor, with one VFP instruction
-  (`vstmia r0, {s0, s1, s2}`) in its place. `inlined()` never accepts one; [module-copies.md](module-copies.md)
+  (`vstmia r0, {s0, s1, s2}`) in its place. The check accepts it since 24 Dec 2026
+  ([decision 0015](../decisions/0015-inlined-vfp-instructions.md)); [module-copies.md](module-copies.md)
   has nine more. With the constructor out of line, 15 of 37 and 7 of 33 words differ (fpreg), that call among them.
 - `DllBattle:0x000B066C` matches only with setters picked for the registers: not recorded. Its getter of the
   halfword at +0x38 has no copy in the module.

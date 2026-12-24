@@ -386,40 +386,28 @@ matched. `honest.py src` reports no tricks, and the 13 script tests pass.
 - Suggested next step: recover more caller/ownership evidence for the five open
   structors before trying further scheduling variants.
 
-## Open: VFP vector shapes no source has reproduced yet
+## VFP vector shapes: a call the linker replaced
 
-Three code shapes around vectors of three floats appear in the game and in no matched
-function (scan of every ARM entry of the function table, 2026-12-14):
+A vector of three floats whose constructor is a function of its own (`Unk_Vector3`, `include/Unk_Vector3.h`). The
+constructor is one instruction, `vstmia r0, {s0, s1, s2}`, and the linker put it in place of every call
+([decision 0015](../decisions/0015-inlined-vfp-instructions.md)). Signs of it:
 
-| Shape | Functions | Example |
-|---|---|---|
-| A `Vec3` arriving in s0-s2 (a by-value argument, or three float arguments) spilled with `vstmia` to a stack temporary, then copied to the object with `ldm`/`ldr` and `stm`, in a frame that saves `lr` though nothing is called | 47 | `code.bin:0x0039B594`, `DllField:0x0007E1E0` |
-| `vpush {d8}` in a function with no call: a constant kept in s16 and moved to s0-s2 as if for a call, then stored with `vstmia` | 115 (some are table fragments) | `DllField:0x000C6298` |
-| A vector read with one `vldmia {s0, s1, s2}` and written back with three `vstr`, read again for each copy | 6, one 68-byte function in six modules (float twin of `Unk_Vec3Stepper`'s set-up: start at +4, target +0x10, current +0x1C, frame +0x28, duration +0x2C, finished +0x30) | `DllBattle:0x000D7C7C` |
+- three floats placed in s0 to s2, then that `vstmia`, in a frame that saves `lr` though nothing is called, and the
+  vector copied from the stack with `ldm`/`stm`: `m_vector = Unk_Vector3(x, y, z);` (`0x0039B594`);
+- a constant kept in s16 (`vpush {d8}`) and moved to s0 to s2: the vector in the init list
+  (`DllField:0x000C6298`);
+- the vector's address taken from r0 after the `vstmia`: a temporary passed by reference
+  (`DllKawaigari:0x000408EC`).
 
-The smallest reproduction is `code.bin:0x0039B594`: 7 instructions, right after the matched
-`H3dModel::SetPosE8(const Vec3*)` at `0x0039B580`, copying s0-s2 to the same field
-(+0xE8). Its natural sources (`m_posE8 = v;` with `v` a by-value `Vec3`, or three floats)
-give three `vmov`/`str` pairs with no frame.
+Declare the constructor only; its body is in `src/<program>/inlined/Vector3.cpp`, once per program. The compiler also
+writes that `vstmia` itself, for three plain stores of floats already in s0 to s2 (`0x004856DC`): no frame then.
 
-Tried, without reaching the game's shape on `0x0039B594`, `0x0007E1E0`, `0x000C6298`
-or `0x000D7C7C`:
+Before this was found (14 Dec 2026), no vector type (constructors inline, assignment operators, arrays, unions), way
+of passing the value, compiler (4.0 to 5.04) or flag gave these shapes.
 
-- vector types: the plain `Vec3`; constructors (init list or body, with and without a
-  default one); a POD base with a derived class; user `operator=` (member-wise, reading
-  all three first, through `Set()`); `f32[3]` arrays; unions of x/y/z with an array;
-- how the value arrives: by value, by reference, three floats, an inline or static
-  factory returning `Vec3`, a named local, a non-inline setter or constructor in the
-  same file (defined before or after the caller), the by-value overload forwarding
-  `&v` to the pointer one, `memcpy`;
-- compilers and flags (`--cc`/`--flags`, experiments only): 4.0 b771/b902, 4.1
-  b561/b713/b1049/b1454, 5.04 b82; `-O0` to `-O3`, `-Otime`/`-Ospace`, without
-  `--no_allow_fpreg_for_nonfpdata`, `--fpmode=std`.
-
-The frames that save `lr` or d8 with no call left suggest a call removed after
-register allocation (a late-inlined or late-expanded helper), but no source tried
-leaves one behind. Whoever finds the source of `0x0039B594` probably unlocks the 47
-spill functions, and the same idea is the likeliest key to the other two shapes.
+**Still open:** a vector read with one `vldmia {s0, s1, s2}` and written back with three `vstr`, read again for each
+copy: one 68-byte function in six modules, the float twin of `Unk_Vec3Stepper`'s set-up (start at +4, target +0x10,
+current +0x1C, frame +0x28, duration +0x2C, finished +0x30), for example `DllBattle:0x000D7C7C`.
 
 ## Bit-index flag test (`mov rX, #(1<<bit); bics rY, rX, rZ`)
 

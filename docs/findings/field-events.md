@@ -34,7 +34,7 @@ The class names are the game's (`vtables.csv`); every other name is a guess.
 | `0x00095CE8` | the same steps as `0x00095164`, then a `switch` that turns 0, 1, 2 into 2, 1, 0; 32 of 59 words differ at best |
 | `0x0005DD88` | matches only with a local that nothing uses, which is not accepted |
 | `0x000192E4`, `0x00098E28`, `0x000233D4`, `0x0005F1C8` | drafted, the same steps; registers or the stack differ |
-| `0x00053130`, `0x0005AA68`, `0x00018380` | the open vector shape of [tricks.md](tricks.md): vectors that go through the stack |
+| `0x00053130`, `0x0005AA68`, `0x00018380` | the vector shape of [tricks.md](tricks.md), solved 24 Dec 2026: to be drafted again |
 | `0x0001A5C8`, `0x00021AF8` | take the address of the module's zeroed data, which the check does not confirm; `0x00021AF8` also holds a second function, at `0x00021B20` |
 | `0x00019E20` | drafted, 329 words for 325: the direction vector is at sp+0 in the game, where the last argument of `0x00000E00` is also stored, and at sp+4 in ours; scopes, and steps that return the vector, do not change it |
 | `0x0002CE24` | not drafted: calls the vector's constructor twice, see [decision 0015](../decisions/0015-inlined-vfp-instructions.md) |
