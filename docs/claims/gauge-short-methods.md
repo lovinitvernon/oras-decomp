@@ -4,7 +4,7 @@ branch: match/short-methods
 worktree: oras-decomp.worktrees/short-methods
 since: 2026-12-24
 scope: open functions up to 128 bytes without a recorded try in DllSequence, DllUSSecretBase, DllSangoZukan, DllSparring, DllPokeList and DllBattleMatch; later all of DllNuts
-next: DllSequence, DllPokeList and DllUSSecretBase are mostly done; then DllSangoZukan
+next: DllSequence, DllPokeList, DllUSSecretBase and DllSangoZukan are mostly done; then DllSparring, DllBattleMatch and DllNuts
 ---
 # Short virtual methods
 
@@ -33,6 +33,15 @@ Open in DllUSSecretBase (header `include/DllUSSecretBase/GoodsModel.h`, mine), s
   (`0xEF38`, `0x10748`), a rectangle's test (`0x100D4`, `0x106BC`: 4 and 5; `0xF720`: 8).
 - Walks over a list (`0x1031C`, `0x10380`, `0xE5C0`), the entries' constructor (`0xE00`: 11), `0x15E8`
   (5) and `0x7B34` (2).
+
+Open in DllSangoZukan, 24 December (words off, best set):
+
+- `0x23D0`, `0xA6D8` (1), `0x189C` (4), `0xB070` (3), `0xB11C` (7), `0x12EAC` (6), `0x162BC` and
+  `0x17FF0` (2, fpreg), `0x16268` (14), `0x17B00` (21), `0x1854C` (12).
+- The three request lists' destructors (`0x2B6E8` to `0x2B884`): 6, two registers swapped, when the
+  loop keeps the old entry and moves on before it deletes.
+- The constructors `0x27AB8`, `0x27DBC` (4), `0x28758` (7), `0x179FC` (9), and the vector transition's
+  destructors `0x2B60C` (4) and `0x2B5A4`.
 
 DllNuts (Berry Picker) comes after the short functions, at low priority: matches as usual, and its
 rules in plain words with the functions' addresses in a findings file. A reading of a function
