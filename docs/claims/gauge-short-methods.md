@@ -4,7 +4,7 @@ branch: match/short-methods
 worktree: oras-decomp.worktrees/short-methods
 since: 2026-12-24
 scope: open functions up to 128 bytes without a recorded try in DllSequence, DllUSSecretBase, DllSangoZukan, DllSparring, DllPokeList and DllBattleMatch; later all of DllNuts
-next: DllBattleMatch is recorded on both versions (36 gained, none lost) but not pushed; run status.py, docs_budget.py and honest.py, merge origin/master, push; then DllNuts
+next: DllSequence, DllPokeList, DllUSSecretBase, DllSangoZukan, DllSparring and DllBattleMatch are mostly done; now DllNuts, with its rules in docs/findings/berry-picker.md
 ---
 # Short virtual methods
 
