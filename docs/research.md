@@ -70,3 +70,4 @@ is in git as `15ffcc1:docs/research.md`.
 | Known blockers | [blockers.md](blockers.md) (re-checked 16 Dec; resolved items kept) |
 | RTTI Configuration Migration | [log/2026-12-15-rtti-migration.md](log/2026-12-15-rtti-migration.md) |
 | Function-boundary recovery | [findings/function-boundaries.md](findings/function-boundaries.md) |
+| The Berry Picker's rules (`DllNuts`; readings, not matches) | [findings/berry-picker.md](findings/berry-picker.md) |

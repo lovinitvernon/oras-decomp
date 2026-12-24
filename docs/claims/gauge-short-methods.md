@@ -4,7 +4,7 @@ branch: match/short-methods
 worktree: oras-decomp.worktrees/short-methods
 since: 2026-12-24
 scope: open functions up to 128 bytes without a recorded try in DllSequence, DllUSSecretBase, DllSangoZukan, DllSparring, DllPokeList and DllBattleMatch; later all of DllNuts
-next: DllSequence, DllPokeList, DllUSSecretBase, DllSangoZukan, DllSparring and DllBattleMatch are mostly done; now DllNuts, with its rules in docs/findings/berry-picker.md
+next: the short functions of these modules are done as far as they go (open ones below), and so are the rules of DllNuts (docs/findings/berry-picker.md); next the longer functions of DllNuts
 ---
 # Short virtual methods
 
@@ -60,3 +60,7 @@ Open in DllBattleMatch, tried on 24 Dec with both flag sets:
 - The place of one constant: `0xF354`, `0x1A234`, `0x16724`, `0x1B160`, `0x1225C`, `0x1A9B0`, `0x9F44`, `0xE6D8`.
 - `0xEB04` (one comparison the other way round), `0x1A894` (the first copy matches).
 - `0x1915C`: every instruction is the same, the 64-bit shift it calls has no name yet.
+
+DllNuts, 24 December: 18 functions, and the rules in `docs/findings/berry-picker.md`.
+
+- Not tried: `0x7BEC`, the constructor of `Process`: the base constructor it calls (import `0x6F8`) has no name.
