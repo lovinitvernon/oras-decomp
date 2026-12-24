@@ -31,9 +31,8 @@ Where the unmatched bytes are (Alpha Sapphire v1.4, by function size):
 | Question | Who decides | Raised | File |
 |---|---|---|---|
 | May the state byte of NEX's lock be declared `volatile`? | maintainer | 2026-12-22 | [0011-volatile-lock-state.md](decisions/0011-volatile-lock-state.md) |
-| May the check confirm a word that a module takes from another program? | maintainer | 2026-12-23 | [0014-words-from-another-module.md](decisions/0014-words-from-another-module.md) |
 
-12 decided or dropped: see [decisions/](decisions/).
+13 decided or dropped: see [decisions/](decisions/).
 
 ## Blockers and next steps
 

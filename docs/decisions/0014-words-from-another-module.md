@@ -27,7 +27,7 @@ Option 2. Every such word would be compared exactly (program, address and offset
 
 ## Decision
 
-Option 2 (owner, 23 Dec 2026), in the tools fork's `feat/words-from-another-program`. The pin has not moved yet.
+Option 2 (owner, 23 Dec 2026), in the tools fork's `feat/words-from-another-program` (`8f59c94`, pinned the same day).
 
 Stricter than the option asked for: also unverified are a symbol that the source defines itself, an address of Thumb
 code, and a place in a module's `.bss`. A constructor's C1 name counts as its C2 name, as within one program.
