@@ -15,6 +15,8 @@
 #   sources     glob(s) of the files its matches are kept in (credits matches older than the store)
 #   evidence    matched functions or documents that show it works
 #   source      for an idiom: the source form
+#   diff        for an idiom: the one differing word it explains, [the game's mnemonic, ours]
+#               (scripts/nearmiss.py show names the idiom for a group with that difference)
 
 [[strategy]]
 id = "tiny"
@@ -121,8 +123,26 @@ applies = "a destructor whose teardown plan (scripts/teardown.py) stores more th
 selector = "inline-bases"
 run = "python -I scripts/strategies.py try --list <file>"
 recorded = ["strategies.py"]
-evidence = "16 Dec 2026: written for the 98 open destructors up to 256 B whose plans store two or more vtables (netapp::battle_match::proc::* with BattleMatchUIListener at +0x54, 27 classes; Proc over gfl::proc::BaseProcess, 7)"
+evidence = "16 Dec 2026: written for the 98 open destructors up to 256 B whose plans store two or more vtables (netapp::battle_match::proc::* with BattleMatchUIListener at +0x54, 27 classes; Proc over gfl::proc::BaseProcess, 7). 17 Dec 2026: also a class whose own stores are dropped (an empty destructor over an inline base: the only store is an ancestor's, and the members are the ancestor's): 30 of the runner's 68 near misses, the netapp::battle_match::proc D0/D1 pairs over ProcBase. 24 Dec 2026: the 114 functions of commit 28c896b, 71 classes, both games"
 source = "the class chain deepest first: the out-of-line base (`virtual ~B();`, padded to the secondary bases when there is no inline base), each inline base with its teardown in `virtual ~B() { ... }`, each secondary base as an interface `{ virtual void B_vf0(); }`, then the class with its own fields and the out-of-line destructor"
+
+[[strategy]]
+id = "inline-setter-argument"
+kind = "idiom"
+tier = 2
+applies = "a constant moved unconditionally right after a compare, then stored conditionally (`cmp x,#0; mov r,#k; strbeq r,[..]`); written plainly (`if (!m) m = k;`) armcc makes the move conditional too (scripts/nearmiss.py: game `mov`, ours `moveq`). 98 open functions carry the shape, 44 of them netapp::battle_match::ProcBase methods (17 Dec 2026)"
+diff = ["mov", "moveq"]
+evidence = "17 Dec 2026: ProcRating vf5 DllBattleMatch:0x00005144, ProcSelectMatch vf6 0x000105F4, ProcDigitalCard vf5 0x0000B89C, ProcWebBrowser vf6 0x0000A8F4 (MATCH). Not it: the value in a local first, an empty else, a switch, int or bool types, 186 cast and temporary permutations"
+source = "the constant is the argument of an inline method that does the test: `void SetEnd(u8 next) { if (m_48 == 0) m_48 = next; m_3C = 1; }` then `SetEnd(0x1A);` (names a guess)"
+
+[[strategy]]
+id = "dropped-argument"
+kind = "idiom"
+tier = 2
+applies = "the game sets an argument register (`mov rN, ...`) right before a call where ours has nothing (a `nop` or another word): the callee's prototype is one argument short (tiny.py guesses arity from the callee alone)"
+diff = ["mov", "nop"]
+evidence = "17 Dec 2026: DllBattleHouseConnect:0x00000AF4 (0x240 takes a second argument, 1), DllField:0x00029AF8 (0x4F0 takes the caller's second argument) (MATCH)"
+source = "declare the callee with the extra parameter and pass the value the game puts in the register"
 
 [[strategy]]
 id = "teardown-call"

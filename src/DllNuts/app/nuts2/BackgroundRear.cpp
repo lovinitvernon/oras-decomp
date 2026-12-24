@@ -26,7 +26,9 @@ public:
     Unk_DllNuts_Owner* unk_14;
 };
 
+// The deleting destructor matches with fpreg only: with the default set the same source differs (decision 0010).
 //! DllNuts:0x0000117C _ZN3app5nuts214BackgroundRearD1Ev
+//! DllNuts:0x00001134 _ZN3app5nuts214BackgroundRearD0Ev set=fpreg
 BackgroundRear::~BackgroundRear() {
     void* layout = unk_14->unk_18;
     f_DllNuts_000001F0(layout, unk_C);
