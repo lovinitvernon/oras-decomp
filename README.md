@@ -20,8 +20,8 @@ A computer checks every function, so there is no guessing: it matches or it does
 
 | Version | Functions matched | Code matched |
 |---|---:|---:|
-| Alpha Sapphire v1.4 | 17,044 of 48,187 (35.37 %) | 7.37 % of the bytes |
-| Omega Ruby v1.4 | 17,041 of 48,187 (35.36 %) | 7.37 % of the bytes |
+| Alpha Sapphire v1.4 | 17,288 of 48,187 (35.88 %) | 7.54 % of the bytes |
+| Omega Ruby v1.4 | 17,285 of 48,187 (35.87 %) | 7.54 % of the bytes |
 
 These numbers are from **24 December 2026** and come from [docs/status.md](docs/status.md), which the project writes from its own records. That page, the badge at the top and the [live site](https://lovinitvernon.github.io/oras-decomp/) are updated more often than this table.
 
