@@ -27,7 +27,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools" / "local")]
+sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "tools" / "local"), str(ROOT / "scripts")]
 import config      # noqa: E402
 import attempts    # noqa: E402
 
@@ -165,6 +165,17 @@ def group(args):
     show(args.name, 15)
 
 
+def idioms_for(diffs, strategies=None):
+    """the catalog's idioms whose `diff` is this one differing word ([game, ours] mnemonics)."""
+    if len(diffs) != 1:
+        return []
+    if strategies is None:
+        import strategies as s_
+        strategies = s_.catalog()
+    game, ours = diffs[0][0], diffs[0][1].removesuffix(" reloc")
+    return [s["id"] for s in strategies if s.get("diff") == [game, ours]]
+
+
 def show(name, top):
     data = json.loads((config.BUILD / "nearmiss" / f"{name}.json").read_text(encoding="utf-8"))
     groups = defaultdict(list)
@@ -181,6 +192,8 @@ def show(name, top):
         print(f"      {len(fams)} families (top: {', '.join(f'{k} {v}' for k, v in fams.most_common(3))}); "
               f"{len(mods)} programs; slots {dict(slots.most_common(3))}; variants {dict(var)}")
         print(f"      e.g. {', '.join(d['func'] for d in ds[:3])}")
+        for sid in idioms_for(ds[0].get("diffs", [])):
+            print(f"      idiom: {sid} (scripts/catalog.toml)")
 
 
 def causes(d, rows):

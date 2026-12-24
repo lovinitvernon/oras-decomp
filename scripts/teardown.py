@@ -70,18 +70,20 @@ def _delete_address(image):
 def class_delete(mangled):
     """the class of a class-level `operator delete(void*)`, from its mangled name
     (`_ZN2nn3nex10RootObjectdlEPv` -> `nn::nex::RootObject`), or None."""
-    m = re.fullmatch(r"_ZN((?:\d+[A-Za-z_]\w*?)+)dlEPv", mangled)
-    if not m:
+    if not mangled.startswith("_ZN") or not mangled.endswith("dlEPv"):
         return None
-    parts, rest = [], m.group(1)
+    parts, rest = [], mangled[3:-5]          # read name by name: one pattern for all takes forever on long names
     while rest:
         n = re.match(r"\d+", rest)
         if not n:
             return None
         k = int(n.group(0))
-        parts.append(rest[len(n.group(0)):len(n.group(0)) + k])
-        rest = rest[len(n.group(0)) + k:]
-    return "::".join(parts)
+        name = rest[n.end():n.end() + k]
+        if len(name) != k or not re.fullmatch(r"[A-Za-z_]\w*", name):
+            return None
+        parts.append(name)
+        rest = rest[n.end() + k:]
+    return "::".join(parts) or None
 
 
 def _deleters(image):

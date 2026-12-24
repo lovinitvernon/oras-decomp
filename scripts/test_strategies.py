@@ -164,6 +164,10 @@ class TeardownTemplateTests(unittest.TestCase):
         self.assertEqual(teardown.class_delete("_ZN2nn3nex10RootObjectdlEPv"), "nn::nex::RootObject")
         self.assertIsNone(teardown.class_delete("_ZdlPv"))
         self.assertIsNone(teardown.class_delete("_ZN2nn3nex10RootObjectD0Ev"))
+        self.assertIsNone(teardown.class_delete("_ZN20ShortNamedlEPv"))
+        long = "Data9Store" * 20                  # digits in long names: this once took forever
+        self.assertEqual(teardown.class_delete(f"_ZN2nn{len(long)}{long}dlEPv"), "nn::" + long)
+        self.assertIsNone(teardown.class_delete(f"_ZN2nn{len(long)}{long}D0Ev"))
 
     def test_what_it_cannot_write_is_declined(self):
         self.assertEqual(self.make([("vptr", 0x54), ("vptr", 0), ("member", 0x40, 0x300000)]), [])  # secondary base
@@ -214,8 +218,24 @@ class InlineBasesTests(unittest.TestCase):
         self.assertIn("if (m_14) { delete m_14; m_14 = 0; }", variants["safe"])
         self.assertIn("_ZN1a1DD0Ev", variants["plain"])
 
+    def test_the_class_own_stores_dropped_only_an_inline_base_stores(self):
+        # an empty destructor over an inline base: the class's vtables are dead, so the first
+        # (and only) store is the base's; the member is the base's (ProcRating over ProcBase)
+        for kind, steps in (("D1", [("vptr", 0, 0x500200), ("member", 0x40, 0x300000)]),
+                            ("D0", [("vptr", 0, 0x500200), ("member", 0x40, 0x300000), ("deleting",)])):
+            out = self.make(steps, kind=kind)
+            self.assertEqual([v for v, _, _ in out], ["plain"])
+            text = out[0][1]
+            self.assertIn("class C : public ::a::B, public ::a::I {\npublic:\n    virtual ~C();\n};", text)
+            self.assertIn("class B {\npublic:\n    u8 pad_4[60];\n    t_00300000 m_40;", text)  # B's member
+            self.assertIn("    virtual ~B() {\n    }", text)
+            self.assertIn("class I {\npublic:\n    virtual void I_vf0();", text)  # no destructor: no store
+            self.assertIn(f"_ZN1a1C{kind}Ev", text)
+
     def test_what_it_cannot_write_is_declined(self):
         self.assertEqual(self.make([("vptr", 0, 0x500000), ("delete", 4)]), [])           # member-teardown's
+        self.assertEqual(self.make([("vptr", 0, 0x500000)], cls="a::E"), [])              # no class graph
+        self.assertEqual(self.make([("vptr", 0, 0x500200)], cls="a::X"), [])              # B no ancestor of X
         self.assertEqual(self.make([("vptr", 0x54, None), ("vptr", 0, 0x500200)]), [])    # a vtable not read
         self.assertEqual(self.make([("vptr", 0x58, 0x500100), ("vptr", 0, 0x500200)]), [])  # offset != top
         self.assertEqual(self.make([("vptr", 0, 0x500200), ("vptr", 0x54, 0x500100)]), [])  # starts with a base

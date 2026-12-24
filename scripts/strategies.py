@@ -496,14 +496,16 @@ def inline_bases(r, siblings, bases, structor_slot, every=()):
     if not steps:
         return []
     vps = [s for s in steps if s[0] == "vptr"]
-    if not vps or [s[:2] for s in vps] == [("vptr", 0)] or any(len(s) < 3 or s[2] is None for s in vps):
-        return []                       # member-teardown's, or a vtable not read
+    if not vps or any(len(s) < 3 or s[2] is None for s in vps):
+        return []                       # no vtable store, or a vtable not read
     deleting, del_owner = _deleting(steps)   # (owner: a vtable's class, below)
     if deleting != (kind == "D0") or (deleting and steps[-1][0] != "deleting"):
         return []
     _DTORS = _DTORS if _DTORS is not None else _ctor_classes()
     _VTABLES = _VTABLES if _VTABLES is not None else _vtable_classes()
     _BASE_OFFSETS = _BASE_OFFSETS if _BASE_OFFSETS is not None else _base_offsets()
+    if [s[:2] for s in vps] == [("vptr", 0)] and _VTABLES.get((module, vps[0][2]), (None,))[0] == cls:
+        return []                       # its own vtable only: member-teardown's
     # segments: each class's vtable stores, then its share of the teardown
     segs = []
     for s in steps:
@@ -523,13 +525,30 @@ def inline_bases(r, siblings, bases, structor_slot, every=()):
             return []
         else:
             segs[-1][2].append(s)
-    if segs[0][0] != cls or any(not NAME.match(g[0]) for g in segs):
+    # the class's own stores dropped: with an empty body (and members with nothing to destroy)
+    # its vtables are dead, overwritten by the first inline base's before anything can see
+    # them; so the first store is an ancestor's, down its primary chain (ProcRating's D0 and D1
+    # store ProcBase's vtable, DllBattleMatch 0x000052CC). Each class above it gets an empty
+    # segment; its secondary bases are interfaces with no destructor of their own (no store).
+    elided = segs[0][0] != cls
+    if elided:
+        if any(g[0] == cls for g in segs):
+            return []                   # its own vtable stored after a base's: not this
+        walk, c = [], cls
+        while c and c != segs[0][0] and len(walk) < 8:
+            walk.append(c)
+            prim = [b for b, o in _BASE_OFFSETS.get(c, []) if o == 0]
+            c = prim[0] if prim else None
+        if c != segs[0][0]:
+            return []
+        segs[:0] = [[w, [0], []] for w in walk]
+    if any(not NAME.match(g[0]) for g in segs):
         return []
     own = _BASE_OFFSETS.get(cls)
     if own is None:
         return []
     secondary = sorted((o, b) for b, o in own if o > 0)
-    if sorted(o for o in segs[0][1] if o > 0) != [o for o, _ in secondary]:
+    if not elided and sorted(o for o in segs[0][1] if o > 0) != [o for o, _ in secondary]:
         return []                       # each secondary base's vtable stored once, by the class
     if any(not NAME.match(b) or _BASE_OFFSETS.get(b) for _, b in secondary):
         return []                       # a secondary base with bases of its own: not yet
