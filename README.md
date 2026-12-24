@@ -124,7 +124,7 @@ What we know about how the game was built, for people who want the details:
 - **What counts:** `tools/match.py check` must say `MATCH`, and `tools/honest.py` must find no tricks.
 - **The claim server** compiles every answer again in an isolated Windows Sandbox. It sends each function to the cheapest solver that can match it, by size: scripts for near misses, your own AI under 256 bytes, low-cost AIs from 256 to 511 bytes, and top AIs from 512 bytes.
 - **Names** such as `Unk_...` and `m_...` are placeholders until we understand what they are. Only offsets come from the game.
-- **The tools** in `tools/` are our copy, [lovinitvernon/matching-decomp-tools](https://github.com/lovinitvernon/matching-decomp-tools), of [matching-decomp-tools](https://github.com/Graine25/matching-decomp-tools), fixed to one commit. Fixes are made there and arrive here as a new commit, never as edits in `tools/`.
+- **The tools** in `tools/` are our copy, [lovinitvernon/matching-decomp-tools](https://github.com/lovinitvernon/matching-decomp-tools), fixed to one commit. The original [matching-decomp-tools](https://github.com/ShiromiyaG/matching-decomp-tools) is by ShiromiyaG; ours was forked from [Graine25's copy](https://github.com/Graine25/matching-decomp-tools). Fixes are made there and arrive here as a new commit, never as edits in `tools/`.
 - **The layout** follows [Solstice](https://github.com/ShiromiyaG/Solstice), the decompilation of Ultra Sun and Ultra Moon.
 
 </details>
