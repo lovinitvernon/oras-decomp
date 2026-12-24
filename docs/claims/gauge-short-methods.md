@@ -3,7 +3,7 @@ owner: Gauge
 branch: match/short-methods
 worktree: oras-decomp.worktrees/short-methods
 since: 2026-12-24
-scope: open functions up to 128 bytes without a recorded try in DllSequence, DllUSSecretBase, DllSangoZukan, DllSparring, DllPokeList and DllBattleMatch
+scope: open functions up to 128 bytes without a recorded try in DllSequence, DllUSSecretBase, DllSangoZukan, DllSparring, DllPokeList and DllBattleMatch; later all of DllNuts
 next: DllSequence is mostly done; its open shapes, then DllUSSecretBase
 ---
 # Short virtual methods
@@ -20,3 +20,7 @@ Open in DllSequence, tried on 24 Dec with both flag sets:
   `0x8FF0`, `0xEAA8`).
 - A pointer to `0x4C` bytes made and handed on (`0x6C7C`, `0x8248`, `0xAA8C` and twins).
 - `0x1221C` has the game's bytes, but the constructor it calls (import `0x598`) has no name yet.
+
+DllNuts (Berry Picker) comes after the short functions, at low priority: matches as usual, and its
+rules in plain words with the functions' addresses in a findings file. A reading of a function
+that does not match is marked as one and is not counted.
