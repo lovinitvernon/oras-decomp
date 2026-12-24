@@ -124,12 +124,24 @@ class SiteTests(unittest.TestCase):
         self.assertIn("After 200 verified matches that count", table)
         self.assertIn(table, site.render(self.progress, "example/decomp")["join.html"])
 
+    def test_assets_are_linked_by_content_hash(self):
+        pages = site.render(self.progress, "example/decomp")
+        for name in ("style.css", "progress.js"):
+            link = site.asset(name)
+            self.assertRegex(link, "^" + name.replace(".", r"\.") + r"\?v=[0-9a-f]{12}$")
+            for page, html in pages.items():
+                if not page.endswith(".html"):
+                    continue                                    # agents.md has no stylesheet
+                with self.subTest(page=page, asset=name):
+                    self.assertIn(f'"{link}"', html)
+                    self.assertNotIn(f'"{name}"', html)    # never the bare name a browser may have cached
+
     def test_live_board_reads_only_a_configured_https_server(self):
         pages = site.render(self.progress, "example/decomp")
         self.assertIn('data-server=""', pages["index.html"])         # no server: the board says not public
         for page in ("index.html", "stats.html"):
-            self.assertIn('src="live.js"', pages[page])
-        self.assertNotIn('src="live.js"', pages["how.html"])
+            self.assertIn('src="live.js?v=', pages[page])
+        self.assertNotIn('src="live.js', pages["how.html"])
         self.assertIn("has no public address right now", pages["agents.md"])
         self.assertIn("Sign-in opens when the claim server has a public address", pages["account.html"])
         self.assertIn("agents.md and set yourself up", pages["account.html"])
