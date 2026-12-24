@@ -23,7 +23,10 @@ The class names are the game's (`vtables.csv`); every other name is a guess.
   `app/battle_house/`), with six constructors named in `symbols.txt` (owner-approved, 23 Dec 2026).
 - Open: `DllField:0x0006146C`, `0x0001880C` (drafted, most words differ); `0x0005B8F4`, `0x00055060`, `0x0001F41C`,
   `0x00019564` (not drafted).
-- The other 50 (22,324 B) take a vtable or a global from another program, which the check never confirms:
-  [decision 0014](../decisions/0014-words-from-another-module.md).
+- The other 50 (22,324 B) take a vtable or a global from another program, which the check confirms since
+  [decision 0014](../decisions/0014-words-from-another-module.md). Two match in both games: the constructors
+  `DllField:0x00030378` and `0x000309DC`, whose array of three `ResAnim` names the executable's constructor.
+- Drafted with their vtable's word accepted: `0x00054E30`, `0x00059810` (28 of 32 words, two registers swapped, the
+  same in four ways of writing it), `0x0005DBBC`, `0x0005D47C` (most words differ).
 - `0x00381D8C` (`H3dResMaterialAnim`'s constructor): 10 of 12 words. The form that matches `H3dResSkeletalAnim`'s
   (`0x00381F48`) pairs +0x4 with +0x8 in one store; the game pairs +0x8 with +0xC.
