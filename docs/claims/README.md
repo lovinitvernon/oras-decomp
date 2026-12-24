@@ -43,11 +43,10 @@ Moved from `docs/README.md` (16 Dec 2026). Claim one before starting.
 
 - **Single functions**: `scripts/research_queue.py` leases (attempts store). A lease is enough
   for one function; a claim file is for a lane, a family or a migration.
-- **Native-function research** (meaning, not matching): the eonRS research queue,
-  `python -m tools.game_knowledge.research claim --agent <name> --symbol <symbol>` and
-  `release`. It is a lease store, so a second owner is refused. Do not create a new claim store.
-- **Bytecode/AMX candidates**: the same queue's bytecode claims. These need the research patches
-  to land in eonRS first ([decision 0007](../decisions/0007-amx-patches-to-eonrs.md)).
+- **Native-function research** (meaning, not matching): a claim file. The eonRS research queue
+  that did this was part of the old workspace, which is retired. Do not create a new claim store.
+- **Bytecode/AMX candidates**: a claim file too, until the research patches land in eonRS
+  ([decision 0007](../decisions/0007-amx-patches-to-eonrs.md)).
 - **Hand-offs**: an agent that works in a shared checkout hands its files over explicitly
   (through the user or a claim file) before another agent records or commits them.
 - **Give-ups**: `docs/findings/skipped.md`, with the reason; `scripts/scan.py` then leaves them out.
