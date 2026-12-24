@@ -405,7 +405,11 @@ writes that `vstmia` itself, for three plain stores of floats already in s0 to s
 Before this was found (14 Dec 2026), no vector type (constructors inline, assignment operators, arrays, unions), way
 of passing the value, compiler (4.0 to 5.04) or flag gave these shapes.
 
-**Still open:** a vector read with one `vldmia {s0, s1, s2}` and written back with three `vstr`, read again for each
+**Still open:** steps like those of `src/DllField/unsorted/MotionSteps.cpp` that first clear the halfword at +0x10
+(`DllField:0x00047CBC`, `0x00047DA8`, `0x0004AFCC`, `0x00045A04`, `0x00048A4C`): 3 words, the game clears it through
+r0 before it copies `this` to r4. A local, an inline setter, `operator=` and a constructor do not change that.
+
+**Also open:** a vector read with one `vldmia {s0, s1, s2}` and written back with three `vstr`, read again for each
 copy: one 68-byte function in six modules, the float twin of `Unk_Vec3Stepper`'s set-up (start at +4, target +0x10,
 current +0x1C, frame +0x28, duration +0x2C, finished +0x30), for example `DllBattle:0x000D7C7C`.
 
