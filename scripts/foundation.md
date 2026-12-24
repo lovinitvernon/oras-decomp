@@ -230,9 +230,8 @@ registration, VM semantics, context, record provenance, structure recovery) and 
 files, which read bytes, digests and JSON. The port: those modules on eonRS-Git's own atlas
 (`crates/eonrs-atlas`, sqlite) in place of `atlas_db`; the research queue and reviewed
 definitions as one store, not a copy of `research.py` beside ORAS's `attempts` (decide which);
-Sango Studio stays an external pinned checkout, never vendored (GPL). eonRS-Git's working tree
-has another branch's uncommitted work (`perf/threaded-renderer-dev-record`), so the port starts
-on its own branch once that is settled.
+Sango Studio stays an external pinned checkout, never vendored (GPL). The port starts on a
+branch of its own.
 
 **Boundary.** eonRS produces gameplay and bytecode evidence; ORAS Decomp consumes only
 address-level native facts: a function's address and role, a structure's layout and offsets, a
@@ -251,15 +250,14 @@ Nothing waits for integration. What is left, by who can do it:
 2. Escalation (tier 3, one packet): the two open structural differences, the D0 `r0`/vtable
    scheduling and `ProcBase`'s kept secondary vtable store (27 functions). Not discretionary
    matching: it is the one question the scripts cannot answer.
-3. P5, a cross-project dependency: the AMX port into eonRS-Git, once
-   `perf/threaded-renderer-dev-record`'s uncommitted files there (49 on 16 Dec) are committed by
-   their owner. Nothing starts on top of another branch's unsaved work.
+3. P5, a cross-project dependency: the AMX port into eonRS. Nothing blocks it since 17 Dec
+   ([blockers.md](../docs/blockers.md) § Resolved); eonRS's own roadmap lists what is left.
 4. F7 stays blocked on an eonRS function/call trace.
-5. When matching resumes: `match/cycle24-gflnet-threads` (11 MATCH), and the deferred runner
-   steps (`families.py`, `retarget.py`, `gen3.py` need a build-only mode first).
+5. The deferred runner steps (`families.py`, `retarget.py`, `gen3.py` need a build-only mode
+   first).
 
-**Genuine blockers** (nothing in this repository can close them): eonRS-Git's unsaved branch
-(P5) and the missing eonRS function trace (F7); F6 is applied. Everything
+**Genuine blocker** (nothing in this repository can close it): the missing eonRS function
+trace (F7); F6 is applied. Everything
 else is done or deliberately deferred. Checkpoint: [log/2026-12-16-foundation-checkpoint.md](../docs/log/2026-12-16-foundation-checkpoint.md).
 
 **Integrated (16 Dec, PRs #15, #16, #17)**: the foundation round (`ctor_members.py`,
