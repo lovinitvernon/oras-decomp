@@ -4,7 +4,7 @@ branch: match/short-methods
 worktree: oras-decomp.worktrees/short-methods
 since: 2026-12-24
 scope: open functions up to 128 bytes without a recorded try in DllSequence, DllUSSecretBase, DllSangoZukan, DllSparring, DllPokeList and DllBattleMatch; later all of DllNuts
-next: DllSequence, DllPokeList, DllUSSecretBase and DllSangoZukan are mostly done; then DllSparring, DllBattleMatch and DllNuts
+next: DllSequence, DllPokeList, DllUSSecretBase, DllSangoZukan and DllSparring are mostly done; then DllBattleMatch and DllNuts
 ---
 # Short virtual methods
 
@@ -42,6 +42,13 @@ Open in DllSangoZukan, 24 December (words off, best set):
   loop keeps the old entry and moves on before it deletes.
 - The constructors `0x27AB8`, `0x27DBC` (4), `0x28758` (7), `0x179FC` (9), and the vector transition's
   destructors `0x2B60C` (4) and `0x2B5A4`.
+
+Open in DllSparring, 24 December (words off, best set):
+
+- `0x11088` (6), `0x135AC` (8), `0x16DBC` (5), `0xA3F8` (4), `0xCFD8` (27), `0xEFCC` (11),
+  `0xFD18` (15), `0x10760` (2).
+- Not tried: the actors' makers with their constructor expanded (`0x10C48`, `0x10D08`, `0x10D54`,
+  `0x10C94`, `0x10FCC`) and `0x109A0`: they call a base constructor that has no name yet.
 
 DllNuts (Berry Picker) comes after the short functions, at low priority: matches as usual, and its
 rules in plain words with the functions' addresses in a findings file. A reading of a function
