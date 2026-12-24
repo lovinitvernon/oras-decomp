@@ -405,9 +405,9 @@ writes that `vstmia` itself, for three plain stores of floats already in s0 to s
 Before this was found (14 Dec 2026), no vector type (constructors inline, assignment operators, arrays, unions), way
 of passing the value, compiler (4.0 to 5.04) or flag gave these shapes.
 
-**Still open:** steps like those of `src/DllField/unsorted/MotionSteps.cpp` that first clear the halfword at +0x10
-(`DllField:0x00047CBC`, `0x00047DA8`, `0x0004AFCC`, `0x00045A04`, `0x00048A4C`): 3 words, the game clears it through
-r0 before it copies `this` to r4. A local, an inline setter, `operator=` and a constructor do not change that.
+**A store through r0 before `this` moves to r4** (`strh r1, [r0, #0x10]; mov r4, r0`): the field goes through a pointer
+to a buffer read as another type, not a member (`src/DllField/unsorted/BufferSteps.cpp`, 30 steps).
+**A struct cleared or copied whole, then vectors built in it:** a brace list of objects with constructors (`0x003486B4`).
 
 **Also open:** a vector read with one `vldmia {s0, s1, s2}` and written back with three `vstr`, read again for each
 copy: one 68-byte function in six modules, the float twin of `Unk_Vec3Stepper`'s set-up (start at +4, target +0x10,
