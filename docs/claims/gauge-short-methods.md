@@ -4,7 +4,7 @@ branch: match/short-methods
 worktree: oras-decomp.worktrees/short-methods
 since: 2026-12-24
 scope: open functions up to 128 bytes without a recorded try in DllSequence, DllUSSecretBase, DllSangoZukan, DllSparring, DllPokeList and DllBattleMatch; later all of DllNuts
-next: DllSequence is mostly done; its open shapes, then DllUSSecretBase
+next: DllSequence and DllPokeList are mostly done; then DllUSSecretBase
 ---
 # Short virtual methods
 
@@ -20,6 +20,12 @@ Open in DllSequence, tried on 24 Dec with both flag sets:
   `0x8FF0`, `0xEAA8`).
 - A pointer to `0x4C` bytes made and handed on (`0x6C7C`, `0x8248`, `0xAA8C` and twins).
 - `0x1221C` has the game's bytes, but the constructor it calls (import `0x598`) has no name yet.
+
+Open in DllPokeList (header `include/DllPokeList/Operator.h`, mine), same day:
+
+- The start of an operator (`0x2830`, `0xC008`, `0xC748`, `0xCEA0`, `0x470C`): 9 or 10 words off
+  with fpreg. The game does not share the zero it stores in the slot with the later zeros.
+- `0xE47C` (4 words off), `0x662C` (a constructor whose base, import `0x194`, has no name).
 
 DllNuts (Berry Picker) comes after the short functions, at low priority: matches as usual, and its
 rules in plain words with the functions' addresses in a findings file. A reading of a function
