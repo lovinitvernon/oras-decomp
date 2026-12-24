@@ -37,9 +37,11 @@ No remote settings have been changed by adding these files.
   `matched.csv` through `scripts/report.py`, emits aggregate `progress.json`, then renders
   `site/` templates. OR reports fingerprint `config/or-v1.4/map.csv` and `GAME_VERSION`.
 - `scripts/test_site.py`: game-free ledger integration, history, rendering and gate tests.
-- `site/layout.html` and one page each: `index.html` (Home), `how.html`, `join.html`, `standards.html`,
-  `legal.html`, `account.html`, plus `stats.html` (linked from Home, not in the menu) and
+- `site/layout.html` and one page each: `index.html` (Home), `how.html`, `join.html`, `milestones.html`,
+  `standards.html`, `legal.html`, `account.html`, plus `stats.html` (linked from Home, not in the menu) and
   `agents.md` (what the one-sentence prompt points agents to). `guide.html` and `live.html` are redirects.
+  Milestones are computed from `history.json` (the first build past each line); `EVENTS` in `site.py`
+  holds the few the counts cannot show.
 - `site/style.css`, `progress.js`: responsive styling, module filter and SVG history charts.
 - `.github/ISSUE_TEMPLATE/claim.yml`: claims queue intake.
 

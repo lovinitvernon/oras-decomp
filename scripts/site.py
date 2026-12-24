@@ -277,7 +277,8 @@ def version_details(versions):
 
 
 # (file, title, shown in the menu): one job a page
-PAGES = (("index", "Home", True), ("how", "How", True), ("join", "Join", True), ("standards", "Standards", True),
+PAGES = (("index", "Home", True), ("how", "How", True), ("join", "Join", True), ("milestones", "Milestones", True),
+         ("standards", "Standards", True),
          ("legal", "Legal", True), ("account", "Account", True), ("stats", "Statistics", False))
 # pages that moved: old links still arrive, at the place their content went
 MOVED = {"live": ("Live", "index.html#live")}
@@ -380,6 +381,109 @@ never show it to anyone.
 The server runs on a volunteer's PC. If it does not answer, try again later."""
 
 
+# Milestones: each pin is the first build in history.json that crossed a line, so the wall grows by
+# itself and never shows a number the ledgers did not have. Lines are drawn on the main version.
+FUNCTION_LINES = (1_000, 2_500, 5_000)       # then every 5,000
+BYTE_LINES = (100_000, 250_000, 500_000)     # then every 500 KB
+SCOPE_CHANGE = 0.10                          # a rebuilt function list: the count in scope moved by 10% or more
+# events the counts cannot show: (full commit, ISO date of that commit, title, sentence)
+EVENTS = (
+    ("c8aecefbdf4dd3419dc6df4190bc3d16976c64a2", "2026-12-20T15:32:14-05:00", "The claim server opens",
+     "Sign in, claim a function, get its packet, submit, and have it verified, with no step by the maintainer."),
+)
+
+
+def lines(start, every, upto):
+    """FUNCTION_LINES or BYTE_LINES, then every `every` up to `upto`."""
+    marks = list(start)
+    while marks[-1] + every <= upto:
+        marks.append(marks[-1] - marks[-1] % every + every)
+    return marks
+
+
+def byte_label(n):
+    """a byte line as people say it: 100 KB, 500 KB, 1 MB, 1.5 MB."""
+    return f"{n / 1e6:g} MB" if n >= 1e6 else f"{n / 1e3:g} KB"
+
+
+def counts(sample, version):
+    return sample.get("versions", {}).get(version, sample)
+
+
+def milestones(history, version=None):
+    """the wall's pins, oldest first: dicts with kind, revision, timestamp, title, text, number, unit."""
+    version = version or report.VERSION
+    samples = history.get("samples", [])
+    if not samples:
+        return []
+    last = counts(samples[-1], version)
+    fn_lines = lines(FUNCTION_LINES, 5_000, last["matched_functions"])
+    byte_lines = lines(BYTE_LINES, 500_000, last["matched_bytes"])
+    first = counts(samples[0], version)
+    pins = [{"kind": "start", "revision": samples[0]["revision"], "timestamp": samples[0]["timestamp"],
+             "title": "The first counted build", "number": first["matched_functions"], "unit": "functions",
+             "text": f'{first["matched_bytes"]:,} bytes matched when the site began counting.'}]
+    previous = first
+    for sample in samples[1:]:
+        now = counts(sample, version)
+        if previous["functions"] and abs(now["functions"] - previous["functions"]) >= SCOPE_CHANGE * previous["functions"]:
+            pins.append({"kind": "scope", "revision": sample["revision"], "timestamp": sample["timestamp"],
+                         "title": f'The function list is rebuilt: {previous["functions"]:,} &rarr; {now["functions"]:,}',
+                         "number": None, "unit": "",
+                         "text": "The count of functions in scope changed. Matched bytes are the steadier measure across this line."})
+        crossed_fn = [m for m in fn_lines if previous["matched_functions"] < m <= now["matched_functions"]]
+        crossed_b = [m for m in byte_lines if previous["matched_bytes"] < m <= now["matched_bytes"]]
+        if crossed_fn or crossed_b:
+            parts = []
+            if crossed_fn:
+                parts.append(" and ".join(f"{m:,}" for m in crossed_fn) + " functions")
+            if crossed_b:
+                parts.append(" and ".join(byte_label(m) for m in crossed_b))
+            big = crossed_fn and crossed_fn[-1] % 5_000 == 0 or crossed_b and crossed_b[-1] >= 500_000
+            pins.append({"kind": "big" if big else "mark", "revision": sample["revision"],
+                         "timestamp": sample["timestamp"], "title": "Past " + ", and ".join(parts),
+                         "number": now["matched_functions"] if crossed_fn else now["matched_bytes"],
+                         "unit": "functions" if crossed_fn else "bytes",
+                         "text": (f'{now["matched_bytes"]:,} bytes matched.' if crossed_fn
+                                  else f'{now["matched_functions"]:,} functions matched.')})
+        previous = now
+    first_time = datetime.fromisoformat(samples[0]["timestamp"].replace("Z", "+00:00"))
+    for revision, timestamp, title, text in EVENTS:
+        if datetime.fromisoformat(timestamp) >= first_time:
+            pins.append({"kind": "event", "revision": revision, "timestamp": timestamp,
+                         "title": title, "number": None, "unit": "", "text": text})
+    pins.sort(key=lambda pin: datetime.fromisoformat(pin["timestamp"].replace("Z", "+00:00")))
+    return pins
+
+
+def milestone_wall(history, repository, version=None):
+    """the Milestones page's wall, newest first, opened by today's pin."""
+    version = version or report.VERSION
+    samples = history.get("samples", [])
+    if not samples:
+        return '<p class="note">No builds have been counted yet.</p>'
+    url = escape(f"https://github.com/{repository}", quote=True)
+
+    def pin(kind, revision, timestamp, title, text, number=None, unit=""):
+        when = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+        num = (f'<div class="num">{number:,} <small>{escape(unit)}</small></div>' if number is not None else "")
+        return (f'<li class="{kind}"><time datetime="{when.date().isoformat()}">{when.day} {when:%b %Y}</time>'
+                f'<span class="pin" aria-hidden="true"></span><div class="tile">{num}<h2>{title}</h2>'
+                f'<p>{text}</p><p class="src"><a href="{url}/commit/{revision}">{revision[:7]}</a></p></div></li>')
+
+    last = samples[-1]
+    now = counts(last, version)
+    others = ", ".join(f'{version_label(name)}: {c["matched_functions"]:,} functions'
+                       for name, c in last.get("versions", {}).items() if name != version)
+    items = [pin("now", last["revision"], last["timestamp"],
+                 f'Now: {now["matched_bytes"]:,} bytes, {share_of(now["matched_bytes"], now["bytes"])} of the code in scope',
+                 f'Out of {now["functions"]:,} functions and {now["bytes"]:,} bytes.' + (f" {escape(others)}." if others else ""),
+                 now["matched_functions"], "functions matched")]
+    items += [pin(p["kind"], p["revision"], p["timestamp"], p["title"], escape(p["text"]), p["number"], p["unit"])
+              for p in reversed(milestones(history, version))]
+    return '<ol class="wall">\n' + "\n".join(items) + "\n</ol>"
+
+
 ASSETS = ("style.css", "progress.js", "live.js")
 
 
@@ -390,7 +494,7 @@ def asset(name):
     return f"{name}?v={digest}"
 
 
-def render(progress, repository, server=""):
+def render(progress, repository, server="", history=None):
     url = f"https://github.com/{repository}"
     values = {
         "REPO": escape(url, quote=True),
@@ -411,6 +515,8 @@ def render(progress, repository, server=""):
         "SIZE": size(next(iter(progress["versions"].values()))["totals"]["bytes"]),
         "VERSION_DETAILS": version_details(progress["versions"]),
         "SERVER": escape(server_url(server), quote=True),
+        "MILESTONES": milestone_wall(history or {"samples": []}, repository),
+        "MILESTONE_VERSION": escape(version_label(report.VERSION)),
         "STYLE_CSS": asset("style.css"),
         "PROGRESS_JS": asset("progress.js"),
         "SERVER_JOIN": server_join(escape(server_url(server), quote=True)).replace("{{REPO}}", escape(url, quote=True)),
@@ -508,7 +614,7 @@ def main():
     history = (json.loads(args.history.read_text(encoding="utf-8"))
                if args.history else {"version": 1, "samples": []})
     history = history_with(history, progress, progress["revision"], progress["timestamp"])
-    pages = render(progress, args.repository, args.server)
+    pages = render(progress, args.repository, args.server, history)
     out.mkdir(parents=True, exist_ok=True)
     for name, text in pages.items():
         (out / name).write_text(text, encoding="utf-8")
