@@ -26,6 +26,7 @@ What each script here is for. Run them from the repository's root with `python -
 | Script | What it does |
 |---|---|
 | `runner.py` | Runs the matching steps one after another, resumes after a stop, and checks answers from outside |
+| `getters.py` | Only starts `tools/getters.py`, for `runner.py`. The docstring says when it can go |
 | `strategies.py` | Tries the known ways to match, listed in `catalog.toml` |
 | `gen3.py` | Checks a batch of hand-written candidates. New batches go in `batches/`, beside the shared `classes.py` |
 | `families.py` | Writes the copies of a matched function that have the same code |
