@@ -86,7 +86,7 @@ The whole protocol, the answer format and the MCP tools for agents: [server/JOIN
 
 `config/as-v1.4/functions.csv` holds addresses, modes, sizes and a classification only;
 `body` includes the literal pool. It was first taken from the eonRS Progress Atlas
-(`scripts/atlas_functions.py`) and is now the tools' own table: a Ghidra pass
+(`scripts/old/atlas_functions.py`) and is now the tools' own table: a Ghidra pass
 (`tools/functable.py`), classified by `tools/classify.py`, with the starts added and false
 entries excluded by evidence listed in `config/as-v1.4/` (see
 [docs/findings/function-boundaries.md](docs/findings/function-boundaries.md)). Classes, vtables

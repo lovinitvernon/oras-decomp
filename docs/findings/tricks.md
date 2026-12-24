@@ -264,7 +264,7 @@ Focused import-binding tests cover constructor/destructor ABI names,
 non-veneer rejection, and preservation of manual bindings:
 
 ```sh
-python -I scripts/test_structor_symbols.py
+python -I scripts/tests/test_structor_symbols.py
 ```
 
 ## 7. Next 40 structors: more layouts and field initialisers

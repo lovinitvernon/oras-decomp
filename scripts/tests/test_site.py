@@ -10,12 +10,12 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import report
 
 # -I loads Python's stdlib site module first; do not shadow it.
 import importlib.util
-spec = importlib.util.spec_from_file_location("contributor_site", Path(__file__).with_name("site.py"))
+spec = importlib.util.spec_from_file_location("contributor_site", Path(__file__).resolve().parent.parent / "site.py")
 site = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(site)
 

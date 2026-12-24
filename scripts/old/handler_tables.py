@@ -1,6 +1,6 @@
 """Write the functions that give a module's constant handler table and its length.
 
-  python -I scripts/handler_tables.py [--module DllBattle] [--limit N] [--apply]
+  python -I scripts/old/handler_tables.py [--module DllBattle] [--limit N] [--apply]
 
 A function of this kind stores a small count through its argument and returns the address
 of a table in the module's constant data (Unk_HandlerEntry, include/DllBattle/
@@ -21,7 +21,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import config  # noqa: E402
 import match  # noqa: E402

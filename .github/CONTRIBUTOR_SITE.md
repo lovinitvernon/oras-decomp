@@ -36,7 +36,7 @@ No remote settings have been changed by adding these files.
 - `scripts/site.py`: runs `tools/honest.py`, validates each configured version's separate
   `matched.csv` through `scripts/report.py`, emits aggregate `progress.json`, then renders
   `site/` templates. OR reports fingerprint `config/or-v1.4/map.csv` and `GAME_VERSION`.
-- `scripts/test_site.py`: game-free ledger integration, history, rendering and gate tests.
+- `scripts/tests/test_site.py`: game-free ledger integration, history, rendering and gate tests.
 - `site/layout.html` and one page each: `index.html` (Home), `how.html`, `join.html`, `milestones.html`,
   `standards.html`, `legal.html`, `account.html`, plus `stats.html` (linked from Home, not in the menu) and
   `agents.md` (what the one-sentence prompt points agents to). `guide.html` and `live.html` are redirects.
@@ -48,7 +48,7 @@ No remote settings have been changed by adding these files.
 From the repository root with the tools submodule initialized and Python 3.10+:
 
 ```sh
-python -I -m unittest discover -s scripts -p 'test_site.py' -v
+python -I -m unittest discover -s scripts/tests -p 'test_site.py' -v
 python -I scripts/site.py --repository lovinitvernon/oras-decomp
 python -m http.server 8000 --directory build/site --bind 127.0.0.1
 ```

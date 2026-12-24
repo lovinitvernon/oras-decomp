@@ -1,5 +1,5 @@
 """scripts/claim.py and scripts/doctor.py without a game or a server.
-    python scripts/test_claim_doctor.py
+    python scripts/tests/test_claim_doctor.py
 """
 import io
 import json
@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import claim
 import doctor
 

@@ -4,9 +4,10 @@ Unk_DllField_0003A078, now in classes.py). Every function here is MATCH; the one
 are in docs/findings/skipped.md. 0xA0CAC, 0x70654, 0xD2B60, 0x3A2E0 and 0x2A554 of this batch moved to
 shared classes in batch 4.
 
-  python -I scripts/gen3.py scripts/batches/batch3.py
+  python -I scripts/gen3.py scripts/old/batch3.py
 """
 from gen3 import *  # noqa: F401,F403
+sys.path.insert(0, str(ROOT / 'scripts' / 'batches'))  # classes.py
 from classes import *  # noqa: F401,F403
 
 # re-homed earlier matches

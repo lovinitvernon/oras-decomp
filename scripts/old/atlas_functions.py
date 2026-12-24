@@ -1,6 +1,6 @@
 """config/as-v1.4/functions.csv from eonRS's Progress Atlas.
 
-  python -I scripts/atlas_functions.py <path to atlas.sqlite3>
+  python -I scripts/old/atlas_functions.py <path to atlas.sqlite3>
 
 The Atlas (eonRS, .cache/game-knowledge/atlas.sqlite3) lists every function of Alpha
 Sapphire v1.4 that its static lifter found: the program it is in, its start, its mode and
@@ -22,7 +22,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 OUT = ROOT / "config" / "as-v1.4" / "functions.csv"
 FIELDS = ["module", "start", "end", "body", "mode", "kind", "name", "class", "slot", "method", "library"]
 

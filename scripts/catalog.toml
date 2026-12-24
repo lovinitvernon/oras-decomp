@@ -51,9 +51,9 @@ id = "getters"
 kind = "generator"
 tier = 1
 applies = "two instructions ending in bx lr: a member's address, a field read or written, a constant"
-run = "python -I scripts/getters.py --dry-run"
+run = "python -I tools/getters.py --dry-run"
 recorded = ["getters.py"]
-evidence = "scripts/getters.py docstring"
+evidence = "tools/getters.py docstring"
 
 [[strategy]]
 id = "forwarders"

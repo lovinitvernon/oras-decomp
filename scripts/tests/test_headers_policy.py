@@ -1,16 +1,18 @@
 """scripts/headers_policy.py on a synthetic repository (git, no game).
 
-  python -I -m unittest discover -s scripts -p test_headers_policy.py
+  python -I -m unittest discover -s scripts/tests -p test_headers_policy.py
 """
 import contextlib
 import io
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
-import headers_policy as hp
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import headers_policy as hp  # noqa: E402
 
 MARK = hp.MARK + "\n"
 

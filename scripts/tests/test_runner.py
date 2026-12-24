@@ -1,14 +1,16 @@
 """Checks for scripts/runner.py that need neither the game nor the compiler.
 
-  python -I -m unittest discover -s scripts -p test_runner.py
+  python -I -m unittest discover -s scripts/tests -p test_runner.py
 """
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
 
-import runner
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import runner  # noqa: E402
 
 
 ANSWER = """Notes first.

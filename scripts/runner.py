@@ -29,7 +29,7 @@ a journal (build/runner/<name>/journal.jsonl: each step's start, end, exit code)
 with the same name and the steps that finished are skipped: an interrupted batch goes on
 where it stopped. The default plan:
 
-  1. scripts/getters.py, scripts/forwarders.py: the shapes they know, kept only if they match
+  1. tools/getters.py, scripts/forwarders.py: the shapes they know, kept only if they match
   2. near misses: tools/local/permute.py --resume on each function tools/attempts.py has
      tried and not matched, with at most --near words differing, from its closest attempt
   3. tools/local/packets.py --tier 2 (sanitized, the default) for the functions tried and
@@ -340,7 +340,7 @@ def default_plan(name, near, tries=300, apply=False, local_model=None, local_mos
                      "argv": py + ["scripts/local_match.py", "--no-keep", "--model", local_model, "--tries", "1",
                                    "--list", str(work / "local.txt"), "--csv", str(work / "local.csv")]})
     if apply:
-        plan = [{"name": "getters", "argv": py + ["scripts/getters.py"]},
+        plan = [{"name": "getters", "argv": py + ["tools/getters.py"]},
                 {"name": "forwarders", "argv": py + ["scripts/forwarders.py"]}] + plan
     return plan
 

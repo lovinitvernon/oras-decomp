@@ -232,7 +232,7 @@ not lose a row.
 ## Tests (no game needed)
 
 ```powershell
-python -I -m unittest discover -s scripts -p "test_*.py"
+python -I -m unittest discover -s scripts/tests -p "test_*.py"
 ```
 
 ```powershell

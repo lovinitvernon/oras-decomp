@@ -4,9 +4,10 @@ functions of batch 3 moved into them. Only the MATCH ones are kept; the others a
 docs/findings/skipped.md. The batch stops at 100 new shapes, the last at DllField 0xD8E40 (28 bytes);
 the next batch starts after it.
 
-  python -I scripts/gen3.py scripts/batches/batch4.py
+  python -I scripts/gen3.py scripts/old/batch4.py
 """
 from gen3 import *  # noqa: F401,F403
+sys.path.insert(0, str(ROOT / 'scripts' / 'batches'))  # classes.py
 from classes import *  # noqa: F401,F403
 
 VEC = '#include "Vec3.h"\n\n'

@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Test contributor reporting
-        run: python -I -m unittest discover -s scripts -p 'test_site.py' -v
+        run: python -I -m unittest discover -s scripts/tests -p 'test_site.py' -v
       - name: Load persistent trend history
         id: history
         shell: bash
