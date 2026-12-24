@@ -4,6 +4,7 @@ Run from the repository root: python -I scripts/site.py --repository owner/repo
 """
 import argparse
 from datetime import datetime, timezone
+import hashlib
 from html import escape
 import json
 import os
@@ -379,6 +380,16 @@ never show it to anyone.
 The server runs on a volunteer's PC. If it does not answer, try again later."""
 
 
+ASSETS = ("style.css", "progress.js", "live.js")
+
+
+def asset(name):
+    """name?v=<content hash>: a page links its stylesheet and scripts by what they contain, so a
+    browser that cached the old file fetches the new one as soon as a deployment changes it."""
+    digest = hashlib.sha256((SITE / name).read_bytes()).hexdigest()[:12]
+    return f"{name}?v={digest}"
+
+
 def render(progress, repository, server=""):
     url = f"https://github.com/{repository}"
     values = {
@@ -400,6 +411,8 @@ def render(progress, repository, server=""):
         "SIZE": size(next(iter(progress["versions"].values()))["totals"]["bytes"]),
         "VERSION_DETAILS": version_details(progress["versions"]),
         "SERVER": escape(server_url(server), quote=True),
+        "STYLE_CSS": asset("style.css"),
+        "PROGRESS_JS": asset("progress.js"),
         "SERVER_JOIN": server_join(escape(server_url(server), quote=True)).replace("{{REPO}}", escape(url, quote=True)),
     }
     layout = (SITE / "layout.html").read_text(encoding="utf-8")
@@ -413,7 +426,7 @@ def render(progress, repository, server=""):
     for name, (title, content) in sources.items():
         text = layout.replace("{{CONTENT}}", content)
         script = "live.js" if name in LIVE_PAGES else None
-        text = text.replace("{{SCRIPTS}}", f'<script src="{script}" defer></script>' if script else "")
+        text = text.replace("{{SCRIPTS}}", f'<script src="{asset(script)}" defer></script>' if script else "")
         text = text.replace("{{TITLE}}", title)
         text = text.replace("{{NAV}}", nav(name))
         for key, value in values.items():
@@ -499,7 +512,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     for name, text in pages.items():
         (out / name).write_text(text, encoding="utf-8")
-    for name in ("style.css", "progress.js", "live.js"):
+    for name in ASSETS:
         shutil.copyfile(SITE / name, out / name)
     stats = snapshot(args.server)
     if stats:
