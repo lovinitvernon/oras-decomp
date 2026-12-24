@@ -24,9 +24,30 @@ The class names are the game's (`vtables.csv`); every other name is a guess.
 - Open: `DllField:0x0006146C`, `0x0001880C` (drafted, most words differ); `0x0005B8F4`, `0x00055060`, `0x0001F41C`,
   `0x00019564` (not drafted).
 - The other 50 (22,324 B) take a vtable or a global from another program, which the check confirms since
-  [decision 0014](../decisions/0014-words-from-another-module.md). Two match in both games: the constructors
-  `DllField:0x00030378` and `0x000309DC`, whose array of three `ResAnim` names the executable's constructor.
-- Drafted with their vtable's word accepted: `0x00054E30`, `0x00059810` (28 of 32 words, two registers swapped, the
-  same in four ways of writing it), `0x0005DBBC`, `0x0005D47C` (most words differ).
+  [decision 0014](../decisions/0014-words-from-another-module.md). 32 match in both games.
+- Open of these 50, all in `DllField`:
+
+| Function | State |
+|---|---|
+| `0x00095A00`, `0x0005C558` | every word the same; each calls an import with no name yet (`0x00000520`, which clears memory; `0x00000C90`, the constructor of `EventPlayerStealthyStepsOff`) |
+| `0x00095164`, `0x000558AC` | 2 and 3 words: the order of two stores, the order of the arguments of `0x00002C00` |
+| `0x00095CE8` | the same steps as `0x00095164`, then a `switch` that turns 0, 1, 2 into 2, 1, 0; 32 of 59 words differ at best |
+| `0x0005DD88` | matches only with a local that nothing uses, which is not accepted |
+| `0x000192E4`, `0x00098E28`, `0x000233D4`, `0x0005F1C8` | drafted, the same steps; registers or the stack differ |
+| `0x00053130`, `0x0005AA68`, `0x00018380` | the open vector shape of [tricks.md](tricks.md): vectors that go through the stack |
+| `0x0001A5C8`, `0x00021AF8` | take the address of the module's zeroed data, which the check does not confirm; `0x00021AF8` also holds a second function, at `0x00021B20` |
+| `0x00019E20`, `0x0002CE24`, `0x00021DDC` | not drafted |
+
+## What the script commands and the player's events needed
+
+- `set=fpreg` ([decision 0010](../decisions/0010-fpreg-without-float-copies.md)): with the default set the same sources give other
+  registers. The exceptions are the two of `EventNormalLose`, which match with the default set.
+- Three more shared steps, in `include/DllField/FieldEvent.h`: an event whose code is in a module of its own (the module
+  is loaded first), and both kinds between getting the script's context and giving it back.
+- `include/DllField/EventMoveBase.h`: the base of the events that move the player, 0x30 bytes. A byte at +0x2F belongs
+  to it; without it the derived members start 1 byte early.
+- The gym's gates: the word before the 11 gates belongs to one class with them, and its constructor clears it.
+- A chain of `if` with `||` where the game compares in the order written; a `switch` gives a search tree.
+
 - `0x00381D8C` (`H3dResMaterialAnim`'s constructor): 10 of 12 words. The form that matches `H3dResSkeletalAnim`'s
   (`0x00381F48`) pairs +0x4 with +0x8 in one store; the game pairs +0x8 with +0xC.
