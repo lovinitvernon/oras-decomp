@@ -119,7 +119,7 @@ class SiteTests(unittest.TestCase):
     def test_milestones_are_the_first_build_past_each_line(self):
         pins = site.milestones(self.history(), "as-v1.4")
         titles = [p["title"] for p in pins]
-        self.assertEqual(titles[0], "The first counted build")
+        self.assertEqual(titles[0], "The first count")
         self.assertIn("Past 1,000 and 2,500 functions", titles)
         self.assertIn("Past 5,000 and 10,000 functions, and 100 KB", titles)
         self.assertIn("Past 250 KB and 500 KB", titles)
@@ -128,14 +128,20 @@ class SiteTests(unittest.TestCase):
         self.assertFalse(any("15,000" in t for t in titles))            # never a line not yet crossed
         self.assertEqual([p["timestamp"][:10] for p in pins], sorted(p["timestamp"][:10] for p in pins))
         big = next(p for p in pins if p["title"].startswith("Past 250 KB"))
-        self.assertEqual((big["kind"], big["number"], big["unit"]), ("big", 517_128, "bytes"))
+        self.assertEqual((big["kind"], big["number"], big["unit"]), ("big", 517_128, "bytes matched"))
+        rebuilt = next(p for p in pins if p["kind"] == "scope")
+        self.assertTrue(rebuilt["text"].startswith("The list of functions to rewrite changed."))
+        known = self.history()
+        known["samples"][2]["revision"] = next(iter(site.SCOPE_REASONS))    # a rebuild whose reason we know
+        rebuilt = next(p for p in site.milestones(known, "as-v1.4") if p["kind"] == "scope")
+        self.assertIn("The list was cleaned up", rebuilt["text"])
 
     def test_milestone_page_shows_now_first_and_links_commits(self):
         page = site.render(self.progress, "example/decomp", history=self.history())["milestones.html"]
         wall = page[page.index('<ol class="wall">'):]
-        self.assertTrue(wall.index('class="now"') < wall.index("Past 250 KB") < wall.index("The first counted build"))
+        self.assertTrue(wall.index('class="now"') < wall.index("Past 250 KB") < wall.index("The first count<"))
         self.assertIn("13,500 <small>functions matched</small>", wall)
-        self.assertIn("Omega Ruby v1.4: 13,497 functions", wall)
+        self.assertIn("Omega Ruby v1.4, counted separately: 13,497 functions matched", wall)
         self.assertIn('href="https://github.com/example/decomp/commit/' + "4" * 40 + '"', wall)
         self.assertIn('<time datetime="2026-12-08">8 Dec 2026</time>', wall)
         empty = site.render(self.progress, "example/decomp")["milestones.html"]
