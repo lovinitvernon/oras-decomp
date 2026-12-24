@@ -4,7 +4,7 @@ branch: match/short-methods
 worktree: oras-decomp.worktrees/short-methods
 since: 2026-12-24
 scope: open functions up to 128 bytes without a recorded try in DllSequence, DllUSSecretBase, DllSangoZukan, DllSparring, DllPokeList and DllBattleMatch; later all of DllNuts and DllTitle
-next: the first round of DllTitle is done (open ones below); next the longer functions of DllNuts, then the movie scene of DllTitle
+next: the title screen in DllTitle: the main step 0x18184, then the set-up 0x175D8 (open ones below); after that the longer functions of DllNuts
 ---
 # Short virtual methods
 
@@ -69,8 +69,11 @@ Open in DllTitle, 24 December (words off, best set). The game's own code is the 
 (`0x11778`, `0x17418` to `0x18AD0`) and the movie scene (`0x15E28` to `0x17418`, `0x1D110` to `0x1D5D8`);
 nearly all the rest is the bought-in movie player.
 
-- Title screen: `0x17FDC` (5, fpreg), `0x189D4` (27), `0x18184` (the main step, ten states: the start
-  matches), `0x175D8` (the set-up, not tried).
+- Title screen: `0x189D4` (18 with the heap handed over by `const` reference: the game loads a zero twice,
+  ours keeps it) and `0x175D8` (the set-up, not tried).
+- `0x18184`, the main step: the size is right (1,572 bytes). Import `0x768` takes a 64-bit third
+  argument. Left: in state 1 the two registers of `m_isShown = true; m_state++` are swapped, so its end is
+  not shared with the last branch of state 3, which moves the code after it.
 - Movie scene: `0x15F3C`, `0x15FC4` (5: a comparison and two loads the other way round), `0x17278` (8).
 - Player, small: `0xE7D8`, `0xE838` (4: a copy through a float register), `0xD610` (7), `0x1B928` (2),
   `0x18BBC` (6), `0x18CC8` (8), `0x18F38` (21). `0x18E74`, the same kind of maker, matches.
