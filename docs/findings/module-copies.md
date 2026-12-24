@@ -44,8 +44,8 @@ All class and member names are guesses.
 - **The module-control function of `nn::ro`**, 145 x 172 B, for example `DllBag:0x00014500`: a `switch` of
   five cases over (argument, operation) and an error result. In 115 modules, `DllBackGround:0x0000466C` for
   one, it is the last entry, and the function table ended it after 88 bytes; the ends are corrected in both
-  games (22 Dec 2026, owner-approved). 110 are
-  matched in `src/<module>/nn/ro/ModuleControl.cpp`; 35 are open.
+  games (22 Dec 2026, owner-approved). All are
+  matched in `src/<module>/nn/ro/ModuleControl.cpp`, 35 of them since decision 0016.
   Three pool words are symbols that the linker resolved to fixed addresses, with no relocation: one is 0
   (+0x8C), two are strings 0x26 bytes apart in a section that is not in the file (+0xA0, +0xA4). The check
   compares them with seven lines of `symbols.txt` (22 Dec 2026, owner-approved;
@@ -56,4 +56,7 @@ All class and member names are guesses.
   - Omega Ruby: two fewer, `DllSparring` and `DllSparringMenu`. The end of a table in the code segment moves
     with the version, and the name with its address does not follow it;
   - 35 modules, most of them `DllTest*`, have no empty function. The error case calls one twice, and the linker
-    replaced the calls: the check needs its name, and the game has no copy of it there.
+    replaced the calls: the check needs its name, and the game has no copy of it there. These are exactly the
+    35 modules that hold no function that only returns, in both games, and their code words are the same as in
+    the other 110. They match since 24 Dec 2026, with the empty function in `src/<module>/inlined/RoReport.cpp`
+    ([decision 0016](../decisions/0016-calls-to-empty-functions-left-out.md)).
