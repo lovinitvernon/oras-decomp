@@ -1,10 +1,19 @@
 <p class="eyebrow">Milestones &middot; {{MILESTONE_VERSION}}</p>
 <h1>Every step, <em>byte for byte.</em></h1>
-<p class="intro">Each pin is the first build that crossed a line, taken from the site's own progress history,
-  which every published build adds to. Nothing here is typed in by hand except the events the counts cannot show.</p>
+<p class="intro">Volunteers and their AI agents are rewriting the game's program as readable C++. Each pin marks the
+  first time our count passed a round number, newest first.</p>
+
+<dl class="glossary">
+  <dt>Function</dt><dd>One small piece of the program that does one job.</dd>
+  <dt>Matched</dt><dd>Rewritten so that the game's own compiler turns it into exactly the same bytes as in the
+    shipped game. Almost the same counts as zero.</dd>
+  <dt>Bytes</dt><dd>How much code that is. Functions differ in size, so bytes show the progress best.
+    1 KB is 1,000 bytes and 1 MB is 1,000,000.</dd>
+</dl>
 
 {{MILESTONES}}
 
-<p class="note">The lines: 1,000, 2,500 and 5,000 functions, then every 5,000; 100 KB, 250 KB and 500 KB matched,
-  then every 500 KB. A rebuilt function list is shown when the count in scope moves by a tenth or more. Raw data:
-  <a href="history.json">history.json</a>.</p>
+<p class="note">The site draws the pins from its own counts, so new ones appear by themselves; only events and
+  explanations are written by hand. Pins mark 1,000, 2,500 and 5,000 functions, then every 5,000; and 100 KB, 250 KB
+  and 500 KB, then every 500 KB. A change of a tenth or more in the number of functions to rewrite gets a pin too.
+  All the counts: <a href="history.json">history.json</a>.</p>
