@@ -1,102 +1,148 @@
 # oras-decomp
+
+**The code of Pokémon Alpha Sapphire and Omega Ruby, written again in C++, one function at a time.**
+
 [![Progress](https://bytematch.dev/lovinitvernon/oras-decomp/badge.svg)](https://bytematch.dev/lovinitvernon/oras-decomp)
+[![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?logo=discord&logoColor=white&labelColor=1b2740)](https://discord.gg/ZtCZ435WhP)
 
-**[Live progress and leaderboard](https://lovinitvernon.github.io/oras-decomp/)** · **[How it works](https://lovinitvernon.github.io/oras-decomp/how.html)** · **[Join](https://lovinitvernon.github.io/oras-decomp/join.html)** · [Discord](https://discord.gg/ZtCZ435WhP)
+**[Live progress and leaderboard](https://lovinitvernon.github.io/oras-decomp/)** · **[How it works](https://lovinitvernon.github.io/oras-decomp/how.html)** · **[Join](https://lovinitvernon.github.io/oras-decomp/join.html)** · [Milestones](https://lovinitvernon.github.io/oras-decomp/milestones.html)
 
-A work-in-progress **matching decompilation** of Pokémon Alpha Sapphire and Omega Ruby v1.4 (Nintendo 3DS).
-The goal is C++ source that the game's original compiler turns back into the game's exact bytes, one function at a time.
+## What is this?
 
-Part of the **eonRS** project (RS = Ruby/Sapphire).
+When a game is made, its source code is turned into machine code that only the console understands. This project goes the other way: we write C++ code that the same kind of compiler (ARM's, from that time) turns back into **exactly the same bytes** as the game. This is called a **matching decompilation**.
 
-> This is a decompilation, not a port. It builds nothing playable. You must bring your own legally dumped copy of the game.
+A computer checks every function, so there is no guessing: it matches or it does not. People, scripts and AI agents all write functions, and the same check judges them all. The goal is readable code that shows how the game really works.
 
-## Status
+> [!IMPORTANT]
+> **This is not a game you can play.** It builds nothing playable, and it holds no game files. To take part you need your own copy of the game, dumped from your own 3DS.
 
-| Version | Target | Status |
-|---|---|---|
-| `as-v1.4` | Alpha Sapphire v1.4 | in progress |
-| `or-v1.4` | Omega Ruby v1.4 | in progress: the same sources, checked against Omega Ruby and recorded in its own ledger |
+## Where it's at
 
-Live progress: the [contributor site](https://lovinitvernon.github.io/oras-decomp/) (both versions, the claim server's leaderboard,
-daily matching, what is left by route), the badge above and [ByteMatch](https://bytematch.dev/lovinitvernon/oras-decomp),
-and [docs/status.md](docs/status.md) (written from the ledgers).
+| Version | Functions matched | Code matched |
+|---|---:|---:|
+| Alpha Sapphire v1.4 | 16,522 of 48,187 (34.29 %) | 6.90 % of the bytes |
+| Omega Ruby v1.4 | 16,519 of 48,187 (34.28 %) | 6.89 % of the bytes |
 
-## Toolchain
+These numbers are from **24 December 2026** and come from [docs/status.md](docs/status.md), which the project writes from its own records. That page, the badge at the top and the [live site](https://lovinitvernon.github.io/oras-decomp/) are updated more often than this table.
 
-| | |
-|---|---|
-| Compiler | ARM C/C++ Compiler (armcc) **4.1, build 1049** (default) |
-| Builds that match so far | 4.1 b713 to b1454 (all give identical code for the functions matched so far; exact build still open) |
-| Ruled out | armcc 4.0 (all builds), 4.1 b561, 5.04 |
-| Key flags | `--cpu=MPCore -O3 -Otime --apcs=/interwork`, VFP enabled (full set in `project.toml`) |
-| Language | C++ |
-| SDK | CTR SDK 7.1 (`CTR_SDK-7_1` string in `code.bin`) |
+Why are the two so far apart? Most matched functions are very small. The big ones hold most of the code and are still open.
 
-The compiler comes from the `compilers` release of [decompme/compilers](https://github.com/decompme/compilers).
+## Join in
 
-## How it works
+You can help on your own or with an AI coding agent. The quickest way in is the **[Join page](https://lovinitvernon.github.io/oras-decomp/join.html)**:
 
-- **Compiler:** armcc 4.1 (builds b713 to b1454 match so far), `-O3 -Otime`, ARM mode, `--no_rtti`. The no-RTTI setting preserves all earlier matches (264 checked in both versions) and permits checked virtual constructors; it does not prove the exact original flag set.
-- **Code:** `code.bin` plus 145 CRO modules (`DllBattle`, `DllField`, ...).
-- **Matching:** a function counts only when `tools/match.py check` reports `MATCH`, and `tools/honest.py` finds no tricks.
-- **Claim server:** contributors and their AI agents claim functions, match them locally and submit; the
-  server compiles every answer again in an isolated Windows Sandbox and counts only an honest, byte-exact
-  match. It routes each function by size to the cheapest solver that can match it: scripts (near misses),
-  your own AI (under 256 B), low-cost AIs (256-511 B) and top AIs (512 B and up). See [server/JOIN.md](server/JOIN.md).
-- **Names:** class and field names are placeholders (`Unk_...`, `m_...`) until their purpose is understood. Only offsets come from the game.
-- **Tools:** the `tools/` submodule, this project's fork ([lovinitvernon/matching-decomp-tools](https://github.com/lovinitvernon/matching-decomp-tools)) of [matching-decomp-tools](https://github.com/Graine25/matching-decomp-tools), pinned to one commit. Tool fixes are made in the fork and arrive here as a pin change, never as edits in `tools/`. Layout follows [Solstice](https://github.com/ShiromiyaG/Solstice).
+1. **Set up** your computer (see below).
+2. **Join the claim server** once, through GitHub.
+3. **Claim** a function, write it, and check it on your own PC.
+4. **Submit** it. The server compiles your answer again and counts it only if every byte is the same.
+
+New accounts start with a few practice functions. The server runs on the maintainer's PC, so if it does not answer, try again later.
+
+- **Using an AI agent?** Give it this prompt: `read AGENTS.md and set yourself up to contribute`.
+- **Want to do something bigger,** like a whole module or research? Use a pull request, see [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Questions?** Ask on [Discord](https://discord.gg/ZtCZ435WhP).
 
 ## Setup
 
-Requirements: Windows, Python 3.10+, `pip install capstone`, Git.
+You need Windows, [Git](https://git-scm.com), [Python](https://www.python.org) 3.10 or newer, and your own Alpha Sapphire with the v1.4 update, decrypted and extracted.
+
+**1. Get the project**
 
 ```sh
 git clone --recurse-submodules https://github.com/lovinitvernon/oras-decomp.git
 cd oras-decomp
+pip install capstone
 ```
 
-After every pull, `git submodule update` keeps `tools/` at the commit this repository pins.
+**2. Add your game.** Put `exheader.bin`, `exefs/code.bin`, `romfs/*.cro` and `romfs/static.crs` in `orig/as-v1.4/`.
 
-1. **Game files (not included):** from your own dump of Alpha Sapphire v1.4, place
-   `exheader.bin`, `exefs/code.bin` and `romfs/*.cro` plus `romfs/static.crs` in `orig/as-v1.4/`.
-2. **Compiler (not included):** download `armcc.zip` from the `compilers` release of
-   [decompme/compilers](https://github.com/decompme/compilers) and unpack it into `toolchain/armcc/`.
+**3. Add the compiler.** Download `armcc.zip` from the `compilers` release of [decompme/compilers](https://github.com/decompme/compilers) and unpack it into `toolchain/armcc/`.
 
-Both folders are gitignored and must never be committed.
-
-## Quick start
+**4. Check your setup.** This tells you what is still missing, until it says `READY`:
 
 ```sh
-python -I tools/match.py show DllBattle:0x0003C1BC        # view a function
-python -I tools/match.py check src/DllBattle/unsorted/f_DllBattle_0003C1BC.cpp DllBattle:0x0003C1BC --sym f_DllBattle_0003C1BC
-python -I tools/honest.py src                              # check for tricks
-python -I tools/progress.py                                # overall progress
-python -I scripts/report.py record                         # record your matches in the ledger
+python -I scripts/doctor.py
 ```
 
-## Contributing
+The game and the compiler stay on your PC. Git ignores both folders, and they must never be committed. After every `git pull`, also run `git submodule update`.
 
-The quickest way in is the [Join](https://lovinitvernon.github.io/oras-decomp/join.html) page: set up, join the claim server once through
-GitHub, then `claim`, match and `submit`. The details are in [CONTRIBUTING.md](CONTRIBUTING.md).
-Using an AI coding agent? Point it at [AGENTS.md](AGENTS.md) first, or give it this prompt:
-`read AGENTS.md and set yourself up to contribute`.
-Current progress, who is working on what and open questions are on [docs/status.md](docs/status.md);
-research notes by subsystem are indexed in [docs/research.md](docs/research.md).
-Functions that could not be matched yet, and why, are listed in [docs/findings/skipped.md](docs/findings/skipped.md).
-Working source-level techniques and the bounded constructor/destructor pass are recorded in
-[docs/findings/tricks.md](docs/findings/tricks.md).
+## Your first check
+
+```sh
+python -I tools/match.py show DllBattle:0x0003C1BC        # look at a function
+python -I tools/match.py check src/DllBattle/unsorted/f_DllBattle_0003C1BC.cpp DllBattle:0x0003C1BC --sym f_DllBattle_0003C1BC
+```
+
+| Answer | Meaning |
+|---|---|
+| `MATCH` | Every byte is the same. This is the only answer that counts |
+| `DIFFER` | Not the same yet: change the source and check again |
+| `HACK` | The same bytes, but reached with a trick. It does not count |
+| `MATCH?` | A call or address could not be checked |
+
+<details>
+<summary><b>More commands</b></summary>
+
+```sh
+python -I tools/honest.py src                              # look for tricks
+python -I tools/progress.py                                # overall progress
+python -I scripts/report.py record                         # record your matches
+```
+
+</details>
+
+## Guides
+
+| If you want to... | Read |
+|---|---|
+| see a worked example | [How it works](https://lovinitvernon.github.io/oras-decomp/how.html) |
+| know every step and rule | [CONTRIBUTING.md](CONTRIBUTING.md) |
+| let an AI agent help | [AGENTS.md](AGENTS.md) |
+| learn how the claim server works | [server/JOIN.md](server/JOIN.md) |
+| see progress, claims and open questions | [Status](docs/status.md) |
+| learn tricks for writing matching code | [Tricks](docs/findings/tricks.md) |
+| read the research, by topic | [Research notes](docs/research.md) |
+| see what could not be matched yet, and why | [Skipped functions](docs/findings/skipped.md) |
+
+## Toolchain
+
+What we know about how the game was built, for people who want the details:
+
+| | |
+|---|---|
+| Compiler | ARM C/C++ Compiler (armcc) **4.1, build 1049** (default) |
+| Builds that match so far | 4.1 b713 to b1454 gave identical code when they were compared; the exact build is still open |
+| Ruled out | armcc 4.0 (all builds), 4.1 b561, 5.04 |
+| Key flags | `--cpu=MPCore -O3 -Otime --apcs=/interwork`, VFP enabled, `--no_rtti` (full set in `project.toml`) |
+| Language | C++ |
+| SDK | CTR SDK 7.1 (`CTR_SDK-7_1` string in `code.bin`) |
+
+<details>
+<summary><b>How the project is organised</b></summary>
+
+- **The code** is `code.bin` plus 145 modules (`DllBattle`, `DllField` and so on). Both versions share the same sources; Omega Ruby is checked and recorded separately.
+- **What counts:** `tools/match.py check` must say `MATCH`, and `tools/honest.py` must find no tricks.
+- **The claim server** compiles every answer again in an isolated Windows Sandbox. It sends each function to the cheapest solver that can match it, by size: scripts for near misses, your own AI under 256 bytes, low-cost AIs from 256 to 511 bytes, and top AIs from 512 bytes.
+- **Names** such as `Unk_...` and `m_...` are placeholders until we understand what they are. Only offsets come from the game.
+- **The tools** in `tools/` are our copy, [lovinitvernon/matching-decomp-tools](https://github.com/lovinitvernon/matching-decomp-tools), of [matching-decomp-tools](https://github.com/Graine25/matching-decomp-tools), fixed to one commit. Fixes are made there and arrive here as a new commit, never as edits in `tools/`.
+- **The layout** follows [Solstice](https://github.com/ShiromiyaG/Solstice), the decompilation of Ultra Sun and Ultra Moon.
+
+</details>
+
+## Related projects
+
+- [eonRS](https://github.com/lovinitvernon/eonRS): Alpha Sapphire, rebuilt to run on your PC. It uses this project to check its own work. RS stands for Ruby and Sapphire.
+- [oras-modkit](https://github.com/lovinitvernon/oras-modkit): tools to make mods, and the community mod list.
 
 ## Legal
 
-- No ROMs, keys, assets, assembly, byte dumps or game tables are in this repository.
-- You must supply your own legally obtained and dumped copy of the game.
-- No leaked Nintendo or Game Freak material is used or accepted, including code, symbols or names.
-- Decompiler output (Ghidra, IDA, etc.) is not pasted as source.
+- This repository holds no ROMs, keys, assets, assembly, byte dumps or game tables.
+- You must use your own legally obtained copy of the game.
+- We do not use or accept leaked Nintendo or Game Freak material, including code, symbols and names.
+- Output of a decompiler (Ghidra, IDA and others) is not pasted as source.
 
 Full terms, privacy and notices: [Legal](https://lovinitvernon.github.io/oras-decomp/legal.html).
 
 Pokémon is a trademark of Nintendo, Creatures Inc. and GAME FREAK inc. This project is not affiliated with or endorsed by them.
 
-## License
-
-Repository contents: [CC0 1.0](LICENSE). The `tools/` submodule is MIT, in its own repository.
+License: [CC0 1.0](LICENSE) for this repository. The tools in `tools/` are MIT, in their own repository.
