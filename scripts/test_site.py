@@ -103,9 +103,47 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(site.size(9_307_260), "9.31 MB")
         self.assertEqual(site.size(263_888), "263.9 KB")
 
+    def history(self):
+        def sample(n, day, fn, matched_fn, b, matched_b):
+            return {"revision": f"{n:x}" * 40, "timestamp": f"2026-12-{day:02d}T12:00:00-05:00",
+                    "functions": fn, "matched_functions": matched_fn, "bytes": b, "matched_bytes": matched_b,
+                    "versions": {"as-v1.4": {"functions": fn, "matched_functions": matched_fn, "bytes": b, "matched_bytes": matched_b},
+                                 "or-v1.4": {"functions": fn, "matched_functions": matched_fn - 3, "bytes": b, "matched_bytes": matched_b}}}
+        return {"version": 1, "samples": [
+            sample(1, 7, 74_085, 205, 9_461_092, 3_644),
+            sample(2, 8, 74_085, 3_075, 9_461_092, 34_588),        # past 1,000 and 2,500 in one build
+            sample(3, 14, 48_503, 13_442, 9_316_000, 108_676),     # list rebuilt; past 5,000, 10,000 and 100 KB
+            sample(4, 22, 48_187, 13_500, 9_316_872, 517_128),     # past 250 KB and 500 KB
+        ]}
+
+    def test_milestones_are_the_first_build_past_each_line(self):
+        pins = site.milestones(self.history(), "as-v1.4")
+        titles = [p["title"] for p in pins]
+        self.assertEqual(titles[0], "The first counted build")
+        self.assertIn("Past 1,000 and 2,500 functions", titles)
+        self.assertIn("Past 5,000 and 10,000 functions, and 100 KB", titles)
+        self.assertIn("Past 250 KB and 500 KB", titles)
+        self.assertIn("The function list is rebuilt: 74,085 &rarr; 48,503", titles)
+        self.assertIn("The claim server opens", titles)                 # 20 Dec, between the builds
+        self.assertFalse(any("15,000" in t for t in titles))            # never a line not yet crossed
+        self.assertEqual([p["timestamp"][:10] for p in pins], sorted(p["timestamp"][:10] for p in pins))
+        big = next(p for p in pins if p["title"].startswith("Past 250 KB"))
+        self.assertEqual((big["kind"], big["number"], big["unit"]), ("big", 517_128, "bytes"))
+
+    def test_milestone_page_shows_now_first_and_links_commits(self):
+        page = site.render(self.progress, "example/decomp", history=self.history())["milestones.html"]
+        wall = page[page.index('<ol class="wall">'):]
+        self.assertTrue(wall.index('class="now"') < wall.index("Past 250 KB") < wall.index("The first counted build"))
+        self.assertIn("13,500 <small>functions matched</small>", wall)
+        self.assertIn("Omega Ruby v1.4: 13,497 functions", wall)
+        self.assertIn('href="https://github.com/example/decomp/commit/' + "4" * 40 + '"', wall)
+        self.assertIn('<time datetime="2026-12-08">8 Dec 2026</time>', wall)
+        empty = site.render(self.progress, "example/decomp")["milestones.html"]
+        self.assertIn("No builds have been counted yet.", empty)
+
     def test_menu_has_one_link_a_page_and_old_links_still_arrive(self):
         pages = site.render(self.progress, "example/decomp")
-        for page in ("index", "how", "join", "standards", "legal", "account"):
+        for page in ("index", "how", "join", "milestones", "standards", "legal", "account"):
             self.assertIn(f'href="{page}.html"', pages["legal.html"])
         self.assertNotIn('href="stats.html"', pages["legal.html"])     # reachable, not in the menu
         self.assertNotIn('href="guide.html"', pages["index.html"])
