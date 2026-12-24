@@ -6683,10 +6683,13 @@ DllNuts:0x000037E4,f_DllNuts_000037E4,src/DllNuts/generated/tiny_000.cpp,854426d
 DllNuts:0x000037E8,_ZN3app5nuts25ModelD0Ev,src/DllNuts/app/nuts2/Parts.cpp,69a1d934d4257307
 DllNuts:0x00003898,_ZN3app5nuts25ModelD1Ev,src/DllNuts/app/nuts2/Parts.cpp,0fc3a3c18e214a8b
 DllNuts:0x00004C80,f_DllNuts_00004C80,src/DllNuts/unsorted/BerryPickerSteps.cpp,893b1b45d6cd5da9
+DllNuts:0x00004CCC,_ZN14Unk_NutsStates6UpdateEj,src/DllNuts/unsorted/BerryPickerParts.cpp,9f4cc8120e1e2ec2
 DllNuts:0x00004E78,f_DllNuts_00004E78,src/DllNuts/unsorted/BerryPickerSteps.cpp,ea1cd0df14d4a297
+DllNuts:0x00004F8C,f_DllNuts_00004F8C,src/DllNuts/unsorted/BerryPickerParts.cpp,ea02bdbc1c655058
 DllNuts:0x0000506C,f_DllNuts_0000506C,src/DllNuts/unsorted/BerryPickerSteps.cpp,e00251584012a002
 DllNuts:0x000050DC,_ZN3app5nuts25ScoreD0Ev,src/DllNuts/app/nuts2/Parts.cpp,85929b1f9a304c88
 DllNuts:0x00005130,_ZN3app5nuts25ScoreD1Ev,src/DllNuts/app/nuts2/Parts.cpp,9190cf1d72575e1e
+DllNuts:0x000053B4,_ZN14Unk_NutsSharedD1Ev,src/DllNuts/unsorted/BerryPickerParts.cpp,53ef268e502c37a1
 DllNuts:0x000057A8,_ZN3app5nuts26RewardD0Ev,src/DllNuts/app/nuts2/Parts.cpp,5f6647b4161e4cda
 DllNuts:0x00005804,_ZN3app5nuts26RewardD1Ev,src/DllNuts/app/nuts2/Parts.cpp,98b393b068c1896d
 DllNuts:0x00005DC0,_ZN3app5nuts27BalloonD0Ev,src/DllNuts/app/nuts2/Parts.cpp,79ecd6fd022039c5
