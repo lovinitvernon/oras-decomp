@@ -405,8 +405,8 @@ writes that `vstmia` itself, for three plain stores of floats already in s0 to s
 Before this was found (14 Dec 2026), no vector type (constructors inline, assignment operators, arrays, unions), way
 of passing the value, compiler (4.0 to 5.04) or flag gave these shapes.
 
-**A store through r0 before `this` moves to r4** (`strh r1, [r0, #0x10]; mov r4, r0`): the field goes through a pointer
-to a buffer read as another type, not a member (`src/DllField/unsorted/BufferSteps.cpp`, 30 steps).
+**A store through r0 before `this` moves to r4:** a pointer to a buffer read as another type, not a member.
+Its address kept whole (`add r5, r0, #0x10`): the getter holds it in a local (both: `BufferSteps.cpp`).
 **A struct cleared or copied whole, then vectors built in it:** a brace list of objects with constructors (`0x003486B4`).
 
 **Also open:** a vector read with one `vldmia {s0, s1, s2}` and written back with three `vstr`, read again for each
