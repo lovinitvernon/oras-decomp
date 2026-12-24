@@ -1,0 +1,60 @@
+// Written from the destructor's teardown plan by scripts/strategies.py (inline-bases:plain), no AI;
+// checked in place by scripts/integrate.py. Fields and member types are guesses from the destructor.
+
+#include "types.h"
+
+namespace nn {
+namespace nex {
+class String {  // a member's class, from its destructor's address
+public:
+    ~String();
+};
+}
+}
+
+namespace nn {
+namespace nex {
+class RootObject {
+public:
+    static void operator delete(void* p);  // bound in symbols.txt
+};
+}
+}
+
+namespace nn {
+namespace nex {
+class DataSet : public ::nn::nex::RootObject {
+public:
+    virtual ~DataSet() {}
+};
+}
+}
+
+namespace nn {
+namespace nex {
+class _DS_StationIdentification : public ::nn::nex::DataSet {
+public:
+    u8 pad_4[8];
+    ::nn::nex::String m_C;  // a guess: its type from the destructor
+    u8 pad_D[11];
+    ::nn::nex::String m_18;  // a guess: its type from the destructor
+    u8 pad_19[7];
+    ::nn::nex::String m_20;  // a guess: its type from the destructor
+    virtual ~_DS_StationIdentification() {
+    }
+};
+}
+}
+
+namespace nn {
+namespace nex {
+class StationIdentification : public ::nn::nex::_DS_StationIdentification {
+public:
+    virtual ~StationIdentification();
+};
+//! 0x00279798 _ZN2nn3nex21StationIdentificationD1Ev
+//! 0x00279768 _ZN2nn3nex21StationIdentificationD0Ev
+StationIdentification::~StationIdentification() {
+}
+}
+}
