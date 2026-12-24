@@ -22,7 +22,9 @@ public:
     void* m_4;  // a guess: its type from the destructor
     virtual ~Decoder();
 };
+// The deleting destructor matches with fpreg only: with the default set the same source differs (decision 0010).
 //! DllTitle:0x00015BB0 _ZN2mw2mo8mobiclip7DecoderD1Ev
+//! DllTitle:0x00015B88 _ZN2mw2mo8mobiclip7DecoderD0Ev set=fpreg
 Decoder::~Decoder() {
     f_DllTitle_00000488(m_4);
 }

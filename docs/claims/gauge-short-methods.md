@@ -3,8 +3,8 @@ owner: Gauge
 branch: match/short-methods
 worktree: oras-decomp.worktrees/short-methods
 since: 2026-12-24
-scope: open functions up to 128 bytes without a recorded try in DllSequence, DllUSSecretBase, DllSangoZukan, DllSparring, DllPokeList and DllBattleMatch; later all of DllNuts
-next: the short functions of these modules are done as far as they go (open ones below), and so are the rules of DllNuts (docs/findings/berry-picker.md); next the longer functions of DllNuts
+scope: open functions up to 128 bytes without a recorded try in DllSequence, DllUSSecretBase, DllSangoZukan, DllSparring, DllPokeList and DllBattleMatch; later all of DllNuts and DllTitle
+next: the first round of DllTitle is done (open ones below); next the longer functions of DllNuts, then the movie scene of DllTitle
 ---
 # Short virtual methods
 
@@ -64,3 +64,13 @@ Open in DllBattleMatch, tried on 24 Dec with both flag sets:
 DllNuts, 24 December: 18 functions, and the rules in `docs/findings/berry-picker.md`.
 
 - Not tried: `0x7BEC`, the constructor of `Process`: the base constructor it calls (import `0x6F8`) has no name.
+
+Open in DllTitle, 24 December (words off, best set). The game's own code is the title screen
+(`0x11778`, `0x17418` to `0x18AD0`) and the movie scene (`0x15E28` to `0x17418`, `0x1D110` to `0x1D5D8`);
+nearly all the rest is the bought-in movie player.
+
+- Title screen: `0x17FDC` (5, fpreg), `0x189D4` (27), `0x18184` (the main step, ten states: the start
+  matches), `0x175D8` (the set-up, not tried).
+- Movie scene: `0x15F3C`, `0x15FC4` (5: a comparison and two loads the other way round), `0x17278` (8).
+- Player, small: `0xE7D8`, `0xE838` (4: a copy through a float register), `0xD610` (7), `0x1B928` (2),
+  `0x18BBC` (6), `0x18CC8` (8), `0x18F38` (21). `0x18E74`, the same kind of maker, matches.
