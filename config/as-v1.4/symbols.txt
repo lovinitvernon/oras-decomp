@@ -388,5 +388,7 @@ _ZN3gfl3grp3g3d18H3dResSkeletalAnimC2Ev = DllField:0x00000948  # import stub; th
 _ZN3gfl3grp3g3d18H3dResMaterialAnimC2Ev = DllField:0x00000958  # import stub; the class is the game's (RTTI)
 _ZN3gfl3grp3g3d20H3dResVisibilityAnimC2Ev = DllField:0x00000968  # import stub; the class is the game's (RTTI)
 __aeabi_vec_ctor_nocookie_nodtor = DllField:0x000004A0  # import stub
+__aeabi_memclr4 = DllField:0x00000520  # import stub
+_ZN5field27EventPlayerStealthyStepsOffC1EP8Unk_Heap = DllField:0x00000C90  # import stub; the class is the game's (RTTI)
 _ZN3gfl3grp3g3d7ResAnimC2Ev = code.bin:0x00395F0C  # the class is the game's (RTTI)
 _ZN15Unk_CaptureDataC2Ev = DllField:0x0008B64C  # the class name is a guess

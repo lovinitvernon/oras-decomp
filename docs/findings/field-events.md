@@ -24,12 +24,12 @@ The class names are the game's (`vtables.csv`); every other name is a guess.
 - Open: `DllField:0x0006146C`, `0x0001880C` (drafted, most words differ); `0x0005B8F4`, `0x00055060`, `0x0001F41C`,
   `0x00019564` (not drafted).
 - The other 50 (22,324 B) take a vtable or a global from another program, which the check confirms since
-  [decision 0014](../decisions/0014-words-from-another-module.md). 32 match in both games.
+  [decision 0014](../decisions/0014-words-from-another-module.md). 34 match in both games, two of them
+  (`0x00095A00`, `0x0005C558`) with one import each named in `symbols.txt` (owner-approved, 23 Dec 2026).
 - Open of these 50, all in `DllField`:
 
 | Function | State |
 |---|---|
-| `0x00095A00`, `0x0005C558` | every word the same; each calls an import with no name yet (`0x00000520`, which clears memory; `0x00000C90`, the constructor of `EventPlayerStealthyStepsOff`) |
 | `0x00095164`, `0x000558AC` | 2 and 3 words: the order of two stores, the order of the arguments of `0x00002C00` |
 | `0x00095CE8` | the same steps as `0x00095164`, then a `switch` that turns 0, 1, 2 into 2, 1, 0; 32 of 59 words differ at best |
 | `0x0005DD88` | matches only with a local that nothing uses, which is not accepted |

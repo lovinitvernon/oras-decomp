@@ -3897,6 +3897,7 @@ DllField:0x0005BED4,f_DllField_0005BED4,src/DllField/field/EventPlayerC02PokeRid
 DllField:0x0005BF9C,f_DllField_0005BF9C,src/DllField/unsorted/f_DllField_0005BF9C.cpp,3aed0ea7a425b762
 DllField:0x0005C014,f_DllField_0005C014,src/DllField/generated/tiny_001.cpp,0caf992afcb89c23
 DllField:0x0005C32C,f_DllField_0005C32C,src/DllField/unsorted/f_DllField_0005C32C.cpp,c9e991f0a9a5d2e8
+DllField:0x0005C558,f_DllField_0005C558,src/DllField/field/EventPlayerRollerOff.cpp,03a4e6a4f3260dc9
 DllField:0x0005C874,f_DllField_0005C874,src/DllField/unsorted/f_DllField_0005C874.cpp,4af985605c175ab1
 DllField:0x0005C948,f_DllField_0005C948,src/DllField/generated/tiny_001.cpp,2912eb371a296160
 DllField:0x0005CB1C,f_DllField_0005CB1C,src/DllField/unsorted/f_DllField_0005CB1C.cpp,8c50093a8677b775
@@ -4024,6 +4025,7 @@ DllField:0x0009578C,f_DllField_0009578C,src/DllField/unsorted/f_DllField_0009578
 DllField:0x000957B0,f_DllField_000957B0,src/DllField/unsorted/f_DllField_000957B0.cpp,a01d7f20183d5adb
 DllField:0x000959D0,f_DllField_000959D0,src/DllField/unsorted/f_DllField_000959D0.cpp,491110cb369cc0f8
 DllField:0x000959E8,f_DllField_000959E8,src/DllField/unsorted/f_DllField_000959E8.cpp,db1f509da0b70945
+DllField:0x00095A00,f_DllField_00095A00,src/DllField/battleinst/EventBattleInstShareTrainerNo.cpp,f27a5638fa70bd81
 DllField:0x00095B3C,f_DllField_00095B3C,src/DllField/generated/tiny_001.cpp,8410b602bb25af27
 DllField:0x00095B54,f_DllField_00095B54,src/DllField/battleinst/EventBattleInstCallBattleHouseResult.cpp,a8b4e9de3cbf50f3
 DllField:0x00095CCC,f_DllField_00095CCC,src/DllField/generated/tiny_001.cpp,10523e2f861d4bf5
