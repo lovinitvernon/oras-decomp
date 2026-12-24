@@ -4,7 +4,7 @@ branch: match/short-methods
 worktree: oras-decomp.worktrees/short-methods
 since: 2026-12-24
 scope: open functions up to 128 bytes without a recorded try in DllSequence, DllUSSecretBase, DllSangoZukan, DllSparring, DllPokeList and DllBattleMatch; later all of DllNuts
-next: DllSequence, DllPokeList, DllUSSecretBase, DllSangoZukan and DllSparring are mostly done; then DllBattleMatch and DllNuts
+next: DllBattleMatch is recorded on both versions (36 gained, none lost) but not pushed; run status.py, docs_budget.py and honest.py, merge origin/master, push; then DllNuts
 ---
 # Short virtual methods
 
@@ -53,3 +53,10 @@ Open in DllSparring, 24 December (words off, best set):
 DllNuts (Berry Picker) comes after the short functions, at low priority: matches as usual, and its
 rules in plain words with the functions' addresses in a findings file. A reading of a function
 that does not match is marked as one and is not counted.
+
+Open in DllBattleMatch, tried on 24 Dec with both flag sets:
+
+- The list search and its second copy: `0x561C`, `0x9678`, `0x19E1C`, `0x1B6FC`.
+- The place of one constant: `0xF354`, `0x1A234`, `0x16724`, `0x1B160`, `0x1225C`, `0x1A9B0`, `0x9F44`, `0xE6D8`.
+- `0xEB04` (one comparison the other way round), `0x1A894` (the first copy matches).
+- `0x1915C`: every instruction is the same, the 64-bit shift it calls has no name yet.
