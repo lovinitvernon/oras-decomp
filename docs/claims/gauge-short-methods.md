@@ -61,13 +61,17 @@ Open in DllBattleMatch, tried on 24 Dec with both flag sets:
 - `0xEB04` (one comparison the other way round), `0x1A894` (the first copy matches).
 - `0x1915C`: every instruction is the same, the 64-bit shift it calls has no name yet.
 
-DllNuts, 24 December: 32 functions, and the rules in `docs/findings/berry-picker.md`.
+DllNuts, 24 December: 35 functions, and the rules in `docs/findings/berry-picker.md`.
 
 - Close, all with `set=fpreg` (words off): `0x3DF0` (2) and `0x4F04` (9), which are registers only, and `0x2554` (11: also
   the order of three constants).
 - Also close: `0x5ADC` (2, like `0x3DF0`), `0x7010` (6), `0x48BC` (7, both sets), `0x54A0` (7: ours compares two floats as
   integers). Further off: `0x6EEC` (21), `0x4DA0` (25), `0x11C0` (27), `0x244C` (51), `0x3CC4` (66).
 - `0x3EA0` (9): the game stores the last two arguments of one drawing call after the others, ours before them.
+- `0x17F8` (10, `set=fpreg`): the game keeps the heap and its neighbour in a register pair, ours loads them one by one.
+- Every instruction is right, but the function list joins two functions into one entry: `0x22CC` with `0x2348`, and
+  `0x3944` with `0x3A68`. Splitting them needs the owner's yes.
+- `0x27B4` and `0x5BC0` (the set-up of the berries and the bubbles) call import `0x338`, which has no name yet.
 - Left to the bounty hunters until 28 December: `0x80EC`.
 - Not tried: `0x7BEC`, the constructor of `Process`: the base constructor it calls (import `0x6F8`) has no name.
 
