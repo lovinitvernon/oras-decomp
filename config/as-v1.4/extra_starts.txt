@@ -469,3 +469,6 @@ code.bin 00430060  # 1 reference from outside (b or bl at 00449864); it saves it
 code.bin 004759C4  # 1 reference from outside (b or bl at 004708BC); it saves its registers first and walks to its own exit, in both games
 code.bin 0049F820  # 1 reference from outside (b or bl at 0049EFFC); it saves its registers first and walks to its own exit, in both games
 code.bin 0049FC00  # 1 reference from outside (b or bl at 0049F02C); it saves its registers first and walks to its own exit, in both games
+# 2 more second functions inside entries (owner-approved, 25 Dec 2026)
+DllNuts 00002348  # 000022CC ends before it with its own exit and a literal; 1 reference from outside (b at 00002780); it returns at once or saves its registers, and walks to its own exit, in both games
+DllNuts 00003A68  # 00003944 ends before it with its own exit and three literals; 1 reference from outside (b at 00004B04); it saves its registers first and walks to its own exits, in both games

@@ -319,9 +319,9 @@ Bodies come from the walk (no Ghidra server). Both games split alike; `version_t
 `DllContest:0x000028F4` and `DllField:0x00053BDC` (a case of each is in the ledger), and `0x003E7178`,
 `DllBattle:0x00040110`, `DllField:0x000B0F14` (a second start that nothing refers to).
 
-**Eleven more second functions (22 Dec, owner-approved):** `0x00152C98` (after a removed tail call; no reference),
-DllBoxSearch `0x00004818`, DllNuts `0x000012D0` (branched to), six in [inlined-calls](inlined-calls.md), `0x0011E1DC`
-and DllConfig `0x00001620`. Omega Ruby has all 11.
+**Thirteen more second functions (22 and 25 Dec, owner-approved):** `0x00152C98` (after a removed tail call; no reference),
+DllBoxSearch `0x00004818`, DllNuts `0x000012D0`, `0x2348`, `0x3A68` (branched to), six in [inlined-calls](inlined-calls.md), `0x0011E1DC`
+and DllConfig `0x00001620`. OR has all 13.
 
 **Compiler revalidation (17 Dec 2026).** A full `tools/refresh.py --derive`
 on the corrected tables (1,617 s, then a settling pass of 137 s with no

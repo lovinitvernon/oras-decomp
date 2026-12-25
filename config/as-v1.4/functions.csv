@@ -51959,7 +51959,8 @@ DllNuts,00001BBC,00002054,1176,arm,-,,,,,game?
 DllNuts,00002054,00002218,452,arm,-,,,,,game?
 DllNuts,00002218,00002274,92,arm,-,,app::nuts2::Demo,1,~Demo,game
 DllNuts,00002274,000022CC,88,arm,-,,app::nuts2::Demo,0,~Demo,game
-DllNuts,000022CC,0000244C,384,arm,-,,,,,game?
+DllNuts,000022CC,00002348,120,arm,-,,,,,game?
+DllNuts,00002348,0000244C,256,arm,-,,,,,game?
 DllNuts,0000244C,00002554,264,arm,-,,,,,game?
 DllNuts,00002554,00002600,172,arm,-,,,,,game?
 DllNuts,00002600,000027B4,436,arm,-,,,,,game?
@@ -51983,7 +51984,8 @@ DllNuts,00003780,000037E4,100,arm,-,,,,,game?
 DllNuts,000037E4,000037E8,4,arm,-,,,,,game?
 DllNuts,000037E8,00003898,176,arm,-,,app::nuts2::Model,1,~Model,game
 DllNuts,00003898,00003944,172,arm,-,,app::nuts2::Model,0,~Model,game
-DllNuts,00003944,00003CC4,896,arm,-,,,,,game?
+DllNuts,00003944,00003A68,280,arm,-,,,,,game?
+DllNuts,00003A68,00003CC4,588,arm,-,,,,,game?
 DllNuts,00003CC4,00003DF0,300,arm,-,,,,,game?
 DllNuts,00003DF0,00003EA0,176,arm,-,,,,,game?
 DllNuts,00003EA0,00004010,368,arm,-,,,,,game?

@@ -41543,7 +41543,8 @@ DllNuts,00001BBC,00002054,1176,arm,-,,,,,game?,00001BBC,same
 DllNuts,00002054,00002218,452,arm,-,,,,,game?,00002054,same
 DllNuts,00002218,00002274,92,arm,-,,app::nuts2::Demo,1,~Demo,game,00002218,same
 DllNuts,00002274,000022CC,88,arm,-,,app::nuts2::Demo,0,~Demo,game,00002274,same
-DllNuts,000022CC,0000244C,384,arm,-,,,,,game?,000022CC,same
+DllNuts,000022CC,00002348,120,arm,-,,,,,game?,000022CC,same
+DllNuts,00002348,0000244C,256,arm,-,,,,,game?,00002348,same
 DllNuts,0000244C,00002554,264,arm,-,,,,,game?,0000244C,same
 DllNuts,00002554,00002600,172,arm,-,,,,,game?,00002554,same
 DllNuts,00002600,000027B4,436,arm,-,,,,,game?,00002600,same
@@ -41567,7 +41568,8 @@ DllNuts,00003780,000037E4,100,arm,-,,,,,game?,00003780,same
 DllNuts,000037E4,000037E8,4,arm,-,,,,,game?,000037E4,same
 DllNuts,000037E8,00003898,176,arm,-,,app::nuts2::Model,1,~Model,game,000037E8,same
 DllNuts,00003898,00003944,172,arm,-,,app::nuts2::Model,0,~Model,game,00003898,same
-DllNuts,00003944,00003CC4,896,arm,-,,,,,game?,00003944,same
+DllNuts,00003944,00003A68,280,arm,-,,,,,game?,00003944,same
+DllNuts,00003A68,00003CC4,588,arm,-,,,,,game?,00003A68,same
 DllNuts,00003CC4,00003DF0,300,arm,-,,,,,game?,00003CC4,same
 DllNuts,00003DF0,00003EA0,176,arm,-,,,,,game?,00003DF0,same
 DllNuts,00003EA0,00004010,368,arm,-,,,,,game?,00003EA0,same

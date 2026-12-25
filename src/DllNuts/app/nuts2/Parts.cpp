@@ -68,9 +68,11 @@ extern const u32 data_DllNuts_0000CF90[];
 extern const u32 data_DllNuts_0000CFB0[];
 extern const u32 data_DllNuts_0000D11C[];
 extern const u32 data_DllNuts_0000D13C[];
+extern const u32 data_DllNuts_0000D44C[];
 extern const u32 data_DllNuts_0000E254[];
 extern const u32 data_DllNuts_00010CCC;
 extern const u32 data_DllNuts_00010F4C;
+extern const u32 data_DllNuts_00010F94;
 extern const u32 data_DllNuts_00010FB8;
 
 extern "C" {
@@ -93,6 +95,8 @@ void f_DllNuts_00000300(void* a, const Unk_NutsTarget* b);
 void f_DllNuts_00000340(void* layout, u32 a, u32 b, u32 c, u32 d, u32 e);
 void f_DllNuts_00000470(void* a, void* b);
 void f_DllNuts_000004C8(void* a);
+void* f_DllNuts_000004D8(void* system, void* files, Unk_NutsFile* file, u32 a, u32 b, u32 c);
+void f_DllNuts_000004E0(void* system, void* a, void* b, u32 c);
 void f_DllNuts_00004E78(void* self);
 void f_DllNuts_00004F8C(void* self);
 }
@@ -427,3 +431,22 @@ Model::~Model() {
 
 }  // namespace nuts2
 }  // namespace app
+
+// Matches with fpreg only: with the default set the same source differs (decision 0010).
+//! DllNuts:0x00003944 f_DllNuts_00003944 set=fpreg
+void f_DllNuts_00003944(app::nuts2::Score* self) {
+    void* heap = self->m_layouts->m_heap;
+    void* files = self->m_layouts->m_files;
+    void* system = self->m_layouts->m_system;
+    Unk_NutsFile file;
+    f_DllNuts_000001A0(&file, heap, 16, 1);
+    self->m_resource = f_DllNuts_000001A8(system, files, &file, 6, 1, 2);
+    Unk_NutsFile second;
+    f_DllNuts_000001A0(&second, heap, 0xD8, 1);
+    self->m_secondResource = f_DllNuts_000004D8(system, files, &second, 0, 1, 0);
+    f_DllNuts_000004E0(system, self->m_secondResource, self->m_resource, 0x10000);
+    f_DllNuts_000001B0(system, self->m_resource, 0x10000);
+    self->m_layout = f_DllNuts_000001B8(system, self->m_resource, 17, data_DllNuts_0000D44C, 16, 16, &data_DllNuts_00010F94, 0, 0, 0);
+    f_DllNuts_000001C0(self->m_layout, 0);
+    f_DllNuts_000001C8(self->m_layout, 2.0f);
+}
