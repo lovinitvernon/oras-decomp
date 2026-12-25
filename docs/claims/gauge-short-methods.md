@@ -61,12 +61,14 @@ Open in DllBattleMatch, tried on 24 Dec with both flag sets:
 - `0xEB04` (one comparison the other way round), `0x1A894` (the first copy matches).
 - `0x1915C`: every instruction is the same, the 64-bit shift it calls has no name yet.
 
-DllNuts, 24 December: 26 functions, and the rules in `docs/findings/berry-picker.md`.
+DllNuts, 24 December: 32 functions, and the rules in `docs/findings/berry-picker.md`.
 
 - Close, all with `set=fpreg` (words off): `0x3DF0` (2) and `0x4F04` (9), which are registers only, and `0x2554` (11: also
   the order of three constants).
 - Also close: `0x5ADC` (2, like `0x3DF0`), `0x7010` (6), `0x48BC` (7, both sets), `0x54A0` (7: ours compares two floats as
   integers). Further off: `0x6EEC` (21), `0x4DA0` (25), `0x11C0` (27), `0x244C` (51), `0x3CC4` (66).
+- `0x3EA0` (9): the game stores the last two arguments of one drawing call after the others, ours before them.
+- Left to the bounty hunters until 28 December: `0x80EC`.
 - Not tried: `0x7BEC`, the constructor of `Process`: the base constructor it calls (import `0x6F8`) has no name.
 
 Open in DllTitle, 24 December (words off, best set). The game's own code is the title screen
