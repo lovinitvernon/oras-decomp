@@ -20,7 +20,8 @@ The game has a table with a number for each move, ability and item, and the func
 | `system/` | how such an effect gets started, for all of them |
 
 `Guts.cpp` gives the list of what Guts reacts to. `Name_<address>.cpp` is one of the functions in such a list.
-`Name_and_2_more.cpp` is shared by three; the first line of the file names them.
+`Name_and_2_more.cpp` is shared by three; the comment at the top of the file names them.
+`EventHandlers....cpp` holds several such functions of different moves, abilities or items.
 
 ## The rest of `btl/`
 
@@ -28,21 +29,22 @@ The game has a table with a number for each move, ability and item, and the func
 |---|---|
 | `main/` | start and end of a battle |
 | `flow/` | how a turn runs: order, using a move, what happens after |
-| `server/`, `client/`, `adapter/`, `net/` | one side decides, the other carries it out and shows it, and how they talk |
+| `server/`, `client/`, `adapter/` | one side decides, the other carries it out and shows it, and how they talk |
 | `calc/` | damage, type chart, chance |
 | `conditions/` | sleep, poison, confusion and the like |
 | `pokemon/` | the data of a Pokemon in battle, teams and places |
 | `field/` | weather and terrain |
 | `opponent/` | how the computer picks its move |
 | `text/` | battle messages |
-| `view/` | what you see: `camera/`, `models/`, `effects/`, `commands/` (steps of the move animations), `upper/` and `lower/` screen, `core/` for the rest |
+| `view/` | what you see: `camera/`, `models/`, `commands/` (steps of the move animations), `upper/` and `lower/` screen, `core/` for the rest |
 | `app/` | the menus on the touch screen, one folder for each |
-| `BattleViewSystem/`, `Btlv.../` | classes whose names stand in the game itself |
+| `BattleMainProc/`, `BattleViewSystem/`, `Btlv.../` | classes whose names stand in the game itself |
 
 ## Beside `btl/`
 
 `app/capture/` is the demo of catching a Pokemon, `app/travelPokeDemo/` a demo with a travelling Pokemon (a guess from its
-name). `shared/` holds small helpers. `generated/` is written by the tools, never by hand. New matches land in `unsorted/`
+name). `gfl/`, `nn/` and `xy_system/` hold pieces of code that other parts of the game use too, sorted by the class names
+in the game. `shared/` holds small helpers and `inlined/` functions that exist only inside their callers. `generated/` is written by the tools, never by hand. New matches land in `unsorted/`
 until someone knows where they belong.
 
 `f_DllBattle_<address>`, `Unk_...` and `unk_...` are placeholders: nobody has named them yet.

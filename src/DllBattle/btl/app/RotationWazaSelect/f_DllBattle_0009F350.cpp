@@ -2,7 +2,7 @@
 #include "DllBattle/Menus.h"
 
 // btl::app::RotationWazaSelect, one step of the menu (all names are guesses; the steps as in
-// src/DllBattle/unsorted/MenuTargets.cpp).
+// src/DllBattle/btl/app/shared/MenuTargets.cpp).
 
 struct Unk_RsMenu : Unk_Menu {
     u8 unk_D4[0x5];

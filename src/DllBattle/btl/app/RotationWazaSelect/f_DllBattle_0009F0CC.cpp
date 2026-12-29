@@ -2,7 +2,7 @@
 #include "DllBattle/BattleTypes.h"
 
 // A row of a move menu: name, points and kind of a move (names and
-// layouts are guesses; same shape as src/DllBattle/unsorted/MenuMoveLines.cpp,
+// layouts are guesses; same shape as src/DllBattle/btl/app/shared/MenuMoveLines.cpp,
 // with another table of rows).
 
 struct Unk_TextFiles {

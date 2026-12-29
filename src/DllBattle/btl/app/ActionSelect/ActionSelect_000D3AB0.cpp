@@ -2,7 +2,7 @@
 
 // The copy of the deleting destructor that a second base's vtable uses: `this` is moved back by 256
 // bytes first. The first base's vtable uses DllBattle:0x00095DE0, matched in
-// src/DllBattle/unsorted/f_DllBattle_00095DE0.cpp.
+// src/DllBattle/btl/app/ActionSelect/f_DllBattle_00095DE0.cpp.
 // btl::app::ActionSelect is the game's name; every other name and the fields are guesses.
 
 extern "C" {

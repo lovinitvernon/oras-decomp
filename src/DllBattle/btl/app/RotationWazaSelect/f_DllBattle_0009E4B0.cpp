@@ -2,7 +2,7 @@
 #include "DllBattle/Menus.h"
 
 // What a move menu shows when it opens (all names are guesses; its siblings are DllBattle:0x00098FA4 in
-// src/DllBattle/unsorted/MenuShows.cpp and DllBattle:0x0009D21C).
+// src/DllBattle/btl/app/shared/MenuShows.cpp and DllBattle:0x0009D21C).
 
 union Unk_TwFour {
     u32 all;

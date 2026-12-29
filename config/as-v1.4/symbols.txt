@@ -687,7 +687,7 @@ __aeabi_memcpy4 = code.bin:0x00145334
 __aeabi_vec_delete = code.bin:0x00300BDC
 __cxa_guard_acquire = code.bin:0x00302E6E
 __cxa_guard_release = code.bin:0x001048D4
-# container functions that telecasterthinline's matches call; each compiled from its source and equal to the code there, or already
+# container functions that helpers' matches call; each compiled from its source and equal to the code there, or already
 # matched under this name. The names inside are guesses where they say Unk_, and the element types are the authors' reading
 _ZN4__rw9__rb_treeIjSt4pairIKjPN2nn3nex18Unk_Value_005693C4EENS_11__select1stIS7_jEESt4lessIjENS4_12MemAllocatorIS7_EEE8_C_eraseEPNS_17__rw_rb_tree_nodeISD_S7_jS9_EE = code.bin:0x00569B60
 _ZN4__rw9__rb_treeIjSt4pairIKjPN2nn3nex18Unk_Value_005693C4EENS_11__select1stIS7_jEESt4lessIjENS4_12MemAllocatorIS7_EEE5eraseENS_14__rw_tree_iterIS7_iPS7_RS7_NS_17__rw_rb_tree_nodeISD_S7_jS9_EEEE = code.bin:0x005693C4
@@ -720,7 +720,7 @@ __aeabi_l2d = DllTitle:0x00000358
 __aeabi_idivmod = DllTradelist:0x000004F0
 __aeabi_idivmod = DllUSGymFlight:0x00000200
 
-# the rest of the names that telecasterthinline's matches call. These fit the code at their address; Unk_ parts are placeholders
+# the rest of the names that these matches call. These fit the code at their address; Unk_ parts are placeholders
 _ZN10gamesystem9GameEventC2EP8Unk_Heap = code.bin:0x001094C4
 _ZN4__rw9__rb_treeIjSt4pairIKjPN2nn3nex18Unk_Value_00553438EENS_11__select1stIS7_jEESt4lessIjENS4_12MemAllocatorIS7_EEE5eraseENS_14__rw_tree_iterIS7_iPS7_RS7_NS_17__rw_rb_tree_nodeISD_S7_jS9_EEEE = code.bin:0x00553438
 _ZN4__rw9__rb_treeIjSt4pairIKjPN2nn3nex18Unk_Value_00182C30EENS_11__select1stIS7_jEESt4lessIjENS4_12MemAllocatorIS7_EEE5eraseENS_14__rw_tree_iterIS7_iPS7_RS7_NS_17__rw_rb_tree_nodeISD_S7_jS9_EEEESK_ = code.bin:0x005599FC
