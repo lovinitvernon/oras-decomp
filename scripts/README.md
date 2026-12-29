@@ -25,6 +25,7 @@ Beside this page: [commands.md](commands.md) (the maintainer's work, step by ste
 | Script | What it does | Example |
 |---|---|---|
 | `tools/match.py show` | One function, word by word | `tools/match.py show DllBattle:0x0003C1BC` |
+| `names.py` | The name we know for a function, and the check of the list | `scripts/names.py show DllField:0x000511F0` |
 | `drafting/listing.py` | Many functions in short form, or the ones that do something | `scripts/drafting/listing.py DllField:0x000B387C` |
 | `drafting/declarations.py` | How the sources already declare a function, class or data | `scripts/drafting/declarations.py --module DllField 4230` |
 
@@ -79,6 +80,7 @@ New to this? [drafting/README.md](drafting/README.md) is a short guide to matchi
 
 | Script | What it does | Example |
 |---|---|---|
+| `name_lines.py` | Checks names proposed for `symbols.txt` and adds the proven ones | `scripts/name_lines.py check <file>` |
 | `tidy_src.py` | Says what is in `src/` twice or in the wrong folder | `scripts/tidy_src.py` |
 | `report.py` | Records matches and writes the progress report | `scripts/report.py record` |
 | `status.py` | Writes `docs/status.md` | `scripts/status.py` |

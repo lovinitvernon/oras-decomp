@@ -86,7 +86,7 @@ Omega Ruby (`MATCH_VERSION=or-v1.4`, needs `orig/or-v1.4/`): `config/or-v1.4/map
    and what was tried, and report it as open.
 
 A function without a name is `sub_<address>` in code.bin and `f_<Module>_<offset>` in a module
-(`f_DllBattle_00000180`).
+(`f_DllBattle_00000180`), unless `config/as-v1.4/names.csv` has a name for it (`scripts/names.py show <where>`): use that one.
 
 Not every entry of `functions.csv` is a function: the Atlas also lists import stubs
 (`ldr pc, [pc, #-4]`) and fragments of other functions. Skip an entry that reads registers it

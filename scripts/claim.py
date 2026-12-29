@@ -259,9 +259,36 @@ def tell_news(c, got, out=print):
         pass            # shown again next time
 
 
+def known_names(places):
+    """{where: names.py's row} of the functions whose name the list here has (config/as-v1.4/names.csv). a help only:
+    an older copy without the list or the script goes on without names."""
+    try:
+        if str(ROOT / "scripts") not in sys.path:
+            sys.path.insert(0, str(ROOT / "scripts"))
+        import names
+        rows = names.load()
+        return {w: got for w in places if (got := names.known(w, rows))}
+    except Exception:
+        return {}
+
+
+def how_to_use(got):
+    """what a helper does with a known name, for the packet."""
+    sym = got["symbol"]
+    return {"name": got["name"], "from": got["from"], "status": got["status"],
+            "use": (f"call the function this: `//! {got['where']} {sym}` and --sym {sym}, in place of the symbol in this packet"
+                    if sym else "call the function this: the //! line and --sym take its mangled name, in place of the symbol "
+                    "in this packet") + ". functions it calls keep their sub_ or f_ names. if the name gets in the way, the "
+                   "packet's symbol counts just the same" + ("; the name is our guess" if got["status"] == "guess" else "")}
+
+
 def print_claims(got, out=print):
+    known = known_names([f["where"] for f in got["claimed"]])
     for f in got["claimed"]:
-        out(f"{f['where']}  {f['size']} B  ({f['band']}" + (f", {f['route']})" if f.get("route") else ")"))
+        out(f"{f['where']}  {f['size']} B  ({f['band']}" + (f", {f['route']})" if f.get("route") else ")")
+            + (f"  known name: {known[f['where']]['name']}" if f["where"] in known else ""))
+    if known:
+        out("a known name is the function's name: use it in the //! line and the code (the packet says how)")
     out(f"yours for {got['minutes']} minutes or more (each line's route sets it); extend in the last hour, "
         "give up what you will not finish")
 
@@ -664,6 +691,9 @@ def main(argv=None):
         got = c.call("/v1/packet", {"where": a.where})
         tell_news(c, got)
         got.pop("notice", None)
+        known = known_names([a.where]).get(a.where)
+        if known:
+            got["known_name"] = how_to_use(known)
         show(got)
     elif a.cmd == "submit":
         return submit_all(c, a)

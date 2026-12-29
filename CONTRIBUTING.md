@@ -187,6 +187,9 @@ Which script does what: [scripts/README.md](scripts/README.md). For more than a 
 - Something without a name carries its address: `sub_00100000` (code.bin),
   `f_DllBattle_00000180` (a module), `data_00500000`. A name we give goes in
   `config/as-v1.4/symbols.txt` (`name = 0x00100000`).
+- Names we know before a function is matched are in `config/as-v1.4/names.csv`: use them. Those marked `ours` are
+  guesses; the maintainer changes the list (`python -I scripts/names.py check`), so report a better name
+  instead of editing it. A function without a name there is matched all the same.
 - Write from what the function does, with real types in `include/`. Never paste a decompiler's
   output or transcribe the instructions.
 - Sources are by program (`src/main/`, `src/<Module>/`), then by namespace and class; without a known class, in

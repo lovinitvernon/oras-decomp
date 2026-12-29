@@ -14,6 +14,8 @@ before that `docs/research.md`) on 16 Dec 2026, text unchanged.
   here.
 - **Nothing private comes here**: no bytes, tables, assembly, decoded scripts, opcode or key
   tables, or absolute local paths. Addresses, sizes and guessed names only (AGENTS.md).
+  A script command's name may stand beside its function (`ScrCmd_GetDay` in `config/as-v1.4/names.csv`,
+  sorted by address); command numbers, the order of the game's tables, scripts and game text may not.
 
 ## Progress is counted in steps
 
