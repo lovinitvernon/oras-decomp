@@ -17597,6 +17597,7 @@ code.bin:0x00293210,sub_00293210,src/main/nn/nex/ClientProtocolRequestBroker/sub
 code.bin:0x002932F8,sub_002932F8,src/main/nn/nex/ClientProtocolRequestBroker/sub_002932F8.cpp,85a3c02b32d77228
 0x00293300,_ZN2nn3nex27ClientProtocolRequestBroker4vf11Et,src/main/unsorted/sub_00293300.cpp,67e794c1202e8074
 0x002933B4,_ZN2nn3nex27ClientProtocolRequestBroker3vf3EtPvS2_Pbj,src/main/unsorted/sub_002933B4.cpp,379a4f9ae6f52916
+0x002935B8,sub_002935B8,src/main/unsorted/sub_002935B8.cpp,87ef93c24ca412b4
 0x002938E4,sub_002938E4,src/main/generated/tiny_001.cpp,be6581cbc660233a
 0x002938E8,sub_002938E8,src/main/unsorted/sub_002938E8.cpp,318d9bc5e8d28ee9
 0x002939F0,sub_002939F0,src/main/unsorted/sub_002939F0.cpp,17d67126aecb9e7b

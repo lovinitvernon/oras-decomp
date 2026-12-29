@@ -17600,6 +17600,7 @@ code.bin:0x00293210,sub_00293210,src/main/nn/nex/ClientProtocolRequestBroker/sub
 code.bin:0x002932F8,sub_002932F8,src/main/nn/nex/ClientProtocolRequestBroker/sub_002932F8.cpp,bcb8e07845d1e3c9
 0x00293300,_ZN2nn3nex27ClientProtocolRequestBroker4vf11Et,src/main/unsorted/sub_00293300.cpp,a545077035f9d99e
 0x002933B4,_ZN2nn3nex27ClientProtocolRequestBroker3vf3EtPvS2_Pbj,src/main/unsorted/sub_002933B4.cpp,9449117b2aab81cd
+0x002935B8,sub_002935B8,src/main/unsorted/sub_002935B8.cpp,8661b4fcb94b0560
 0x002938E4,sub_002938E4,src/main/generated/tiny_001.cpp,883eb3242c23bbf7
 0x002938E8,sub_002938E8,src/main/unsorted/sub_002938E8.cpp,bea211d84ca3f811
 0x002939F0,sub_002939F0,src/main/unsorted/sub_002939F0.cpp,fd36a3a7daa87512
