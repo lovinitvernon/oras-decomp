@@ -10,12 +10,16 @@ One line a function, sorted by program and address as in matched.csv: where,name
                             command's leading underscore goes, unless another command of the program then has
                             the same name (ScrCmd__MdlAcmdSet beside ScrCmd_MdlAcmdSet)
            export           the program exports the function by this name
+           class-table      a constructor or destructor: the class name is in the game's own type information, and
+                            the function sets that class's table or stands in it
+           own-text         the function's own error text begins with its name
            ours             made up from what the function does
-  status   proven           the game gives this very function the name
+  status   proven           the game gives this very function the name, or its class and what it does there
            guess            everything else; a name that is ours always is
 
 A name is there once in a program: when two functions have the same one, both end in their address
-(ScrCmd_GetKeyCont_00051BA4). A better name is one changed line. A function that is not in the list has no known
+(ScrCmd_GetKeyCont_00051BA4). Only a class's constructors, and its destructors, may share one (the compiler
+makes several of each). A better name is one changed line. A function that is not in the list has no known
 name, and that never stops a match. No command numbers, scripts, tables or game text belong here.
 """
 import csv
@@ -26,11 +30,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config" / "as-v1.4"
 FIELDS = ["where", "name", "from", "status"]
-SOURCES = ("script-command", "export", "ours")
+SOURCES = ("script-command", "export", "class-table", "own-text", "ours")
 STATUSES = ("proven", "guess")
 COMMAND = "ScrCmd_"
 MAX_NAME = 120
-NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(?:::[A-Za-z_][A-Za-z0-9_]*)*")
+NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(?:::[A-Za-z_][A-Za-z0-9_]*)*(?:::~[A-Za-z_][A-Za-z0-9_]*)?")
 PLACEHOLDER = re.compile(r"(?:sub|data|f|t)_(?:[A-Za-z]\w*?_)?[0-9A-Fa-f]{8}")
 WHERE = re.compile(r"(?:([A-Za-z0-9_.]+):)?0[xX]([0-9A-Fa-f]{1,8})")
 
@@ -54,6 +58,12 @@ def load(path=None):
                     and len(r["name"]) <= MAX_NAME and r["from"] in SOURCES and r["status"] in STATUSES}
     except (OSError, ValueError, csv.Error):
         return {}
+
+
+def structor(name):
+    """is it a constructor (a::B::B) or a destructor (a::B::~B)?"""
+    parts = name.split("::")
+    return len(parts) > 1 and parts[-1].lstrip("~") == parts[-2]
 
 
 def symbol(name, signatures=None):
@@ -113,8 +123,12 @@ def problems(text, functions):
             out.append(f"line {n}: status is one of {', '.join(STATUSES)}")
         elif source == "ours" and status != "guess":
             out.append(f"line {n}: a name that is ours is a guess")
+        if "~" in name and not structor(name):
+            out.append(f"line {n}: a destructor has the name of its class")
+        if (source == "class-table") != structor(name):
+            out.append(f"line {n}: class-table is for constructors and destructors, and all of them have it")
         other = names.setdefault((at[0], name), where)
-        if other != where:
+        if other != where and not structor(name):
             out.append(f"line {n}: {other} has the name {name} too: end both in their address")
     return out
 

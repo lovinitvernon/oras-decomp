@@ -84,6 +84,22 @@ class Reading(unittest.TestCase):
         self.assertIsNone(names.symbol("a::B::Run", self.path.with_name("none")))
 
 
+class Structors(unittest.TestCase):
+    def check(self, *lines):
+        return names.problems("where,name,from,status\n" + "".join(x + "\n" for x in lines),
+                              {("DllA", 0x10), ("DllA", 0x20)})
+
+    def test_a_class_may_have_several_destructors(self):
+        self.assertEqual(self.check("DllA:0x00000010,a::B::~B,class-table,proven",
+                                    "DllA:0x00000020,a::B::~B,class-table,proven"), [])
+
+    def test_other_names_may_not_repeat_and_a_destructor_is_its_classes(self):
+        self.assertTrue(self.check("DllA:0x00000010,a::B::Go,ours,guess", "DllA:0x00000020,a::B::Go,ours,guess"))
+        self.assertTrue(self.check("DllA:0x00000010,a::B::~C,class-table,proven"))
+        self.assertTrue(self.check("DllA:0x00000010,~B,class-table,proven"))
+        self.assertTrue(self.check("DllA:0x00000010,a::B::Go,class-table,proven"))
+
+
 class TheList(unittest.TestCase):
     def test_the_projects_own_list_is_in_order(self):
         text = (names.CONFIG / "names.csv").read_bytes().replace(b"\r\n", b"\n").decode("utf-8")
