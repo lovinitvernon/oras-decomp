@@ -10,7 +10,7 @@ static bool Another(Unk_Flow* flow, u8 pokemon, u16 ability) {
     u32 count = f_DllBattle_0004FB5C(flow, f_DllBattle_00050AB4(flow, pokemon) | 0x800, list);
     for (s32 i = 0; i < static_cast<s32>(count); i++) {
         if (list[i] != pokemon) {
-            u16 other = f_DllBattle_0007A934(f_DllBattle_00058C4C(flow, list[i]), 0x11);
+            u16 other = f_DllBattle_0007A934(f_DllBattle_00058C4C(flow, list[i]), VALUE_WORKING_ABILITY);
             if (other == ability) {
                 return true;
             }

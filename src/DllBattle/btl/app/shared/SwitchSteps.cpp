@@ -1,3 +1,4 @@
+#include "DllBattle/BattlePokemon.h"
 #include "types.h"
 
 // Functions that choose by a `switch` with a jump table. All names are guesses.
@@ -214,18 +215,6 @@ extern "C" u32 f_DllBattle_000A7580(u32 value, u32 kind) {
     return value;
 }
 
-struct Unk_Levels {
-    u8 pad_0[0x2];
-    u8 unk_2;
-    u8 unk_3;
-    u8 unk_4;
-    u8 unk_5;
-    u8 unk_6;
-    u8 unk_7;
-    u8 pad_8[0x1];
-    u8 unk_9;
-};
-
 extern "C" {
 u32 f_DllBattle_000009C8(void*);
 void f_DllBattle_000009D0(void*, u32, u32);
@@ -233,28 +222,28 @@ void f_DllBattle_000009D8(void*, u32);
 extern const u8 data_DllBattle_000DB274[];
 }
 
-static inline const u8* GetLevel(const Unk_Levels* levels, u32 kind) {
+static inline const u8* GetLevel(const BattleEfforts* levels, u32 kind) {
     switch (kind) {
     case 0:
-        return &levels->unk_2;
+        return &levels->health;
     case 1:
-        return &levels->unk_3;
+        return &levels->attack;
     case 2:
-        return &levels->unk_4;
+        return &levels->defense;
     case 5:
-        return &levels->unk_5;
+        return &levels->speed;
     case 3:
-        return &levels->unk_6;
+        return &levels->specialAttack;
     case 4:
-        return &levels->unk_7;
+        return &levels->specialDefense;
     }
     f_DllBattle_000003A8(0, 0, 0);
     return 0;
 }
 
 //! DllBattle:0x0002AAA0 f_DllBattle_0002AAA0 set=fpreg
-extern "C" void f_DllBattle_0002AAA0(void*, Unk_Levels* levels, void* target) {
-    if (levels->unk_9 != 0) {
+extern "C" void f_DllBattle_0002AAA0(BattlePokemon*, BattleEfforts* levels, void* target) {
+    if (levels->changed != 0) {
         u32 before = f_DllBattle_000009C8(target);
         for (u32 i = 0; i < 6; ++i) {
             const u8* level = GetLevel(levels, data_DllBattle_000DB274[i]);
@@ -262,7 +251,7 @@ extern "C" void f_DllBattle_0002AAA0(void*, Unk_Levels* levels, void* target) {
                 f_DllBattle_000009D0(target, data_DllBattle_000DB274[i], *level);
             }
         }
-        levels->unk_9 = 0;
+        levels->changed = 0;
         f_DllBattle_000009D8(target, before);
     }
 }

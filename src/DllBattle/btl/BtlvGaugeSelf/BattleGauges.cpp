@@ -45,7 +45,7 @@ struct Unk_Gauge {
     virtual void v20(u32 a);
     Unk_Voice* voice;
     void* unk_8;
-    Unk_BattlePokemon* pokemon;
+    BattlePokemon* pokemon;
     u8 unk_10;
     u8 unk_11[7];
     Unk_Pane* mark;
@@ -83,7 +83,7 @@ void f_DllBattle_00000A60(u32, u32, s32);
 void f_DllBattle_0002B174(Unk_Gauge*, u32, u32);
 void f_DllBattle_0002B2E4(Unk_Gauge*);
 void f_DllBattle_0002B968(Unk_Gauge*);
-void f_DllBattle_00063F7C(Unk_BattlePokemon*);
+void f_DllBattle_00063F7C(BattlePokemon*);
 }
 
 //! DllBattle:0x0002B290 f_DllBattle_0002B290
@@ -129,7 +129,7 @@ extern "C" void f_DllBattle_0002B968(Unk_Gauge* me) {
         s32 rest = me->unk_40 - me->unk_3C;
         f32 step = rest / static_cast<f32>(me->unk_48);
         me->unk_3C = me->unk_3C + step;
-        f_DllBattle_0002B174(me, f_DllBattle_0007A934(me->pokemon, 0xE), me->unk_3C);
+        f_DllBattle_0002B174(me, f_DllBattle_0007A934(me->pokemon, VALUE_MAX_HEALTH), me->unk_3C);
         me->v20(me->unk_3C);
         if (me->unk_48 <= 0) {
             me->unk_50 = 0;
@@ -159,13 +159,13 @@ static void Fill(Unk_Gauge* me) {
 extern "C" void f_DllBattle_0002BAE4(Unk_Gauge* me) {
     f_DllBattle_0002B2E4(me);
     f_DllBattle_00063F7C(me->pokemon);
-    void* own = me->pokemon->Get0();
-    me->v20(f_DllBattle_0007A934(me->pokemon, 0xD));
-    u32 level = f_DllBattle_0007A934(me->pokemon, 0xF);
+    void* own = me->pokemon->GetSavedPokemon();
+    me->v20(f_DllBattle_0007A934(me->pokemon, VALUE_HEALTH));
+    u32 level = f_DllBattle_0007A934(me->pokemon, VALUE_LEVEL);
     f_DllBattle_00000A48(f_DllBattle_00000740(own), f_DllBattle_000009B8(own));
     s32 from = f_DllBattle_00000A50(static_cast<u8>(level));
     s32 to = f_DllBattle_00000A50(static_cast<u8>(level + 1));
-    s32 all = f_DllBattle_0007A934(me->pokemon, 0x13);
+    s32 all = f_DllBattle_0007A934(me->pokemon, VALUE_EXPERIENCE);
     s32 have = all - from;
     s32 range = to - from;
     u32 part = all == 0 ? 0 : f_DllBattle_00000A58(have * 100, range);
@@ -203,7 +203,7 @@ extern "C" void f_DllBattle_0002BD54(Unk_Gauge* me) {
 }
 
 //! DllBattle:0x0002B8F8 f_DllBattle_0002B8F8
-extern "C" void f_DllBattle_0002B8F8(Unk_Gauge* me, Unk_BattlePokemon* pokemon) {
+extern "C" void f_DllBattle_0002B8F8(Unk_Gauge* me, BattlePokemon* pokemon) {
     me->pokemon = pokemon;
     if (f_DllBattle_00063DCC(pokemon)) {
         me->unk_35 = 1;
@@ -218,7 +218,7 @@ extern "C" void f_DllBattle_0002B8F8(Unk_Gauge* me, Unk_BattlePokemon* pokemon) 
 }
 
 //! DllBattle:0x0002BBE0 f_DllBattle_0002BBE0
-extern "C" void f_DllBattle_0002BBE0(Unk_Gauge* me, Unk_BattlePokemon* pokemon) {
+extern "C" void f_DllBattle_0002BBE0(Unk_Gauge* me, BattlePokemon* pokemon) {
     me->pokemon = pokemon;
     if (f_DllBattle_00063DCC(pokemon)) {
         me->unk_35 = 1;
@@ -243,7 +243,7 @@ extern "C" void f_DllBattle_0002BC48(Unk_Gauge* me) {
 //! DllBattle:0x0002BCA8 f_DllBattle_0002BCA8 set=fpreg
 extern "C" void f_DllBattle_0002BCA8(Unk_Gauge* me, u32 health) {
     f_DllBattle_00063F7C(me->pokemon);
-    u32 most = f_DllBattle_0007A934(me->pokemon, 0xE);
+    u32 most = f_DllBattle_0007A934(me->pokemon, VALUE_MAX_HEALTH);
     void* text = me->voice->unk_1E0;
     void* out = me->voice->unk_1E4;
     void* words = me->voice->unk_1E8;
@@ -257,12 +257,12 @@ extern "C" void f_DllBattle_0002BCA8(Unk_Gauge* me, u32 health) {
 //! DllBattle:0x0002BE70 f_DllBattle_0002BE70 set=fpreg
 extern "C" void f_DllBattle_0002BE70(Unk_Gauge* me) {
     f_DllBattle_00063F7C(me->pokemon);
-    void* own = me->pokemon->Get0();
-    u32 level = f_DllBattle_0007A934(me->pokemon, 0xF);
+    void* own = me->pokemon->GetSavedPokemon();
+    u32 level = f_DllBattle_0007A934(me->pokemon, VALUE_LEVEL);
     f_DllBattle_00000A48(f_DllBattle_00000740(own), f_DllBattle_000009B8(own));
     s32 from = f_DllBattle_00000A50(static_cast<u8>(level));
     s32 to = f_DllBattle_00000A50(static_cast<u8>(level + 1));
-    s32 have = f_DllBattle_0007A934(me->pokemon, 0x13) - from;
+    s32 have = f_DllBattle_0007A934(me->pokemon, VALUE_EXPERIENCE) - from;
     me->unk_58 = f_DllBattle_00000A58(have * 100, to - from);
     if (have != 0 && me->unk_58 == 0) {
         me->unk_58 = 1;

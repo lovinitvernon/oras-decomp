@@ -33,13 +33,13 @@ static void ShowBar(Unk_PanelEC* panel, u32 bar, bool on) {
     f_DllBattle_000016E8(&panel->unk_4, panel->unk_EC, bar, 1, on);
 }
 
-static u32 HpRatio(Unk_BattlePokemon* user) {
-    u32 max = f_DllBattle_0007A934(user, 0xE);
-    return f_DllBattle_000009F8(f_DllBattle_0007A934(user, 0xD), max, 100);
+static u32 HpRatio(BattlePokemon* user) {
+    u32 max = f_DllBattle_0007A934(user, VALUE_MAX_HEALTH);
+    return f_DllBattle_000009F8(f_DllBattle_0007A934(user, VALUE_HEALTH), max, 100);
 }
 
-static void ShowStatus(Unk_PanelE8* panel, Unk_BattlePokemon* user) {
-    if (f_DllBattle_00000850(user->Get0(), 2) != 0) {
+static void ShowStatus(Unk_PanelE8* panel, BattlePokemon* user) {
+    if (f_DllBattle_00000850(user->GetSavedPokemon(), 2) != 0) {
         f_DllBattle_000015E8(&panel->unk_4, panel->unk_E8, 0x14);
     } else if (f_DllBattle_00063DCC(user) != 0) {
         f_DllBattle_000015F8(&panel->unk_4, panel->unk_E8, 0x14);
@@ -53,9 +53,9 @@ static void ShowStatus(Unk_PanelE8* panel, Unk_BattlePokemon* user) {
 }
 
 //! DllBattle:0x00057768 f_DllBattle_00057768
-extern "C" void f_DllBattle_00057768(Unk_PanelEC* panel, u32 index, Unk_BattlePokemon* user) {
+extern "C" void f_DllBattle_00057768(Unk_PanelEC* panel, u32 index, BattlePokemon* user) {
     f_DllBattle_000015F8(&panel->unk_4, panel->unk_EC, data_DllBattle_000DAC24[index].unk_0);
-    void* data = user->Get0();
+    void* data = user->GetSavedPokemon();
     const Unk_PanelRow* row = &data_DllBattle_000DAC24[index];
     f_DllBattle_000583B8(panel, index, panel->unk_EC, row->unk_4, data);
     {
@@ -63,13 +63,14 @@ extern "C" void f_DllBattle_00057768(Unk_PanelEC* panel, u32 index, Unk_BattlePo
         Unk_String icon;
         f_DllBattle_00001668(&icon, f_DllBattle_00000508(panel->unk_1C, panel->images[1]), 2);
         f_DllBattle_00064AAC(item, 0, &icon);
-        if (user->Get12() == 0) {
+        if (user->GetItem() == 0) {
             f_DllBattle_000015E8(&panel->unk_4, panel->unk_EC, row->unk_8);
         } else {
             f_DllBattle_000015F8(&panel->unk_4, panel->unk_EC, row->unk_8);
         }
     }
-    f_DllBattle_0005811C(panel, panel->unk_EC, row->unk_14, row->unk_18, f_DllBattle_00000850(user->Get0(), 2));
+    f_DllBattle_0005811C(panel, panel->unk_EC, row->unk_14, row->unk_18,
+                         f_DllBattle_00000850(user->GetSavedPokemon(), 2));
     {
         u32 ratio = HpRatio(user);
         u8 bar = row->unk_C;
@@ -89,9 +90,9 @@ extern "C" void f_DllBattle_00057768(Unk_PanelEC* panel, u32 index, Unk_BattlePo
 }
 
 //! DllBattle:0x0005795C f_DllBattle_0005795C
-extern "C" void f_DllBattle_0005795C(Unk_PanelE8* panel, u32 index, Unk_BattlePokemon* user) {
+extern "C" void f_DllBattle_0005795C(Unk_PanelE8* panel, u32 index, BattlePokemon* user) {
     f_DllBattle_000015F8(&panel->unk_4, panel->unk_E8, data_DllBattle_000DAAE0[index].unk_0);
-    void* data = user->Get0();
+    void* data = user->GetSavedPokemon();
     const Unk_PanelRow* row = &data_DllBattle_000DAAE0[index];
     f_DllBattle_000583B8(panel, index, panel->unk_E8, row->unk_4, data);
     {
@@ -99,13 +100,14 @@ extern "C" void f_DllBattle_0005795C(Unk_PanelE8* panel, u32 index, Unk_BattlePo
         Unk_String icon;
         f_DllBattle_00001668(&icon, f_DllBattle_00000508(panel->unk_1C, panel->images[1]), 2);
         f_DllBattle_00064AAC(item, 0, &icon);
-        if (user->Get12() == 0) {
+        if (user->GetItem() == 0) {
             f_DllBattle_000015E8(&panel->unk_4, panel->unk_E8, row->unk_8);
         } else {
             f_DllBattle_000015F8(&panel->unk_4, panel->unk_E8, row->unk_8);
         }
     }
-    f_DllBattle_0005811C(panel, panel->unk_E8, row->unk_14, row->unk_18, f_DllBattle_00000850(user->Get0(), 2));
+    f_DllBattle_0005811C(panel, panel->unk_E8, row->unk_14, row->unk_18,
+                         f_DllBattle_00000850(user->GetSavedPokemon(), 2));
     {
         u32 ratio = HpRatio(user);
         u8 bar = row->unk_C;
@@ -126,17 +128,17 @@ extern "C" void f_DllBattle_0005795C(Unk_PanelE8* panel, u32 index, Unk_BattlePo
 
 //! DllBattle:0x00096DFC f_DllBattle_00096DFC set=fpreg
 extern "C" void f_DllBattle_00096DFC(Unk_PanelE8* panel) {
-    f_DllBattle_000583B8(panel, 0, panel->unk_E8, 8, panel->unk_D4->Get0());
+    f_DllBattle_000583B8(panel, 0, panel->unk_E8, 8, panel->unk_D4->GetSavedPokemon());
     {
         void* text = f_DllBattle_00001618(&panel->unk_4, 0);
-        f_DllBattle_00000A00(panel->unk_D4->Get0(), text);
+        f_DllBattle_00000A00(panel->unk_D4->GetSavedPokemon(), text);
         f_DllBattle_00001658(&panel->unk_4, panel->unk_E8, 0xC, text);
     }
     {
-        const Unk_BattlePokemon* user = panel->unk_D4;
-        void* data = user->Get0();
+        const BattlePokemon* user = panel->unk_D4;
+        void* data = user->GetSavedPokemon();
         u32 level = f_DllBattle_00000A08(data);
-        f_DllBattle_00058344(panel, panel->unk_E8, 0x12, level, f_DllBattle_00000850(user->Get0(), 2));
+        f_DllBattle_00058344(panel, panel->unk_E8, 0x12, level, f_DllBattle_00000850(user->GetSavedPokemon(), 2));
     }
     {
         void* pane = f_DllBattle_00001020(panel->unk_E8, 0xA);
@@ -144,14 +146,14 @@ extern "C" void f_DllBattle_00096DFC(Unk_PanelE8* panel) {
         f_DllBattle_00001668(&icon, f_DllBattle_00000508(panel->unk_1C, panel->images[1]), 2);
         f_DllBattle_00064AAC(pane, 0, &icon);
     }
-    f_DllBattle_000016B0(&panel->unk_4, panel->unk_E8, 0xA, panel->unk_D4->Get12() != 0);
+    f_DllBattle_000016B0(&panel->unk_4, panel->unk_E8, 0xA, panel->unk_D4->GetItem() != 0);
     {
-        Unk_BattlePokemon* user = panel->unk_D4;
-        u32 hidden = f_DllBattle_00000850(user->Get0(), 2);
+        BattlePokemon* user = panel->unk_D4;
+        u32 hidden = f_DllBattle_00000850(user->GetSavedPokemon(), 2);
         f_DllBattle_0005811C(panel, panel->unk_E8, 0x10, 0xE, hidden);
         if (hidden == 0) {
-            u32 max = f_DllBattle_0007A934(user, 0xE);
-            u32 ratio = f_DllBattle_000009F8(f_DllBattle_0007A934(user, 0xD), max, 100);
+            u32 max = f_DllBattle_0007A934(user, VALUE_MAX_HEALTH);
+            u32 ratio = f_DllBattle_000009F8(f_DllBattle_0007A934(user, VALUE_HEALTH), max, 100);
             ShowBar(panel, 7, true);
             f_DllBattle_00001700(&panel->unk_4, panel->unk_E8, 7, 0);
             f_DllBattle_000016F8(&panel->unk_4, panel->unk_E8, 7, ratio);
@@ -167,17 +169,17 @@ extern "C" void f_DllBattle_00096DFC(Unk_PanelE8* panel) {
 
 //! DllBattle:0x000977B4 f_DllBattle_000977B4
 extern "C" void f_DllBattle_000977B4(Unk_PanelE0* panel) {
-    f_DllBattle_000583B8(panel, 0, panel->unk_E0, 8, panel->unk_D4->Get0());
+    f_DllBattle_000583B8(panel, 0, panel->unk_E0, 8, panel->unk_D4->GetSavedPokemon());
     {
         void* text = f_DllBattle_00001618(&panel->unk_4, 0);
-        f_DllBattle_00000A00(panel->unk_D4->Get0(), text);
+        f_DllBattle_00000A00(panel->unk_D4->GetSavedPokemon(), text);
         f_DllBattle_00001658(&panel->unk_4, panel->unk_E0, 0xC, text);
     }
     {
-        const Unk_BattlePokemon* user = panel->unk_D4;
-        void* data = user->Get0();
+        const BattlePokemon* user = panel->unk_D4;
+        void* data = user->GetSavedPokemon();
         u32 level = f_DllBattle_00000A08(data);
-        f_DllBattle_00058344(panel, panel->unk_E0, 0x12, level, f_DllBattle_00000850(user->Get0(), 2));
+        f_DllBattle_00058344(panel, panel->unk_E0, 0x12, level, f_DllBattle_00000850(user->GetSavedPokemon(), 2));
     }
     {
         void* pane = f_DllBattle_00001020(panel->unk_E0, 0xA);
@@ -185,18 +187,18 @@ extern "C" void f_DllBattle_000977B4(Unk_PanelE0* panel) {
         f_DllBattle_00001668(&icon, f_DllBattle_00000508(panel->unk_1C, panel->images[1]), 2);
         f_DllBattle_00064AAC(pane, 0, &icon);
     }
-    f_DllBattle_000016B0(&panel->unk_4, panel->unk_E0, 0xA, panel->unk_D4->Get12() != 0);
+    f_DllBattle_000016B0(&panel->unk_4, panel->unk_E0, 0xA, panel->unk_D4->GetItem() != 0);
     {
-        Unk_BattlePokemon* user = panel->unk_D4;
-        f_DllBattle_0005811C(panel, panel->unk_E0, 0x10, 0xE, f_DllBattle_00000850(user->Get0(), 2));
-        u32 max = f_DllBattle_0007A934(user, 0xE);
-        u32 ratio = f_DllBattle_000009F8(f_DllBattle_0007A934(user, 0xD), max, 100);
+        BattlePokemon* user = panel->unk_D4;
+        f_DllBattle_0005811C(panel, panel->unk_E0, 0x10, 0xE, f_DllBattle_00000850(user->GetSavedPokemon(), 2));
+        u32 max = f_DllBattle_0007A934(user, VALUE_MAX_HEALTH);
+        u32 ratio = f_DllBattle_000009F8(f_DllBattle_0007A934(user, VALUE_HEALTH), max, 100);
         ShowBar(panel, 5, true);
         f_DllBattle_00001700(&panel->unk_4, panel->unk_E0, 5, 0);
         f_DllBattle_000016F8(&panel->unk_4, panel->unk_E0, 5, ratio);
     }
     {
-        Unk_BattlePokemon* user = panel->unk_D4;
+        BattlePokemon* user = panel->unk_D4;
         if (f_DllBattle_00063DCC(user) != 0) {
             f_DllBattle_000015F8(&panel->unk_4, panel->unk_E0, 0x14);
             f_DllBattle_00058278(panel, panel->unk_E0, 0x14);

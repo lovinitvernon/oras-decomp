@@ -4,8 +4,8 @@
 
 // Battle event handlers (guesses, from the values and requests they use).
 
-static u32 LikingOf(Unk_BattlePokemon* user) {
-    return f_DllBattle_00001ED0(user->Get0());
+static u32 LikingOf(BattlePokemon* user) {
+    return f_DllBattle_00001ED0(user->GetSavedPokemon());
 }
 
 static u32 DislikePower(u32 liking) {
@@ -19,7 +19,7 @@ static u32 DislikePower(u32 liking) {
 //! DllBattle:0x000BC604 f_DllBattle_000BC604
 extern "C" void f_DllBattle_000BC604(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
         u32 liking = LikingOf(user);
         f_DllBattle_0006B618(0x31, DislikePower(liking));
     }

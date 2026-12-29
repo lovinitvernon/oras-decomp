@@ -10,11 +10,11 @@ struct Unk_StackData {
 };
 
 extern "C" {
-u32 f_DllBattle_0006D414(Unk_Flow* flow, Unk_BattlePokemon* pokemon, u32 turned);
+u32 f_DllBattle_0006D414(Unk_Flow* flow, BattlePokemon* pokemon, u32 turned);
 void f_DllBattle_0001A5C0(Unk_Flow* flow, Unk_RequestHead* request);
 }
 
-static bool Stops(Unk_Flow* flow, Unk_BattlePokemon* user, const Unk_HitInfo* hit) {
+static bool Stops(Unk_Flow* flow, BattlePokemon* user, const Unk_HitInfo* hit) {
     f_DllBattle_000718D0();
     f_DllBattle_0007126C(3, user->Id());
     f_DllBattle_0007126C(0x12, hit->move);
@@ -29,7 +29,7 @@ static bool Stops(Unk_Flow* flow, Unk_BattlePokemon* user, const Unk_HitInfo* hi
 }
 
 //! DllBattle:0x000697D0 f_DllBattle_000697D0 set=fpreg
-extern "C" u32 f_DllBattle_000697D0(Unk_Flow* flow, Unk_BattlePokemon* user, const Unk_HitInfo* hit,
+extern "C" u32 f_DllBattle_000697D0(Unk_Flow* flow, BattlePokemon* user, const Unk_HitInfo* hit,
                                     const Unk_Targets* list) {
     if ((list->all != 0 || list->unk_71 != 0) && list->count == 0) {
         if (!Stops(flow, user, hit)) {
@@ -39,14 +39,14 @@ extern "C" u32 f_DllBattle_000697D0(Unk_Flow* flow, Unk_BattlePokemon* user, con
     return 0;
 }
 
-static u16 SpeedOf(Unk_Flow* flow, Unk_BattlePokemon* pokemon) {
+static u16 SpeedOf(Unk_Flow* flow, BattlePokemon* pokemon) {
     return f_DllBattle_0006D414(flow, pokemon, 1);
 }
 
 static void Swap(Unk_Targets* list, u32 a, u32 b) {
     u16 amount = list->unk_28[a];
     u16 speed = list->unk_5A[a];
-    Unk_BattlePokemon* pokemon = list->pokemon[a];
+    BattlePokemon* pokemon = list->pokemon[a];
     list->pokemon[a] = list->pokemon[b];
     list->unk_28[a] = list->unk_28[b];
     list->unk_5A[a] = list->unk_5A[b];

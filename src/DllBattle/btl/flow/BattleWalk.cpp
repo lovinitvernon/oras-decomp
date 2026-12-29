@@ -21,20 +21,20 @@ static Unk_Entry::One* SureSide(Unk_Entry* entry, u8 side) {
     return one;
 }
 
-static Unk_BattlePokemon* At(Unk_Entry::One* one, u8 at) {
+static BattlePokemon* At(Unk_Entry::One* one, u8 at) {
     return one->party->Get(at);
 }
 
-static bool IsDown(Unk_BattlePokemon* pokemon) {
-    return f_DllBattle_0007A934(pokemon, 0xD) == 0;
+static bool IsDown(BattlePokemon* pokemon) {
+    return f_DllBattle_0007A934(pokemon, VALUE_HEALTH) == 0;
 }
 
-static bool Fights(Unk_BattlePokemon* pokemon) {
+static bool Fights(BattlePokemon* pokemon) {
     return !IsDown(pokemon);
 }
 
 //! DllBattle:0x0006B2AC f_DllBattle_0006B2AC
-extern "C" bool f_DllBattle_0006B2AC(Unk_Flow* flow, Unk_Walker* walker, Unk_BattlePokemon** out) {
+extern "C" bool f_DllBattle_0006B2AC(Unk_Flow* flow, Unk_Walker* walker, BattlePokemon** out) {
     if (walker->done) {
         return false;
     }
@@ -46,7 +46,7 @@ extern "C" bool f_DllBattle_0006B2AC(Unk_Flow* flow, Unk_Walker* walker, Unk_Bat
         if (one != 0) {
             u8 count = walker->all != 0 ? 3 : one->unk_9;
             while (walker->at < count) {
-                Unk_BattlePokemon* pokemon = one->party->Get(walker->at);
+                BattlePokemon* pokemon = one->party->Get(walker->at);
                 if (pokemon != 0 && Fights(pokemon)) {
                     return true;
                 }

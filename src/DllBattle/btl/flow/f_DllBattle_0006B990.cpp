@@ -20,16 +20,16 @@ static const Unk_Party* Party(const Unk_Field* field, u32 side) {
     }
     return &field->parties[side];
 }
-static u32 Health(Unk_BattlePokemon* pokemon) {
-    return f_DllBattle_0007A934(pokemon, 13);
+static u32 Health(BattlePokemon* pokemon) {
+    return f_DllBattle_0007A934(pokemon, VALUE_HEALTH);
 }
 static u8 Standing(const Unk_Party* party) {
-    Unk_BattlePokemon* const* list = party->pokemon;
+    BattlePokemon* const* list = party->pokemon;
     s32 i;
     u32 count;
     for (i = 0, count = 0; i < party->count; i++) {
-        Unk_BattlePokemon* pokemon = list[i];
-        if (!f_DllBattle_00000850(pokemon->unk_0, 2) && Health(pokemon) != 0) {
+        BattlePokemon* pokemon = list[i];
+        if (!f_DllBattle_00000850(pokemon->savedPokemon, 2) && Health(pokemon) != 0) {
             count++;
         }
     }

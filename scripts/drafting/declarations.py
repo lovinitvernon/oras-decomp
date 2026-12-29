@@ -1,7 +1,7 @@
 """How the sources already declare a function, a class or data, so that a draft declares it the same way.
 
   python -I scripts/drafting/declarations.py --module DllField 4230 5800 b1584
-  python -I scripts/drafting/declarations.py f_DllField_00004230 Unk_BattlePokemon data_00672DB8
+  python -I scripts/drafting/declarations.py f_DllField_00004230 BattlePokemon data_00672DB8
 
 For each name: the declarations found in src/ and include/, the most used first, with how many files use
 it and one of them. An address means the function there. Nothing is found for a function nobody called

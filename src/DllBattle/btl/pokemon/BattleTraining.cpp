@@ -1,48 +1,33 @@
+#include "DllBattle/BattlePokemon.h"
 #include "types.h"
 
-// Adds to one of the six values a pokemon gains by fighting: 0xFC at most in one, 0x1FE in all (all names are guesses).
-
-struct Unk_Efforts {
-    u16 all;
-    u8 a;
-    u8 b;
-    u8 c;
-    u8 d;
-    u8 e;
-    u8 f;
-    u8 unk_8;
-    bool changed;
-};
-
-struct Unk_Learner {
-    u8 unk_0[0x10C];
-    Unk_Efforts efforts;
-};
+// Adds to one of the six values a pokemon gains by fighting: 0xFC at most in one, 0x1FE in all.
+// The kinds are numbered as in the save data: 0 health, 1 attack, 2 defense, 3 special attack, 4 special defense, 5 speed.
 
 extern "C" {
 void f_DllBattle_000003A8(u32, u32, u32);
 }
 
-static u8* Find(Unk_Efforts* me, u32 kind) {
+static u8* Find(BattleEfforts* me, u32 kind) {
     switch (kind) {
         case 0:
-            return &me->a;
+            return &me->health;
         case 1:
-            return &me->b;
+            return &me->attack;
         case 2:
-            return &me->c;
+            return &me->defense;
         case 5:
-            return &me->d;
+            return &me->speed;
         case 3:
-            return &me->e;
+            return &me->specialAttack;
         case 4:
-            return &me->f;
+            return &me->specialDefense;
     }
     f_DllBattle_000003A8(0, 0, 0);
     return 0;
 }
 
-static void Add(Unk_Efforts* me, u32 kind, u32 by) {
+static void Add(BattleEfforts* me, u32 kind, u32 by) {
     if (by == 0) {
         return;
     }
@@ -70,6 +55,6 @@ static void Add(Unk_Efforts* me, u32 kind, u32 by) {
 }
 
 //! DllBattle:0x00076B00 f_DllBattle_00076B00
-extern "C" void f_DllBattle_00076B00(Unk_Learner* me, u32 kind, u32 by) {
+extern "C" void f_DllBattle_00076B00(BattlePokemon* me, u32 kind, u32 by) {
     Add(&me->efforts, kind, by);
 }

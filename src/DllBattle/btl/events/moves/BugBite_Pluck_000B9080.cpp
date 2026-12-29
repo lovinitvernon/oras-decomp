@@ -13,7 +13,7 @@ struct Unk_RequestMove : Unk_Request {
     Unk_Text text;
 };
 static void Eat(Unk_Flow* flow, u8 pokemon, u8 target) {
-    u16 item = f_DllBattle_00058C4C(flow, target)->Get12();
+    u16 item = f_DllBattle_00058C4C(flow, target)->GetItem();
     if (f_DllBattle_00000830(item) != 0) {
         Unk_RequestMove* request = static_cast<Unk_RequestMove*>(f_DllBattle_0006FCC0(flow, 0x21, pokemon));
         request->unk_6 = target;

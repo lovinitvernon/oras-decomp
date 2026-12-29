@@ -20,34 +20,34 @@ void* Unk_Flow::Get20() {
     return unk_20;
 }
 
-// inlined: _ZNK17Unk_BattlePokemon5Get0CEv
-u16 Unk_BattlePokemon::Get0C() const {
-    return unk_C;
+// inlined: _ZNK13BattlePokemon10GetSpeciesEv
+u16 BattlePokemon::GetSpecies() const {
+    return species;
 }
 
-// inlined: _ZNK17Unk_BattlePokemon5Get12Ev
-u16 Unk_BattlePokemon::Get12() const {
-    return unk_12;
+// inlined: _ZNK13BattlePokemon7GetItemEv
+u16 BattlePokemon::GetItem() const {
+    return item;
 }
 
-// inlined: _ZNK17Unk_BattlePokemon5Get14Ev
-u16 Unk_BattlePokemon::Get14() const {
-    return unk_14;
+// inlined: _ZNK13BattlePokemon11GetUsedItemEv
+u16 BattlePokemon::GetUsedItem() const {
+    return usedItem;
 }
 
-// inlined: _ZNK17Unk_BattlePokemon12GetMoveCountEv
-u8 Unk_BattlePokemon::GetMoveCount() const {
-    return unk_152;
+// inlined: _ZNK13BattlePokemon12GetMoveCountEv
+u8 BattlePokemon::GetMoveCount() const {
+    return moveCount;
 }
 
-// inlined: _ZNK17Unk_BattlePokemon6Get155Ev
-u8 Unk_BattlePokemon::Get155() const {
-    return unk_155;
+// inlined: _ZNK13BattlePokemon16GetCriticalStageEv
+u8 BattlePokemon::GetCriticalStage() const {
+    return criticalStage;
 }
 
-// inlined: _ZNK17Unk_BattlePokemon4Get0Ev
-void* Unk_BattlePokemon::Get0() const {
-    return unk_0;
+// inlined: _ZNK13BattlePokemon15GetSavedPokemonEv
+void* BattlePokemon::GetSavedPokemon() const {
+    return savedPokemon;
 }
 
 // inlined: _ZNK15Unk_EventFactor5Get3BEv

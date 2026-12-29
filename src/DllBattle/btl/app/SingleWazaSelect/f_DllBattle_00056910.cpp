@@ -49,8 +49,8 @@ struct Unk_MoveMenu {
 extern "C" {
 extern const Unk_RowA data_DllBattle_000D90A0[];
 extern const Unk_ButtonA data_DllBattle_000D8FC0[];
-void* f_DllBattle_0005ADD4(Unk_BattlePokemon*, u32);
-Unk_BattlePokemon* f_DllBattle_00061A04(void*, u32);
+void* f_DllBattle_0005ADD4(BattlePokemon*, u32);
+BattlePokemon* f_DllBattle_00061A04(void*, u32);
 void f_DllBattle_000016E0(void*, void*, u32);
 u32 f_DllBattle_00000440(void*);
 void f_DllBattle_000016E8(void*, void*, u32, u32, u32);
@@ -71,7 +71,7 @@ static Unk_Source* Source(Unk_MoveMenu* me) {
     }
     return me->source;
 }
-static Unk_BattlePokemon* Who(Unk_MoveMenu* me) {
+static BattlePokemon* Who(Unk_MoveMenu* me) {
     return f_DllBattle_00061A04(Source(me)->v00(), me->who);
 }
 static void ClearButton(Unk_MoveMenu* me, const Unk_ButtonA& row) {
@@ -98,8 +98,8 @@ static void ShowMove(Unk_MoveMenu* me, u32 at, void* move) {
     f_DllBattle_00099980(me, at);
 }
 extern "C" void f_DllBattle_00056910(Unk_MoveMenu* me, u32 at) {
-    Unk_BattlePokemon* who = Who(me);
-    who->Get0();
+    BattlePokemon* who = Who(me);
+    who->GetSavedPokemon();
     void* move = 0;
     u8 slot = data_DllBattle_000D90A0[at].slot;
     if (who->GetMoveCount() > slot) {

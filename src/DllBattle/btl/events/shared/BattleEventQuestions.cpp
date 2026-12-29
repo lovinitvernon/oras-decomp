@@ -10,7 +10,7 @@ extern "C" u32 f_DllBattle_0004EF10(u32 side) {
     return side == 0;
 }
 
-static Unk_BattlePokemon* Get(Unk_Field* field, u8 pokemon) {
+static BattlePokemon* Get(Unk_Field* field, u8 pokemon) {
     if (pokemon >= 0x18) {
         f_DllBattle_000003A8(0, 0, 0);
     }
@@ -25,7 +25,7 @@ extern "C" u32 f_DllBattle_0004EF40(Unk_Flow* flow, u8 pokemon) {
     return f_DllBattle_0007A85C(Get(flow->field, pokemon)) != 18;
 }
 
-static u32 HasCondition(Unk_BattlePokemon* pokemon, u32 condition) {
+static u32 HasCondition(BattlePokemon* pokemon, u32 condition) {
     if (condition >= 0x26) {
         f_DllBattle_000003A8(0, 0, 0);
     }
@@ -34,8 +34,8 @@ static u32 HasCondition(Unk_BattlePokemon* pokemon, u32 condition) {
 
 //! DllBattle:0x0004F4E8 f_DllBattle_0004F4E8
 extern "C" u32 f_DllBattle_0004F4E8(Unk_Flow* flow, u8 pokemon) {
-    Unk_BattlePokemon* user = Get(flow->field, pokemon);
-    if (f_DllBattle_0007A934(user, 17) == 0x67) {
+    BattlePokemon* user = Get(flow->field, pokemon);
+    if (f_DllBattle_0007A934(user, VALUE_WORKING_ABILITY) == 0x67) {
         return 0;
     }
     if (HasCondition(user, 19)) {
@@ -58,7 +58,7 @@ extern "C" u8 f_DllBattle_0004F594(u8 position, u32 index) {
 //! DllBattle:0x0004F6B4 f_DllBattle_0004F6B4
 extern "C" u32 f_DllBattle_0004F6B4(Unk_Flow* flow, u8 pokemon, Unk_Action* action) {
     for (u32 i = 0; i < flow->count; i++) {
-        if (flow->orders[i].pokemon->unk_19 == pokemon) {
+        if (flow->orders[i].pokemon->id == pokemon) {
             if (flow->orders[i].action.kind != 6 && flow->orders[i].action.kind != 8) {
                 *action = flow->orders[i].action;
                 return 1;
@@ -75,7 +75,7 @@ extern "C" Unk_Party* f_DllBattle_0004F878(Unk_Flow* flow, u8 pokemon) {
 }
 
 //! DllBattle:0x0004FA68 f_DllBattle_0004FA68
-extern "C" u16 f_DllBattle_0004FA68(Unk_BattlePokemon* pokemon, u32 value) {
+extern "C" u16 f_DllBattle_0004FA68(BattlePokemon* pokemon, u32 value) {
     if (value >= 5) {
         f_DllBattle_000003A8(0, 0, 0);
     }
@@ -111,8 +111,8 @@ extern "C" bool f_DllBattle_00050034(u32 percent) {
 }
 
 //! DllBattle:0x00050060 f_DllBattle_00050060
-extern "C" u32 f_DllBattle_00050060(Unk_BattlePokemon* pokemon, u32 share) {
-    return f_DllBattle_00000420(f_DllBattle_0007A934(pokemon, 14), share);
+extern "C" u32 f_DllBattle_00050060(BattlePokemon* pokemon, u32 share) {
+    return f_DllBattle_00000420(f_DllBattle_0007A934(pokemon, VALUE_MAX_HEALTH), share);
 }
 
 //! DllBattle:0x000502B0 f_DllBattle_000502B0
@@ -140,7 +140,7 @@ static u16 Listed(u32 i) {
 }
 
 //! DllBattle:0x00050780 f_DllBattle_00050780 set=fpreg
-extern "C" u32 f_DllBattle_00050780(Unk_BattlePokemon* pokemon) {
+extern "C" u32 f_DllBattle_00050780(BattlePokemon* pokemon) {
     u32 i = 0;
     u16 condition;
     while ((condition = Listed(i++)) != 0) {
@@ -157,8 +157,8 @@ extern "C" void f_DllBattle_00050884(Unk_Flow* flow, u32 type, u8 pokemon) {
 }
 
 //! DllBattle:0x00051230 f_DllBattle_00051230
-extern "C" u32 f_DllBattle_00051230(Unk_BattlePokemon* pokemon, u32 share) {
-    u32 value = f_DllBattle_0007A934(pokemon, 14) / share;
+extern "C" u32 f_DllBattle_00051230(BattlePokemon* pokemon, u32 share) {
+    u32 value = f_DllBattle_0007A934(pokemon, VALUE_MAX_HEALTH) / share;
     if (value == 0) {
         value = 1;
     }

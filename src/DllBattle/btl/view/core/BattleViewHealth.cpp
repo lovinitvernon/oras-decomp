@@ -3,7 +3,7 @@
 // The sound for pokemon with little health (a guess).
 
 extern "C" {
-u32 f_DllBattle_0007A934(Unk_BattlePokemon*, u32);
+u32 f_DllBattle_0007A934(BattlePokemon*, u32);
 u32 f_DllBattle_00000878(u32 now, u32 most);
 void f_DllBattle_000CF21C(void*);
 void f_DllBattle_000CF218(void*);
@@ -13,7 +13,7 @@ static bool IsLow(const Unk_ViewGauge* gauge, u32 kind) {
     if (gauge == 0) {
         return false;
     }
-    u32 most = f_DllBattle_0007A934(gauge->pokemon, 0xE);
+    u32 most = f_DllBattle_0007A934(gauge->pokemon, VALUE_MAX_HEALTH);
     return gauge->slide.to != 0 && f_DllBattle_00000878(gauge->slide.to, most) == kind;
 }
 

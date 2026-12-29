@@ -7,7 +7,7 @@ extern "C" {
 extern const u16 data_DllBattle_000DB270[];
 }
 
-static Unk_BattlePokemon* Get(Unk_Field* field, u8 pokemon) {
+static BattlePokemon* Get(Unk_Field* field, u8 pokemon) {
     if (pokemon >= 0x18) {
         f_DllBattle_000003A8(0, 0, 0);
     }
@@ -34,8 +34,8 @@ static bool IsFixed(u8 ability) {
     return f_DllBattle_00076270(ability, data_DllBattle_000DB270, 2);
 }
 
-static bool IsUp(Unk_BattlePokemon* pokemon) {
-    return f_DllBattle_0007A934(pokemon, 13) != 0;
+static bool IsUp(BattlePokemon* pokemon) {
+    return f_DllBattle_0007A934(pokemon, VALUE_HEALTH) != 0;
 }
 
 static void Tell(Unk_Flow* flow, u8 id, u8 before, u16 after) {
@@ -58,13 +58,13 @@ static void Show(void* queue, u8 effect, u8 id, u16 ability) {
     f_DllBattle_00071F78(queue, effect, id, ability);
 }
 
-static void Put(Unk_BattlePokemon* pokemon, u8 ability) {
-    pokemon->unk_14E = ability;
+static void Put(BattlePokemon* pokemon, u8 ability) {
+    pokemon->ability = ability;
 }
 
 extern "C" u32 f_DllBattle_000254D8(Unk_Flow* flow, const Unk_AbilityRequest* request) {
-    Unk_BattlePokemon* pokemon = Get(flow->field, request->pokemon);
-    u8 before = f_DllBattle_0007A934(pokemon, 0x10);
+    BattlePokemon* pokemon = Get(flow->field, request->pokemon);
+    u8 before = f_DllBattle_0007A934(pokemon, VALUE_ABILITY);
     if (IsFixed(before)) {
         return 0;
     }

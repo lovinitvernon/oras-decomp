@@ -20,7 +20,7 @@ extern "C" u32 f_DllBattle_0006B098(Unk_Flow* flow, Unk_Targets* list, u32 event
     Raise(flow, 0x1F, event);
     Back(&flow->stack, was);
     if (!f_DllBattle_0006B990(flow)) {
-        Unk_BattlePokemon* one;
+        BattlePokemon* one;
         while ((one = list->Next()) != 0) {
             u32 before = f_DllBattle_00070FD0(&flow->stack);
             Raise(flow, one->Id(), event);

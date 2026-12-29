@@ -1,3 +1,4 @@
+#include "DllBattle/BattlePokemon.h"
 #include "DllBattle/SceneCommands.h"
 
 // Commands of the battle scene that move models to their places or by a distance, and show those left over (guesses).
@@ -7,11 +8,6 @@ struct Unk_Shown {
     s32 count;  // how many models there are
     u8 unk_2CC[0x465];
     s8 flip;
-};
-
-struct Unk_Pokemon {
-    u8 unk_0[0x153];
-    u8 form;
 };
 
 struct Unk_Team {
@@ -31,7 +27,7 @@ struct Unk_Team {
     virtual void v34();
     virtual void v38();
     virtual void v3C();
-    virtual Unk_Pokemon* v40(u32 a);
+    virtual BattlePokemon* v40(u32 a);
 };
 
 struct Unk_FormActor {
@@ -240,7 +236,7 @@ extern "C" void f_DllBattle_000A6C24(Unk_Reader* in, Unk_View* me) {
     Unk_Actor* actor = me->models[f_DllBattle_0007466C(me, id, 0, 0)];
     if (actor != 0 && actor->v98()) {
         Unk_FormActor* who = reinterpret_cast<Unk_FormActor*>(actor);
-        Unk_Pokemon* data = who->team->v40(static_cast<u8>(who->id));
+        BattlePokemon* data = who->team->v40(static_cast<u8>(who->id));
         if (who->species == 0x2A9) {
             form = data->form;
             if (who->form != form) {

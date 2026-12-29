@@ -1,4 +1,5 @@
 // file: src/DllBattle/btl/client/f_DllBattle_00010A08.cpp
+#include "DllBattle/BattlePokemon.h"
 #include "types.h"
 // Shows one or two messages at the same time and waits for them. All names are guesses.
 //! DllBattle:0x00010A08 f_DllBattle_00010A08 set=fpreg
@@ -11,8 +12,8 @@ extern u8 data_DllBattle_00007608[];
 extern u32 data_DllBattle_001092E8;
 extern u32 data_DllBattle_001092EC;
 u8 f_DllBattle_0007969C(void* rule, void* field, u8 pokemon);
-void* f_DllBattle_00076BF0(void* field, u32 at);
-bool f_DllBattle_00077D8C(void* pokemon);
+BattlePokemon* f_DllBattle_00076BF0(void* field, u32 at);
+bool f_DllBattle_00077D8C(BattlePokemon* pokemon);
 u32 f_DllBattle_00078E88(void* rule, u32 at);
 void f_DllBattle_00078A54(void* view, u32 at, u32 effect);
 bool f_DllBattle_000789E8(void* view);

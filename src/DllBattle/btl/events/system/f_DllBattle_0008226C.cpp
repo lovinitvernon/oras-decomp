@@ -10,7 +10,7 @@ struct Unk_Thinker {
     u8 unk_C[0xC];
     u8 mode;
     u8 unk_19[3];
-    Unk_BattlePokemon* pair[2];  // its own and the other one
+    BattlePokemon* pair[2];  // its own and the other one
     u8 unk_24[0x9E];
     u8 firstId;
     u8 secondId;

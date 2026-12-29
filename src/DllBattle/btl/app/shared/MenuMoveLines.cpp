@@ -79,9 +79,9 @@ extern const Unk_TextFiles data_DllBattle_00104BC8;
 void f_DllBattle_000016B8(void*, void*, u32, u32, u32);
 void f_DllBattle_000016E8(void*, void*, u32, u32, u32);
 void f_DllBattle_00001728(void*, void*, u32, void*);
-void f_DllBattle_00056148(Unk_BattlePokemon*, u32, u8*, u8*);
-void* f_DllBattle_0005ADD4(Unk_BattlePokemon*, u32);
-Unk_BattlePokemon* f_DllBattle_00061A04(void*, u32);
+void f_DllBattle_00056148(BattlePokemon*, u32, u8*, u8*);
+void* f_DllBattle_0005ADD4(BattlePokemon*, u32);
+BattlePokemon* f_DllBattle_00061A04(void*, u32);
 }
 
 static Unk_Source* Source(Unk_MoveMenu* me) {
@@ -90,15 +90,15 @@ static Unk_Source* Source(Unk_MoveMenu* me) {
     }
     return me->source;
 }
-static Unk_BattlePokemon* Who(Unk_MoveMenu* me) {
+static BattlePokemon* Who(Unk_MoveMenu* me) {
     return f_DllBattle_00061A04(Source(me)->v00(), me->who);
 }
 
 //! DllBattle:0x0009DEE4 f_DllBattle_0009DEE4 set=fpreg
 extern "C" void f_DllBattle_0009DEE4(Unk_MoveMenu* me, u32 at) {
     u32 file = data_DllBattle_00104BC8.file;
-    Unk_BattlePokemon* who = Who(me);
-    who->Get0();
+    BattlePokemon* who = Who(me);
+    who->GetSavedPokemon();
     u8 slot = data_DllBattle_000D9528[at].slot;
     void* move = f_DllBattle_0005ADD4(who, slot);
     u8 now;
@@ -115,8 +115,8 @@ extern "C" void f_DllBattle_0009DEE4(Unk_MoveMenu* me, u32 at) {
 //! DllBattle:0x00099B24 f_DllBattle_00099B24 set=fpreg
 extern "C" void f_DllBattle_00099B24(Unk_MoveMenu* me, u32 at) {
     u32 file = data_DllBattle_00104BC8.file;
-    Unk_BattlePokemon* who = Who(me);
-    who->Get0();
+    BattlePokemon* who = Who(me);
+    who->GetSavedPokemon();
     u8 slot = data_DllBattle_000D90A0[at].slot;
     void* move = f_DllBattle_0005ADD4(who, slot);
     u8 now;
@@ -132,8 +132,8 @@ extern "C" void f_DllBattle_00099B24(Unk_MoveMenu* me, u32 at) {
 
 //! DllBattle:0x0009DD44 f_DllBattle_0009DD44 set=fpreg
 extern "C" void f_DllBattle_0009DD44(Unk_MoveMenu* me, u32 at) {
-    Unk_BattlePokemon* who = Who(me);
-    who->Get0();
+    BattlePokemon* who = Who(me);
+    who->GetSavedPokemon();
     u8 slot = data_DllBattle_000D9528[at].slot;
     f_DllBattle_0005ADD4(who, slot);
     u8 now;
@@ -161,8 +161,8 @@ extern "C" void f_DllBattle_0009DD44(Unk_MoveMenu* me, u32 at) {
 
 //! DllBattle:0x00099980 f_DllBattle_00099980 set=fpreg
 extern "C" void f_DllBattle_00099980(Unk_MoveMenu* me, u32 at) {
-    Unk_BattlePokemon* who = Who(me);
-    who->Get0();
+    BattlePokemon* who = Who(me);
+    who->GetSavedPokemon();
     u8 slot = data_DllBattle_000D90A0[at].slot;
     f_DllBattle_0005ADD4(who, slot);
     u8 now;

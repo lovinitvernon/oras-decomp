@@ -4,12 +4,12 @@
 
 extern "C" {
 extern const u8 data_DllBattle_000DB290[];
-void f_DllBattle_0009022C(Unk_BattlePokemon* pokemon);
+void f_DllBattle_0009022C(BattlePokemon* pokemon);
 u32 f_DllBattle_00022F90(Unk_Flow* flow);
-void f_DllBattle_0006A280(Unk_Flow* flow, Unk_BattlePokemon* pokemon, u32 text);
+void f_DllBattle_0006A280(Unk_Flow* flow, BattlePokemon* pokemon, u32 text);
 }
 
-static Unk_BattlePokemon* Get(Unk_Field* field, u8 pokemon) {
+static BattlePokemon* Get(Unk_Field* field, u8 pokemon) {
     if (pokemon >= 0x18) {
         f_DllBattle_000003A8(0, 0, 0);
     }
@@ -21,13 +21,13 @@ static Unk_BattlePokemon* Get(Unk_Field* field, u8 pokemon) {
 
 //! DllBattle:0x0001D92C f_DllBattle_0001D92C set=fpreg
 extern "C" u32 f_DllBattle_0001D92C(Unk_Flow* flow, u8 first, u8 second, Unk_Text* text, u8* result) {
-    Unk_BattlePokemon* one = Get(flow->field, first);
-    Unk_BattlePokemon* two = Get(flow->field, second);
+    BattlePokemon* one = Get(flow->field, first);
+    BattlePokemon* two = Get(flow->field, second);
     return f_DllBattle_0001FBD4(flow, one, two, text, result);
 }
 
-static bool IsUp(Unk_BattlePokemon* pokemon) {
-    return f_DllBattle_0007A934(pokemon, 13) != 0;
+static bool IsUp(BattlePokemon* pokemon) {
+    return f_DllBattle_0007A934(pokemon, VALUE_HEALTH) != 0;
 }
 
 struct Unk_R1E340 : Unk_RequestHead {
@@ -39,12 +39,12 @@ struct Unk_R1E340 : Unk_RequestHead {
 
 //! DllBattle:0x0001E340 f_DllBattle_0001E340 set=fpreg
 extern "C" u32 f_DllBattle_0001E340(Unk_Flow* flow, Unk_R1E340* request) {
-    Unk_BattlePokemon* user = 0;
+    BattlePokemon* user = 0;
     if (request->unk_7 != 0x1F) {
         user = Get(flow->field, request->unk_7);
     }
     if (f_DllBattle_00072018(flow->places, request->unk_6) != 10) {
-        Unk_BattlePokemon* target = Get(flow->field, request->unk_6);
+        BattlePokemon* target = Get(flow->field, request->unk_6);
         if (IsUp(target) && f_DllBattle_00069C34(flow, target, user, request->unk_4) != 0) {
             if (request->text.type != 0) {
                 f_DllBattle_00071934(flow, &request->text);
@@ -75,7 +75,7 @@ static u8 Roll(u8 most) {
 }
 
 //! DllBattle:0x0001F0C4 f_DllBattle_0001F0C4 set=fpreg
-extern "C" void f_DllBattle_0001F0C4(Unk_Flow* flow, Unk_BattlePokemon* user, u16 move, Unk_Hits* hits, u32 kind) {
+extern "C" void f_DllBattle_0001F0C4(Unk_Flow* flow, BattlePokemon* user, u16 move, Unk_Hits* hits, u32 kind) {
     u8 most = f_DllBattle_000004A0(move, 8);
     u8 count;
     if (most <= 1) {
@@ -119,11 +119,11 @@ extern "C" void f_DllBattle_0001F0C4(Unk_Flow* flow, Unk_BattlePokemon* user, u1
 }
 
 //! DllBattle:0x00024528 f_DllBattle_00024528
-extern "C" u32 f_DllBattle_00024528(Unk_Flow* flow, Unk_BattlePokemon* user, Unk_BattlePokemon* target, u16 move) {
+extern "C" u32 f_DllBattle_00024528(Unk_Flow* flow, BattlePokemon* user, BattlePokemon* target, u16 move) {
     u32 sure = f_DllBattle_000004A8(move, 13);
     f_DllBattle_000718D0();
-    f_DllBattle_0007180C(3, user->unk_19);
-    f_DllBattle_0007180C(4, target->unk_19);
+    f_DllBattle_0007180C(3, user->id);
+    f_DllBattle_0007180C(4, target->id);
     f_DllBattle_0007180C(0x12, move);
     f_DllBattle_00071748(0x53, sure);
     f_DllBattle_000716F0(flow, 5);
@@ -132,7 +132,7 @@ extern "C" u32 f_DllBattle_00024528(Unk_Flow* flow, Unk_BattlePokemon* user, Unk
     return done;
 }
 
-static void AddEffect(Unk_Flow* flow, Unk_BattlePokemon* user, Unk_BattlePokemon* target, const u16* move) {
+static void AddEffect(Unk_Flow* flow, BattlePokemon* user, BattlePokemon* target, const u16* move) {
     Unk_Condition more;
     u32 condition = f_DllBattle_00065250(flow, *move, user, target, &more);
     if (condition != 0 && IsUp(target)) {
@@ -141,8 +141,8 @@ static void AddEffect(Unk_Flow* flow, Unk_BattlePokemon* user, Unk_BattlePokemon
 }
 
 //! DllBattle:0x00025700 f_DllBattle_00025700 set=fpreg
-extern "C" void f_DllBattle_00025700(Unk_Flow* flow, const u16* move, Unk_BattlePokemon* user,
-                                     Unk_BattlePokemon* target, u32 amount, u32 decoy) {
+extern "C" void f_DllBattle_00025700(Unk_Flow* flow, const u16* move, BattlePokemon* user,
+                                     BattlePokemon* target, u32 amount, u32 decoy) {
     switch (f_DllBattle_00000858(*move)) {
         case 7:
             f_DllBattle_000653C0(flow, move, user, user);
@@ -178,7 +178,7 @@ extern "C" u32 f_DllBattle_00025F9C(Unk_Flow* flow, u8 user, u8 target, u32 perc
 }
 
 //! DllBattle:0x00065118 f_DllBattle_00065118 set=fpreg
-extern "C" u32 f_DllBattle_00065118(Unk_Flow* flow, Unk_BattlePokemon* user, Unk_BattlePokemon* target, u8 kind,
+extern "C" u32 f_DllBattle_00065118(Unk_Flow* flow, BattlePokemon* user, BattlePokemon* target, u8 kind,
                                     u32 against) {
     f_DllBattle_000718D0();
     f_DllBattle_0007180C(3, user->Id());
@@ -229,8 +229,8 @@ static void Clear(Unk_ShortText* text) {
 }
 
 //! DllBattle:0x00067C90 f_DllBattle_00067C90 set=fpreg
-extern "C" u32 f_DllBattle_00067C90(Unk_Flow* flow, const Unk_HitInfo* hit, u32 event, Unk_BattlePokemon* user,
-                                    Unk_BattlePokemon* target, const u8* effects, Unk_ShortText* text, u8* quiet) {
+extern "C" u32 f_DllBattle_00067C90(Unk_Flow* flow, const Unk_HitInfo* hit, u32 event, BattlePokemon* user,
+                                    BattlePokemon* target, const u8* effects, Unk_ShortText* text, u8* quiet) {
     u8 effect = EffectOn(effects, target->Id());
     Clear(text);
     f_DllBattle_000718D0();
@@ -256,7 +256,7 @@ static void Tell(Unk_Flow* flow, u32 text, u32 pokemon) {
     f_DllBattle_0007132C(flow->queue, 0x6A, text, pokemon, 0xFFFF0000);
 }
 
-static bool Misses(Unk_Flow* flow, Unk_BattlePokemon* user, Unk_BattlePokemon* target, s8* tell) {
+static bool Misses(Unk_Flow* flow, BattlePokemon* user, BattlePokemon* target, s8* tell) {
     bool misses = false;
     u8 kind = f_DllBattle_0007A85C(target);
     if (kind != 18) {
@@ -277,10 +277,10 @@ static bool Misses(Unk_Flow* flow, Unk_BattlePokemon* user, Unk_BattlePokemon* t
 }
 
 //! DllBattle:0x00069694 f_DllBattle_00069694 set=fpreg
-extern "C" void f_DllBattle_00069694(Unk_Flow* flow, const Unk_HitInfo* hit, Unk_BattlePokemon* user,
+extern "C" void f_DllBattle_00069694(Unk_Flow* flow, const Unk_HitInfo* hit, BattlePokemon* user,
                                      Unk_Targets* list) {
     list->at = 0;
-    Unk_BattlePokemon* pokemon;
+    BattlePokemon* pokemon;
     while ((pokemon = list->Next()) != 0) {
         if (f_DllBattle_0006B824(flow, user, pokemon) == 0) {
             s8 tell = 1;
@@ -295,7 +295,7 @@ extern "C" void f_DllBattle_00069694(Unk_Flow* flow, const Unk_HitInfo* hit, Unk
 }
 
 //! DllBattle:0x0006C9AC f_DllBattle_0006C9AC set=fpreg
-extern "C" u32 f_DllBattle_0006C9AC(Unk_Flow* flow, Unk_BattlePokemon* pokemon, u32 quiet) {
+extern "C" u32 f_DllBattle_0006C9AC(Unk_Flow* flow, BattlePokemon* pokemon, u32 quiet) {
     if (quiet == 0) {
         u32 count = f_DllBattle_00022F90(flow);
         if (count != 0) {
@@ -326,10 +326,10 @@ static u32 Scale(u32 value, u32 ratio) {
 }
 
 //! DllBattle:0x0006D414 f_DllBattle_0006D414
-extern "C" u16 f_DllBattle_0006D414(Unk_Flow* flow, Unk_BattlePokemon* pokemon, u32 turned) {
-    u32 speed = f_DllBattle_0007A934(pokemon, 12);
+extern "C" u16 f_DllBattle_0006D414(Unk_Flow* flow, BattlePokemon* pokemon, u32 turned) {
+    u32 speed = f_DllBattle_0007A934(pokemon, VALUE_SPEED);
     f_DllBattle_000718D0();
-    f_DllBattle_0007180C(2, pokemon->unk_19);
+    f_DllBattle_0007180C(2, pokemon->id);
     f_DllBattle_0007180C(0x30, speed);
     f_DllBattle_0007126C(0x53, 1);
     f_DllBattle_0007126C(0x4B, 0);

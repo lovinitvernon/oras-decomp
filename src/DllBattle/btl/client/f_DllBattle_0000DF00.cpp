@@ -3,7 +3,7 @@
 
 // Commands and stages of a battle, and small reads of its pokemon (names are guesses).
 
-static Unk_BattlePokemon* Get(Unk_Field* field, u8 id) {
+static BattlePokemon* Get(Unk_Field* field, u8 id) {
     if (id >= 0x18) {
         f_DllBattle_000003A8(0, 0, 0);
     }
@@ -22,8 +22,8 @@ static void ClearBit(u8* bits, u32 at) {
 
 //! DllBattle:0x0000DF00 f_DllBattle_0000DF00 set=fpreg
 extern "C" bool f_DllBattle_0000DF00(Unk_Commander* me, u32* step, const u32* args) {
-    Unk_BattlePokemon* pokemon = Get(me->field, args[0]);
+    BattlePokemon* pokemon = Get(me->field, args[0]);
     u8 at = args[1];
-    ClearBit(pokemon->flags169, at);
+    ClearBit(pokemon->stateFlags, at);
     return true;
 }

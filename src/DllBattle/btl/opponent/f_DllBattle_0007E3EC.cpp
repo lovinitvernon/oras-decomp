@@ -10,14 +10,14 @@ struct Unk_Thinker {
 };
 
 extern "C" u8 f_DllBattle_00062210(Unk_Thinker*, u32);
-u32 f_DllBattle_0007A934(Unk_BattlePokemon* pokemon, u32 value);
+u32 f_DllBattle_0007A934(BattlePokemon* pokemon, u32 value);
 
-static Unk_BattlePokemon* Who(Unk_Thinker* me, u32 kind) {
+static BattlePokemon* Who(Unk_Thinker* me, u32 kind) {
     u32 id = f_DllBattle_00062210(me, kind);
     return f_DllBattle_00076BF0(me->field, id);
 }
 
 //! DllBattle:0x0007E3EC f_DllBattle_0007E3EC
 extern "C" u32 f_DllBattle_0007E3EC(Unk_Thinker* me, const s32* args) {
-    return f_DllBattle_0007A934(Who(me, args[0]), 0x11);
+    return f_DllBattle_0007A934(Who(me, args[0]), VALUE_WORKING_ABILITY);
 }

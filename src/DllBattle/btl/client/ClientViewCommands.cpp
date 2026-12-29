@@ -5,7 +5,7 @@
 // Always true. Several functions of the game have this body; which one the game calls here is a guess.
 extern "C" u32 f_DllBattle_0000F9EC(Unk_View* view, u32 shown);
 
-static Unk_BattlePokemon* Get(Unk_Field* field, u8 id) {
+static BattlePokemon* Get(Unk_Field* field, u8 id) {
     if (id >= 0x18) {
         f_DllBattle_000003A8(0, 0, 0);
     }
@@ -111,8 +111,8 @@ static u32 ShownOf(Unk_PlayRule* rule, Unk_Field* field, u8 id) {
 extern "C" bool f_DllBattle_00008378(Unk_Commander* me, u32* step, const u32* args) {
     switch (*step) {
         case 0: {
-            Unk_BattlePokemon* user = Get(me->field, args[0]);
-            Unk_BattlePokemon* target = Get(me->field, args[1]);
+            BattlePokemon* user = Get(me->field, args[0]);
+            BattlePokemon* target = Get(me->field, args[1]);
             u32 first = ShownOf(me->rule, me->field, args[0]);
             u32 second = ShownOf(me->rule, me->field, args[1]);
             f_DllBattle_0002A6B0(user, target);
@@ -132,7 +132,7 @@ extern "C" bool f_DllBattle_00008378(Unk_Commander* me, u32* step, const u32* ar
 //! DllBattle:0x000084E4 f_DllBattle_000084E4 set=fpreg
 extern "C" bool f_DllBattle_000084E4(Unk_Commander* me, u32* step, const u32* args) {
     u8 id = args[0];
-    Unk_BattlePokemon* pokemon = Get(me->field, id);
+    BattlePokemon* pokemon = Get(me->field, id);
     u32 shown = ShownOf(me->rule, me->field, id);
     bool seen = shown != 0xFF && f_DllBattle_0000F9EC(me->view, shown);
     switch (*step) {

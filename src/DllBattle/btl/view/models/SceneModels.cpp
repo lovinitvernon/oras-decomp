@@ -88,7 +88,7 @@ struct Unk_Inside_5CC30 {
 
 struct Unk_Slot_5CC30 {
     u8 unk_0[0xC];
-    Unk_BattlePokemon* a;
+    BattlePokemon* a;
     u8 unk_10[0x25];
     u8 on;
     u8 unk_36[6];

@@ -17,7 +17,7 @@ u8 f_DllBattle_0007AB50(void* rule, u8 side);
 
 //! DllBattle:0x0004E870 f_DllBattle_0004E870 set=fpreg
 extern "C" void f_DllBattle_0004E870(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, u8 form, u32 flag) {
-    if (f_DllBattle_00058C4C(flow, pokemon)->unk_153 != form) {
+    if (f_DllBattle_00058C4C(flow, pokemon)->form != form) {
         Unk_RequestBytesText* request = static_cast<Unk_RequestBytesText*>(f_DllBattle_0006FCC0(flow, 0x3A, pokemon));
         request->unk_0_23 = flag;
         request->unk_5 = form;
@@ -65,7 +65,7 @@ extern "C" void f_DllBattle_0004F328(Unk_Flow* flow, u8 pokemon, u8 other) {
     flow->seen->Add(pokemon, other, position);
 }
 
-static Unk_BattlePokemon* Get(Unk_Field* field, u8 pokemon) {
+static BattlePokemon* Get(Unk_Field* field, u8 pokemon) {
     if (pokemon >= 0x18) {
         f_DllBattle_000003A8(0, 0, 0);
     }
@@ -75,13 +75,13 @@ static Unk_BattlePokemon* Get(Unk_Field* field, u8 pokemon) {
     return field->pokemon[pokemon];
 }
 
-static bool Reaches(Unk_Flow* flow, Unk_BattlePokemon* user, u32 a) {
+static bool Reaches(Unk_Flow* flow, BattlePokemon* user, u32 a) {
     return !flow->rules->Has(2) && f_DllBattle_0006AF1C(flow, user, a) != 0;
 }
 
 //! DllBattle:0x0004FE60 f_DllBattle_0004FE60 set=fpreg
 extern "C" u32 f_DllBattle_0004FE60(Unk_Flow* flow, u8 pokemon) {
-    Unk_BattlePokemon* user = Get(flow->field, pokemon);
+    BattlePokemon* user = Get(flow->field, pokemon);
     return Reaches(flow, user, 1);
 }
 
@@ -105,16 +105,16 @@ extern "C" u32 f_DllBattle_000508BC(Unk_EventFactor* factor, Unk_Flow* flow, u8 
 
 //! DllBattle:0x0005066C f_DllBattle_0005066C
 extern "C" u32 f_DllBattle_0005066C(Unk_Flow* flow, u8 pokemon, u32 share) {
-    Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
-    if (f_DllBattle_0007A934(user, 17) == 0x52 && share > 2) {
+    BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+    if (f_DllBattle_0007A934(user, VALUE_WORKING_ABILITY) == 0x52 && share > 2) {
         share /= 2;
     }
     if (share == 0) {
         f_DllBattle_000003A8(0, 0, 0);
         share = 1;
     }
-    if (f_DllBattle_0007A934(user, 14) > 1) {
-        u32 health = f_DllBattle_0007A934(user, 13);
+    if (f_DllBattle_0007A934(user, VALUE_MAX_HEALTH) > 1) {
+        u32 health = f_DllBattle_0007A934(user, VALUE_HEALTH);
         if (health <= f_DllBattle_00050060(user, share)) {
             return 1;
         }

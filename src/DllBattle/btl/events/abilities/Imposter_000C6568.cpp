@@ -13,8 +13,8 @@ extern "C" void f_DllBattle_000C6568(Unk_EventFactor* factor, Unk_Flow* flow, u8
         return;
     }
     u8 across = Across(flow, pokemon);
-    Unk_BattlePokemon* other = f_DllBattle_00058C4C(flow, across);
-    Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+    BattlePokemon* other = f_DllBattle_00058C4C(flow, across);
+    BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
     if (f_DllBattle_00063DCC(user) != 0 || f_DllBattle_00063DCC(other) != 0) {
         return;
     }

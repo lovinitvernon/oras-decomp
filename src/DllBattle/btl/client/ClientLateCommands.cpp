@@ -12,7 +12,7 @@ struct Unk_YesAsker {
 
 extern "C" {
 extern const u16 data_DllBattle_000DC636[];
-void f_DllBattle_0002AFB0(Unk_BattlePokemon*, Unk_BattleMove*, u32, u32, u32);
+void f_DllBattle_0002AFB0(BattlePokemon*, Unk_BattleMove*, u32, u32, u32);
 void f_DllBattle_0003ED30(Unk_View*, u32, u32, u32);
 bool f_DllBattle_0003F748(Unk_View*);
 void f_DllBattle_0004723C(Unk_View*, u32, u32);
@@ -103,7 +103,7 @@ extern "C" bool f_DllBattle_0000F67C(Unk_Commander* me, u32* step, const u32* ar
     return false;
 }
 
-static Unk_BattlePokemon* Get(Unk_Field* field, u8 id) {
+static BattlePokemon* Get(Unk_Field* field, u8 id) {
     if (id >= 0x18) {
         f_DllBattle_000003A8(0, 0, 0);
     }
@@ -162,7 +162,7 @@ extern "C" bool f_DllBattle_0000F414(Unk_Commander* me, u32* step, const u32* ar
 
 //! DllBattle:0x0000FDB4 f_DllBattle_0000FDB4
 extern "C" bool f_DllBattle_0000FDB4(Unk_Commander* me, u32* step, const u32* args) {
-    Unk_BattlePokemon* pokemon = Get(me->field, args[0]);
+    BattlePokemon* pokemon = Get(me->field, args[0]);
     u16 move = args[4];
     u8 slot = args[1];
     u8 points = args[2];
@@ -205,8 +205,8 @@ extern "C" bool f_DllBattle_00010344(Unk_Commander* me, u32* step, const u32* ar
 
 //! DllBattle:0x0001045C f_DllBattle_0001045C
 extern "C" bool f_DllBattle_0001045C(Unk_Commander* me, u32* step, const u32* args) {
-    Unk_BattlePokemon* pokemon = Get(me->field, args[0]);
-    pokemon->unk_14 = 0;
+    BattlePokemon* pokemon = Get(me->field, args[0]);
+    pokemon->usedItem = 0;
     return true;
 }
 
@@ -217,9 +217,9 @@ extern "C" bool f_DllBattle_000104B8(Unk_Commander* me, u32* step, const u32* ar
     switch (*step) {
         case 0:
             if (tells) {
-                Unk_BattlePokemon* pokemon = f_DllBattle_00076BF0(me->field, place);
+                BattlePokemon* pokemon = f_DllBattle_00076BF0(me->field, place);
                 f_DllBattle_0007A520(me->text, 1, 0x44);
-                f_DllBattle_0007A4E8(me->text, pokemon->unk_19);
+                f_DllBattle_0007A4E8(me->text, pokemon->id);
                 f_DllBattle_0007A56C(me->view, me->text);
                 *step = 1;
             } else {

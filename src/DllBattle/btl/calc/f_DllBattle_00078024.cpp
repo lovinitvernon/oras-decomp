@@ -1,13 +1,8 @@
 // file: src/DllBattle/btl/calc/f_DllBattle_00078024.cpp
+#include "DllBattle/BattlePokemon.h"
 #include "types.h"
 
 // The names of the types and fields are guesses.
-struct Mon
-{
-    u8 unk_00[0x19];
-    u8 slot;
-};
-
 struct Style
 {
     u8 unk_00;
@@ -71,9 +66,9 @@ static bool HasType(void* who, u32 type)
 
 extern "C" u32 f_DllBattle_00078024(Rule* rule, void* field, void* mon, u16 move)
 {
-    Mon* user = static_cast<Mon*>(mon);
+    BattlePokemon* user = static_cast<BattlePokemon*>(mon);
     u8 style = rule->style->kind;
-    u32 place = f_DllBattle_0007969C(rule, field, user->slot);
+    u32 place = f_DllBattle_0007969C(rule, field, user->id);
     u8 kind = f_DllBattle_000004A0(move, 27);
     if (move == 174)
     {
@@ -82,7 +77,7 @@ extern "C" u32 f_DllBattle_00078024(Rule* rule, void* field, void* mon, u16 move
 
     if (style == 4)
     {
-        u8 side = Opposite(f_DllBattle_0007A770(user->slot) & 1);
+        u8 side = Opposite(f_DllBattle_0007A770(user->id) & 1);
         if (CountSide(rule, side) == 1)
         {
             style = 0;

@@ -62,7 +62,7 @@ extern "C" void f_DllBattle_000BE0C0(Unk_EventFactor* factor, Unk_Flow* flow, u8
         return;
     }
     f_DllBattle_00058C4C(flow, pokemon);
-    Unk_BattlePokemon* target = f_DllBattle_00058C4C(flow, static_cast<u8>(f_DllBattle_00071668(4)));
+    BattlePokemon* target = f_DllBattle_00058C4C(flow, static_cast<u8>(f_DllBattle_00071668(4)));
     s32 speed = f_DllBattle_0004F918(flow, pokemon);
     s32 ratio = f_DllBattle_00000A58(speed, f_DllBattle_0004F918(flow, f_DllBattle_0007CA20(target)));
     u32 power;
@@ -85,7 +85,7 @@ extern "C" void f_DllBattle_000BE6BC(Unk_EventFactor* factor, Unk_Flow* flow, u8
     if (f_DllBattle_00071668(3) != pokemon) {
         return;
     }
-    Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+    BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
     u32 last = f_DllBattle_00050738(user);
     u32 move = factor->GetSubId();
     if (last == move) {
@@ -151,11 +151,11 @@ extern "C" void f_DllBattle_000C39EC(Unk_EventFactor* factor, Unk_Flow* flow, u8
     if (f_DllBattle_00071668(2) != pokemon) {
         return;
     }
-    u32 item = f_DllBattle_00058C4C(flow, pokemon)->Get12();
+    u32 item = f_DllBattle_00058C4C(flow, pokemon)->GetItem();
     if (item != 0 && f_DllBattle_00050EB0(item, 6) != 0 && f_DllBattle_0004F4E8(flow, pokemon) != 0) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
-        u16 species = user->Get0C();
-        u16 held = user->Get12();
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        u16 species = user->GetSpecies();
+        u16 held = user->GetItem();
         if (f_DllBattle_00058B78(flow, species, held) == 0) {
             return;
         }

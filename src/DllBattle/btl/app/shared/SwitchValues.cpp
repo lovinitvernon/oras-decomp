@@ -1,3 +1,4 @@
+#include "DllBattle/BattlePokemon.h"
 #include "types.h"
 
 // Small functions that choose by one `switch`. All names are guesses.
@@ -14,11 +15,6 @@ void f_DllBattle_0004FE34(u32, u32);
 struct Unk_HolderF0 {
     u8 unk_0[0xF0];
     void* unk_F0;
-};
-
-struct Unk_Ranks {
-    u8 unk_0[0x104];
-    s8 ranks[7];
 };
 
 //! DllBattle:0x000D2F6C f_DllBattle_000D2F6C
@@ -95,29 +91,29 @@ extern "C" u32 f_DllBattle_000D31B0(const Unk_HolderF0* object) {
 }
 
 //! DllBattle:0x000778FC f_DllBattle_000778FC
-extern "C" void f_DllBattle_000778FC(Unk_Ranks* object, u32 kind, u32 value) {
+extern "C" void f_DllBattle_000778FC(BattlePokemon* object, u32 kind, u32 value) {
     s8* rank;
     switch (kind) {
     case 1:
-        rank = &object->ranks[0];
+        rank = &object->stages[0];
         break;
     case 2:
-        rank = &object->ranks[1];
+        rank = &object->stages[1];
         break;
     case 3:
-        rank = &object->ranks[2];
+        rank = &object->stages[2];
         break;
     case 4:
-        rank = &object->ranks[3];
+        rank = &object->stages[3];
         break;
     case 5:
-        rank = &object->ranks[4];
+        rank = &object->stages[4];
         break;
     case 6:
-        rank = &object->ranks[5];
+        rank = &object->stages[5];
         break;
     case 7:
-        rank = &object->ranks[6];
+        rank = &object->stages[6];
         break;
     case 0:
         default:

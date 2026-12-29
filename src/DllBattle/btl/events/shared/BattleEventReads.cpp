@@ -41,7 +41,7 @@ extern "C" u32 f_DllBattle_0004E7BC(u16 move) {
     return move == 0x122;
 }
 
-static Unk_BattlePokemon* Get(Unk_Field* field, u32 id) {
+static BattlePokemon* Get(Unk_Field* field, u32 id) {
     if (id >= 0x18) {
         f_DllBattle_000003A8(0, 0, 0);
     }
@@ -53,14 +53,15 @@ static Unk_BattlePokemon* Get(Unk_Field* field, u32 id) {
 
 //! DllBattle:0x0004EE28 f_DllBattle_0004EE28 set=fpreg
 extern "C" u32 f_DllBattle_0004EE28(Unk_Flow* flow, u8 id) {
-    Unk_BattlePokemon* pokemon = Get(flow->field, id);
-    if (f_DllBattle_0007A934(pokemon, 0x11) == 0x67 || pokemon->conditions[0x13].kind != 0) {
+    BattlePokemon* pokemon = Get(flow->field, id);
+    if (f_DllBattle_0007A934(pokemon, VALUE_WORKING_ABILITY) == 0x67 ||
+        pokemon->conditions[CONDITION_EMBARGO].kind != 0) {
         return 0;
     }
     if (flow->rules->Has(7)) {
         return 0;
     }
-    return Get(flow->field, id)->unk_12;
+    return Get(flow->field, id)->item;
 }
 
 static u32 Scale(u32 value, u32 factor) {
@@ -72,7 +73,7 @@ static u32 Scale(u32 value, u32 factor) {
     return whole;
 }
 
-static u32 Factor(Unk_Flow* flow, Unk_BattlePokemon* pokemon) {
+static u32 Factor(Unk_Flow* flow, BattlePokemon* pokemon) {
     f_DllBattle_000718D0();
     f_DllBattle_0007180C(2, pokemon->Id());
     f_DllBattle_0006D9E0(0x36, 0x1000, 0x19A, 0x20000);
@@ -84,9 +85,9 @@ static u32 Factor(Unk_Flow* flow, Unk_BattlePokemon* pokemon) {
 
 //! DllBattle:0x0004F918 f_DllBattle_0004F918 set=fpreg
 extern "C" s32 f_DllBattle_0004F918(Unk_Flow* flow, u32 id) {
-    Unk_BattlePokemon* pokemon = Get(flow->field, id);
+    BattlePokemon* pokemon = Get(flow->field, id);
     u32 factor = Factor(flow, pokemon);
-    u32 weight = Scale(pokemon->unk_150, factor);
+    u32 weight = Scale(pokemon->weight, factor);
     if (weight == 0) {
         weight = 1;
     }
@@ -95,7 +96,7 @@ extern "C" s32 f_DllBattle_0004F918(Unk_Flow* flow, u32 id) {
 
 //! DllBattle:0x0004FF6C f_DllBattle_0004FF6C
 extern "C" u32 f_DllBattle_0004FF6C(Unk_Flow* flow, u8 id) {
-    Unk_BattlePokemon* pokemon = Get(flow->field, id);
+    BattlePokemon* pokemon = Get(flow->field, id);
     if (pokemon->counters[4] != 0 && static_cast<u8>(pokemon->counters[4] - 1) < 0x18) {
         return 1;
     }
@@ -137,9 +138,9 @@ extern "C" void f_DllBattle_00050EC8(Unk_EventFactor* factor, u32 at, u32 value)
 }
 
 //! DllBattle:0x000510C0 f_DllBattle_000510C0 set=fpreg
-extern "C" u8 f_DllBattle_000510C0(Unk_BattlePokemon* pokemon, u8 slot) {
-    if (slot >= pokemon->unk_152) {
+extern "C" u8 f_DllBattle_000510C0(BattlePokemon* pokemon, u8 slot) {
+    if (slot >= pokemon->moveCount) {
         f_DllBattle_000003A8(0, 0, 0);
     }
-    return pokemon->moves[slot].now.unk_3 - pokemon->moves[slot].now.points;
+    return pokemon->moves[slot].now.maxPoints - pokemon->moves[slot].now.points;
 }

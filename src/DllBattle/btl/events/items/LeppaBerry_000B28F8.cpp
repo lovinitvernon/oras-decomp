@@ -5,7 +5,7 @@
 // Battle event handlers (guesses, from the values and requests they use).
 
 static u8 Empty(Unk_Flow* flow, u8 pokemon) {
-    Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+    BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
     u32 count = user->GetMoveCount();
     for (u32 i = 0; i < count; i++) {
         if (f_DllBattle_00056714(user, i) == 0) {

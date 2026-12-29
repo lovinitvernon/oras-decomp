@@ -6,7 +6,7 @@
 
 //! DllBattle:0x000CC830 f_DllBattle_000CC830
 static u32 Ability(Unk_Flow* flow, u8 pokemon) {
-    return f_DllBattle_00058C4C(flow, pokemon)->unk_C;
+    return f_DllBattle_00058C4C(flow, pokemon)->species;
 }
 static bool IsSunny(Unk_Flow* flow) {
     return f_DllBattle_0004F9EC(f_DllBattle_0004FD94(flow));

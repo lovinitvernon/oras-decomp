@@ -103,7 +103,7 @@ struct Unk_ViewModel {
     virtual void v56();
     virtual void v57();
     virtual void v58();
-    virtual void v59(Unk_BattlePokemon* pokemon);
+    virtual void v59(BattlePokemon* pokemon);
     virtual void v60();
     virtual void v61();
     virtual void v62();
@@ -238,7 +238,7 @@ struct Unk_ViewGauge {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void v3(Unk_BattlePokemon* pokemon);
+    virtual void v3(BattlePokemon* pokemon);
     virtual void v4(u32 shown);
     virtual void v5();
     virtual bool v6();
@@ -246,7 +246,7 @@ struct Unk_ViewGauge {
 
     Unk_View* view;
     u8 pad_8[0x4];
-    Unk_BattlePokemon* pokemon;
+    BattlePokemon* pokemon;
     u8 unk_10;
     u8 pad_11[0x24];
     u8 unk_35;
@@ -553,7 +553,7 @@ struct Unk_View {
     virtual void v13();
     virtual void v14();
     virtual Unk_ViewOwner* v15();
-    virtual Unk_BattlePokemon* PokemonAt(u32 pokemon);
+    virtual BattlePokemon* PokemonAt(u32 pokemon);
     virtual Unk_Party* PartyOf();
     virtual void v18();
     virtual void v19();

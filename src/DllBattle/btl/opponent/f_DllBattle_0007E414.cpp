@@ -10,7 +10,7 @@ struct Unk_Thinker {
     u8 unk_C[0xC];
     u8 mode;
     u8 unk_19[3];
-    Unk_BattlePokemon* pair[2];  // its own and the other one
+    BattlePokemon* pair[2];  // its own and the other one
     u8 unk_24[0x9E];
     u8 firstId;
     u8 secondId;
@@ -24,7 +24,7 @@ u32 f_DllBattle_00062210(Unk_Thinker* me, u32 kind);
 }
 
 // the pokemon a check asks about
-static Unk_BattlePokemon* Who(Unk_Thinker* me, u32 kind) {
+static BattlePokemon* Who(Unk_Thinker* me, u32 kind) {
     u32 id = f_DllBattle_00062210(me, kind);
     return f_DllBattle_00076BF0(me->field, id);
 }
@@ -35,13 +35,13 @@ static bool HasBit2(const u8* bits, u8 bit) {
     return (bits[at] & mask) != 0;
 }
 
-static bool Flag(const Unk_BattlePokemon* pokemon, u8 bit) {
-    return HasBit2(pokemon->flags169, bit);
+static bool Flag(const BattlePokemon* pokemon, u8 bit) {
+    return HasBit2(pokemon->stateFlags, bit);
 }
 
 //! DllBattle:0x0007E414 f_DllBattle_0007E414 set=fpreg
 extern "C" u32 f_DllBattle_0007E414(Unk_Thinker* me, const s32* args) {
     const s32* now = args;
-    const Unk_BattlePokemon* pokemon = Who(me, now[0]);
+    const BattlePokemon* pokemon = Who(me, now[0]);
     return Flag(pokemon, now[1]) ^ 1;
 }

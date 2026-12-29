@@ -76,7 +76,7 @@ extern "C" bool f_DllBattle_0000B050(Unk_Commander* me, u32* step, const u32* ar
     return false;
 }
 
-static Unk_BattlePokemon* Get(Unk_Field* field, u8 id) {
+static BattlePokemon* Get(Unk_Field* field, u8 id) {
     if (id >= 0x18) {
         f_DllBattle_000003A8(0, 0, 0);
     }
@@ -86,9 +86,9 @@ static Unk_BattlePokemon* Get(Unk_Field* field, u8 id) {
     return field->pokemon[id];
 }
 
-static void Change(Unk_BattlePokemon* pokemon, u8 form) {
+static void Change(BattlePokemon* pokemon, u8 form) {
     f_DllBattle_00076C38(pokemon, 0);
-    void* data = pokemon->unk_0;
+    void* data = pokemon->savedPokemon;
     f_DllBattle_00000478(data, form);
     f_DllBattle_0007A234(pokemon, data, 1, 1);
 }
@@ -98,8 +98,8 @@ extern "C" bool f_DllBattle_0000C128(Unk_Commander* me, u32* step, const u32* ar
     switch (*step) {
         case 0: {
             u32 shown = f_DllBattle_00078E88(me->rule, f_DllBattle_0007969C(me->rule, me->field, args[0]));
-            Unk_BattlePokemon* pokemon = Get(me->field, args[0]);
-            if (pokemon->unk_C == 0x17E || pokemon->unk_C == 0x17F) {
+            BattlePokemon* pokemon = Get(me->field, args[0]);
+            if (pokemon->species == 0x17E || pokemon->species == 0x17F) {
                 Change(pokemon, args[1]);
             } else {
                 f_DllBattle_000763F4(pokemon, static_cast<u8>(args[1]));
@@ -170,9 +170,9 @@ extern "C" bool f_DllBattle_0000CE18(Unk_Commander* me, u32* step, const u32* ar
     return false;
 }
 
-static void Leave(Unk_BattlePokemon* pokemon) {
-    pokemon->unk_1B_6 = 0;
-    pokemon->unk_4 = 0;
+static void Leave(BattlePokemon* pokemon) {
+    pokemon->hasIllusion = 0;
+    pokemon->illusionPokemon = 0;
 }
 
 //! DllBattle:0x0000CE64 f_DllBattle_0000CE64 set=fpreg
@@ -181,7 +181,7 @@ extern "C" bool f_DllBattle_0000CE64(Unk_Commander* me, u32* step, const u32* ar
         case 0: {
             u8 id = args[0];
             u8 place = f_DllBattle_0007969C(me->rule, me->field, id);
-            Unk_BattlePokemon* pokemon = Get(me->field, id);
+            BattlePokemon* pokemon = Get(me->field, id);
             bool skips = me->Skips();
             Leave(pokemon);
             f_DllBattle_0004238C(me->view, place, skips);

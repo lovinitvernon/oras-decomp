@@ -22,8 +22,8 @@ extern const Unk_ButtonD9528 data_DllBattle_000D9528[];
 extern "C" bool f_DllBattle_000549A4(Unk_MovePanel* panel, u32 index) {
     bool usable = f_DllBattle_000016D0(panel->unk_FC);
     if ((index == 0 || index == 1 || index == 2 || index == 3) && usable) {
-        Unk_BattlePokemon* user = f_DllBattle_00061A04(panel->Client()->v0(), panel->unk_DA);
-        user->Get0();
+        BattlePokemon* user = f_DllBattle_00061A04(panel->Client()->v0(), panel->unk_DA);
+        user->GetSavedPokemon();
         u8 slot = data_DllBattle_000D9528[index].unk_0;
         if (user->GetMoveCount() <= slot) {
             usable = false;
@@ -38,8 +38,8 @@ extern "C" bool f_DllBattle_000549A4(Unk_MovePanel* panel, u32 index) {
 extern "C" bool f_DllBattle_0005619C(Unk_MovePanel* panel, u32 index) {
     bool usable = f_DllBattle_000016D0(panel->unk_FC);
     if ((index == 0 || index == 1 || index == 2 || index == 3) && usable) {
-        Unk_BattlePokemon* user = f_DllBattle_00061A04(panel->Client()->v0(), panel->unk_DA);
-        user->Get0();
+        BattlePokemon* user = f_DllBattle_00061A04(panel->Client()->v0(), panel->unk_DA);
+        user->GetSavedPokemon();
         u8 slot = data_DllBattle_000D90A0[index].unk_0;
         if (user->GetMoveCount() <= slot) {
             usable = false;

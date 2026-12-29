@@ -10,10 +10,10 @@ struct Unk_PosFiles {
 struct Unk_PosParams {
     u8 enabled[3];
     u8 unk_3;
-    Unk_BattlePokemon* user;
-    Unk_BattlePokemon* first;
-    Unk_BattlePokemon* second;
-    Unk_BattlePokemon* third;
+    BattlePokemon* user;
+    BattlePokemon* first;
+    BattlePokemon* second;
+    BattlePokemon* third;
 };
 extern "C" {
 extern Unk_PosFiles data_DllBattle_00104BC8;
@@ -29,7 +29,7 @@ namespace app {
 class PosSelect3;
 }
 }
-extern "C" void f_DllBattle_00057768(btl::app::PosSelect3* panel, u32 place, Unk_BattlePokemon* pokemon);
+extern "C" void f_DllBattle_00057768(btl::app::PosSelect3* panel, u32 place, BattlePokemon* pokemon);
 namespace btl {
 namespace app {
 class PosSelect3 {
@@ -48,7 +48,7 @@ public:
 };
 static void ShowQuestion(PosSelect3* me) {
     void* text;
-    void* data = me->m_params.user->Get0();
+    void* data = me->m_params.user->GetSavedPokemon();
     void* strings = data_DllBattle_00104BC8.strings;
     void* out;
     text = f_DllBattle_00001618(me->m_texts, 0);
@@ -77,8 +77,8 @@ static void ShowGender(PosSelect3* me, void* strings, u32 gender) {
         break;
     }
 }
-static void ShowUser(PosSelect3* me, Unk_BattlePokemon* user) {
-    void* data = user->Get0();
+static void ShowUser(PosSelect3* me, BattlePokemon* user) {
+    void* data = user->GetSavedPokemon();
     void* text = f_DllBattle_00001618(me->m_texts, 0);
     f_DllBattle_00000A00(data, text);
     f_DllBattle_00001658(me->m_texts, me->m_layout, 4, text);
@@ -89,7 +89,7 @@ void PosSelect3::vf6(const Unk_PosParams* params) {
     SetParams(*params);
     ShowQuestion(this);
     ShowUser(this, m_params.user);
-    Unk_BattlePokemon* first = m_params.first;
+    BattlePokemon* first = m_params.first;
     SetText(this, 0x63, data_DllBattle_00104BC8.strings, 0x4E);
     if (first != 0) {
         f_DllBattle_00057768(this, 1, first);
@@ -99,7 +99,7 @@ void PosSelect3::vf6(const Unk_PosParams* params) {
     } else {
         f_DllBattle_00001600(m_buttons, 0, true);
     }
-    Unk_BattlePokemon* second = m_params.second;
+    BattlePokemon* second = m_params.second;
     SetText(this, 0x6C, data_DllBattle_00104BC8.strings, 0x4D);
     if (second != 0) {
         f_DllBattle_00057768(this, 2, second);
@@ -109,7 +109,7 @@ void PosSelect3::vf6(const Unk_PosParams* params) {
     } else {
         f_DllBattle_00001600(m_buttons, 2, true);
     }
-    Unk_BattlePokemon* third = m_params.third;
+    BattlePokemon* third = m_params.third;
     SetText(this, 0x6A, data_DllBattle_00104BC8.strings, 0x4F);
     if (third != 0) {
         f_DllBattle_00057768(this, 3, third);

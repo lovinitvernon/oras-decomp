@@ -2,7 +2,7 @@
 #include "types.h"
 
 // The panel with the details of one of a pokemon's moves. All names are guesses.
-struct Unk_BattlePokemon;
+struct BattlePokemon;
 
 struct Unk_MoveInfoPanel {
     virtual void v0();
@@ -17,7 +17,7 @@ struct Unk_MoveInfoPanel {
     u8 unk_20[8];
     u32 unk_28;
     u8 unk_2C[0xa8];
-    Unk_BattlePokemon* unk_D4;
+    BattlePokemon* unk_D4;
     u8 unk_D8;  // the move's slot
     u8 unk_D9[7];
     void* unk_E0;  // the layout
@@ -50,13 +50,13 @@ u32 f_DllBattle_00000508(void* sheets, u32 index);
 void f_DllBattle_00064AAC(void* pane, u32, const t_DllBattle_00001668& color);
 void f_DllBattle_000016B8(void* tools, void* layout, u32 pane, void* strings, u32 id);
 u32 f_DllBattle_000004A0(u32 move, u32);
-u16 f_DllBattle_00056AF4(Unk_BattlePokemon* pokemon, u32 slot);
+u16 f_DllBattle_00056AF4(BattlePokemon* pokemon, u32 slot);
 u8 f_DllBattle_00000440(u32 move);
 void f_DllBattle_00001650(u32 move, void* text);
 u32 f_DllBattle_00001730(u32 move);
 u32 f_DllBattle_00001738(u32 move);
-u32 f_DllBattle_00056F24(Unk_BattlePokemon* pokemon, u32 slot);
-u32 f_DllBattle_00056F68(Unk_BattlePokemon* pokemon, u32 slot);
+u32 f_DllBattle_00056F24(BattlePokemon* pokemon, u32 slot);
+u32 f_DllBattle_00056F68(BattlePokemon* pokemon, u32 slot);
 extern const Unk_KindNames data_DllBattle_000DB1DC;
 extern Unk_BattleStrings data_DllBattle_00104BC8;
 }
@@ -89,7 +89,7 @@ static void ShowAccuracy(Unk_MoveInfoPanel* panel, u32 move) {
 }
 
 static void ShowPoints(Unk_MoveInfoPanel* panel, u8 slot) {
-    Unk_BattlePokemon* user = panel->unk_D4;
+    BattlePokemon* user = panel->unk_D4;
     u8 now = f_DllBattle_00056F68(user, slot);
     u8 max = f_DllBattle_00056F24(user, slot) + now;
     panel->ShowNumber(panel->unk_E0, 0x1A, now, 2, 1, 1);
@@ -114,7 +114,7 @@ static void ShowType(Unk_MoveInfoPanel* panel, u32 kind) {
 }
 
 extern "C" void f_DllBattle_000A3EFC(Unk_MoveInfoPanel* panel) {
-    Unk_BattlePokemon* user = panel->unk_D4;
+    BattlePokemon* user = panel->unk_D4;
     u8 index = panel->unk_D8;
     u16 move = f_DllBattle_00056AF4(user, index);
     ShowName(panel, move);

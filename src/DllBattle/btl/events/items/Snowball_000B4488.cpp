@@ -1,5 +1,6 @@
 // file: src/DllBattle/btl/events/items/Snowball_000B4488.cpp
 // Item: Snowball
+#include "DllBattle/BattlePokemon.h"
 #include "types.h"
 
 // Pieces of the battle. All names are guesses.
@@ -18,8 +19,8 @@ extern "C" {
 u32 f_DllBattle_00071668(u32 label);
 void f_DllBattle_000508A8(Unk_EventFactor*);
 void f_DllBattle_00050884(Unk_Flow*, u32, u32);
-void* f_DllBattle_00058C4C(Unk_Flow*, u32);
-u32 f_DllBattle_00078818(void*, u32, u32);
+BattlePokemon* f_DllBattle_00058C4C(Unk_Flow*, u32);
+u32 f_DllBattle_00078818(BattlePokemon*, u32, u32);
 }
 
 //! DllBattle:0x000B4488 f_DllBattle_000B4488

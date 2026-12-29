@@ -9,9 +9,9 @@ struct Unk_Started {
 
 extern "C" {
 u16 f_DllBattle_00077808(Unk_Condition time);
-bool f_DllBattle_000762EC(Unk_Commander* me, u32 type, Unk_BattlePokemon* target);
-bool f_DllBattle_00076E3C(Unk_Commander* me, Unk_BattlePokemon* pokemon, u32 a);
-bool f_DllBattle_00079B78(Unk_Commander* me, Unk_BattlePokemon* pokemon, u32 move, u32 a);
+bool f_DllBattle_000762EC(Unk_Commander* me, u32 type, BattlePokemon* target);
+bool f_DllBattle_00076E3C(Unk_Commander* me, BattlePokemon* pokemon, u32 a);
+bool f_DllBattle_00079B78(Unk_Commander* me, BattlePokemon* pokemon, u32 move, u32 a);
 }
 
 static Unk_Condition Time(u32 raw) {
@@ -119,7 +119,7 @@ static void Swap(Unk_Party* party, u32 a, u32 b) {
     if (b >= party->count) {
         f_DllBattle_000003A8(0, 0, 0);
     }
-    Unk_BattlePokemon* first = party->pokemon[a];
+    BattlePokemon* first = party->pokemon[a];
     party->pokemon[a] = party->pokemon[b];
     party->pokemon[b] = first;
 }
@@ -151,9 +151,9 @@ extern "C" bool f_DllBattle_00008244(Unk_Commander* me, u32* step, const u32* ar
 }
 
 //! DllBattle:0x0000CC50 f_DllBattle_0000CC50 set=fpreg
-extern "C" bool f_DllBattle_0000CC50(Unk_Commander* me, Unk_BattlePokemon* user, Unk_BattlePokemon* target) {
-    if (user->conditions[0x1B].kind != 0) {
-        u16 move = f_DllBattle_00077808(user->conditions[0x1B]);
+extern "C" bool f_DllBattle_0000CC50(Unk_Commander* me, BattlePokemon* user, BattlePokemon* target) {
+    if (user->conditions[CONDITION_CHOICE_ITEM].kind != 0) {
+        u16 move = f_DllBattle_00077808(user->conditions[CONDITION_CHOICE_ITEM]);
         if (move != 0) {
             if (!f_DllBattle_00000438(move)) {
                 if (f_DllBattle_000003E0(me->random, 2) == 0) {
@@ -179,8 +179,8 @@ extern "C" bool f_DllBattle_0000CC50(Unk_Commander* me, Unk_BattlePokemon* user,
     return false;
 }
 
-static bool HasMove(const Unk_BattlePokemon* pokemon, u8 i) {
-    if (i < pokemon->unk_152) {
+static bool HasMove(const BattlePokemon* pokemon, u8 i) {
+    if (i < pokemon->moveCount) {
         return pokemon->moves[i].now.points != 0;
     }
     f_DllBattle_000003A8(0, 0, 0);
@@ -188,9 +188,9 @@ static bool HasMove(const Unk_BattlePokemon* pokemon, u8 i) {
 }
 
 //! DllBattle:0x0000E0B4 f_DllBattle_0000E0B4 set=fpreg
-extern "C" u32 f_DllBattle_0000E0B4(Unk_Commander* me, Unk_BattlePokemon* pokemon, u8* usable) {
+extern "C" u32 f_DllBattle_0000E0B4(Unk_Commander* me, BattlePokemon* pokemon, u8* usable) {
     u32 first = 4;
-    u8 count = pokemon->unk_152;
+    u8 count = pokemon->moveCount;
     u8 i;
     for (i = 0; i < count; i++) {
         if (HasMove(pokemon, i)) {

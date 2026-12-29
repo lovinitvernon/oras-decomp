@@ -16,13 +16,13 @@ struct Unk_Aim {
 
 extern "C" {
 extern const Unk_Near data_DllBattle_000DBEA8[];
-Unk_BattlePokemon* f_DllBattle_00062408(Unk_Aim* me, Unk_Flow* flow, Unk_BattlePokemon* target, Unk_BattlePokemon* user,
+BattlePokemon* f_DllBattle_00062408(Unk_Aim* me, Unk_Flow* flow, BattlePokemon* target, BattlePokemon* user,
                                         const Unk_HitInfo* hit);
-Unk_BattlePokemon* f_DllBattle_000624E0(Unk_Aim* me, Unk_Flow* flow, u8 place, u8 i);
-void f_DllBattle_0006F3F4(Unk_Targets* list, Unk_BattlePokemon* pokemon);
+BattlePokemon* f_DllBattle_000624E0(Unk_Aim* me, Unk_Flow* flow, u8 place, u8 i);
+void f_DllBattle_0006F3F4(Unk_Targets* list, BattlePokemon* pokemon);
 }
 
-static Unk_BattlePokemon* Of(Unk_Field* field, u32 id) {
+static BattlePokemon* Of(Unk_Field* field, u32 id) {
     if (id >= 0x18) {
         f_DllBattle_000003A8(0, 0, 0);
     }
@@ -32,7 +32,7 @@ static Unk_BattlePokemon* Of(Unk_Field* field, u32 id) {
     return field->pokemon[id];
 }
 // The move 0xAE is aimed anew when the place is its user's own or none.
-static u32 AimOf(Unk_Flow* flow, const Unk_HitInfo* hit, Unk_BattlePokemon* user, u32 place, u32 own) {
+static u32 AimOf(Unk_Flow* flow, const Unk_HitInfo* hit, BattlePokemon* user, u32 place, u32 own) {
     if (hit->move == 0xAE) {
         if (hit->power == 0) {
             if (own == place || place == 10) {
@@ -53,11 +53,11 @@ static u8 PlaceOf(u8 own, u8 i) {
     }
     return 1 + i * 2;
 }
-static Unk_BattlePokemon* PokemonAt(Unk_Flow* flow, u32 place) {
+static BattlePokemon* PokemonAt(Unk_Flow* flow, u32 place) {
     return f_DllBattle_00076BF0(flow->field, place);
 }
 //! DllBattle:0x00030D48 f_DllBattle_00030D48 set=fpreg
-extern "C" u32 f_DllBattle_00030D48(Unk_Aim* me, Unk_Flow* flow, Unk_BattlePokemon* user, u32 b, const Unk_HitInfo* hit,
+extern "C" u32 f_DllBattle_00030D48(Unk_Aim* me, Unk_Flow* flow, BattlePokemon* user, u32 b, const Unk_HitInfo* hit,
                                     u32 who, Unk_Targets* list) {
     u8 own = f_DllBattle_0007969C(flow->rule, flow->field, user->Id());
     if (own >= 6) {
@@ -65,7 +65,7 @@ extern "C" u32 f_DllBattle_00030D48(Unk_Aim* me, Unk_Flow* flow, Unk_BattlePokem
     }
     const Unk_Near* row = &data_DllBattle_000DBEA8[own];
     u32 place = AimOf(flow, hit, user, b, own);
-    Unk_BattlePokemon* target;
+    BattlePokemon* target;
     switch (hit->power) {
         case 0:
         case 3:
@@ -116,8 +116,8 @@ extern "C" u32 f_DllBattle_00030D48(Unk_Aim* me, Unk_Flow* flow, Unk_BattlePokem
             }
             return 1;
         case 1: {
-            Unk_BattlePokemon* other = f_DllBattle_00076BF0(flow->field, place);
-            if (other == 0 || f_DllBattle_0007A934(other, 0xD) == 0) {
+            BattlePokemon* other = f_DllBattle_00076BF0(flow->field, place);
+            if (other == 0 || f_DllBattle_0007A934(other, VALUE_HEALTH) == 0) {
                 other = user;
             }
             f_DllBattle_0006F3F4(list, other);

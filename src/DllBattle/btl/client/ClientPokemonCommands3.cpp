@@ -1,3 +1,4 @@
+#include "DllBattle/BattlePokemon.h"
 #include "types.h"
 
 // What a client of the battle does with the commands of the server: stand-ins, counters and the weather
@@ -5,7 +6,6 @@
 
 struct Unk_List;
 struct Unk_Client;
-struct Unk_Poke;
 struct Unk_All;
 struct Unk_Sky;
 struct Unk_Row;
@@ -36,16 +36,9 @@ struct Unk_Client {
     Unk_List said;
 };
 
-struct Unk_Poke {
-    u8 unk_0[0x16D];
-    u8 counts[5];
-    u8 unk_172[0x96];
-    u16 standIn;
-};
-
 struct Unk_All {
     u8 unk_0[0x84];
-    Unk_Poke* list[0x18];
+    BattlePokemon* list[0x18];
 };
 
 struct Unk_Sky {
@@ -81,7 +74,7 @@ void f_DllBattle_0003EE2C(void*, u32);
 bool f_DllBattle_00045784(void*);
 void f_DllBattle_00051104(void*);
 void* f_DllBattle_00075D34(u32, u32);
-void f_DllBattle_00076190(void*, u32);
+void f_DllBattle_00076190(BattlePokemon*, u32);
 void f_DllBattle_000788E8(void*, u32, u32);
 bool f_DllBattle_0007B274(void*);
 }
@@ -92,7 +85,7 @@ extern "C" u32 f_DllBattle_000056D0(Unk_Client* me, u32 a, const u32* args) {
     return 1;
 }
 
-static Unk_Poke* PokemonOf(Unk_All* all, u8 id) {
+static BattlePokemon* PokemonOf(Unk_All* all, u8 id) {
     if (id >= 0x18) {
         f_DllBattle_000003A8(0, 0, 0);
     }
@@ -102,11 +95,11 @@ static Unk_Poke* PokemonOf(Unk_All* all, u8 id) {
     return all->list[id];
 }
 
-static void Put(Unk_Poke* poke, u16 to) {
-    if (poke->standIn != 0) {
+static void Put(BattlePokemon* poke, u16 to) {
+    if (poke->substituteHealth != 0) {
         f_DllBattle_000003A8(0, 0, 0);
     }
-    poke->standIn = to;
+    poke->substituteHealth = to;
     f_DllBattle_00076190(poke, 8);
 }
 
@@ -118,15 +111,15 @@ extern "C" u32 f_DllBattle_0000EDC4(Unk_Client* me, u32 a, const u32* args) {
 
 //! DllBattle:0x0000EE54 f_DllBattle_0000EE54
 extern "C" u32 f_DllBattle_0000EE54(Unk_Client* me, u32 a, const u32* args) {
-    PokemonOf(me->all, args[0])->standIn = 0;
+    PokemonOf(me->all, args[0])->substituteHealth = 0;
     return 1;
 }
 
-static void SetCounter(Unk_Poke* poke, u8 which, u8 to) {
+static void SetCounter(BattlePokemon* poke, u8 which, u8 to) {
     if (which >= 5) {
         f_DllBattle_000003A8(0, 0, 0);
     }
-    poke->counts[which] = to;
+    poke->counters[which] = to;
 }
 
 //! DllBattle:0x0000EEB4 f_DllBattle_0000EEB4

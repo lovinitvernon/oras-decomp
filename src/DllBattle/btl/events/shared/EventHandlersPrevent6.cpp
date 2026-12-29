@@ -55,7 +55,7 @@ extern "C" void f_DllBattle_000C3B78(Unk_EventFactor* factor, Unk_Flow* flow, u8
         }
         u8* list = reinterpret_cast<u8*>(work);
         if (f_DllBattle_0004FB5C(flow, position, list) != 0) {
-            Unk_BattlePokemon* other = f_DllBattle_00058C4C(flow, list[0]);
+            BattlePokemon* other = f_DllBattle_00058C4C(flow, list[0]);
             u8 target = list[0];
             Unk_Action action;
             if (f_DllBattle_00050754(other, 3) == 0 && f_DllBattle_0004F6B4(flow, target, &action) != 0 &&

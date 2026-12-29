@@ -1,13 +1,13 @@
 // file: src/DllBattle/btl/flow/f_DllBattle_0006BA9C.cpp
+#include "DllBattle/BattlePokemon.h"
 #include "types.h"
 // Swaps the pokemon in front of two partners. Names are guesses.
-struct Unk_Mon { void* data; u8 pad_4[0x15]; u8 place; };
-struct Unk_Party { Unk_Mon* mons[6]; u8 count; };
+struct Unk_Party { BattlePokemon* mons[6]; u8 count; };
 extern "C" {
 void f_DllBattle_000003A8(u32, u32, u32);
 u32 f_DllBattle_00079794(const Unk_Party*);
 u32 f_DllBattle_00000850(void*, u32);
-u32 f_DllBattle_0007A934(Unk_Mon*, u32);
+u32 f_DllBattle_0007A934(BattlePokemon*, u32);
 u8 f_DllBattle_00072018(void*, u8);
 u8 f_DllBattle_00077F28(void*, u8);
 u32 f_DllBattle_00071F78(void* queue, u8 kind, ...);
@@ -39,13 +39,13 @@ static u8 Other(u8 who) {
     who &= 1;
     return who ^ 1;
 }
-static bool IsFront(Unk_Mon* mon) { return f_DllBattle_0007A934(mon, 13) != 0; }
-static bool IsReady(Unk_Mon* const& mon) {
-    return !f_DllBattle_00000850(mon->data, 2) && IsFront(mon);
+static bool IsFront(BattlePokemon* mon) { return f_DllBattle_0007A934(mon, VALUE_HEALTH) != 0; }
+static bool IsReady(BattlePokemon* const& mon) {
+    return !f_DllBattle_00000850(mon->savedPokemon, 2) && IsFront(mon);
 }
-static Unk_Mon* FindReady(const Unk_Party* party) {
+static BattlePokemon* FindReady(const Unk_Party* party) {
     for (s32 i = 0; i < party->count; i++) {
-        Unk_Mon* mon = party->mons[i];
+        BattlePokemon* mon = party->mons[i];
         if (IsReady(mon)) {
             return party->mons[i];
         }
@@ -68,10 +68,10 @@ extern "C" void f_DllBattle_0006BA9C(Unk_Self* me) {
     if (f_DllBattle_00079794(first) != 1 || f_DllBattle_00079794(second) != 1) {
         return;
     }
-    Unk_Mon* a = FindReady(first);
-    Unk_Mon* b = FindReady(second);
-    u8 placeA = a->place;
-    u8 placeB = b->place;
+    BattlePokemon* a = FindReady(first);
+    BattlePokemon* b = FindReady(second);
+    u8 placeA = a->id;
+    u8 placeB = b->id;
     u8 slotA = f_DllBattle_00072018(me->order, placeA);
     u8 slotB = f_DllBattle_00072018(me->order, placeB);
     if (slotA == 10 || slotB == 10) {

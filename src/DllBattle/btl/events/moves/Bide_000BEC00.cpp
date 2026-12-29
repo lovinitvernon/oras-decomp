@@ -4,12 +4,12 @@
 
 //! DllBattle:0x000BEC00 f_DllBattle_000BEC00 set=fpreg
 static u8 Target(Unk_Flow* flow, u8 pokemon) {
-    Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+    BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
     for (u32 i = 0; i < 3; i++) {
         if (f_DllBattle_000D226C(user, i) != 0) {
-            Unk_Hit hit;
+            BattleHit hit;
             f_DllBattle_0004FA00(user, static_cast<u8>(i), 0, &hit);
-            u8 target = hit.unk_5;
+            u8 target = hit.attacker;
             if (f_DllBattle_00050AB4(flow, target) == 10) {
                 u8 list[6];
                 u8 count = f_DllBattle_0004FB5C(flow, f_DllBattle_00079690(flow, pokemon) | 0x100, list);

@@ -21,8 +21,8 @@ extern "C" void f_DllBattle_000B7FB4(Unk_EventFactor* factor, Unk_Flow* flow, u8
         u32 count = f_DllBattle_00071668(5);
         for (u32 i = 0; i < count; i++) {
             u8 target = f_DllBattle_00071668(static_cast<u8>(i + 6));
-            Unk_BattlePokemon* other = f_DllBattle_00058C4C(flow, target);
-            if (f_DllBattle_00063DCC(other) == 0 && f_DllBattle_0005BCEC(other, 3) != 0) {
+            BattlePokemon* other = f_DllBattle_00058C4C(flow, target);
+            if (f_DllBattle_00063DCC(other) == 0 && f_DllBattle_0005BCEC(other, CONDITION_FREEZE) != 0) {
                 Unk_RequestCure* request = static_cast<Unk_RequestCure*>(f_DllBattle_0006FCC0(flow, 0xA, pokemon));
                 request->unk_4 = 3;
                 request->unk_5 = target;
@@ -78,7 +78,7 @@ extern "C" void f_DllBattle_000C041C(Unk_EventFactor* factor, Unk_Flow* flow, u8
 extern "C" void f_DllBattle_000C2D44(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
         u8 target = f_DllBattle_00071668(6);
-        if (target != 0x1F && f_DllBattle_0005BCEC(f_DllBattle_00058C4C(flow, target), 1) != 0) {
+        if (target != 0x1F && f_DllBattle_0005BCEC(f_DllBattle_00058C4C(flow, target), CONDITION_PARALYSIS) != 0) {
             Unk_RequestCure* request = static_cast<Unk_RequestCure*>(f_DllBattle_0006FCC0(flow, 0xA, pokemon));
             request->unk_5 = target;
             request->unk_11 = 1;
@@ -92,7 +92,7 @@ extern "C" void f_DllBattle_000C2D44(Unk_EventFactor* factor, Unk_Flow* flow, u8
 extern "C" void f_DllBattle_000C5258(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
         u8 target = f_DllBattle_00071668(6);
-        if (f_DllBattle_0005BCEC(f_DllBattle_00058C4C(flow, target), 2) != 0) {
+        if (f_DllBattle_0005BCEC(f_DllBattle_00058C4C(flow, target), CONDITION_SLEEP) != 0) {
             Unk_RequestCure* request = static_cast<Unk_RequestCure*>(f_DllBattle_0006FCC0(flow, 0xA, pokemon));
             request->unk_5 = target;
             request->unk_11 = 1;

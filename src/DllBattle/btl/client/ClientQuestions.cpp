@@ -31,7 +31,7 @@ struct Unk_ClientLike {
 
 extern "C" {
 extern const Unk_Near data_DllBattle_000DBEA8[];
-u32 f_DllBattle_00076EF4(Unk_ClientLike* client, Unk_BattlePokemon* pokemon, Unk_BattlePokemon* target, u32 level);
+u32 f_DllBattle_00076EF4(Unk_ClientLike* client, BattlePokemon* pokemon, BattlePokemon* target, u32 level);
 }
 
 static void Answer(Unk_Asker* me, const void* data, u32 size) {
@@ -103,8 +103,8 @@ extern "C" u32 f_DllBattle_0006D13C(u32 first, u32 second) {
     return 0;
 }
 
-static bool IsUp(Unk_BattlePokemon* pokemon) {
-    return f_DllBattle_0007A934(pokemon, 13) != 0;
+static bool IsUp(BattlePokemon* pokemon) {
+    return f_DllBattle_0007A934(pokemon, VALUE_HEALTH) != 0;
 }
 
 //! DllBattle:0x00076850 f_DllBattle_00076850 set=fpreg
@@ -138,7 +138,7 @@ static bool Chosen(const Unk_ClientLike* client, u8 index) {
 }
 
 //! DllBattle:0x00076E3C f_DllBattle_00076E3C set=fpreg
-extern "C" bool f_DllBattle_00076E3C(Unk_ClientLike* client, Unk_BattlePokemon* target, u32 level) {
+extern "C" bool f_DllBattle_00076E3C(Unk_ClientLike* client, BattlePokemon* target, u32 level) {
     u32 count = client->party->count;
     u32 first = FirstOf(client);
     for (u32 i = first; i < count; i++) {

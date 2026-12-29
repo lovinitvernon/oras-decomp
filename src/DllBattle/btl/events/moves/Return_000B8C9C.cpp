@@ -15,6 +15,7 @@ static u32 PowerOf(u32 liking) {
 //! DllBattle:0x000B8C9C f_DllBattle_000B8C9C
 extern "C" void f_DllBattle_000B8C9C(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
-        f_DllBattle_0006B618(0x31, PowerOf(f_DllBattle_00001ED0(f_DllBattle_00058C4C(flow, pokemon)->Get0())));
+        f_DllBattle_0006B618(0x31,
+                             PowerOf(f_DllBattle_00001ED0(f_DllBattle_00058C4C(flow, pokemon)->GetSavedPokemon())));
     }
 }

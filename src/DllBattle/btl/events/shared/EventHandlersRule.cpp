@@ -16,8 +16,8 @@ static u8 Kind(u8 pokemon, u8 type) {
 }
 
 static bool IsForm(Unk_Flow* flow, u8 pokemon) {
-    Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
-    if (user->Get0C() == 0x1A5) {
+    BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+    if (user->GetSpecies() == 0x1A5) {
         return true;
     }
     return false;
@@ -42,7 +42,7 @@ extern "C" void f_DllBattle_000B5754(Unk_EventFactor* factor, Unk_Flow* flow, u8
             break;
     }
     Unk_RequestDamage* request = static_cast<Unk_RequestDamage*>(f_DllBattle_0006FCC0(flow, 6, 0x1F));
-    Unk_BattlePokemon* other = f_DllBattle_00058C4C(flow, user);
+    BattlePokemon* other = f_DllBattle_00058C4C(flow, user);
     request->unk_6 = user;
     request->unk_4 = f_DllBattle_00051230(other, share);
     f_DllBattle_00051210(&request->text, 2, 0x356);
@@ -55,8 +55,8 @@ extern "C" void f_DllBattle_000B7D68(Unk_EventFactor* factor, Unk_Flow* flow, u8
     if (f_DllBattle_00071668(2) != pokemon) {
         return;
     }
-    Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
-    if (f_DllBattle_0005BCEC(user, 2) == 0) {
+    BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+    if (f_DllBattle_0005BCEC(user, CONDITION_SLEEP) == 0) {
         return;
     }
     u8 moves = user->GetMoveCount();

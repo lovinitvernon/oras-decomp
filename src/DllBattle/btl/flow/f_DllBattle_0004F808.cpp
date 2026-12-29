@@ -4,7 +4,7 @@
 // Commands and stages of a battle, and small reads of its pokemon (names are guesses).
 
 static bool IsOther(const Unk_Flow* flow, u32 i, u32 pokemon) {
-    return flow->orders[i].pokemon->unk_19 != pokemon;
+    return flow->orders[i].pokemon->id != pokemon;
 }
 
 static bool IsDone(const Unk_Flow* flow, u32 i) {

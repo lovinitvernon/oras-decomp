@@ -25,7 +25,7 @@ public:
     virtual void Vf13();
     virtual void Vf14();
     virtual void Vf15();
-    virtual Unk_BattlePokemon* Vf16(u32);
+    virtual BattlePokemon* Vf16(u32);
     virtual void Vf17();
     virtual void Vf18();
     virtual void Vf19();
@@ -110,7 +110,7 @@ public:
 
 extern "C" {
 void f_DllBattle_00064200(void*, u32, u32, u32);
-u32 f_DllBattle_00077DCC(Unk_Flow*, Unk_BattlePokemon*);
+u32 f_DllBattle_00077DCC(Unk_Flow*, BattlePokemon*);
 }
 
 //! DllBattle:0x00064100 f_DllBattle_00064100
@@ -121,7 +121,7 @@ extern "C" void f_DllBattle_00064100(Unk_Scene* scene, bool first) {
     } else {
         place = scene->Vf35(scene->Vf33(0), 0);
     }
-    Unk_BattlePokemon* pokemon = scene->Vf16(place);
+    BattlePokemon* pokemon = scene->Vf16(place);
     if (scene->Vf90()) {
         f_DllBattle_00064200(scene->unk_190->unk_8FC, 0xC, 1, f_DllBattle_0007CA20(pokemon));
         return;

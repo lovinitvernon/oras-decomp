@@ -13,7 +13,7 @@ struct Unk_WwList : Unk_Menu {
     u8 unk_E4[0x4];
     void* buttons_E8;
     u8 unk_EC[0x8];
-    Unk_BattlePokemon* pokemon_F4;
+    BattlePokemon* pokemon_F4;
     u16 last_F8;
 };
 struct Unk_WwSlot {
@@ -37,7 +37,7 @@ extern "C" void f_DllBattle_0009848C(Unk_WwList* me, const Unk_WwPair* asked) {
     f_DllBattle_00056C8C(me);
     f_DllBattle_00056E98(me);
     for (u8 i = 0; i < 5; i++) {
-        void* data = me->pokemon_F4->Get0();
+        void* data = me->pokemon_F4->GetSavedPokemon();
         u32 move;
         if (i == 4) {
             move = me->last_F8;

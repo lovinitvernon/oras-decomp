@@ -52,8 +52,8 @@ static bool Suits(u32 kind, u16 item) {
 }
 
 //! DllBattle:0x000762EC f_DllBattle_000762EC
-extern "C" bool f_DllBattle_000762EC(Unk_Asker* me, u32 kind, Unk_BattlePokemon* target) {
-    u8 item = f_DllBattle_0007A934(target, 0x11);
+extern "C" bool f_DllBattle_000762EC(Unk_Asker* me, u32 kind, BattlePokemon* target) {
+    u8 item = f_DllBattle_0007A934(target, VALUE_WORKING_ABILITY);
     u8 side = f_DllBattle_0007A770(target->Id());
     if (me->side != side && ((side + 2) & 3) != me->side) {
         if (IsKnown(target->Id()) == 0) {

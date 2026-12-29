@@ -1,13 +1,12 @@
 // file: src/DllBattle/btl/flow/f_DllBattle_0006DBB8.cpp
+#include "DllBattle/BattlePokemon.h"
 #include "types.h"
 //! DllBattle:0x0006DBB8 f_DllBattle_0006DBB8 set=fpreg
 // Swaps two pokemon of one player's party. Struct names are guesses.
-struct Unk_Mon {
-    u8 pad_0[0x166]; u8 flags[3]; };
 struct Unk_Party {
-    Unk_Mon* mons[6];
+    BattlePokemon* mons[6];
     u8 count;
-    Unk_Mon* Get(u8 at) const {
+    BattlePokemon* Get(u8 at) const {
         if (at < count) {
             return mons[at];
         }
@@ -17,7 +16,7 @@ struct Unk_Party {
 extern "C" {
 void f_DllBattle_000003A8(u32, u32, u32);
 u32 f_DllBattle_00071F78(void* queue, u8 kind, ...);
-u32 f_DllBattle_0007A934(Unk_Mon* mon, u32 value);
+u32 f_DllBattle_0007A934(BattlePokemon* mon, u32 value);
 }
 struct Unk_Parties {
     u32 unk_0;
@@ -83,8 +82,8 @@ static void SetBit(u8* bits, u32 at) {
     bit = at & 7;
     bits[byte] |= 1 << bit;
 }
-static void Mark(Unk_Mon* mon, u8 at) { SetBit(mon->flags, at); }
-static void See(Unk_Mon* const& mon) { if (f_DllBattle_0007A934(mon, 13) != 0) { Mark(mon, 12); } }
+static void Mark(BattlePokemon* mon, u8 at) { SetBit(mon->turnFlags, at); }
+static void See(BattlePokemon* const& mon) { if (f_DllBattle_0007A934(mon, VALUE_HEALTH) != 0) { Mark(mon, 12); } }
 static void SwapMons(Unk_Party* party, u8 first, u8 second) {
     if (first >= party->count) {
         f_DllBattle_000003A8(0, 0, 0);
@@ -92,7 +91,7 @@ static void SwapMons(Unk_Party* party, u8 first, u8 second) {
     if (second >= party->count) {
         f_DllBattle_000003A8(0, 0, 0);
     }
-    Unk_Mon* mon = party->mons[first];
+    BattlePokemon* mon = party->mons[first];
     party->mons[first] = party->mons[second];
     party->mons[second] = mon;
 }
@@ -105,8 +104,8 @@ extern "C" void f_DllBattle_0006DBB8(Unk_Self* self, u8 who, u8 first, u8 second
     SwapMons(party, first, second);
     if (!quiet) {
         void* queue = self->queue; f_DllBattle_00071F78(queue, 0x4c, who, from, to);
-        Unk_Mon* a = party->Get(first);
-        Unk_Mon* b = party->Get(second);
+        BattlePokemon* a = party->Get(first);
+        BattlePokemon* b = party->Get(second);
 See(a);
 See(b);
     }

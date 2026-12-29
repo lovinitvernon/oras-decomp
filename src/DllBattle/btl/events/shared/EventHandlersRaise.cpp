@@ -251,7 +251,8 @@ extern "C" void f_DllBattle_000C6384(Unk_EventFactor* factor, Unk_Flow* flow, u8
 
 //! DllBattle:0x000C66B4 f_DllBattle_000C66B4
 extern "C" void f_DllBattle_000C66B4(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
-    if (f_DllBattle_00071668(2) == pokemon && f_DllBattle_00050988(f_DllBattle_00058C4C(flow, pokemon), 0) != 0) {
+    if (f_DllBattle_00071668(2) == pokemon &&
+        f_DllBattle_00050988(f_DllBattle_00058C4C(flow, pokemon), STATE_FLAG_HAD_A_TURN) != 0) {
         Unk_RequestStat* request = static_cast<Unk_RequestStat*>(f_DllBattle_0006FCC0(flow, 0xD, pokemon));
         request->unk_0_23 = 1;
         request->unk_4 = 5;

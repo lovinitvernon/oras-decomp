@@ -1,21 +1,8 @@
 // file: src/DllBattle/btl/opponent/f_DllBattle_000820E0.cpp
+#include "DllBattle/BattlePokemon.h"
 #include "types.h"
 
-// Opponent AI command reading one battler (guessed layouts).
-struct Unk_Mon {
-    void* core;
-    u8 unk_4[0x8];
-    u16 unk_C;
-    u8 unk_E[0x4];
-    u16 unk_12;
-    u8 unk_14[0x14C];
-    u16 unk_160;
-    u8 unk_162[0x7];
-    u8 unk_169;
-    u8 unk_16A[0x2];
-    u8 unk_16C;
-    u8 unk_16D;
-};
+// Opponent AI command reading one Pokemon (names are guesses).
 struct Unk_Thinker {
     void* rule;
     void* flow;
@@ -24,19 +11,19 @@ struct Unk_Thinker {
 
 extern "C" {
 u8 f_DllBattle_00062210(Unk_Thinker*, u32);
-Unk_Mon* f_DllBattle_00076BF0(void*, u32);
+BattlePokemon* f_DllBattle_00076BF0(void*, u32);
 
 }
 
-static Unk_Mon* Who(Unk_Thinker* me, u32 id) {
+static BattlePokemon* Who(Unk_Thinker* me, u32 id) {
     return f_DllBattle_00076BF0(me->field, id);
 }
 
 //! DllBattle:0x000820E0 f_DllBattle_000820E0
 extern "C" u32 f_DllBattle_000820E0(Unk_Thinker* me, const s32* args) {
     u32 id = f_DllBattle_00062210(me, args[0]);
-    Unk_Mon* who = Who(me, id);
-    if (who->unk_169 & 1) {
+    BattlePokemon* who = Who(me, id);
+    if (who->stateFlags[0] & (1 << STATE_FLAG_HAD_A_TURN)) {
         return 1;
     }
     return 0;

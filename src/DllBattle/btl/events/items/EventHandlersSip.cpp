@@ -17,7 +17,7 @@ static u32 ItemParam(Unk_EventFactor* factor, u8 param) {
 //! DllBattle:0x0005051C f_DllBattle_0005051C set=fpreg
 extern "C" void f_DllBattle_0005051C(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work, u32 kind) {
     if (*work == 0 && f_DllBattle_00071668(2) == pokemon) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
         Unk_RequestSip* heal = static_cast<Unk_RequestSip*>(f_DllBattle_0006FCC0(flow, 4, pokemon));
         heal->unk_6 = pokemon;
         heal->unk_4 = f_DllBattle_00051230(user, ItemParam(factor, 3));
@@ -25,7 +25,7 @@ extern "C" void f_DllBattle_0005051C(Unk_EventFactor* factor, Unk_Flow* flow, u8
         f_DllBattle_000511D8(&heal->text, pokemon);
         f_DllBattle_000511D8(&heal->text, factor->GetSubId());
         f_DllBattle_0006D88C(flow, heal);
-        if (f_DllBattle_00001560(user->Get0(), kind) == 2) {
+        if (f_DllBattle_00001560(user->GetSavedPokemon(), kind) == 2) {
             Unk_RequestCondition* request =
                 static_cast<Unk_RequestCondition*>(f_DllBattle_0006FCC0(flow, 0xB, pokemon));
             u32 condition = 6;

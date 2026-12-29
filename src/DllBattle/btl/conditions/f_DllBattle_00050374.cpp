@@ -28,7 +28,7 @@ static Unk_Condition Turns(u8 turns) {
 }
 
 //! DllBattle:0x00050374 f_DllBattle_00050374
-extern "C" void f_DllBattle_00050374(u32 condition, Unk_BattlePokemon* pokemon, Unk_Condition* out) {
+extern "C" void f_DllBattle_00050374(u32 condition, BattlePokemon* pokemon, Unk_Condition* out) {
     if (condition < 6) {
         *out = f_DllBattle_000657BC(static_cast<u8>(condition));
         return;
@@ -39,7 +39,7 @@ extern "C" void f_DllBattle_00050374(u32 condition, Unk_BattlePokemon* pokemon, 
             *out = Always();
             break;
         case 7:
-            *out = With(pokemon->unk_19);
+            *out = With(pokemon->id);
             break;
         case 6:
             *out = Turns(f_DllBattle_000003E0(data_DllBattle_001092B0.random, 4) + 2);

@@ -9,8 +9,8 @@ static bool Full(Unk_Flow* flow, u8 pokemon) {
 }
 
 static bool HasType(Unk_Flow* flow, u8 pokemon) {
-    Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
-    return f_DllBattle_00050988(user, 0) != 0;
+    BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+    return f_DllBattle_00050988(user, STATE_FLAG_HAD_A_TURN) != 0;
 }
 
 //! DllBattle:0x000C4918 f_DllBattle_000C4918

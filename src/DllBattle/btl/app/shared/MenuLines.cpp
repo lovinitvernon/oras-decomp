@@ -52,7 +52,7 @@ struct Unk_MoveMenu {
     u8 unk_24[0xB0];
     u32 waza;
     u8 unk_D8[0x4];
-    const Unk_BattlePokemon* who;
+    const BattlePokemon* who;
     u8 unk_E0[0x8];
     void* pane;
     u8 unk_EC[0xC];
@@ -63,8 +63,8 @@ struct Unk_CommandMenu {
     u8 unk_0[0x4];
     u8 tools[0x1c];
     u8 unk_20[0xB4];
-    const Unk_BattlePokemon* who;
-    const Unk_BattlePokemon* next;
+    const BattlePokemon* who;
+    const BattlePokemon* next;
     u8 what;
     u8 unk_DD[0xB];
     void* pane;
@@ -102,7 +102,7 @@ extern "C" void f_DllBattle_000535EC(Unk_MoveMenu* me, u32 what) {
     u32 file = data_DllBattle_00104BC8.file;
     f_DllBattle_00000188(file, what, text);
     if (what == 0x36) {
-        void* who = me->who->Get0();
+        void* who = me->who->GetSavedPokemon();
         void* more = f_DllBattle_00001618(me->tools, 1);
         f_DllBattle_00000188(file, what, more);
         void* words = data_DllBattle_00104BC8.words;
@@ -128,12 +128,12 @@ extern "C" void f_DllBattle_000970AC(Unk_CommandMenu* me) {
     void* out = f_DllBattle_00001618(me->tools, 1);
     void* words = data_DllBattle_00104BC8.words;
     u32 file = data_DllBattle_00104BC8.file;
-    void* who = me->who->Get0();
+    void* who = me->who->GetSavedPokemon();
     switch (me->what) {
         case 0:
             break;
         case 5:
-            who = me->next->Get0();
+            who = me->next->GetSavedPokemon();
             f_DllBattle_00000188(file, 0x24, text);
             f_DllBattle_000001A0(words, 1, who);
             f_DllBattle_000001A8(words, out, text);

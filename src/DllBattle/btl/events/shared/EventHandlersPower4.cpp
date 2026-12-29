@@ -33,14 +33,14 @@ extern "C" void f_DllBattle_000C22C4(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000C24D4 f_DllBattle_000C24D4
 extern "C" void f_DllBattle_000C24D4(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
-        f_DllBattle_0006B618(0x31, f_DllBattle_00050EB0(f_DllBattle_00058C4C(flow, pokemon)->unk_12, 7));
+        f_DllBattle_0006B618(0x31, f_DllBattle_00050EB0(f_DllBattle_00058C4C(flow, pokemon)->item, 7));
     }
 }
 
 //! DllBattle:0x000C36D4 f_DllBattle_000C36D4
 extern "C" void f_DllBattle_000C36D4(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon &&
-        f_DllBattle_00050988(f_DllBattle_00058C4C(flow, f_DllBattle_00071668(4)), 8) != 0) {
+        f_DllBattle_00050988(f_DllBattle_00058C4C(flow, f_DllBattle_00071668(4)), STATE_FLAG_MINIMIZED) != 0) {
         f_DllBattle_00050DC0(0x36, 0x2000);
     }
 }
@@ -49,7 +49,7 @@ extern "C" void f_DllBattle_000C36D4(Unk_EventFactor* factor, Unk_Flow* flow, u8
 extern "C" void f_DllBattle_000C3728(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
         u8 target = f_DllBattle_00071668(4);
-        if (f_DllBattle_00058C4C(flow, target)->unk_12 != 0 && !f_DllBattle_0004FA98(flow, pokemon, target)) {
+        if (f_DllBattle_00058C4C(flow, target)->item != 0 && !f_DllBattle_0004FA98(flow, pokemon, target)) {
             f_DllBattle_00050DC0(0x32, 0x1800);
         }
     }
@@ -58,7 +58,7 @@ extern "C" void f_DllBattle_000C3728(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000C4270 f_DllBattle_000C4270
 extern "C" void f_DllBattle_000C4270(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
-        f_DllBattle_0006B618(0x31, f_DllBattle_00050EB0(f_DllBattle_00058C4C(flow, pokemon)->unk_12, 6));
+        f_DllBattle_0006B618(0x31, f_DllBattle_00050EB0(f_DllBattle_00058C4C(flow, pokemon)->item, 6));
     }
 }
 
@@ -114,9 +114,9 @@ extern "C" void f_DllBattle_000C577C() {
 //! DllBattle:0x000C60F8 f_DllBattle_000C60F8
 extern "C" void f_DllBattle_000C60F8(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
         u32 share = f_DllBattle_00050060(user, 3);
-        if (f_DllBattle_0007A934(user, 13) <= share && f_DllBattle_00071668(0x16) == 9) {
+        if (f_DllBattle_0007A934(user, VALUE_HEALTH) <= share && f_DllBattle_00071668(0x16) == 9) {
             f_DllBattle_00050DC0(0x36, 0x1800);
         }
     }
@@ -170,8 +170,8 @@ extern "C" void f_DllBattle_000C69A4(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000C6CE0 f_DllBattle_000C6CE0
 extern "C" void f_DllBattle_000C6CE0(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
-        u32 hp = f_DllBattle_0007A934(user, 0xD);
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        u32 hp = f_DllBattle_0007A934(user, VALUE_HEALTH);
         u32 half = f_DllBattle_00050060(user, 2);
         if (hp <= half) {
             f_DllBattle_00050DC0(0x36, 0x800);
@@ -196,9 +196,9 @@ extern "C" void f_DllBattle_000C6EC4(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000C6F00 f_DllBattle_000C6F00
 extern "C" void f_DllBattle_000C6F00(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
         u32 share = f_DllBattle_00050060(user, 3);
-        if (f_DllBattle_0007A934(user, 13) <= share && f_DllBattle_00071668(0x16) == 10) {
+        if (f_DllBattle_0007A934(user, VALUE_HEALTH) <= share && f_DllBattle_00071668(0x16) == 10) {
             f_DllBattle_00050DC0(0x36, 0x1800);
         }
     }

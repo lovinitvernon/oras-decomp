@@ -14,8 +14,8 @@ struct Unk_RequestMove : Unk_Request {
 };
 static void Remove(u8 target, Unk_Flow* flow, u8 pokemon) {
     if (!f_DllBattle_0004FA98(flow, pokemon, target)) {
-    const Unk_BattlePokemon* other = f_DllBattle_00058C4C(flow, target);
-    u16 item = other->Get12();
+    const BattlePokemon* other = f_DllBattle_00058C4C(flow, target);
+    u16 item = other->GetItem();
     if (item != 0) {
         Unk_RequestMove* request = static_cast<Unk_RequestMove*>(f_DllBattle_0006FCC0(flow, 0x21, pokemon));
         request->unk_6 = target;

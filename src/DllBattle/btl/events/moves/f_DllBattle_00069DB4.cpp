@@ -15,6 +15,6 @@ static inline void RemoveFactors(u32 pokemon, u32 subId) {
 }
 
 //! DllBattle:0x00069DB4 f_DllBattle_00069DB4
-extern "C" void f_DllBattle_00069DB4(Unk_BattlePokemon* pokemon, u32 subId) {
+extern "C" void f_DllBattle_00069DB4(BattlePokemon* pokemon, u32 subId) {
     RemoveFactors(f_DllBattle_0007CA20(pokemon), subId);
 }

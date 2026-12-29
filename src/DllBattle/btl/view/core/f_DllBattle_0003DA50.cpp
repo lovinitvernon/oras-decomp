@@ -14,10 +14,10 @@ struct Unk_Single_3DA50 {
     }
 };
 
-struct Unk_BattlePokemon;
+struct BattlePokemon;
 
 struct Unk_Party_3DA50 {
-    Unk_BattlePokemon* pokemon[6];
+    BattlePokemon* pokemon[6];
     u8 count;
 };
 
@@ -79,8 +79,8 @@ public:
 extern "C" {
 u8 f_DllBattle_0007FE24(void* party);
 extern Unk_Single_3DA50 data_DllBattle_00109364;
-Unk_BattlePokemon* f_DllBattle_00061A04(void* party, u8 index);
-u32 f_DllBattle_0005BCEC(Unk_BattlePokemon* pokemon, u32 condition);
+BattlePokemon* f_DllBattle_00061A04(void* party, u8 index);
+u32 f_DllBattle_0005BCEC(BattlePokemon* pokemon, u32 condition);
 void f_DllBattle_00063FA0(void* to, const void* from);
 }
 

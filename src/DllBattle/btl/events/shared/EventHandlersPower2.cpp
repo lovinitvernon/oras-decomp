@@ -61,7 +61,7 @@ extern "C" void f_DllBattle_000B37FC(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000B3840 f_DllBattle_000B3840
 extern "C" void f_DllBattle_000B3840(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
-        u16 species = f_DllBattle_00058C4C(flow, pokemon)->unk_C;
+        u16 species = f_DllBattle_00058C4C(flow, pokemon)->species;
         if ((species == 0x17C || species == 0x17D) && f_DllBattle_00071668(0x1B) == 2) {
             f_DllBattle_00050DC0(0x36, 0x1800);
         }
@@ -78,7 +78,7 @@ extern "C" void f_DllBattle_000B3C5C(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000B4368 f_DllBattle_000B4368
 extern "C" void f_DllBattle_000B4368(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(4) == pokemon) {
-        u16 species = f_DllBattle_00058C4C(flow, pokemon)->unk_C;
+        u16 species = f_DllBattle_00058C4C(flow, pokemon)->species;
         if ((species == 0x17C || species == 0x17D) && f_DllBattle_00071668(0x1B) == 2) {
             f_DllBattle_00050DC0(0x36, 0x1800);
         }
@@ -139,7 +139,7 @@ extern "C" void f_DllBattle_000B5D1C(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000B7C74 f_DllBattle_000B7C74
 extern "C" void f_DllBattle_000B7C74(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon &&
-        f_DllBattle_0005BCEC(f_DllBattle_00058C4C(flow, f_DllBattle_00071668(4)), 1) != 0) {
+        f_DllBattle_0005BCEC(f_DllBattle_00058C4C(flow, f_DllBattle_00071668(4)), CONDITION_PARALYSIS) != 0) {
         f_DllBattle_0006B618(0x31, f_DllBattle_00071668(0x31) * 2);
     }
 }
@@ -147,7 +147,7 @@ extern "C" void f_DllBattle_000B7C74(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000B80C8 f_DllBattle_000B80C8 set=fpreg
 extern "C" void f_DllBattle_000B80C8(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
-        Unk_BattlePokemon* target = f_DllBattle_00058C4C(flow, f_DllBattle_00071668(4));
+        BattlePokemon* target = f_DllBattle_00058C4C(flow, f_DllBattle_00071668(4));
         s32 total = 0;
         for (u32 i = 0; i < 7; i++) {
             s32 stage = f_DllBattle_0007A934(target, data_DllBattle_000DCDF7[i]);
@@ -165,7 +165,7 @@ extern "C" void f_DllBattle_000B80C8(Unk_EventFactor* factor, Unk_Flow* flow, u8
 
 //! DllBattle:0x000B879C f_DllBattle_000B879C
 extern "C" void f_DllBattle_000B879C(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
-    if (f_DllBattle_00071668(3) == pokemon && f_DllBattle_00058C4C(flow, pokemon)->unk_12 == 0) {
+    if (f_DllBattle_00071668(3) == pokemon && f_DllBattle_00058C4C(flow, pokemon)->item == 0) {
         f_DllBattle_0006B618(0x31, f_DllBattle_00071668(0x31) * 2);
     }
 }
@@ -173,7 +173,7 @@ extern "C" void f_DllBattle_000B879C(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000B87EC f_DllBattle_000B87EC
 extern "C" void f_DllBattle_000B87EC(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon &&
-        f_DllBattle_00050754(f_DllBattle_00058C4C(flow, f_DllBattle_00071668(4)), 2) != 0) {
+        f_DllBattle_00050754(f_DllBattle_00058C4C(flow, f_DllBattle_00071668(4)), TURN_FLAG_DAMAGED) != 0) {
         f_DllBattle_0006B618(0x31, f_DllBattle_00071668(0x31) * 2);
     }
 }
@@ -181,12 +181,12 @@ extern "C" void f_DllBattle_000B87EC(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000B8E14 f_DllBattle_000B8E14
 extern "C" void f_DllBattle_000B8E14(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
         u8 target = f_DllBattle_00071668(4);
-        Unk_Hit hit;
+        BattleHit hit;
         u8 i = 0;
         while (f_DllBattle_0004FA00(user, 0, i++, &hit) != 0) {
-            if (hit.unk_5 == target && hit.unk_2 != 0) {
+            if (hit.attacker == target && hit.damage != 0) {
                 f_DllBattle_0006B618(0x31, f_DllBattle_00071668(0x31) * 2);
                 break;
             }

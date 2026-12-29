@@ -1,6 +1,7 @@
 #ifndef DLLBATTLE_BATTLETYPES_H
 #define DLLBATTLE_BATTLETYPES_H
 
+#include "DllBattle/BattlePokemon.h"
 #include "types.h"
 
 // The classes of a battle that the event handlers and the code running the turns share. Every class, field
@@ -71,89 +72,6 @@ struct Unk_EventValues {
     u8 kinds[0x60];
 };
 
-// how long a condition lasts, packed in a word. A struct: the functions that make one return it by value, and
-// a request's is stored before the fields after it.
-struct Unk_Condition {
-    union {
-        u32 raw;
-        struct {
-            u32 kind : 3;  // 0 is none
-            u32 turns : 6;
-            u32 value : 16;
-            u32 rest : 7;
-        };
-    };
-};
-
-struct Unk_MoveSlot {
-    u16 move;
-    u8 points;
-    u8 unk_3;
-    u8 unk_4;
-    u8 unk_5_0 : 4;
-    u8 unk_5_4 : 4;
-};
-
-// a move of a pokemon in battle: its own one and the one it has at the moment (guess)
-struct Unk_BattleMove {
-    Unk_MoveSlot own;
-    Unk_MoveSlot now;
-    u8 unk_C[2];
-};
-
-struct Unk_BattlePokemon {
-    u16 Get0C() const;
-    u16 Get12() const;
-    u16 Get14() const;
-    u8 GetMoveCount() const;
-    u8 Get155() const;
-    void* Get0() const;
-    u8 Id() const {
-        return unk_19;
-    }
-
-    void* unk_0;
-    u32 unk_4;
-    u32 unk_8;
-    u16 unk_C;  // compared with species numbers
-    u16 unk_E;   // the most health (guess)
-    u16 unk_10;  // its health (guess)
-    u16 unk_12;  // the held item
-    u16 unk_14;
-    u8 unk_16[3];
-    u8 unk_19;  // its number in the battle
-    u8 unk_1A;
-    u8 unk_1B_0 : 5;  // the form it had before (guess)
-    u8 unk_1B_5 : 1;
-    u8 unk_1B_6 : 1;
-    u8 unk_1B_7 : 1;
-    Unk_Condition conditions[0x26];
-    u8 unk_B4[0x40];
-    u16 unk_F4;
-    u16 values[5];  // attack, defense, special attack, special defense, speed
-                    // (guess)
-    u8 types[3];
-    u8 unk_103;
-    s8 stages[7];  // 6 is unchanged (guess)
-    u8 unk_10B;
-    u8 unk_10C[0xa];
-    Unk_BattleMove moves[4];
-    u16 unk_14E;
-    u16 unk_150;
-    u8 unk_152;  // how many moves
-    u8 unk_153;  // the form
-    u8 unk_154;
-    u8 unk_155;
-    u8 unk_156;
-    u8 unk_157;  // the type it gained (guess)
-    u8 unk_158[0xe];
-    u8 flags166[3];
-    u8 flags169[4];
-    u8 counters[5];
-    u8 unk_172[0x96];
-    u16 unk_208;  // the health of its stand-in (guess)
-};
-
 // a message with all of its arguments (Unk_Text is its first words)
 struct Unk_ShortText {
     u16 id;
@@ -165,10 +83,10 @@ struct Unk_ShortText {
 
 // a team: up to six pokemon (guess)
 struct Unk_Party {
-    Unk_BattlePokemon* pokemon[6];
+    BattlePokemon* pokemon[6];
     u8 count;
 
-    Unk_BattlePokemon* Get(u8 index) {
+    BattlePokemon* Get(u8 index) {
         return index < count ? pokemon[index] : 0;
     }
 };
@@ -211,7 +129,7 @@ struct Unk_Field {
     void* rule;
     Unk_Party parties[4];
     u32 unk_74[4];
-    Unk_BattlePokemon* pokemon[0x18];
+    BattlePokemon* pokemon[0x18];
 
     Unk_Party* Party(u8 side) {
         if (side >= 4) {
@@ -274,7 +192,7 @@ struct Unk_Downs {
 
 // one pokemon's place in the order of a turn
 struct Unk_Order {
-    Unk_BattlePokemon* pokemon;
+    BattlePokemon* pokemon;
     Unk_Action action;
     u8 unk_8[5];
     u8 done;
@@ -314,7 +232,7 @@ struct Unk_HitInfo {
 
 // the pokemon a move is used on
 struct Unk_Targets {
-    Unk_BattlePokemon* pokemon[10];
+    BattlePokemon* pokemon[10];
     u16 unk_28[10];
     u16 unk_3C[10];
     u8 unk_50[10];
@@ -324,11 +242,11 @@ struct Unk_Targets {
     u8 at;
     u8 unk_71;
 
-    Unk_BattlePokemon* Get(u32 index) {
+    BattlePokemon* Get(u32 index) {
         return index < count ? pokemon[index] : 0;
     }
 
-    Unk_BattlePokemon* Next() {
+    BattlePokemon* Next() {
         if (at < count) {
             return pokemon[at++];
         }

@@ -20,9 +20,9 @@ extern "C" void f_DllBattle_0004FC84(Unk_Flow* flow, u8 pokemon) {
         cure->unk_4 = 7;
         cure->unk_5 = pokemon;
         f_DllBattle_0006D88C(flow, cure);
-        Unk_BattlePokemon* who = f_DllBattle_00058C4C(flow, pokemon);
+        BattlePokemon* who = f_DllBattle_00058C4C(flow, pokemon);
         Unk_RequestBytes* change = static_cast<Unk_RequestBytes*>(f_DllBattle_0006FCC0(flow, 0x27, pokemon));
-        change->unk_6 = f_DllBattle_0004FA68(who, 3) + 1;
+        change->unk_6 = f_DllBattle_0004FA68(who, COUNTER_PROTECT) + 1;
         change->unk_5 = 3;
         change->unk_4 = pokemon;
         change->unk_0_24 = 0;
@@ -49,7 +49,7 @@ extern "C" void f_DllBattle_00050308(Unk_Flow* flow, u8 pokemon, u32 at) {
 }
 
 static u8 Empty(Unk_Flow* flow, u8 pokemon) {
-    Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+    BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
     u32 count = user->GetMoveCount();
     for (u32 i = 0; i < count; i++) {
         if (f_DllBattle_00056714(user, i) == 0) {

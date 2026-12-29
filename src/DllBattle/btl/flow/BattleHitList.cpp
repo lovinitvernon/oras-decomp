@@ -20,7 +20,7 @@ struct Unk_Damages {
     Unk_Damage list[1];
 };
 
-static Unk_BattlePokemon* Get(Unk_Field* field, u8 id) {
+static BattlePokemon* Get(Unk_Field* field, u8 id) {
     if (id >= 0x18) {
         f_DllBattle_000003A8(0, 0, 0);
     }
@@ -31,7 +31,7 @@ static Unk_BattlePokemon* Get(Unk_Field* field, u8 id) {
 }
 
 //! DllBattle:0x00020D3C f_DllBattle_00020D3C set=fpreg
-extern "C" u32 f_DllBattle_00020D3C(Unk_Flow* flow, const Unk_Damages* all, Unk_BattlePokemon** list, u16* amounts,
+extern "C" u32 f_DllBattle_00020D3C(Unk_Flow* flow, const Unk_Damages* all, BattlePokemon** list, u16* amounts,
                                     u8* kinds, u8* strengths, u8* ways) {
     u32 i = 0;
     u32 count = 0;

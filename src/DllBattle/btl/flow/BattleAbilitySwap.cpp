@@ -3,7 +3,7 @@
 // Two pokemon exchange their abilities (all names are guesses).
 
 extern "C" {
-void f_DllBattle_0006D5D0(Unk_BattlePokemon* a, Unk_BattlePokemon* b);
+void f_DllBattle_0006D5D0(BattlePokemon* a, BattlePokemon* b);
 extern const u16 data_DllBattle_000DB270[];
 extern const u16 data_DllBattle_000DB418[];
 }
@@ -20,7 +20,7 @@ static bool Fixed(u8 ability) {
     return IsPairFixed(ability) || f_DllBattle_00076270(ability, data_DllBattle_000DB418, 4);
 }
 
-static Unk_BattlePokemon* First(Unk_Targets* list) {
+static BattlePokemon* First(Unk_Targets* list) {
     u8 index = 0;
     return index < list->count ? list->pokemon[index] : 0;
 }
@@ -51,10 +51,10 @@ static void Raise(Unk_Flow* flow, u8 id) {
 }
 
 //! DllBattle:0x00027520 f_DllBattle_00027520 set=fpreg
-extern "C" void f_DllBattle_00027520(Unk_Flow* flow, Unk_BattlePokemon* user, Unk_Targets* list) {
-    Unk_BattlePokemon* target = First(list);
-    u8 first = f_DllBattle_0007A934(user, 0x10);
-    u8 second = f_DllBattle_0007A934(target, 0x10);
+extern "C" void f_DllBattle_00027520(Unk_Flow* flow, BattlePokemon* user, Unk_Targets* list) {
+    BattlePokemon* target = First(list);
+    u8 first = f_DllBattle_0007A934(user, VALUE_ABILITY);
+    u8 second = f_DllBattle_0007A934(target, VALUE_ABILITY);
     if (Fixed(first) || Fixed(second)) {
         f_DllBattle_0007132C(flow->queue, 0x69, 0x4A, 0xFFFF0000);
         return;
@@ -67,8 +67,8 @@ extern "C" void f_DllBattle_00027520(Unk_Flow* flow, Unk_BattlePokemon* user, Un
     Tell(flow, id, first, second);
     Tell(flow, other, second, first);
     Back(&flow->stack, was);
-    user->unk_14E = second;
-    target->unk_14E = first;
+    user->ability = second;
+    target->ability = first;
     f_DllBattle_0006D5D0(user, target);
     {
         u8 a = user->Id();

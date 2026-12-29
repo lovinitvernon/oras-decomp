@@ -3,14 +3,14 @@
 // Raises or lowers one of a pokemon's stats, and says what came of it (all names are guesses).
 
 extern "C" {
-void f_DllBattle_0001CE88(Unk_Flow* flow, Unk_BattlePokemon* target, u32 stat, s32 amount, u32 a, u32 b);
+void f_DllBattle_0001CE88(Unk_Flow* flow, BattlePokemon* target, u32 stat, s32 amount, u32 a, u32 b);
 }
 
 static void Back(u32* stack, u32 was) {
     *stack = was;
 }
 
-static s32 AmountOf(Unk_Flow* flow, Unk_BattlePokemon* target, u8 user, u8 stat, s32 amount) {
+static s32 AmountOf(Unk_Flow* flow, BattlePokemon* target, u8 user, u8 stat, s32 amount) {
     f_DllBattle_000718D0();
     f_DllBattle_0007180C(2, target->Id());
     f_DllBattle_0007180C(3, user);
@@ -22,7 +22,7 @@ static s32 AmountOf(Unk_Flow* flow, Unk_BattlePokemon* target, u8 user, u8 stat,
     return result;
 }
 
-static bool Stopped(Unk_Flow* flow, Unk_BattlePokemon* target, u8 user, u8 stat, s32 amount, u32 turn) {
+static bool Stopped(Unk_Flow* flow, BattlePokemon* target, u8 user, u8 stat, s32 amount, u32 turn) {
     f_DllBattle_000718D0();
     f_DllBattle_0007180C(2, target->Id());
     f_DllBattle_0007180C(3, user);
@@ -36,11 +36,11 @@ static bool Stopped(Unk_Flow* flow, Unk_BattlePokemon* target, u8 user, u8 stat,
     return stopped;
 }
 
-static bool Works(Unk_Flow* flow, Unk_BattlePokemon* target, u8 user, u8 stat, s32 amount, u32 turn) {
+static bool Works(Unk_Flow* flow, BattlePokemon* target, u8 user, u8 stat, s32 amount, u32 turn) {
     return !Stopped(flow, target, user, stat, amount, turn);
 }
 
-static void Changed(Unk_Flow* flow, u8 user, Unk_BattlePokemon* target, u8 stat, s32 amount) {
+static void Changed(Unk_Flow* flow, u8 user, BattlePokemon* target, u8 stat, s32 amount) {
     f_DllBattle_000718D0();
     f_DllBattle_0007180C(3, user);
     f_DllBattle_0007180C(2, target->Id());
@@ -50,7 +50,7 @@ static void Changed(Unk_Flow* flow, u8 user, Unk_BattlePokemon* target, u8 stat,
     f_DllBattle_000715CC();
 }
 
-static void Failed(Unk_Flow* flow, Unk_BattlePokemon* target, u32 turn) {
+static void Failed(Unk_Flow* flow, BattlePokemon* target, u32 turn) {
     f_DllBattle_000718D0();
     f_DllBattle_0007180C(2, target->Id());
     f_DllBattle_0007180C(0x1A, turn);
@@ -67,7 +67,7 @@ static void TellLimit(Unk_Flow* flow, u8 id, u8 stat, s32 amount) {
 }
 
 //! DllBattle:0x00065830 f_DllBattle_00065830 set=fpreg
-extern "C" u32 f_DllBattle_00065830(Unk_Flow* flow, u8 id, Unk_BattlePokemon* target, u8 stat, s32 amount, u8 user,
+extern "C" u32 f_DllBattle_00065830(Unk_Flow* flow, u8 id, BattlePokemon* target, u8 stat, s32 amount, u8 user,
                                     u32 a, u32 turn, u32 tell, u32 b, Unk_ShortText* text, u32 through) {
     if (f_DllBattle_0006B990(flow)) {
         return 0;
@@ -80,7 +80,7 @@ extern "C" u32 f_DllBattle_00065830(Unk_Flow* flow, u8 id, Unk_BattlePokemon* ta
         }
         return 0;
     }
-    if (target->unk_208 != 0 && !through) {
+    if (target->substituteHealth != 0 && !through) {
         u8 own = target->Id();
         if (id != own) {
             if (tell) {

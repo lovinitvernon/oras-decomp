@@ -7,8 +7,8 @@ struct Unk_Thinker {
     Unk_Flow* flow;
     Unk_Field* field;
     u8 unk_C[0x10];
-    Unk_BattlePokemon* first;
-    Unk_BattlePokemon* second;
+    BattlePokemon* first;
+    BattlePokemon* second;
     u8 unk_24[0xA0];
     u8 at;
     u8 unk_C5;
@@ -31,11 +31,11 @@ static u8 SideOf(const Unk_Rule* rule, u32 id) {
     return rule->sides[id];
 }
 
-static u8 Used(const Unk_BattlePokemon* pokemon, u8 i) {
-    if (i >= pokemon->unk_152) {
+static u8 Used(const BattlePokemon* pokemon, u8 i) {
+    if (i >= pokemon->moveCount) {
         f_DllBattle_000003A8(0, 0, 0);
     }
-    return pokemon->moves[i].now.unk_3 - pokemon->moves[i].now.points;
+    return pokemon->moves[i].now.maxPoints - pokemon->moves[i].now.points;
 }
 
 //! DllBattle:0x00080070 f_DllBattle_00080070 set=fpreg
@@ -45,9 +45,9 @@ extern "C" u32 f_DllBattle_00080070(Unk_Thinker* me, const s32* args) {
     Unk_Party* party = me->field->Party(side);
     u32 count = party->count;
     for (u32 i = f_DllBattle_00075B9C(me->rule, side); i < count; i++) {
-        Unk_BattlePokemon* pokemon = party->Get(i);
-        if (f_DllBattle_0007A934(pokemon, 13) != 0) {
-            u32 moves = pokemon->unk_152;
+        BattlePokemon* pokemon = party->Get(i);
+        if (f_DllBattle_0007A934(pokemon, VALUE_HEALTH) != 0) {
+            u32 moves = pokemon->moveCount;
             for (u32 j = 0; j < moves; j++) {
                 if (Used(pokemon, j) != 0) {
                     return 1;
@@ -58,44 +58,44 @@ extern "C" u32 f_DllBattle_00080070(Unk_Thinker* me, const s32* args) {
     return 0;
 }
 
-static Unk_BattlePokemon* Who(Unk_Thinker* me, u32 kind) {
+static BattlePokemon* Who(Unk_Thinker* me, u32 kind) {
     u32 id = f_DllBattle_00062210(me, kind);
     return f_DllBattle_00076BF0(me->field, id);
 }
 
 //! DllBattle:0x00087E1C f_DllBattle_00087E1C
 extern "C" u32 f_DllBattle_00087E1C(Unk_Thinker* me, const s32* args) {
-    Unk_BattlePokemon* pokemon = Who(me, args[0]);
-    s32 a = f_DllBattle_0007A934(pokemon, 8);
-    s32 b = f_DllBattle_0007A934(pokemon, 10);
+    BattlePokemon* pokemon = Who(me, args[0]);
+    s32 a = f_DllBattle_0007A934(pokemon, VALUE_ATTACK);
+    s32 b = f_DllBattle_0007A934(pokemon, VALUE_SPECIAL_ATTACK);
     return a > b;
 }
 
 //! DllBattle:0x00089198 f_DllBattle_00089198
 extern "C" u32 f_DllBattle_00089198(Unk_Thinker* me, const s32* args) {
-    Unk_BattlePokemon* pokemon = Who(me, args[0]);
-    s32 a = f_DllBattle_0007A934(pokemon, 8);
-    s32 b = f_DllBattle_0007A934(pokemon, 10);
+    BattlePokemon* pokemon = Who(me, args[0]);
+    s32 a = f_DllBattle_0007A934(pokemon, VALUE_ATTACK);
+    s32 b = f_DllBattle_0007A934(pokemon, VALUE_SPECIAL_ATTACK);
     return a != b;
 }
 
 //! DllBattle:0x000891E0 f_DllBattle_000891E0
 extern "C" u32 f_DllBattle_000891E0(Unk_Thinker* me, const s32* args) {
-    Unk_BattlePokemon* pokemon = Who(me, args[0]);
-    s32 a = f_DllBattle_0007A934(pokemon, 8);
-    s32 b = f_DllBattle_0007A934(pokemon, 10);
+    BattlePokemon* pokemon = Who(me, args[0]);
+    s32 a = f_DllBattle_0007A934(pokemon, VALUE_ATTACK);
+    s32 b = f_DllBattle_0007A934(pokemon, VALUE_SPECIAL_ATTACK);
     return a < b;
 }
 
-static u16 Move(const Unk_BattlePokemon* pokemon, u8 i) {
-    if (i >= pokemon->unk_152) {
+static u16 Move(const BattlePokemon* pokemon, u8 i) {
+    if (i >= pokemon->moveCount) {
         f_DllBattle_000003A8(0, 0, 0);
     }
     return pokemon->moves[i].now.move;
 }
 
-static u32 Any(const Unk_BattlePokemon* pokemon) {
-    u32 count = pokemon->unk_152;
+static u32 Any(const BattlePokemon* pokemon) {
+    u32 count = pokemon->moveCount;
     for (u32 i = 0; i < count; i++) {
         if (f_DllBattle_000004A0(Move(pokemon, i), 3) != 0) {
             return 1;
@@ -116,10 +116,10 @@ extern "C" u32 f_DllBattle_0008A37C(Unk_Thinker* me, const s32* args) {
 
 //! DllBattle:0x0008EDB8 f_DllBattle_0008EDB8
 extern "C" u32 f_DllBattle_0008EDB8(Unk_Thinker* me, const s32* args) {
-    Unk_BattlePokemon* pokemon = Who(me, args[0]);
-    if (pokemon->conditions[19].kind != 0) {
+    BattlePokemon* pokemon = Who(me, args[0]);
+    if (pokemon->conditions[CONDITION_EMBARGO].kind != 0) {
         return 0;
     }
-    u16 item = pokemon->unk_12;
+    u16 item = pokemon->item;
     return f_DllBattle_000003C0(data_DllBattle_001092B0.items, item, 6);
 }

@@ -10,7 +10,7 @@ struct Unk_Thinker {
     u8 unk_C[0xC];
     u8 mode;
     u8 unk_19[3];
-    Unk_BattlePokemon* pair[2];  // its own and the other one
+    BattlePokemon* pair[2];  // its own and the other one
     u8 unk_24[0x9E];
     u8 firstId;
     u8 secondId;
@@ -21,7 +21,7 @@ struct Unk_Thinker {
 
 extern "C" {
 u32 f_DllBattle_00062210(Unk_Thinker* me, u32 kind);
-u16 f_DllBattle_0006D414(Unk_Flow* flow, Unk_BattlePokemon* pokemon, u32 a);
+u16 f_DllBattle_0006D414(Unk_Flow* flow, BattlePokemon* pokemon, u32 a);
 u32 f_DllBattle_00069A1C(Unk_Flow* flow, u8 by, u8 to, u16 move);
 u32 f_DllBattle_0006228C(void* rule, u32 id, u32 a);
 void f_DllBattle_000003A8(u32, u32, u32);

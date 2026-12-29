@@ -15,7 +15,7 @@ extern "C" void f_DllBattle_000AFFD4(Unk_EventFactor* factor, Unk_Flow* flow, u8
         Unk_RequestDamage* request = static_cast<Unk_RequestDamage*>(f_DllBattle_0006FCC0(flow, 6, pokemon));
         u8 user = f_DllBattle_00071668(3);
         request->unk_6 = user;
-        Unk_BattlePokemon* other = f_DllBattle_00058C4C(flow, user);
+        BattlePokemon* other = f_DllBattle_00058C4C(flow, user);
         request->unk_4 = f_DllBattle_00051230(other, static_cast<u8>(ItemParam(factor, 3)));
         f_DllBattle_00051210(&request->text, 2, 0x1A8);
         f_DllBattle_000511D8(&request->text, request->unk_6);
@@ -26,7 +26,7 @@ extern "C" void f_DllBattle_000AFFD4(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000B45C0 f_DllBattle_000B45C0
 extern "C" void f_DllBattle_000B45C0(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
         Unk_RequestDamage* request = static_cast<Unk_RequestDamage*>(f_DllBattle_0006FCC0(flow, 6, pokemon));
         request->unk_6 = pokemon;
         request->unk_4 = f_DllBattle_00051230(user, 10);
@@ -40,7 +40,7 @@ extern "C" void f_DllBattle_000B45C0(Unk_EventFactor* factor, Unk_Flow* flow, u8
 extern "C" void f_DllBattle_000BE588(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon && *work != 0) {
         u8 target = f_DllBattle_00071668(4);
-        Unk_BattlePokemon* other = f_DllBattle_00058C4C(flow, target);
+        BattlePokemon* other = f_DllBattle_00058C4C(flow, target);
         if (f_DllBattle_00051254(other) != 0) {
             Unk_RequestText* request = static_cast<Unk_RequestText*>(f_DllBattle_0006FCC0(flow, 3, pokemon));
             f_DllBattle_00051210(&request->text, 2, 210);
@@ -67,7 +67,7 @@ extern "C" void f_DllBattle_000BFDB8(Unk_EventFactor* factor, Unk_Flow* flow, u8
             u8 count = f_DllBattle_0004FB5C(flow, area | 0x900, list);
             for (u8 i = 0; i < count; i++) {
                 if (list[i] != target) {
-                    Unk_BattlePokemon* other = f_DllBattle_00058C4C(flow, list[i]);
+                    BattlePokemon* other = f_DllBattle_00058C4C(flow, list[i]);
                     Unk_RequestDamage* request =
                         static_cast<Unk_RequestDamage*>(f_DllBattle_0006FCC0(flow, 6, pokemon));
                     request->unk_6 = list[i];
@@ -104,7 +104,7 @@ extern "C" void f_DllBattle_000C3ABC(Unk_EventFactor* factor, Unk_Flow* flow, u8
     if (f_DllBattle_00071668(4) == pokemon &&
         f_DllBattle_000004A8(static_cast<u16>(f_DllBattle_00071668(0x12)), 0) != 0) {
         u8 user = f_DllBattle_00071668(3);
-        Unk_BattlePokemon* other = f_DllBattle_00058C4C(flow, user);
+        BattlePokemon* other = f_DllBattle_00058C4C(flow, user);
         Unk_RequestDamage* request = static_cast<Unk_RequestDamage*>(f_DllBattle_0006FCC0(flow, 6, pokemon));
         request->unk_6 = user;
         request->unk_4 = f_DllBattle_00051230(other, 8);
@@ -123,7 +123,7 @@ static bool Grounded(Unk_Flow* flow, u8 pokemon) {
 extern "C" void f_DllBattle_000C5A80(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     u8 user = f_DllBattle_00071668(2);
     if (user != 0x1F && Grounded(flow, user)) {
-        Unk_BattlePokemon* other = f_DllBattle_00058C4C(flow, user);
+        BattlePokemon* other = f_DllBattle_00058C4C(flow, user);
         Unk_RequestValueText* request = static_cast<Unk_RequestValueText*>(f_DllBattle_0006FCC0(flow, 4, user));
         request->unk_6 = user;
         request->unk_4 = f_DllBattle_00051230(other, 16);
@@ -140,7 +140,7 @@ extern "C" void f_DllBattle_000C6FC4(Unk_EventFactor* factor, Unk_Flow* flow, u8
         weather = 1;
     }
     if (f_DllBattle_0004F314(f_DllBattle_0004FD94(flow)) == 0 && weather == 3 && f_DllBattle_00071668(2) == pokemon) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
         Unk_RequestValueText* request = static_cast<Unk_RequestValueText*>(f_DllBattle_0006FCC0(flow, 4, pokemon));
         request->unk_6 = pokemon;
         request->unk_0_23 = 1;
@@ -155,7 +155,7 @@ extern "C" void f_DllBattle_000C7584(Unk_EventFactor* factor, Unk_Flow* flow, u8
     if (f_DllBattle_00071668(4) == pokemon && f_DllBattle_00063DCC(f_DllBattle_00058C4C(flow, pokemon)) != 0 &&
         f_DllBattle_000004A8(static_cast<u16>(f_DllBattle_00071668(0x12)), 0) != 0) {
         u8 user = f_DllBattle_00071668(3);
-        Unk_BattlePokemon* other = f_DllBattle_00058C4C(flow, user);
+        BattlePokemon* other = f_DllBattle_00058C4C(flow, user);
         Unk_RequestDamage* request = static_cast<Unk_RequestDamage*>(f_DllBattle_0006FCC0(flow, 6, pokemon));
         request->unk_6 = user;
         request->unk_0_23 = 1;
@@ -172,7 +172,7 @@ extern "C" void f_DllBattle_000C7FE8(Unk_EventFactor* factor, Unk_Flow* flow, u8
     if (f_DllBattle_00071668(4) == pokemon && f_DllBattle_00071668(0x47) == 0 &&
         f_DllBattle_000004A8(static_cast<u16>(f_DllBattle_00071668(0x12)), 0) != 0) {
         u8 user = f_DllBattle_00071668(3);
-        Unk_BattlePokemon* other = f_DllBattle_00058C4C(flow, user);
+        BattlePokemon* other = f_DllBattle_00058C4C(flow, user);
         if (f_DllBattle_00063DCC(other) == 0) {
             Unk_RequestDamage* request = static_cast<Unk_RequestDamage*>(f_DllBattle_0006FCC0(flow, 6, pokemon));
             request->unk_6 = user;
@@ -209,7 +209,7 @@ extern "C" void f_DllBattle_000C92BC(Unk_EventFactor* factor, Unk_Flow* flow, u8
         weather = 1;
     }
     if ((f_DllBattle_0004F314(f_DllBattle_0004FD94(flow)) != 0 || weather == 2) && f_DllBattle_00071668(2) == pokemon) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
         Unk_RequestValueText* request = static_cast<Unk_RequestValueText*>(f_DllBattle_0006FCC0(flow, 4, pokemon));
         request->unk_6 = pokemon;
         request->unk_0_23 = 1;
@@ -222,7 +222,7 @@ extern "C" void f_DllBattle_000C92BC(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000C98D4 f_DllBattle_000C98D4
 extern "C" void f_DllBattle_000C98D4(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(2) == pokemon && static_cast<u16>(f_DllBattle_00071668(0x1E)) == 5) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
         f_DllBattle_0006B618(0x33, 0);
         Unk_RequestDamage* request = static_cast<Unk_RequestDamage*>(f_DllBattle_0006FCC0(flow, 4, pokemon));
         u16 amount = f_DllBattle_00051230(user, 8);
@@ -236,10 +236,10 @@ extern "C" void f_DllBattle_000C98D4(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000CA114 f_DllBattle_000CA114 set=fpreg
 extern "C" void f_DllBattle_000CA114(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(2) == pokemon) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
         if (f_DllBattle_00063DCC(user) == 0 && f_DllBattle_00051254(user) == 0) {
             u32 amount = f_DllBattle_00051230(user, 3);
-            u32 lost = f_DllBattle_0007A934(user, 14) - f_DllBattle_0007A934(user, 13);
+            u32 lost = f_DllBattle_0007A934(user, VALUE_MAX_HEALTH) - f_DllBattle_0007A934(user, VALUE_HEALTH);
             if (amount > lost) {
                 amount = lost;
             }
@@ -269,7 +269,7 @@ extern "C" void f_DllBattle_000CCC24(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000CDBCC f_DllBattle_000CDBCC
 extern "C" void f_DllBattle_000CDBCC(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(2) == pokemon) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
         u8 weather = f_DllBattle_00071668(0x3A);
         if (f_DllBattle_0004F9EC(weather)) {
             f_DllBattle_00050884(flow, 1, pokemon);
@@ -291,7 +291,7 @@ extern "C" void f_DllBattle_000CDBCC(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000B09BC f_DllBattle_000B09BC set=fpreg
 extern "C" void f_DllBattle_000B09BC(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(2) == pokemon) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
         u8 share = ItemParam(factor, 3);
         Unk_RequestDamage* request = static_cast<Unk_RequestDamage*>(f_DllBattle_0006FCC0(flow, 4, pokemon));
         request->unk_6 = pokemon;
@@ -305,7 +305,7 @@ extern "C" void f_DllBattle_000B54BC(Unk_EventFactor* factor, Unk_Flow* flow, u8
     u8 user = f_DllBattle_00071668(2);
     if (user != 0x1F && f_DllBattle_0004FEDC(flow, user) != 0 && f_DllBattle_0006B98C(flow) == 0 &&
         f_DllBattle_0004FEFC(user) == pokemon) {
-        Unk_BattlePokemon* other = f_DllBattle_00058C4C(flow, user);
+        BattlePokemon* other = f_DllBattle_00058C4C(flow, user);
         if (f_DllBattle_00075DB4(other, 9) == 0) {
             Unk_RequestEffect* effect = static_cast<Unk_RequestEffect*>(f_DllBattle_0006FCC0(flow, 0x38, user));
             effect->unk_6 = f_DllBattle_00079690(flow, user);
@@ -325,7 +325,7 @@ extern "C" void f_DllBattle_000B54BC(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000B7E78 f_DllBattle_000B7E78
 extern "C" void f_DllBattle_000B7E78(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
         if (f_DllBattle_00051254(user) == 0) {
             Unk_RequestCondition* sleep = static_cast<Unk_RequestCondition*>(f_DllBattle_0006FCC0(flow, 0xB, pokemon));
             sleep->unk_F = pokemon;
@@ -339,7 +339,7 @@ extern "C" void f_DllBattle_000B7E78(Unk_EventFactor* factor, Unk_Flow* flow, u8
             f_DllBattle_0006D88C(flow, sleep);
             Unk_RequestValueText* heal = static_cast<Unk_RequestValueText*>(f_DllBattle_0006FCC0(flow, 4, pokemon));
             heal->unk_6 = pokemon;
-            heal->unk_4 = f_DllBattle_0007A934(user, 14) - f_DllBattle_0007A934(user, 13);
+            heal->unk_4 = f_DllBattle_0007A934(user, VALUE_MAX_HEALTH) - f_DllBattle_0007A934(user, VALUE_HEALTH);
             heal->unk_0_24 = 1;
             f_DllBattle_0006D88C(flow, heal);
             Unk_RequestBytes* request = static_cast<Unk_RequestBytes*>(f_DllBattle_0006FCC0(flow, 0x22, pokemon));
@@ -355,10 +355,10 @@ extern "C" void f_DllBattle_000B7E78(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000BAE50 f_DllBattle_000BAE50 set=fpreg
 extern "C" void f_DllBattle_000BAE50(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
         u32 half = f_DllBattle_00051230(user, 2);
         s32 count = f_DllBattle_0004F744(user, 1);
-        if (f_DllBattle_0007A934(user, 13) > half && count != 0) {
+        if (f_DllBattle_0007A934(user, VALUE_HEALTH) > half && count != 0) {
             Unk_RequestShare* share = static_cast<Unk_RequestShare*>(f_DllBattle_0006FCC0(flow, 7, pokemon));
             share->unk_4 = 1;
             share->unk_14 = -half;
@@ -390,10 +390,10 @@ extern "C" void f_DllBattle_000BAE50(Unk_EventFactor* factor, Unk_Flow* flow, u8
 extern "C" void f_DllBattle_000BB378(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
         u8 target = f_DllBattle_00071668(6);
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
-        Unk_BattlePokemon* other = f_DllBattle_00058C4C(flow, target);
-        s32 mine = f_DllBattle_0007A934(user, 13);
-        s32 theirs = f_DllBattle_0007A934(other, 13);
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        BattlePokemon* other = f_DllBattle_00058C4C(flow, target);
+        s32 mine = f_DllBattle_0007A934(user, VALUE_HEALTH);
+        s32 theirs = f_DllBattle_0007A934(other, VALUE_HEALTH);
         u32 half = static_cast<u32>(mine + theirs) / 2;
         Unk_RequestShare* share = static_cast<Unk_RequestShare*>(f_DllBattle_0006FCC0(flow, 7, pokemon));
         share->unk_4 = 2;
@@ -424,8 +424,8 @@ extern "C" void f_DllBattle_000C8E98(Unk_EventFactor* factor, Unk_Flow* flow, u8
         u8 list[6];
         u8 count = f_DllBattle_0004FB5C(flow, f_DllBattle_00050AB4(flow, pokemon) | 0x100, list);
         for (u8 i = 0; i < count; i++) {
-            Unk_BattlePokemon* other = f_DllBattle_00058C4C(flow, list[i]);
-            if (f_DllBattle_0005BCEC(other, 2) != 0) {
+            BattlePokemon* other = f_DllBattle_00058C4C(flow, list[i]);
+            if (f_DllBattle_0005BCEC(other, CONDITION_SLEEP) != 0) {
                 if (!shown) {
                     shown = true;
                     f_DllBattle_00050884(flow, 1, pokemon);

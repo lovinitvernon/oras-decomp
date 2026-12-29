@@ -1,17 +1,15 @@
+#include "DllBattle/BattlePokemon.h"
 #include "types.h"
 
 // Class, field and function names are guesses.
 
 extern u32 f_DllBattle_00071668(u8 key);
+extern u32 f_DllBattle_00078818(BattlePokemon* pokemon, u32 stat, u32 amount);
 extern void f_DllBattle_000508A8(void* a0);
 extern void f_DllBattle_0006B618(u32 a0, u32 a1);
 
-struct Unk_DllBattle_AbilityMon {
-    u32 f_DllBattle_00078818(u32 a1, u32 a2);
-};
-
 struct Unk_DllBattle_AbilityCtx {
-    Unk_DllBattle_AbilityMon* f_DllBattle_00058C4C(u8 monId);
+    BattlePokemon* f_DllBattle_00058C4C(u8 monId);
     void f_DllBattle_00050884(u32 a1, u8 monId);
 };
 
@@ -30,7 +28,7 @@ void f_DllBattle_000B3FF8(void* a0, Unk_DllBattle_AbilityCtx* ctx, u8 monId) {
     if (!IsTargetMon(monId)) {
         return;
     }
-    if (f_DllBattle_00071668(0x1B) == 2 && ctx->f_DllBattle_00058C4C(monId)->f_DllBattle_00078818(4, 1) != 0) {
+    if (f_DllBattle_00071668(0x1B) == 2 && f_DllBattle_00078818(ctx->f_DllBattle_00058C4C(monId), 4, 1) != 0) {
         f_DllBattle_000508A8(a0);
         ctx->f_DllBattle_00050884(0, monId);
     }
@@ -41,7 +39,7 @@ void f_DllBattle_000B4110(void* a0, Unk_DllBattle_AbilityCtx* ctx, u8 monId) {
     if (!IsTargetMon(monId)) {
         return;
     }
-    if (f_DllBattle_00071668(0x1B) == 1 && ctx->f_DllBattle_00058C4C(monId)->f_DllBattle_00078818(2, 1) != 0) {
+    if (f_DllBattle_00071668(0x1B) == 1 && f_DllBattle_00078818(ctx->f_DllBattle_00058C4C(monId), 2, 1) != 0) {
         f_DllBattle_000508A8(a0);
         ctx->f_DllBattle_00050884(0, monId);
     }

@@ -2,7 +2,7 @@
 #include "DllBattle/BattleFlow.h"
 
 //! DllBattle:0x000509B4 f_DllBattle_000509B4 set=fpreg
-static u32 Fit(Unk_BattlePokemon* one, u32 what) {
+static u32 Fit(BattlePokemon* one, u32 what) {
     return f_DllBattle_0007A934(one, what);
 }
 
@@ -30,8 +30,8 @@ extern "C" u32 f_DllBattle_000509B4(Unk_Flow* flow, u8 pokemon) {
     s32 i = FirstOf(flow, pokemon);
     u32 count = 0;
     for (; i < party->count; i++) {
-        Unk_BattlePokemon* one = party->pokemon[i];
-        if (f_DllBattle_00000850(one->unk_0, 2) == 0 && Fit(one, 0xD) != 0) {
+        BattlePokemon* one = party->pokemon[i];
+        if (f_DllBattle_00000850(one->savedPokemon, 2) == 0 && Fit(one, 0xD) != 0) {
             count++;
         }
     }

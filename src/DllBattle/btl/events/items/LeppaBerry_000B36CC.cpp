@@ -6,7 +6,7 @@
 
 // whether the move it used last has no points left
 static bool UsedUp(Unk_Flow* flow, u8 pokemon) {
-    Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+    BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
     u8 slot = f_DllBattle_00050160(user, f_DllBattle_000501B4(user));
     return slot != 4 && f_DllBattle_00056714(user, slot) == 0;
 }

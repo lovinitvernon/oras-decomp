@@ -40,23 +40,23 @@ struct Unk_PanelF4 : Unk_Panel {
     u8 unk_D4[0xc];
     void* unk_E0;  // the layout
     u8 unk_E4[0x10];
-    Unk_BattlePokemon* unk_F4;
+    BattlePokemon* unk_F4;
 };
 
 struct Unk_PanelDC : Unk_Panel {
-    Unk_BattlePokemon* unk_D4;
+    BattlePokemon* unk_D4;
     u8 unk_D8[4];
     void* unk_DC;  // the layout
 };
 
 struct Unk_PanelE0 : Unk_Panel {
-    Unk_BattlePokemon* unk_D4;
+    BattlePokemon* unk_D4;
     u8 unk_D8[8];
     void* unk_E0;  // the layout
 };
 
 struct Unk_PanelE8 : Unk_Panel {
-    Unk_BattlePokemon* unk_D4;
+    BattlePokemon* unk_D4;
     u8 unk_D8[4];
     u8 unk_DC;  // which name of the table it shows
     u8 unk_DD[0xb];
@@ -129,7 +129,7 @@ void f_DllBattle_00058278(Unk_Panel* panel, void* layout, u32 pane);
 void f_DllBattle_000582DC(Unk_Panel* panel, void* layout, u32 pane, u32 value);
 void f_DllBattle_00058344(Unk_Panel* panel, void* layout, u32 pane, u32 level, u32 hidden);
 void f_DllBattle_000583B8(Unk_Panel* panel, u32 index, void* layout, u32 pane, void* data);
-Unk_BattlePokemon* f_DllBattle_00061A04(void*, u8 pokemon);
+BattlePokemon* f_DllBattle_00061A04(void*, u8 pokemon);
 void f_DllBattle_00064AAC(void* pane, u32, Unk_String* string);
 }
 

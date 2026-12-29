@@ -1,4 +1,5 @@
 // file: src/DllBattle/btl/pokemon/f_DllBattle_0004F744.cpp
+#include "DllBattle/BattlePokemon.h"
 #include "types.h"
 // Class names are the game's where known; Unk_ and t_ names and all fields are guesses.
 struct Unk_Owned {
@@ -6,36 +7,32 @@ struct Unk_Owned {
 };
 
 //! DllBattle:0x0004F744 f_DllBattle_0004F744 set=fpreg
-struct Unk_Ranks {
-    u8 unk_0[0x104];
-    s8 ranks[7];
-};
 extern "C" void f_DllBattle_000003A8(u32, u32, u32);
-static s32 RankOf(const Unk_Ranks* object, u32 kind, s32& least, s8& most) {
+static s32 RankOf(const BattlePokemon* object, u32 kind, s32& least, s8& most) {
     least = 0;
     most = 12;
     const s8* at;
     switch (kind) {
-    case 1:
-        at = &object->ranks[0];
+    case VALUE_ATTACK_STAGE:
+        at = &object->stages[STAGE_ATTACK];
         break;
-    case 2:
-        at = &object->ranks[1];
+    case VALUE_DEFENSE_STAGE:
+        at = &object->stages[STAGE_DEFENSE];
         break;
-    case 3:
-        at = &object->ranks[2];
+    case VALUE_SPECIAL_ATTACK_STAGE:
+        at = &object->stages[STAGE_SPECIAL_ATTACK];
         break;
-    case 4:
-        at = &object->ranks[3];
+    case VALUE_SPECIAL_DEFENSE_STAGE:
+        at = &object->stages[STAGE_SPECIAL_DEFENSE];
         break;
-    case 5:
-        at = &object->ranks[4];
+    case VALUE_SPEED_STAGE:
+        at = &object->stages[STAGE_SPEED];
         break;
-    case 6:
-        at = &object->ranks[5];
+    case VALUE_ACCURACY_STAGE:
+        at = &object->stages[STAGE_ACCURACY];
         break;
-    case 7:
-        at = &object->ranks[6];
+    case VALUE_EVASION_STAGE:
+        at = &object->stages[STAGE_EVASION];
         break;
     case 0:
     default:
@@ -44,7 +41,7 @@ static s32 RankOf(const Unk_Ranks* object, u32 kind, s32& least, s8& most) {
     }
     return *at;
 }
-extern "C" u32 f_DllBattle_0004F744(const Unk_Ranks* object, u32 kind) {
+extern "C" u32 f_DllBattle_0004F744(const BattlePokemon* object, u32 kind) {
     s32 least;
     s8 most;
     s32 rank = RankOf(object, kind, least, most);

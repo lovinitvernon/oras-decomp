@@ -13,7 +13,7 @@ static u32 ItemParam(Unk_EventFactor* factor, u8 param) {
 extern "C" void f_DllBattle_0004ECC0(Unk_Flow* flow, u8 pokemon, u32 form, u32 item, u32 all) {
     if (f_DllBattle_00071668(2) == pokemon) {
         u32 kind = 5;
-        if (item != 0 && f_DllBattle_00058C4C(flow, pokemon)->Get12() == item &&
+        if (item != 0 && f_DllBattle_00058C4C(flow, pokemon)->GetItem() == item &&
             f_DllBattle_0004F4E8(flow, pokemon) != 0) {
             kind = 8;
         }
@@ -63,13 +63,13 @@ extern "C" void f_DllBattle_000C78CC(Unk_EventFactor* factor, Unk_Flow* flow, u8
     if (count == 0) {
         return;
     }
-    Unk_BattlePokemon* other;
+    BattlePokemon* other;
     u16 defense = 0;
     u16 special = 0;
     for (u8 i = 0; i < count; i++) {
         other = f_DllBattle_00058C4C(flow, list[i]);
-        defense += f_DllBattle_0007A934(other, 9);
-        special += f_DllBattle_0007A934(other, 11);
+        defense += f_DllBattle_0007A934(other, VALUE_DEFENSE);
+        special += f_DllBattle_0007A934(other, VALUE_SPECIAL_DEFENSE);
     }
     u8 stat = defense < special ? 1 : 3;
     Unk_RequestStat* request = static_cast<Unk_RequestStat*>(f_DllBattle_0006FCC0(flow, 0xD, pokemon));

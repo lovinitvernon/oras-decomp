@@ -15,8 +15,8 @@ struct Unk_RequestCure {
 
 extern "C" {
 u32 f_DllBattle_00071668(u32 label);             // reads a value of the event
-Unk_BattlePokemon* f_DllBattle_00058C4C(Unk_Flow* flow, u8 pokemon);
-u8 f_DllBattle_0007399C(Unk_BattlePokemon* pokemon);
+BattlePokemon* f_DllBattle_00058C4C(Unk_Flow* flow, u8 pokemon);
+u8 f_DllBattle_0007399C(BattlePokemon* pokemon);
 void* f_DllBattle_0006FCC0(Unk_Flow* flow, u32 type, u8 pokemon);  // begins a request
 void f_DllBattle_0006D88C(Unk_Flow* flow, void* request);          // files it
 }

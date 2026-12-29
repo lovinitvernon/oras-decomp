@@ -61,7 +61,7 @@ static bool Busy(const Unk_KeyPanel* panel) {
 //! DllBattle:0x00053EF8 f_DllBattle_00053EF8
 extern "C" void f_DllBattle_00053EF8(Unk_KeyPanel* panel, u32 index) {
     if (index == 0 || index == 1 || index == 2 || index == 3) {
-        Unk_BattlePokemon* user = f_DllBattle_00061A04(panel->Client()->v00(), panel->unk_DA);
+        BattlePokemon* user = f_DllBattle_00061A04(panel->Client()->v00(), panel->unk_DA);
         u8 count = user->GetMoveCount();
         u8 slot = data_DllBattle_000D99FC[index].slot;
         if (count > slot) {

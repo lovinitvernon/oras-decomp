@@ -38,7 +38,7 @@ static bool Full(Unk_Flow* flow, u8 pokemon) {
 //! DllBattle:0x000C1310 f_DllBattle_000C1310
 extern "C" void f_DllBattle_000C1310(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(2) == pokemon) {
-        u32 count = f_DllBattle_0004FA68(f_DllBattle_00058C4C(flow, pokemon), 3);
+        u32 count = f_DllBattle_0004FA68(f_DllBattle_00058C4C(flow, pokemon), COUNTER_PROTECT);
         if (count != 0) {
             if (count >= 7) {
                 count = 6;
@@ -57,12 +57,12 @@ extern "C" void f_DllBattle_000C1310(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000C150C f_DllBattle_000C150C
 extern "C" void f_DllBattle_000C150C(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(2) == pokemon && static_cast<u8>(f_DllBattle_00071668(0x23)) == 0) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
-        if (f_DllBattle_0005BCEC(user, 2) != 0) {
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        if (f_DllBattle_0005BCEC(user, CONDITION_SLEEP) != 0) {
             f_DllBattle_0006B618(0x23, 0x1F);
             return;
         }
-        if (f_DllBattle_0005BCEC(user, 15) != 0) {
+        if (f_DllBattle_0005BCEC(user, CONDITION_HEAL_BLOCK) != 0) {
             f_DllBattle_0006B618(0x23, 13);
             return;
         }
@@ -70,7 +70,7 @@ extern "C" void f_DllBattle_000C150C(Unk_EventFactor* factor, Unk_Flow* flow, u8
             f_DllBattle_0006B618(0x23, 14);
             return;
         }
-        u16 ability = f_DllBattle_0007A934(user, 0x11);
+        u16 ability = f_DllBattle_0007A934(user, VALUE_WORKING_ABILITY);
         if (ability == 15 || ability == 0x48) {
             f_DllBattle_0006B618(0x23, 15);
         }
@@ -89,7 +89,8 @@ extern "C" void f_DllBattle_000C20C8(Unk_EventFactor* factor, Unk_Flow* flow, u8
 
 //! DllBattle:0x000C217C f_DllBattle_000C217C
 extern "C" void f_DllBattle_000C217C(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
-    if (f_DllBattle_00071668(2) == pokemon && f_DllBattle_0004FA68(f_DllBattle_00058C4C(flow, pokemon), 0) == 0) {
+    if (f_DllBattle_00071668(2) == pokemon &&
+        f_DllBattle_0004FA68(f_DllBattle_00058C4C(flow, pokemon), COUNTER_STOCKPILE) == 0) {
         f_DllBattle_0006B618(0x23, 0x1F);
     }
 }
@@ -104,11 +105,11 @@ extern "C" void f_DllBattle_000C21C8(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000C2208 f_DllBattle_000C2208
 extern "C" void f_DllBattle_000C2208(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(2) == pokemon) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
         u8 reason = f_DllBattle_00071668(0x23);
         if (reason == 2) {
             f_DllBattle_0006B618(0x23, 0);
-        } else if (f_DllBattle_0005BCEC(user, 2) == 0) {
+        } else if (f_DllBattle_0005BCEC(user, CONDITION_SLEEP) == 0) {
             f_DllBattle_0006B618(0x23, 0x1F);
         }
     }
@@ -155,8 +156,8 @@ extern "C" void f_DllBattle_000C25C8(Unk_EventFactor* factor, Unk_Flow* flow, u8
         f_DllBattle_0006B618(0x23, 0x1F);
     }
     if (f_DllBattle_0001E558(flow, pokemon) == 0) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
-        if (f_DllBattle_0005BCEC(user, 8) != 0 || f_DllBattle_0005BCEC(user, 0x16) != 0 ||
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        if (f_DllBattle_0005BCEC(user, 8) != 0 || f_DllBattle_0005BCEC(user, CONDITION_CANNOT_ESCAPE) != 0 ||
             f_DllBattle_000502B0(flow, 9)) {
             f_DllBattle_0006B618(0x23, 0x1F);
         }
@@ -199,8 +200,9 @@ extern "C" void f_DllBattle_000C2E30(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000C30B8 f_DllBattle_000C30B8
 extern "C" void f_DllBattle_000C30B8(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
-        Unk_BattlePokemon* target = f_DllBattle_00058C4C(flow, f_DllBattle_00071668(4));
-        if (f_DllBattle_0007A934(target, 0x11) == 0x36 || f_DllBattle_0007A934(target, 0x11) == 15) {
+        BattlePokemon* target = f_DllBattle_00058C4C(flow, f_DllBattle_00071668(4));
+        if (f_DllBattle_0007A934(target, VALUE_WORKING_ABILITY) == 0x36 ||
+            f_DllBattle_0007A934(target, VALUE_WORKING_ABILITY) == 15) {
             f_DllBattle_0006B618(0x41, 1);
         }
     }
@@ -215,7 +217,8 @@ extern "C" void f_DllBattle_000C31B8(Unk_EventFactor* factor, Unk_Flow* flow, u8
 
 //! DllBattle:0x000C3228 f_DllBattle_000C3228
 extern "C" void f_DllBattle_000C3228(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
-    if (f_DllBattle_00071668(2) == pokemon && f_DllBattle_0004FA68(f_DllBattle_00058C4C(flow, pokemon), 0) >= 3) {
+    if (f_DllBattle_00071668(2) == pokemon &&
+        f_DllBattle_0004FA68(f_DllBattle_00058C4C(flow, pokemon), COUNTER_STOCKPILE) >= 3) {
         f_DllBattle_0006B618(0x23, 0x1F);
     }
 }

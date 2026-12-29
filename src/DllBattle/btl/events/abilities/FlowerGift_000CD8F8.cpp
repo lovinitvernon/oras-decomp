@@ -6,8 +6,8 @@
 // names of the steps are guesses.
 
 static bool IsForm(Unk_Flow* flow, u8 pokemon) {
-    Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
-    if (user->Get0C() == 0x1A5) {
+    BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+    if (user->GetSpecies() == 0x1A5) {
         return true;
     }
     return false;

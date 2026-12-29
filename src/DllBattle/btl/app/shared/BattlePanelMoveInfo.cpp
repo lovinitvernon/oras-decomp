@@ -18,7 +18,7 @@ struct Unk_MoveInfoPanel {
     u8 unk_2C[0xb4];
     void* unk_E0;  // the layout
     u8 unk_E4[0x10];
-    Unk_BattlePokemon* unk_F4;
+    BattlePokemon* unk_F4;
     u16 unk_F8;  // the move
     u8 unk_FA[6];
     void* unk_100;
@@ -56,8 +56,8 @@ void f_DllBattle_00001650(u32 move, void* text);
 void f_DllBattle_00001708(void*, u8 index);
 u32 f_DllBattle_00001730(u32 move);
 u32 f_DllBattle_00001738(u32 move);
-u32 f_DllBattle_00056F24(Unk_BattlePokemon* pokemon, u8 slot);
-u32 f_DllBattle_00056F68(Unk_BattlePokemon* pokemon, u8 slot);
+u32 f_DllBattle_00056F24(BattlePokemon* pokemon, u8 slot);
+u32 f_DllBattle_00056F68(BattlePokemon* pokemon, u8 slot);
 void f_DllBattle_000584D4(void* layout, u32);
 extern const Unk_MarkButton data_DllBattle_000DAE6C[];
 extern const Unk_KindNames data_DllBattle_000DB1F8;
@@ -109,8 +109,8 @@ extern "C" void f_DllBattle_00056FD4(Unk_MoveInfoPanel* panel, u32 index) {
     {
         u8 slot = index;
         if (slot != 4) {
-            Unk_BattlePokemon* user = panel->unk_F4;
-            user->Get0();
+            BattlePokemon* user = panel->unk_F4;
+            user->GetSavedPokemon();
             now = f_DllBattle_00056F68(user, slot);
             max = f_DllBattle_00056F24(user, slot) + now;
         } else {

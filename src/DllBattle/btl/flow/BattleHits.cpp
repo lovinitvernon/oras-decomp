@@ -55,7 +55,7 @@ static void Times(u32 label, s32 ratio) {
     }
 }
 
-static bool Escapes(Unk_Flow* flow, Unk_BattlePokemon* user, Unk_BattlePokemon* target) {
+static bool Escapes(Unk_Flow* flow, BattlePokemon* user, BattlePokemon* target) {
     f_DllBattle_000718D0();
     f_DllBattle_0007180C(3, user->Id());
     f_DllBattle_0007180C(4, target->Id());
@@ -69,7 +69,7 @@ static bool Escapes(Unk_Flow* flow, Unk_BattlePokemon* user, Unk_BattlePokemon* 
     return false;
 }
 
-static u32 RateOf(Unk_Flow* flow, Unk_BattlePokemon* user, Unk_BattlePokemon* target, const Unk_HitInfo* hit) {
+static u32 RateOf(Unk_Flow* flow, BattlePokemon* user, BattlePokemon* target, const Unk_HitInfo* hit) {
     u32 rate = f_DllBattle_000004A0(hit->move, 4);
     f_DllBattle_000718D0();
     f_DllBattle_0007180C(3, user->Id());
@@ -112,7 +112,7 @@ static u8 Staged(u8 rate, u8 stage) {
 }
 
 //! DllBattle:0x00067880 f_DllBattle_00067880 set=fpreg
-extern "C" bool f_DllBattle_00067880(Unk_Flow* flow, Unk_BattlePokemon* user, Unk_BattlePokemon* target,
+extern "C" bool f_DllBattle_00067880(Unk_Flow* flow, BattlePokemon* user, BattlePokemon* target,
                                      const Unk_HitInfo* hit, u8* missed) {
     if (missed != 0) {
         *missed = 0;
@@ -129,7 +129,7 @@ extern "C" bool f_DllBattle_00067880(Unk_Flow* flow, Unk_BattlePokemon* user, Un
     if (Escapes(flow, user, target)) {
         return true;
     }
-    if (target->conditions[32].kind != 0) {
+    if (target->conditions[CONDITION_TELEKINESIS].kind != 0) {
         return true;
     }
     u32 rate = RateOf(flow, user, target, hit);
@@ -137,17 +137,17 @@ extern "C" bool f_DllBattle_00067880(Unk_Flow* flow, Unk_BattlePokemon* user, Un
     f_DllBattle_0007180C(3, user->Id());
     f_DllBattle_0007180C(4, target->Id());
     f_DllBattle_00071748(0x4C, 0);
-    f_DllBattle_0007126C(0x28, f_DllBattle_0007A934(user, 6));
-    f_DllBattle_0007126C(0x29, f_DllBattle_0007A934(target, 7));
+    f_DllBattle_0007126C(0x28, f_DllBattle_0007A934(user, VALUE_ACCURACY_STAGE));
+    f_DllBattle_0007126C(0x29, f_DllBattle_0007A934(target, VALUE_EVASION_STAGE));
     f_DllBattle_0006D9E0(0x36, 0x1000, 0x29, 0x20000);
     f_DllBattle_000716F0(flow, 0x38);
     s8 own = f_DllBattle_00071668(0x28);
     u32 dodge = static_cast<s8>(f_DllBattle_00071668(0x29));
     u8 ignore = f_DllBattle_00071668(0x4C);
-    if ((target->conditions[17].kind != 0 && dodge > 6) || ignore != 0) {
+    if ((target->conditions[CONDITION_IDENTIFIED].kind != 0 && dodge > 6) || ignore != 0) {
         dodge = 6;
     }
-    if (user->flags166[1] & 0x40) {
+    if (user->turnFlags[1] & 0x40) {
         Times(0x36, 0x1333);
     }
     u32 ratio = f_DllBattle_00071668(0x36);

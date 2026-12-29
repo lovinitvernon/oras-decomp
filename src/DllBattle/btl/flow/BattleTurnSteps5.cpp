@@ -40,11 +40,11 @@ void f_DllBattle_00000478(void*, u32);
 u32 f_DllBattle_00000690(void*);
 void f_DllBattle_00000718(void*, u32);
 u32 f_DllBattle_00000740(void*);
-void f_DllBattle_0006E190(Unk_Flow*, Unk_BattlePokemon*, u32, u32);
+void f_DllBattle_0006E190(Unk_Flow*, BattlePokemon*, u32, u32);
 }
 
 //! DllBattle:0x0006AF1C f_DllBattle_0006AF1C set=fpreg
-extern "C" u32 f_DllBattle_0006AF1C(Unk_Flow* flow, Unk_BattlePokemon* pokemon, u32 a) {
+extern "C" u32 f_DllBattle_0006AF1C(Unk_Flow* flow, BattlePokemon* pokemon, u32 a) {
     u32 held = a != 0 ? f_DllBattle_00075DB4(pokemon, 2) : 0;
     u32 free = 0;
     f_DllBattle_000718D0();
@@ -55,10 +55,11 @@ extern "C" u32 f_DllBattle_0006AF1C(Unk_Flow* flow, Unk_BattlePokemon* pokemon, 
     if (pokemon->conditions[21].kind != 0) {
         f_DllBattle_0006B618(0x42, 1);
     }
-    if (pokemon->conditions[31].kind != 0) {
+    if (pokemon->conditions[CONDITION_SMACK_DOWN].kind != 0) {
         f_DllBattle_0006B618(0x42, 1);
     }
-    if (pokemon->conditions[32].kind != 0 || pokemon->conditions[30].kind != 0) {
+    if (pokemon->conditions[CONDITION_TELEKINESIS].kind != 0 ||
+        pokemon->conditions[CONDITION_MAGNET_RISE].kind != 0) {
         f_DllBattle_0006B618(0x53, 1);
     }
     u8 stopped = f_DllBattle_00071668(0x53);
@@ -70,12 +71,12 @@ extern "C" u32 f_DllBattle_0006AF1C(Unk_Flow* flow, Unk_BattlePokemon* pokemon, 
     return 0;
 }
 
-static void Lower(Unk_BattlePokemon* pokemon, u16 amount) {
-    if (pokemon->unk_10 > amount) {
-        pokemon->unk_10 -= amount;
+static void Lower(BattlePokemon* pokemon, u16 amount) {
+    if (pokemon->health > amount) {
+        pokemon->health -= amount;
     } else {
-        pokemon->unk_10 = 0;
-        f_DllBattle_00000400(pokemon->unk_0);
+        pokemon->health = 0;
+        f_DllBattle_00000400(pokemon->savedPokemon);
     }
 }
 
@@ -88,14 +89,14 @@ static void Tell(void* queue, u32 kind, u8 id, u16 amount) {
 }
 
 //! DllBattle:0x0006D748 f_DllBattle_0006D748 set=fpreg
-extern "C" void f_DllBattle_0006D748(Unk_Flow* flow, Unk_BattlePokemon* pokemon, u32 amount, u32 kind) {
+extern "C" void f_DllBattle_0006D748(Unk_Flow* flow, BattlePokemon* pokemon, u32 amount, u32 kind) {
     if (f_DllBattle_00000868(flow->rule->setup, 4) == 0) {
         Lower(pokemon, amount);
         Tell(flow->queue, kind, pokemon->Id(), amount);
     }
 }
 
-static Unk_BattlePokemon* Get(Unk_Field* all, u32 i) {
+static BattlePokemon* Get(Unk_Field* all, u32 i) {
     if (i >= 0x18) {
         f_DllBattle_000003A8(0, 0, 0);
     }
@@ -131,7 +132,7 @@ extern "C" void f_DllBattle_00073038(Unk_R_73038* me, u32 i, u32 value) {
 }
 
 //! DllBattle:0x0007C730 f_DllBattle_0007C730
-extern "C" void f_DllBattle_0007C730(Unk_Party* me, Unk_BattlePokemon* pokemon) {
+extern "C" void f_DllBattle_0007C730(Unk_Party* me, BattlePokemon* pokemon) {
     if (me->count >= 6) {
         f_DllBattle_000003A8(0, 0, 0);
     }

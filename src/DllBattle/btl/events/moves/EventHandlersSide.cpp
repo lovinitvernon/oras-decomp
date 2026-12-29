@@ -16,9 +16,9 @@ extern "C" void f_DllBattle_000BA0C0(Unk_EventFactor* factor, Unk_Flow* flow, u8
 }
 
 static void Stockpile(Unk_Flow* flow, u8 pokemon, bool more) {
-    Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+    BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
     Unk_RequestBytes* request = static_cast<Unk_RequestBytes*>(f_DllBattle_0006FCC0(flow, 0x27, pokemon));
-    request->unk_6 = f_DllBattle_0004FA68(user, 3) + 1;
+    request->unk_6 = f_DllBattle_0004FA68(user, COUNTER_PROTECT) + 1;
     request->unk_4 = pokemon;
     request->unk_5 = 3;
     request->unk_0_24 = more;

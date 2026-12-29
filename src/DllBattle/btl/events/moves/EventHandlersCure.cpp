@@ -5,7 +5,7 @@
 // arguments are not kept as in the game.
 
 // removes a pokemon's factors of one number
-static void RemoveFactors(Unk_BattlePokemon* user, Unk_EventFactor* factor) {
+static void RemoveFactors(BattlePokemon* user, Unk_EventFactor* factor) {
     u16 subId = factor->GetSubId();
     u8 pokemon = f_DllBattle_0007CA20(user);
     Unk_EventFactor* it = f_DllBattle_000512FC(0, pokemon);
@@ -95,7 +95,7 @@ extern "C" void f_DllBattle_000B8154(Unk_EventFactor* factor, Unk_Flow* flow, u8
     if (f_DllBattle_00071668(3) != pokemon) {
         return;
     }
-    if (f_DllBattle_0005BCEC(f_DllBattle_00058C4C(flow, pokemon), 0x19) == 0 && work[6] == 0) {
+    if (f_DllBattle_0005BCEC(f_DllBattle_00058C4C(flow, pokemon), CONDITION_LOCKED_INTO_MOVE) == 0 && work[6] == 0) {
         Unk_RequestCondition* bind = static_cast<Unk_RequestCondition*>(f_DllBattle_0006FCC0(flow, 0xB, pokemon));
         bind->unk_4 = 0x19;
         bind->unk_8 = f_DllBattle_0004FDE8(3, factor->GetSubId());
@@ -110,7 +110,7 @@ extern "C" void f_DllBattle_000B8154(Unk_EventFactor* factor, Unk_Flow* flow, u8
         u8* list = f_DllBattle_0005070C(flow, 0xB);
         list[0] = f_DllBattle_0004FB5C(flow, area, list + 1);
         for (u32 i = 0; i < list[0]; ++i) {
-            if (f_DllBattle_0005BCEC(f_DllBattle_00058C4C(flow, list[i + 1]), 2) != 0) {
+            if (f_DllBattle_0005BCEC(f_DllBattle_00058C4C(flow, list[i + 1]), CONDITION_SLEEP) != 0) {
                 Unk_RequestCure* cure = static_cast<Unk_RequestCure*>(f_DllBattle_0006FCC0(flow, 0xA, pokemon));
                 cure->unk_4 = 2;
                 cure->unk_11 = 1;
@@ -129,7 +129,7 @@ extern "C" void f_DllBattle_000B86E8(Unk_EventFactor* factor, Unk_Flow* flow, u8
     if (f_DllBattle_00071668(2) != pokemon) {
         return;
     }
-    if (f_DllBattle_0005BCEC(f_DllBattle_00058C4C(flow, pokemon), 0x19) == 0 && work[6] == 0) {
+    if (f_DllBattle_0005BCEC(f_DllBattle_00058C4C(flow, pokemon), CONDITION_LOCKED_INTO_MOVE) == 0 && work[6] == 0) {
         u8 turns = f_DllBattle_000506F8(2) + 2;
         Unk_RequestCondition* request = static_cast<Unk_RequestCondition*>(f_DllBattle_0006FCC0(flow, 0xB, pokemon));
         request->unk_4 = 0x19;
@@ -157,8 +157,8 @@ extern "C" void f_DllBattle_000C1FA4(Unk_EventFactor* factor, Unk_Flow* flow, u8
     if (f_DllBattle_00071668(2) != pokemon) {
         return;
     }
-    Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
-    if (f_DllBattle_0005BCEC(user, 2) != 0) {
+    BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+    if (f_DllBattle_0005BCEC(user, CONDITION_SLEEP) != 0) {
         Cure(flow, pokemon);
         RemoveFactors(user, factor);
     }

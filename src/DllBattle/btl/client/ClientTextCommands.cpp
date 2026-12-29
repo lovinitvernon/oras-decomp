@@ -83,7 +83,7 @@ extern "C" bool f_DllBattle_00009310(Unk_Commander* me, u32* step, const u32* ar
     return false;
 }
 
-static Unk_BattlePokemon* Get(Unk_Field* field, u8 id) {
+static BattlePokemon* Get(Unk_Field* field, u8 id) {
     if (id >= 0x18) {
         f_DllBattle_000003A8(0, 0, 0);
     }
@@ -111,7 +111,7 @@ extern "C" bool f_DllBattle_0000C300(Unk_Commander* me, u32* step) {
         case 1:
             if (f_DllBattle_00042778(me->view)) {
                 for (u32 i = 0; i < count; i++) {
-                    Unk_BattlePokemon* pokemon = Get(me->field, IdAt(me, i));
+                    BattlePokemon* pokemon = Get(me->field, IdAt(me, i));
                     if (pokemon != 0) {
                         f_DllBattle_000786E4(pokemon);
                     }

@@ -5,10 +5,10 @@
 // Battle event handlers. The labels of f_DllBattle_00071668 and the names of the steps are guesses.
 
 static u32 Value(Unk_Flow* flow, u8 pokemon) {
-    Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+    BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
     u32 value;
     if (user != 0) {
-        value = f_DllBattle_00001C98(user->unk_0);
+        value = f_DllBattle_00001C98(user->savedPokemon);
     } else {
         f_DllBattle_000003A8(0, 0, 0);
         value = 0;

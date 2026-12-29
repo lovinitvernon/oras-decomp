@@ -9,8 +9,8 @@ static void Finish(Unk_EventFactor* factor, Unk_Flow* flow, u8 position) {
     f_DllBattle_00051108(factor);
 }
 
-static u16 Damage(Unk_BattlePokemon* pokemon) {
-    return f_DllBattle_0007A934(pokemon, 0xE) - f_DllBattle_0007A934(pokemon, 0xD);
+static u16 Damage(BattlePokemon* pokemon) {
+    return f_DllBattle_0007A934(pokemon, VALUE_MAX_HEALTH) - f_DllBattle_0007A934(pokemon, VALUE_HEALTH);
 }
 
 //! DllBattle:0x000AE5AC f_DllBattle_000AE5AC
@@ -26,7 +26,7 @@ extern "C" void f_DllBattle_000AE5AC(Unk_EventFactor* factor, Unk_Flow* flow, u8
                 u8 target = f_DllBattle_00051284(flow, pokemon);
                 if (target != 0x1F && f_DllBattle_00051254(f_DllBattle_00058C4C(flow, target)) == 0) {
                     u8 healer = work[6];
-                    Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, healer);
+                    BattlePokemon* user = f_DllBattle_00058C4C(flow, healer);
                     Unk_RequestValueText* request = static_cast<Unk_RequestValueText*>(f_DllBattle_0006FCC0(flow, 4, healer));
                     request->unk_6 = target;
                     request->unk_4 = f_DllBattle_00051230(user, 2);
@@ -85,7 +85,7 @@ extern "C" void f_DllBattle_000AE890(Unk_EventFactor* factor, Unk_Flow* flow, u8
     if (f_DllBattle_00079690(flow, user) != pokemon) {
         return;
     }
-    Unk_BattlePokemon* target = f_DllBattle_00058C4C(flow, user);
+    BattlePokemon* target = f_DllBattle_00058C4C(flow, user);
     bool any = false;
     if (f_DllBattle_00051254(target) == 0) {
         any = true;
@@ -104,7 +104,7 @@ extern "C" void f_DllBattle_000AE890(Unk_EventFactor* factor, Unk_Flow* flow, u8
         if (f_DllBattle_00051254(target) == 0) {
             Unk_RequestValue* heal = static_cast<Unk_RequestValue*>(f_DllBattle_0006FCC0(flow, 4, user));
             heal->unk_6 = user;
-            heal->unk_4 = f_DllBattle_0007A934(target, 0xE) - f_DllBattle_0007A934(target, 0xD);
+            heal->unk_4 = f_DllBattle_0007A934(target, VALUE_MAX_HEALTH) - f_DllBattle_0007A934(target, VALUE_HEALTH);
             f_DllBattle_0006D88C(flow, heal);
         }
         if (f_DllBattle_0007399C(target) != 0) {
@@ -124,7 +124,7 @@ extern "C" void f_DllBattle_000AEA0C(Unk_EventFactor* factor, Unk_Flow* flow, u8
     if (f_DllBattle_00079690(flow, user) != pokemon) {
         return;
     }
-    Unk_BattlePokemon* target = f_DllBattle_00058C4C(flow, user);
+    BattlePokemon* target = f_DllBattle_00058C4C(flow, user);
     bool any = false;
     if (f_DllBattle_00051254(target) == 0) {
         any = true;

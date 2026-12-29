@@ -21,7 +21,7 @@ extern "C" void f_DllBattle_000B00DC(Unk_EventFactor* factor, Unk_Flow* flow, u8
     if (f_DllBattle_0006B98C(flow) != 0) {
         return;
     }
-    Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+    BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
     if (HasType(f_DllBattle_00076DB0(user), 3)) {
         Unk_RequestValueText* request = static_cast<Unk_RequestValueText*>(f_DllBattle_0006FCC0(flow, 4, pokemon));
         request->unk_6 = pokemon;
@@ -49,7 +49,7 @@ extern "C" void f_DllBattle_000B00DC(Unk_EventFactor* factor, Unk_Flow* flow, u8
 extern "C" void f_DllBattle_000B081C(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(2) == pokemon && work[0] != 0) {
         u8 target = work[0] - 1;
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, target);
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, target);
         if (f_DllBattle_00063DCC(user) == 0) {
             u8 share = ItemParam(factor, 3);
             Unk_RequestDamage* request = static_cast<Unk_RequestDamage*>(f_DllBattle_0006FCC0(flow, 6, pokemon));
@@ -69,8 +69,8 @@ extern "C" void f_DllBattle_000B0A88(Unk_EventFactor* factor, Unk_Flow* flow, u8
     if (f_DllBattle_00071668(2) != pokemon) {
         return;
     }
-    Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
-    u32 max = f_DllBattle_0007A934(user, 0xE);
+    BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+    u32 max = f_DllBattle_0007A934(user, VALUE_MAX_HEALTH);
     u8 rate = ItemParam(factor, 3);
     Unk_RequestValueText* request = static_cast<Unk_RequestValueText*>(f_DllBattle_0006FCC0(flow, 4, pokemon));
     request->unk_6 = pokemon;
@@ -125,7 +125,7 @@ extern "C" void f_DllBattle_000B4728(Unk_EventFactor* factor, Unk_Flow* flow, u8
     if (f_DllBattle_00071668(2) != pokemon) {
         return;
     }
-    Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+    BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
     Unk_RequestDamage* request = static_cast<Unk_RequestDamage*>(f_DllBattle_0006FCC0(flow, 6, pokemon));
     request->unk_6 = pokemon;
     request->unk_4 = f_DllBattle_00051230(user, ItemParam(factor, 3));

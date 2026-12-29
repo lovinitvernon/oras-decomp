@@ -10,7 +10,7 @@ extern const u16 data_DllBattle_000DEB9C[];
 //! DllBattle:0x000B9ACC f_DllBattle_000B9ACC
 extern "C" void f_DllBattle_000B9ACC(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
-        Unk_BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
+        BattlePokemon* user = f_DllBattle_00058C4C(flow, pokemon);
         u32 power;
         u8 slot = f_DllBattle_00050160(user, factor->GetSubId());
         if (slot == 4) {

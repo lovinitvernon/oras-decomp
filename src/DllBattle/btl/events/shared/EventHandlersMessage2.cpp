@@ -73,7 +73,7 @@ extern "C" void f_DllBattle_000C4548(Unk_EventFactor* factor, Unk_Flow* flow, u8
 //! DllBattle:0x000C5094 f_DllBattle_000C5094
 extern "C" void f_DllBattle_000C5094(Unk_EventFactor* factor, Unk_Flow* flow, u8 pokemon, s32* work) {
     if (f_DllBattle_00071668(3) == pokemon) {
-        u16 item = f_DllBattle_00058C4C(flow, pokemon)->Get12();
+        u16 item = f_DllBattle_00058C4C(flow, pokemon)->GetItem();
         if (item != 0) {
             Unk_RequestText* request = static_cast<Unk_RequestText*>(f_DllBattle_0006FCC0(flow, 3, pokemon));
             f_DllBattle_00051210(&request->text, 2, 779);
