@@ -3,7 +3,7 @@
   python -I scripts/restructor.py [--limit N] [--apply]
 
 scripts/dupes_copies.py checks every copy of a matched function against its source
-(build/dupes_copies.json). The constructors and destructors of src/DllBattle/unsorted/
+(build/dupes_copies.json). The constructors and destructors of src/DllBattle/shared/
 SmallDerived.cpp and src/main/unsorted/Structors.cpp have copies in other programs that do
 not MATCH as they are: the same code, but storing another vtable and calling another
 program's functions. Each copy belongs to a class of its own program, so it is written with

@@ -5,9 +5,9 @@ Scope: Alpha Sapphire v1.4, ARM functions of the whole program; the matches hold
 `tools/match.py` compares them since the fork's `ff4e8f5`. 1,495 ARM entries held a table on
 22 Dec 2026; 147 places around them were cut or joined wrongly and are corrected
 ([function-boundaries.md](function-boundaries.md)). Matched: `src/main/gfl/grp/g3d/AnimationSlots.cpp`,
-`src/<program>/unsorted/SwitchValues.cpp`, `SwitchSteps.cpp`, `SwitchCases*.cpp`, `SwitchForms*.cpp` and
+`src/<program>/unsorted/SwitchValues.cpp` (DllBattle: in its class or topic folders), `SwitchSteps.cpp`, `SwitchCases*.cpp`, `SwitchForms*.cpp` and
 `SwitchTables*.cpp`, and the battle panels in
-`src/DllBattle/unsorted/PanelSteps_*.cpp`.
+`src/DllBattle/btl/app/*/PanelSteps_*.cpp`.
 
 ## What decides the code
 

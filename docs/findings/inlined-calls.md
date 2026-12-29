@@ -24,7 +24,7 @@ What to do with one:
 Use it only where the sign is there. In one function it can be a coincidence; the number at `+0x38` shows it in 72.
 
 ## Battle event handlers
-644 matched (`src/DllBattle/unsorted/EventHandlers*.cpp`, types in `include/DllBattle/EventHandlers.h`). What made
+644 matched (`src/DllBattle/btl/events/*/EventHandlers*.cpp`, types in `include/DllBattle/EventHandlers.h`). What made
 them match:
 - A handler takes `(factor, flow, u8 pokemon, s32* work)`. With `u32 pokemon` the stores of it into a request come
   out in another order; `work` is compared as signed.
@@ -59,7 +59,7 @@ The module's import at `0x00000420` leads to `0x0015EC24` of the executable, the
 ## Battle panels
 
 The panels that show a pokemon call the same left-out functions, most often the one that returns the pokemon's
-first word. 16 matched (`src/DllBattle/unsorted/BattlePanel*.cpp`, types in `include/DllBattle/BattlePanels.h`), and
+first word. 16 matched (`src/DllBattle/btl/**/BattlePanel*.cpp`, types in `include/DllBattle/BattlePanels.h`), and
 two functions about factors (`EventFactors.cpp`). What made them match:
 
 - Six panels (`0x00053A54` and its twins) are one source with other places for the pokemon and the layout.
