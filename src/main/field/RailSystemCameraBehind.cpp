@@ -10,4 +10,5 @@ field::RailSystem::~RailSystem() {
 }
 
 //! 0x003EDB08 5field22RailSystemCameraBehindD1Ev
+//! 0x003EDACC 5field22RailSystemCameraBehindD0Ev
 field::RailSystemCameraBehind::~RailSystemCameraBehind() {}
