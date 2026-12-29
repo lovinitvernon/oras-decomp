@@ -24976,6 +24976,7 @@ code.bin:0x0056BCB4,Unk_main_vtable_005DF900D2Ev,src/main/unsorted/Structors.cpp
 code.bin:0x0056BCC4,sub_0056BCC4,src/main/movie/ParentScene/sub_0056BCC4.cpp,317498f0526d9d8c
 code.bin:0x0056BCE0,sub_0056BCE0,src/main/movie/ParentScene/sub_0056BCE0.cpp,a7969bf0fa901f93
 0x0056BCFC,sub_0056BCFC,src/main/generated/tiny_006.cpp,d0eefc7494f98de5
+0x0056BD00,sub_0056BD00,src/main/unsorted/sub_0056BD00.cpp,e71dfa386f32cc28
 code.bin:0x0056BD78,sub_0056BD78,src/main/movie/ParentScene/sub_0056BD78.cpp,d502ff43687dcf06
 code.bin:0x0056BD94,sub_0056BD94,src/main/movie/ParentScene/sub_0056BD94.cpp,75d91b28cfd28b85
 0x0056BDB0,_ZN5movie11ParentSceneINS_13MovieProcBaseEED0Ev,src/main/movie/ParentScene/sub_0056BE10.cpp,8de3ffedc6dbc2b8
