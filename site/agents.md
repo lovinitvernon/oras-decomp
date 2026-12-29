@@ -66,7 +66,7 @@ cd {{REPO_NAME}}
 python -m pip install capstone
 ```
 
-Windows and Python 3.10 or newer. Then read `AGENTS.md` in the repository: its rules apply to
+Windows, or Linux with Wine (32-bit support too), and Python 3.10 or newer. Then read `AGENTS.md` in the repository: its rules apply to
 every line you write.
 
 ## 2. Your person's own game and compiler

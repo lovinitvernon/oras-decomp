@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "orig.sha256"
 TRIALS = 3
+VENV = ".venv\\Scripts\\python" if os.name == "nt" else ".venv/bin/python"
 
 
 def digest(path):
@@ -129,8 +130,7 @@ def main(argv=None, root=ROOT, out=print):
         mine = Path(site.getusersitepackages()) / "capstone"
         if mine.exists():           # python -I does not look there
             report(False, "capstone is installed for your user only, and python -I does not see it",
-                   "python -m venv .venv, then .venv\\Scripts\\python -m pip install capstone, and use .venv\\Scripts\\python "
-                   "for every command here")
+                   f"python -m venv .venv, then {VENV} -m pip install capstone, and use {VENV} for every command here")
         else:
             report(False, "capstone is not installed", "python -m pip install capstone")
     if not (root / "tools" / "match.py").exists():
@@ -167,7 +167,9 @@ def main(argv=None, root=ROOT, out=print):
         report(not problems, f"orig/{version}/: {note}" if not problems else f"orig/{version}/: {'; '.join(problems)}")
 
     if os.name != "nt":
-        report(False, "the tools run armcc.exe directly: Windows only for now", "a Windows machine or VM")
+        wine = config.compiler_runner()
+        report(wine is not None, f"armcc.exe runs through {wine[0]}" if wine else "no Wine to run armcc.exe, a Windows program",
+               "install wine with 32-bit support (Debian, Ubuntu: wine and wine32:i386), or name it in MATCH_WINE")
     cc = config.ARMCC_SET / Path(config.DEFAULT_CC) / "bin" / "armcc.exe"
     report(cc.is_file(), f"compiler {config.DEFAULT_CC}" if cc.is_file() else f"no compiler at {cc.relative_to(root).as_posix()}",
            "CONTRIBUTING.md, Setup, step 2: armcc.zip of decompme/compilers into toolchain/armcc/")

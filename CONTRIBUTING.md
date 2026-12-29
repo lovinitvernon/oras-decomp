@@ -56,7 +56,8 @@ Both need the setup below.
    larger functions show, are still to be decided by sweeping larger matches.
 
 3. **Python 3.10+** with `capstone` (`pip install capstone`). Run every tool with `python -I`,
-   from the repository's root. Windows for now: the tools run `armcc.exe` directly.
+   from the repository's root. On Linux, `armcc.exe` runs through Wine: install it with 32-bit support
+   (Debian, Ubuntu: `wine` and `wine32:i386`). `python -m venv .venv` keeps `capstone` where `python -I` finds it.
 
 Nothing under `orig/`, `toolchain/` or `build/` is ever committed.
 

@@ -38,7 +38,7 @@ New accounts start with a few practice functions. The server runs on the maintai
 
 ## Setup
 
-You need Windows, [Git](https://git-scm.com), [Python](https://www.python.org) 3.10 or newer, and your own Alpha Sapphire with the v1.4 update, decrypted and extracted. The game is the hardest part: you need your own 3DS and to know already how to dump it, because the project cannot explain that or send files.
+You need Windows, or Linux with [Wine](https://www.winehq.org) (32-bit support too), [Git](https://git-scm.com), [Python](https://www.python.org) 3.10 or newer, and your own Alpha Sapphire with the v1.4 update, decrypted and extracted. The game is the hardest part: you need your own 3DS and to know already how to dump it, because the project cannot explain that or send files.
 
 **1. Get the project**
 
