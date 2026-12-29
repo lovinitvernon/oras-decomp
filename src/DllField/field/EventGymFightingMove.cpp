@@ -29,8 +29,8 @@ public:
 extern "C" void* data_005F46DC;
 void f_DllField_00001590(field::EventGymFightingMove* event, Unk_EventField* field);
 
-//! DllField:0x0005D9A0 f_DllField_0005D9A0 set=fpreg
-s32 f_DllField_0005D9A0() {
+//! DllField:0x0005D9A0 ScrCmd_GymFightingMoveEvent set=fpreg
+s32 ScrCmd_GymFightingMoveEvent() {
     Unk_EventField* field = f_DllField_00001048()->m_level->m_field;
     f_DllField_00001590(Unk_AddModuleEvent<field::EventGymFightingMove>(field->m_owner->m_events, data_005F46DC), field);
     return 0;

@@ -1,13 +1,9 @@
 // file: src/main/unsorted/f_DllBattle_00065B34__DllBattle_0x00065B34.cpp
+#include "DllBattle/BattlePokemon.h"
 #include "types.h"
 // The names are guesses.
-struct Unk_BattlePokemon {
-    u8 pad_0[0x19];
-    u8 id;
-    u8 Id() const { return id; }
-};
 struct Unk_Targets {
-    Unk_BattlePokemon* pokemon[0x1B];
+    BattlePokemon* pokemon[0x1B];
     u8 pad_6C[2];
     u8 count;
 };
@@ -32,24 +28,24 @@ void f_DllBattle_000715CC();
 void f_DllBattle_000003B8(u32, u32, u32);
 u8 f_DllBattle_00072018(void* places, u32 id);
 u32 f_DllBattle_00071F78(void* queue, u32 kind, ...);
-u32 f_DllBattle_0007A85C(Unk_BattlePokemon* pokemon);
+u32 f_DllBattle_0007A85C(BattlePokemon* pokemon);
 void f_DllBattle_0007132C(void* queue, u32 kind, u32 text, ...);
 }
 //! DllBattle:0x00065B34 f_DllBattle_00065B34 set=fpreg
 static void Back(u32* stack, u32 was) {
     *stack = was;
 }
-static Unk_BattlePokemon* Get(Unk_Targets* list, u32 index) {
+static BattlePokemon* Get(Unk_Targets* list, u32 index) {
     return index < list->count ? list->pokemon[index] : 0;
 }
-static Unk_BattlePokemon* First(Unk_Targets* list) {
-    Unk_BattlePokemon* pokemon = Get(list, 0);
+static BattlePokemon* First(Unk_Targets* list) {
+    BattlePokemon* pokemon = Get(list, 0);
     if (pokemon == 0) {
         f_DllBattle_000003B8(0, 0, 0);
     }
     return pokemon;
 }
-static bool IsStopped(Unk_Flow* flow, Unk_BattlePokemon* user, Unk_Targets* list, const u16* move, u8& who, u8& silent) {
+static bool IsStopped(Unk_Flow* flow, BattlePokemon* user, Unk_Targets* list, const u16* move, u8& who, u8& silent) {
     u32 count = list->count;
     f_DllBattle_000718D0();
     f_DllBattle_0007180C(3, user->Id());
@@ -77,7 +73,7 @@ static bool IsStopped(Unk_Flow* flow, Unk_BattlePokemon* user, Unk_Targets* list
     f_DllBattle_000715CC();
     return stopped;
 }
-static void Announce(Unk_Flow* flow, Unk_BattlePokemon* user) {
+static void Announce(Unk_Flow* flow, BattlePokemon* user) {
     f_DllBattle_000718D0();
     f_DllBattle_0007180C(3, user->Id());
     f_DllBattle_000716F0(flow, 0xA1);
@@ -86,7 +82,7 @@ static void Announce(Unk_Flow* flow, Unk_BattlePokemon* user) {
 static void ShowUser(void* queue, const u8& id) {
     f_DllBattle_00071F78(queue, 0x38, id, 1);
 }
-extern "C" u32 f_DllBattle_00065B34(Unk_Flow* flow, Unk_BattlePokemon* user, u8 place, Unk_Targets* list, const u16* move) {
+extern "C" u32 f_DllBattle_00065B34(Unk_Flow* flow, BattlePokemon* user, u8 place, Unk_Targets* list, const u16* move) {
     u8 silent = 0;
     u8 who = 0x1F;
         u32 was = f_DllBattle_00070FD0(&flow->stack);

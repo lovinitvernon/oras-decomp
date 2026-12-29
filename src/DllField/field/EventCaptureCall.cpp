@@ -22,8 +22,8 @@ public:
 
 }  // namespace field
 
-//! DllField:0x00054E30 f_DllField_00054E30 set=fpreg
-s32 f_DllField_00054E30() {
+//! DllField:0x00054E30 ScrCmd_CallCaptureDemo set=fpreg
+s32 ScrCmd_CallCaptureDemo() {
     Unk_CallEvent<field::EventCaptureCall>(f_DllField_00001048()->m_level->m_events);
     return 0;
 }

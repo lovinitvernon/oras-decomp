@@ -23,12 +23,6 @@ struct Unk_GainSetup {
     u8 unk_B0;
 };
 
-struct Unk_Ring {
-    u8 unk_0[0x202];
-    u8 ring[3];
-    u8 at;
-};
-
 struct Unk_StepOwner {
     virtual void v00();
     virtual void v04();
@@ -152,7 +146,7 @@ static Unk_GainSetup* Setup(const Unk_PlayRule* rule) {
 }
 
 //! DllBattle:0x000D1E9C f_DllBattle_000D1E9C
-extern "C" u32 f_DllBattle_000D1E9C(Unk_PlayRule* me, const Unk_BattlePokemon* pokemon) {
+extern "C" u32 f_DllBattle_000D1E9C(Unk_PlayRule* me, const BattlePokemon* pokemon) {
     const Unk_GainSetup* setup = Setup(me);
     if ((setup->flags & 0x80000) != 0 || setup->unk_B0 != 0 || setup->mode != 0) {
         return false;
@@ -166,7 +160,7 @@ extern "C" u32 f_DllBattle_000D1E9C(Unk_PlayRule* me, const Unk_BattlePokemon* p
         }
         return true;
     }
-    if (f_DllBattle_0007A770(pokemon->unk_19) != 0) {
+    if (f_DllBattle_0007A770(pokemon->id) != 0) {
         return false;
     }
     if (Setup(me)->unk_8D == 0) {
@@ -175,7 +169,7 @@ extern "C" u32 f_DllBattle_000D1E9C(Unk_PlayRule* me, const Unk_BattlePokemon* p
     if (f_DllBattle_00001F30(reinterpret_cast<const Unk_RulePlace*>(me)->place) != 0) {
         return true;
     }
-    return f_DllBattle_00001F38(Setup(me)->unk_8E, pokemon->unk_C, pokemon->unk_12) ^ 1;
+    return f_DllBattle_00001F38(Setup(me)->unk_8E, pokemon->species, pokemon->item) ^ 1;
 }
 
 //! DllBattle:0x000D1FD4 f_DllBattle_000D1FD4
@@ -191,22 +185,21 @@ extern "C" void f_DllBattle_000D1FD4(void** pokemon, u16* out) {
 }
 
 //! DllBattle:0x000D226C f_DllBattle_000D226C
-extern "C" u32 f_DllBattle_000D226C(Unk_BattlePokemon* pokemon, u8 back) {
-    const Unk_Ring* ring = reinterpret_cast<const Unk_Ring*>(pokemon);
+extern "C" u32 f_DllBattle_000D226C(BattlePokemon* pokemon, u8 back) {
     if (back < 3) {
-        s32 at = ring->at - back;
+        s32 at = pokemon->hitRow - back;
         if (at < 0) {
             at += 3;
         }
-        return ring->ring[at];
+        return pokemon->hitCounts[at];
     }
     f_DllBattle_000003A8(0, 0, 0);
     return 0;
 }
 
 //! DllBattle:0x000D22AC f_DllBattle_000D22AC set=fpreg
-extern "C" u32 f_DllBattle_000D22AC(Unk_BattlePokemon* pokemon, u8 slot) {
-    if (slot >= pokemon->unk_152) {
+extern "C" u32 f_DllBattle_000D22AC(BattlePokemon* pokemon, u8 slot) {
+    if (slot >= pokemon->moveCount) {
         f_DllBattle_000003A8(0, 0, 0);
     }
     return pokemon->moves[slot].now.unk_5_0 != 0;

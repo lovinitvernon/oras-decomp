@@ -1,0 +1,492 @@
+group,kind,base,slot,functions
+DllField:0x000EC104,copies,,,DllField:0x000EC104 DllField:0x000EC1A0 DllField:0x000EC294 DllField:0x000EC330 DllField:0x000EC3CC DllField:0x000EC468 DllField:0x000EC504 DllField:0x000EC5A0 DllField:0x000EC63C DllField:0x000EC6D8 DllField:0x000EC774 DllField:0x000EC810 DllField:0x000EC8AC DllField:0x000EC9A0 DllField:0x000ECA3C DllField:0x000ECAD8 DllField:0x000ECB74 DllField:0x000ECC10 DllField:0x000ECCAC DllField:0x000ECD48 DllField:0x000ECDE4 DllField:0x000ECE80 DllField:0x000ECF1C DllField:0x000ED010 DllField:0x000ED0AC DllField:0x000ED148 DllField:0x000ED1E4 DllField:0x000ED280 DllField:0x000ED31C DllField:0x000ED3B8 DllField:0x000ED454 DllField:0x000ED548 DllField:0x000ED63C DllField:0x000ED788 DllField:0x000ED824 DllField:0x000ED918 DllField:0x000ED9B4 DllField:0x000EDAA8 DllField:0x000EDB44 DllField:0x000EDC38 DllField:0x000EDCD4 DllField:0x000EDDC8 DllField:0x000EDE64 DllField:0x000EDF58 DllField:0x000EDFF4 DllField:0x000EE0E8 DllField:0x000EE184 DllField:0x000EE278 DllField:0x000EE314 DllField:0x000EE408 DllField:0x000EE4A4 DllField:0x000EE598 DllField:0x000EE634 DllField:0x000EE728 DllField:0x000EE7C4 DllField:0x000EE8B8 DllField:0x000EE954 DllField:0x000EEA48 DllField:0x000EEAE4 DllField:0x000EEBD8 DllField:0x000EEC74 DllField:0x000EED68 DllField:0x000EEE04 DllField:0x000EEEF8 DllField:0x000EEF94 DllField:0x000EF088 DllField:0x000EF17C DllField:0x000EF218 DllField:0x000EF30C DllField:0x000EF3A8 DllField:0x000EF444 DllField:0x000EF4E0 DllField:0x000EF57C DllField:0x000EF618 DllField:0x000EF6B4 DllField:0x000EF750
+0x004FA3DC,copies,,,0x004FA3DC 0x004FB364 0x004FF82C 0x004FF858 0x005003FC DllBackGround:0x00004640 DllBattle:0x000D3CD0 DllBattle:0x000D3CFC DllBattle:0x000D3D28 DllBattleMatch:0x0001BEB8 DllBattlePartySelect:0x000017D8 DllBoxSearch:0x00005308 DllCommWait:0x00000DB0 DllCommendation:0x0000125C DllContestOhirome:0x00002B38 DllContestResult:0x000032F0 DllDendouPC:0x000032CC DllDialogCommon:0x00000DAC DllEggDemo:0x00001790 DllFatalErrorProc:0x00000794 DllField:0x000EAE78 DllField:0x000EB52C DllField:0x000EB774 DllFieldDebug:0x00000180 DllFieldDemo:0x000021DC DllFieldEventContactEncount:0x000006E4 DllFieldEventEntranceIn:0x00001AD4 DllFieldEventFishing:0x00001CC0 DllFieldEventFlash:0x000003C0 DllFieldEventPokeRideAction:0x00000AB8 DllFieldEventScreenEffect:0x000008F4 DllFieldEventSkatePipe:0x000018B0 DllFieldEventSlopeSlip:0x00000AAC DllFriendEntry:0x00002A24 DllGameClearSave:0x00000DC4 DllKawaigariArrange:0x000079C4 DllLangSelect:0x00001C10 DllNumberInput:0x00001AFC DllPssAssistPower:0x00003000 DllPssRuleSelect:0x000026CC DllSangoIntro:0x00006E6C DllSangoStaffroll:0x00005914 DllSangoZukan:0x0002A9C8 DllSequence:0x00014638 DllStartMenu:0x00001CD8 DllSubScreenTutorial:0x000014CC DllTestIchiraku:0x00000180 DllTestKawada:0x00000180 DllTestNagihashi:0x00000180 DllTestSuzuki:0x00000180 DllTradeDemo:0x00001AEC DllTrialDownload:0x000070BC DllTrialHouseResult:0x000026BC DllUSAreaTenji:0x00000364 DllUSAreaWaterSurface:0x00000AF0 DllUSBigFourDragon:0x000001EC DllUSContestMuseum:0x000008CC DllUSContestVenue:0x0000088C DllUSGymElec:0x0000409C DllUSGymFighting:0x00000C90 DllUSGymFire:0x000019BC DllUSMirror:0x000003B4 DllUSPokecen:0x00000AF8 DllUSShrine:0x000005A0 DllVSDemo:0x00002C38 DllZkUtil:0x00000180
+0x001E5D54,slot,gamesystem::GameEvent,4,0x001E5D54 0x001E5FA4 0x001E6150 0x001E6460 0x001E67E8 0x001E6A2C 0x001E6F2C 0x0033AA00 0x0033AE48 0x003CE87C 0x003D06B4 0x003D0C0C 0x003D26B8 0x003D2A1C 0x003D46B4 0x003D495C 0x003D4DEC 0x003D5258 0x003D54C8 0x003D5750 0x003D7D78 0x003DB1F0 0x003DBC88 0x003DBDE0 0x003DBFF0 0x003DC3DC 0x003DC694 0x003DD228 0x003DDFDC 0x003DF10C 0x003E06A4 0x003E0AB8 0x003E0BEC 0x003E2B34 0x003E7994 0x003E8808 0x003E8C68 0x003E9344 0x003EA5B8 0x003EA7B8 0x003EAC2C 0x003EB2B0 0x003EB3D0 0x003EBBE8 0x003EBED8 0x003EC344 0x003ED03C 0x003EE2B8 0x003EE5A8 0x003EE93C 0x003EF0C8 0x0041AC7C
+DllBattleMatch:0x00004C7C,slot,netapp::battle_match::ProcBase,3,DllBattleMatch:0x00004C7C DllBattleMatch:0x00005308 DllBattleMatch:0x000059F4 DllBattleMatch:0x00005DC4 DllBattleMatch:0x000060AC DllBattleMatch:0x00007144 DllBattleMatch:0x00007A10 DllBattleMatch:0x000084D0 DllBattleMatch:0x00008884 DllBattleMatch:0x00008F44 DllBattleMatch:0x00009A2C DllBattleMatch:0x00009F44 DllBattleMatch:0x0000A674 DllBattleMatch:0x0000AC28 DllBattleMatch:0x0000B888 DllBattleMatch:0x00010148 DllBattleMatch:0x0001053C DllBattleMatch:0x00010834 DllBattleMatch:0x00010A08 DllBattleMatch:0x00010BD0 DllBattleMatch:0x00011318 DllBattleMatch:0x00011478 DllBattleMatch:0x0001202C DllBattleMatch:0x000127F8 DllBattleMatch:0x00012C90 DllBattleMatch:0x000132F0 DllBattleMatch:0x00013620 DllBattleMatch:0x000138B8 DllBattleMatch:0x00013F14 DllBattleMatch:0x00014384 DllBattleMatch:0x000146E4 DllBattleMatch:0x00014B6C DllBattleMatch:0x00014E30 DllBattleMatch:0x0001561C DllBattleMatch:0x00016084 DllBattleMatch:0x00016504 DllBattleMatch:0x00016C10 DllBattleMatch:0x00017180 DllBattleMatch:0x000178C8 DllBattleMatch:0x000184D0 DllBattleMatch:0x00018B9C DllBattleMatch:0x00018C94
+DllBattleMatch:0x00005210,slot,netapp::battle_match::ProcBase,2,DllBattleMatch:0x00005210 DllBattleMatch:0x000057A0 DllBattleMatch:0x00005F80 DllBattleMatch:0x00007868 DllBattleMatch:0x0000835C DllBattleMatch:0x00008768 DllBattleMatch:0x00008A1C DllBattleMatch:0x00008E5C DllBattleMatch:0x000097E8 DllBattleMatch:0x00009D48 DllBattleMatch:0x0000AA04 DllBattleMatch:0x0000B7CC DllBattleMatch:0x0000BD34 DllBattleMatch:0x00010398 DllBattleMatch:0x00010628 DllBattleMatch:0x00010928 DllBattleMatch:0x00010AF0 DllBattleMatch:0x000110D4 DllBattleMatch:0x0001141C DllBattleMatch:0x00011E64 DllBattleMatch:0x00012714 DllBattleMatch:0x00012B68 DllBattleMatch:0x000130FC DllBattleMatch:0x00013598 DllBattleMatch:0x0001373C DllBattleMatch:0x00013E1C DllBattleMatch:0x000142B0 DllBattleMatch:0x0001466C DllBattleMatch:0x00014AB8 DllBattleMatch:0x00014C84 DllBattleMatch:0x000154CC DllBattleMatch:0x00015D94 DllBattleMatch:0x00016A74 DllBattleMatch:0x00017048 DllBattleMatch:0x00017720 DllBattleMatch:0x00018204 DllBattleMatch:0x00018A30 DllBattleMatch:0x00018C28 DllBattleMatch:0x00018E20
+DllBattleMatch:0x00005184,slot,netapp::battle_match::ProcBase,4,DllBattleMatch:0x00005184 DllBattleMatch:0x000056A8 DllBattleMatch:0x00005E64 DllBattleMatch:0x00006DB4 DllBattleMatch:0x00007804 DllBattleMatch:0x000086DC DllBattleMatch:0x00008908 DllBattleMatch:0x00008DDC DllBattleMatch:0x00009704 DllBattleMatch:0x00009C7C DllBattleMatch:0x0000A25C DllBattleMatch:0x0000A930 DllBattleMatch:0x0000B734 DllBattleMatch:0x0000BC08 DllBattleMatch:0x00010348 DllBattleMatch:0x00010610 DllBattleMatch:0x000108A8 DllBattleMatch:0x00010A70 DllBattleMatch:0x00010FDC DllBattleMatch:0x00011D28 DllBattleMatch:0x000126C8 DllBattleMatch:0x00012AF4 DllBattleMatch:0x00013004 DllBattleMatch:0x00013544 DllBattleMatch:0x00013724 DllBattleMatch:0x00013D5C DllBattleMatch:0x000141C8 DllBattleMatch:0x00014630 DllBattleMatch:0x00014A20 DllBattleMatch:0x00014C6C DllBattleMatch:0x00015428 DllBattleMatch:0x00015C18 DllBattleMatch:0x00016968 DllBattleMatch:0x00016F70 DllBattleMatch:0x00017688 DllBattleMatch:0x00018124 DllBattleMatch:0x00018950 DllBattleMatch:0x00018C08 DllBattleMatch:0x00018CD8
+DllField:0x000B38F4,slot,field::subscreen::pss::subproc::PssSubProcBase,3,DllField:0x000B38F4 DllField:0x000B39E0 DllField:0x000B457C DllField:0x000B4754 DllField:0x000B497C DllField:0x000B5600 DllField:0x000B5A74 DllField:0x000B5E20 DllField:0x000B63D0 DllField:0x000B7160 DllField:0x000B8610 DllField:0x000B8CA8 DllField:0x000B8EAC DllField:0x000B994C DllField:0x000BA6EC DllField:0x000BB214 DllField:0x000BB534 DllField:0x000BB914 DllField:0x000BBBA8 DllField:0x000BBDD4 DllField:0x000BC81C DllField:0x000BDC34 DllField:0x000BE74C DllField:0x000BF71C DllField:0x000BFA1C DllField:0x000C06C4 DllField:0x000C2788 DllField:0x000C3294 DllField:0x000C3E70 DllField:0x000C4F94 DllField:0x000C5A04
+0x004FA998,copies,,,0x004FA998 0x004FEF7C DllBattleVideoPlayer:0x0000DBB4 DllColosseum:0x00005434 DllContestPhoto:0x000023F0 DllField:0x000EACE8 DllField:0x000EAF9C DllField:0x000EB050 DllField:0x000EB558 DllField:0x000EB6C0 DllFieldEventTakinobori:0x00002084 DllLiveCup:0x0000A714 DllPCMenu:0x00002C68 DllPhotoSaver:0x00000188 DllPhotoSaverSecretBase:0x00002310 DllPokeList:0x0001085C DllPssCharaMenu:0x00003814 DllPssConfig:0x00001D58 DllPssFavorite:0x000021A8 DllPssIconSelect:0x00002FD4 DllPssMainMenu:0x00002378 DllPssPlaySelect:0x00000FB4 DllReport:0x000030B4 DllShinkaDemo:0x00003B64 DllStrInput:0x000069E4 DllTestPGL:0x00000188 DllTrainingAppManager:0x00000D74
+0x0014E3A0,slot,gfl::base::Thread,3,0x0014E3A0 0x0036C294 0x0036DC0C 0x0036E430 0x0036E5D4 0x0036E774 0x003A4C2C 0x003A58CC 0x003AC15C 0x003AD43C 0x003F05DC 0x0042026C 0x00420358 0x00423B7C 0x0042978C 0x0042C1E8 0x0042E648 0x0042E868 0x0042EBD4 0x0042F0A0 0x0042F438 0x0042FD94 0x00430BD0 0x00430CDC 0x004333C0 0x00461550
+0x001F0694,slot,nn::nex::Job,3,0x001F0694 0x00240C28 0x00210240 0x00211C3C 0x00215854 0x0052D130 0x0052D198 0x0052D1D8 0x0052D218 0x0052D288 0x002293F0 0x0023BF28 0x0023EB68 0x0024CAC0 0x00256FE0 0x0025C980 0x0026F6E0 0x00277488 0x00279EC4 0x0028B344 0x0028F490 0x00290D14 0x0029EB84
+DllBattle:0x000933D4,slot,btl::app::AppBase,2,DllBattle:0x000933D4 DllBattle:0x00058480 DllBattle:0x00094460 DllBattle:0x00095A68 DllBattle:0x000962CC DllBattle:0x000972A4 DllBattle:0x000979DC DllBattle:0x00098250 DllBattle:0x00098BA8 DllBattle:0x00099CDC DllBattle:0x0009AC48 DllBattle:0x0009BA04 DllBattle:0x0009CE28 DllBattle:0x0009E09C DllBattle:0x0009F284 DllBattle:0x0009FC1C DllBattle:0x000A0410 DllBattle:0x000A1424 DllBattle:0x000A1F34 DllBattle:0x000A286C DllBattle:0x000A393C DllBattle:0x000A44C4 DllBattle:0x000A4F20
+DllBattle:0x000928D8,slot,btl::app::AppBase,3,DllBattle:0x000928D8 DllBattle:0x00093A90 DllBattle:0x000944B4 DllBattle:0x00095B30 DllBattle:0x00095F08 DllBattle:0x000969D8 DllBattle:0x000974B4 DllBattle:0x00097C0C DllBattle:0x00098530 DllBattle:0x00099DB0 DllBattle:0x0009ACB8 DllBattle:0x0009BA74 DllBattle:0x0009CE98 DllBattle:0x0009E170 DllBattle:0x0009F350 DllBattle:0x0009F650 DllBattle:0x0009FEA4 DllBattle:0x000A14A0 DllBattle:0x000A17DC DllBattle:0x000A2388 DllBattle:0x000A3A34 DllBattle:0x000A3C44 DllBattle:0x000A4950
+DllBattle:0x00092BA0,slot,btl::app::AppBase,4,DllBattle:0x00092BA0 DllBattle:0x00093880 DllBattle:0x00094250 DllBattle:0x00095438 DllBattle:0x000960B8 DllBattle:0x00096DD4 DllBattle:0x0009778C DllBattle:0x00097FC0 DllBattle:0x00098938 DllBattle:0x000992D4 DllBattle:0x0009A888 DllBattle:0x0009B5E0 DllBattle:0x0009CA04 DllBattle:0x0009D4B4 DllBattle:0x0009E758 DllBattle:0x0009FA04 DllBattle:0x000A017C DllBattle:0x000A1048 DllBattle:0x000A19FC DllBattle:0x000A2638 DllBattle:0x000A2FF0 DllBattle:0x000A3ED8 DllBattle:0x000A4C38
+DllUSSecretBase:0x0000392C,slot,field::secretBase::SecretBaseGoodsModel,21,DllUSSecretBase:0x0000392C DllUSSecretBase:0x00003A10 DllUSSecretBase:0x00003CA8 DllUSSecretBase:0x00003EBC DllUSSecretBase:0x000040F4 DllUSSecretBase:0x00004498 DllUSSecretBase:0x000045CC DllUSSecretBase:0x000047B8 DllUSSecretBase:0x00005590 DllUSSecretBase:0x0000568C DllUSSecretBase:0x00005898 DllUSSecretBase:0x000075C8 DllUSSecretBase:0x00005B30 DllUSSecretBase:0x00005D64 DllUSSecretBase:0x00006020 DllUSSecretBase:0x000061FC DllUSSecretBase:0x000065B8 DllUSSecretBase:0x000067BC DllUSSecretBase:0x00006A20 DllUSSecretBase:0x00006BA8
+DllUSSecretBase:0x00003044,slot,field::secretBase::SecretBaseGoodsModel,18,DllUSSecretBase:0x00003044 DllUSSecretBase:0x000036DC DllUSSecretBase:0x00003960 DllUSSecretBase:0x00003DB0 DllUSSecretBase:0x00003F94 DllUSSecretBase:0x00004368 DllUSSecretBase:0x000044CC DllUSSecretBase:0x000055C8 DllUSSecretBase:0x000056DC DllUSSecretBase:0x00005964 DllUSSecretBase:0x00005AA4 DllUSSecretBase:0x00005C54 DllUSSecretBase:0x00005F84 DllUSSecretBase:0x000060C4 DllUSSecretBase:0x00006460 DllUSSecretBase:0x000066A4 DllUSSecretBase:0x00006C44
+0x0033A9F4,slot,gamesystem::GameEvent,3,0x0033A9F4 0x003CE760 0x003D0B60 0x003D4DB8 0x003D51D0 0x003D53CC 0x003D7D68 0x003DB128 0x0016A708 0x003DD1C0 0x003E2A00 0x003E8C5C 0x003EB2A4 0x003EB33C 0x003ECFEC 0x003EE288
+DllUSSecretBase:0x00002FA4,slot,field::secretBase::SecretBaseGoodsModel,16,DllUSSecretBase:0x00002FA4 DllUSSecretBase:0x00003634 DllUSSecretBase:0x00003940 DllUSSecretBase:0x00003D08 DllUSSecretBase:0x00003EEC DllUSSecretBase:0x000042B4 DllUSSecretBase:0x000044AC DllUSSecretBase:0x000056AC DllUSSecretBase:0x000058BC DllUSSecretBase:0x00005A74 DllUSSecretBase:0x00005BAC DllUSSecretBase:0x00005EC0 DllUSSecretBase:0x000073F8 DllUSSecretBase:0x00006364 DllUSSecretBase:0x000065F0 DllUSSecretBase:0x00006BC0
+DllUSSecretBase:0x00003764,slot,field::secretBase::SecretBaseGoodsModel,17,DllUSSecretBase:0x00003764 DllUSSecretBase:0x00003988 DllUSSecretBase:0x00003E38 DllUSSecretBase:0x0000401C DllUSSecretBase:0x0000441C DllUSSecretBase:0x000044F4 DllUSSecretBase:0x000056F4 DllUSSecretBase:0x0000582C DllUSSecretBase:0x000059EC DllUSSecretBase:0x00005ABC DllUSSecretBase:0x00005CDC DllUSSecretBase:0x00005F90 DllUSSecretBase:0x000060D4 DllUSSecretBase:0x0000654C DllUSSecretBase:0x00006730 DllUSSecretBase:0x00006CC0
+0x004DF464,copies,,,0x004DF464 0x004DFAF0 0x004DFD38 0x004E0618 0x004E0B74 0x004E0BB8 0x004E0CB0 0x004E0E2C 0x004E1740 0x004E17CC 0x004E1810 0x004E18A0 0x004E18E4 0x004E1C20 0x004E28E4 0x004E2E00
+DllLiveCup:0x00003648,slot,netapp::live_cup::ProcBase,3,DllLiveCup:0x00003648 DllLiveCup:0x00003D5C DllLiveCup:0x000042E0 DllLiveCup:0x00004650 DllLiveCup:0x00006238 DllLiveCup:0x000067E4 DllLiveCup:0x00006F84 DllLiveCup:0x0000780C DllLiveCup:0x00007C90 DllLiveCup:0x000080B8 DllLiveCup:0x000085E4 DllLiveCup:0x00008AB8 DllLiveCup:0x00008FB0 DllLiveCup:0x000098CC DllLiveCup:0x00009988
+0x0033EF50,slot,gfl::proc::BaseProcess,3,0x0033EF50 0x003441BC 0x003DC97C 0x0041FB48 0x0041FEE8 0x0042B588 0x0042BA80 DllField:0x00006994 DllField:0x00008634 DllField:0x000C5D54 DllField:0x000CA348 DllFieldEventSecretBaseMyBasePc:0x00004720 DllFieldEventSecretBaseOthersBasePc:0x000003E8
+0x0033F204,slot,gfl::proc::BaseProcess,5,0x0033F204 0x003442D4 0x003DCADC 0x0041FD1C 0x004200E0 0x0042B5C4 0x0042BED0 DllField:0x00006A50 DllField:0x000088D0 DllField:0x000C5D74 DllField:0x000D0C34 DllFieldEventSecretBaseMyBasePc:0x00005B94 DllFieldEventSecretBaseOthersBasePc:0x000016F4
+DllKawaigari:0x00038F58,slot,kawaigari::LoveBase,2,DllKawaigari:0x00038F58 DllKawaigari:0x00038FA8 DllKawaigari:0x00039148 DllKawaigari:0x00039720 DllKawaigari:0x00039EAC DllKawaigari:0x0003A384 DllKawaigari:0x0003A458 DllKawaigari:0x0003B0D4 DllKawaigari:0x0003B1AC DllKawaigari:0x0003E6FC DllKawaigari:0x0003E9B4 DllKawaigari:0x00043CC0 DllKawaigari:0x00043DC4
+DllLiveCup:0x00003C14,slot,netapp::live_cup::ProcBase,2,DllLiveCup:0x00003C14 DllLiveCup:0x00004160 DllLiveCup:0x0000449C DllLiveCup:0x0000605C DllLiveCup:0x0000669C DllLiveCup:0x00006D8C DllLiveCup:0x00007744 DllLiveCup:0x00007B7C DllLiveCup:0x00007FF8 DllLiveCup:0x000082D4 DllLiveCup:0x000088BC DllLiveCup:0x00008EB0 DllLiveCup:0x00009788
+DllLiveCup:0x00003AF4,slot,netapp::live_cup::ProcBase,4,DllLiveCup:0x00003AF4 DllLiveCup:0x000040A8 DllLiveCup:0x00004408 DllLiveCup:0x00005F60 DllLiveCup:0x000065F4 DllLiveCup:0x00006C6C DllLiveCup:0x000076B4 DllLiveCup:0x00007AAC DllLiveCup:0x00007F54 DllLiveCup:0x00008200 DllLiveCup:0x000087AC DllLiveCup:0x00008E50 DllLiveCup:0x00009658
+DllUSSecretBase:0x00002FF4,slot,field::secretBase::SecretBaseGoodsModel,19,DllUSSecretBase:0x00002FF4 DllUSSecretBase:0x000036CC DllUSSecretBase:0x00003DA0 DllUSSecretBase:0x00003F84 DllUSSecretBase:0x00004358 DllUSSecretBase:0x00005954 DllUSSecretBase:0x00005C44 DllUSSecretBase:0x00005F6C DllUSSecretBase:0x000060B4 DllUSSecretBase:0x00006444 DllUSSecretBase:0x00006694 DllUSSecretBase:0x00006C34
+0x0053FB04,copies,,,0x0053FB04 0x0053FB30 0x0053FB5C 0x0053FB88 0x0053FBB4 0x0053FBE0 0x0053FC0C 0x0053FC38 0x0053FC64 DllGts:0x0001C530
+DllBattle:0x000B8848,copies,,,DllBattle:0x000B8848 DllBattle:0x000C209C DllBattle:0x000C308C DllBattle:0x000C32DC DllBattle:0x000C3334 DllBattle:0x000C4CF8 DllBattle:0x000C52D4 DllBattle:0x000C9018 DllBattle:0x000CBB44 DllBattle:0x000CF01C
+DllBattleHouseConnect:0x0000120C,copies,,,DllBattleHouseConnect:0x0000120C DllBattleVideoSave:0x00001EF0 DllEshop:0x00002834 DllField:0x000EB478 DllField:0x000EB60C DllField:0x000EB7A0 DllGameSync:0x00003E84 DllPhotoViewer:0x00001524 DllPssMessageWindow:0x00001C8C DllSecretBaseQR:0x000040FC
+DllBattlePartySelect:0x00000964,copies,,,DllBattlePartySelect:0x00000964 DllCommWait:0x00000834 DllDialogCommon:0x000006EC DllField:0x0000D9D4 DllField:0x00012B00 DllField:0x0001465C DllField:0x000150D4 DllPssFavorite:0x00001EE0 DllPssPlaySelect:0x00000D74 DllPssRuleSelect:0x0000244C
+DllSequence:0x0000696C,copies,,,DllSequence:0x0000696C DllSequence:0x00007D6C DllSequence:0x00009CAC DllSequence:0x00009FD8 DllSequence:0x0000AC28 DllSequence:0x0000CDE0 DllSequence:0x0000DDF4 DllSequence:0x0000F4E4 DllSequence:0x0000FFA4 DllSequence:0x00010FF0
+0x0033F23C,slot,gfl::proc::BaseProcess,4,0x0033F23C 0x00344328 0x003DCBDC DllField:0x00006B08 DllField:0x00008924 DllField:0x000C5E20 DllField:0x000D0E18 DllFieldEventSecretBaseMyBasePc:0x00005D18 DllFieldEventSecretBaseOthersBasePc:0x00001878
+0x0048E184,slot,xy_system::weather::EffectFallBase,1,0x0048E184 0x0048E280 0x0048E348 0x0048E3FC 0x0048E508 0x0048F144 0x004912D8 0x00491C20 0x00491CD0
+0x0041FD70,slot,gfl::proc::BaseProcess,2,0x0041FD70 0x004200F0 0x0042B658 0x0042BF9C DllField:0x00008940 DllField:0x000C5E3C DllField:0x000D0F34 DllFieldEventSecretBaseMyBasePc:0x00005D58
+0x0048E0EC,slot,xy_system::weather::EffectFallBase,2,0x0048E0EC 0x0048E198 0x0048E298 0x0048E360 0x0048E44C 0x0048F04C 0x00491B84 0x00491C38
+DllFieldEventEntranceIn:0x00000890,slot,field::EventEntranceInPerformanceBase,6,DllFieldEventEntranceIn:0x00000890 DllFieldEventEntranceIn:0x00000CCC DllFieldEventEntranceIn:0x00000F10 DllFieldEventEntranceIn:0x000013AC DllFieldEventEntranceIn:0x00001540 DllFieldEventEntranceIn:0x00001748 DllFieldEventEntranceIn:0x000019A4 DllFieldEventEntranceIn:0x00001A9C
+DllSparring:0x00012648,slot,actor::ActorBase,2,DllSparring:0x00012648 DllSparring:0x00013170 DllSparring:0x00013E74 DllSparring:0x000142E8 DllSparring:0x00014480 DllSparring:0x00014AB4 DllSparring:0x00016628 DllSparring:0x00016AD8
+DllUSSecretBase:0x0000EABC,slot,field::secretBase::SecretBaseGoodsModel,9,DllUSSecretBase:0x0000EABC DllUSSecretBase:0x0000F56C DllUSSecretBase:0x0000F7CC DllUSSecretBase:0x0000FC38 DllUSSecretBase:0x000100D4 DllUSSecretBase:0x000104E0 DllUSSecretBase:0x00010588 DllUSSecretBase:0x00010654
+DllBag:0x00014424,copies,,,DllBag:0x00014424 DllBox:0x0001F664 DllFieldEventPlayer:0x0000385C DllKawaigari:0x00043E4C DllRandomTrade:0x00004614 DllSangoIntro:0x00006E98 DllSparring:0x0001737C DllTownmap:0x0000D270
+0x0048B060,slot,gamesystem::GameEvent,5,0x0048B060 0x003D0684 0x0048B00C 0x003D7D54 0x003DD18C 0x003E1CE8 0x003ECF40
+0x0037849C,slot,gfl::grp::g3d::SceneNode,4,0x0037849C 0x00386948 0x003892D0 0x00394730 0x0039CEC8 0x003A00AC 0x003892B8
+DllUSSecretBase:0x0000EC58,slot,field::secretBase::SecretBaseGoodsModel,12,DllUSSecretBase:0x0000EC58 DllUSSecretBase:0x0000EFEC DllUSSecretBase:0x0000F1FC DllUSSecretBase:0x0000F5E0 DllUSSecretBase:0x0000F828 DllUSSecretBase:0x0000FC88 DllUSSecretBase:0x00010428
+0x001C15DC,copies,,,0x001C15DC 0x001C16A4 0x001C16E4 DllField:0x00005C98 DllField:0x00005CC0 DllKawaigari:0x00000DC0 DllSkyTrip:0x000008C8
+0x0045A490,copies,,,0x0045A490 0x0045BC5C 0x0045CE68 0x0045E300 0x0045F8B0 0x0046080C 0x00464818
+DllBag:0x00014310,copies,,,DllBag:0x00014310 DllBattleVideoPlayer:0x0000D9D8 DllBox:0x0001F550 DllBoxSearch:0x000051F8 DllDendouPC:0x00002F84 DllPokeList:0x0000F9EC DllSparringMenu:0x00005A54
+DllStatus:0x00001FFC,slot,app::status::IDrawer,2,DllStatus:0x00001FFC DllStatus:0x00002A40 DllStatus:0x00004FB4 DllStatus:0x00009FB4 DllStatus:0x0000A360 DllStatus:0x0000DFFC
+0x003AB0C8,slot,gfl::pawn::PawnBase,2,0x003AB0C8 0x00506318 0x003FC12C 0x003FCD90 0x00401084 DllBattle:0x000D07AC
+0x003AB318,slot,gfl::pawn::PawnBase,3,0x003AB318 0x003AB024 0x003FC19C 0x003FCE28 0x004011B0 DllBattle:0x000D07C0
+DllBattle:0x000D0DA4,slot,btl::BattleViewSystem,16,DllBattle:0x000D0DA4 DllBattle:0x000D0E94 DllBattle:0x000D2C38 DllContest:0x00012D50 DllContestOhirome:0x00002AD8 DllContestResult:0x00003298
+DllBattle:0x000D0DD4,slot,btl::BattleViewSystem,23,DllBattle:0x000D0DD4 DllBattle:0x000D0EC4 DllBattle:0x000D2D58 DllContest:0x00012DA4 DllContestOhirome:0x00002B04 DllContestResult:0x000032C4
+DllBattle:0x000021F0,slot,btl::BattleViewSystem,71,DllBattle:0x000021F0 DllBattle:0x00003A18 DllBattle:0x000D1080 DllContest:0x0000E3B4 DllContestOhirome:0x00000C9C DllContestResult:0x00000CD0
+DllBattle:0x000021DC,slot,btl::BattleViewSystem,76,DllBattle:0x000021DC DllBattle:0x00003A04 DllBattle:0x0005E9E4 DllContest:0x0000E3A0 DllContestOhirome:0x00000C88 DllContestResult:0x00000CBC
+DllField:0x000326A8,slot,field::EventEntranceOutPerformanceBase,7,DllField:0x000326A8 DllField:0x00032F8C DllField:0x00033284 DllField:0x00033C2C DllField:0x00033F3C DllField:0x000345E4
+DllPokeList:0x00003510,slot,app::pokelist::OperatorBase,2,DllPokeList:0x00003510 DllPokeList:0x00003EEC DllPokeList:0x0000BE34 DllPokeList:0x0000C410 DllPokeList:0x0000CB68 DllPokeList:0x0000D2C0
+DllPokeList:0x00002B08,slot,app::pokelist::OperatorBase,3,DllPokeList:0x00002B08 DllPokeList:0x00003C14 DllPokeList:0x00004764 DllPokeList:0x0000C06C DllPokeList:0x0000C7AC DllPokeList:0x0000CF04
+DllPokeList:0x000035F0,slot,app::pokelist::OperatorBase,5,DllPokeList:0x000035F0 DllPokeList:0x00003F4C DllPokeList:0x0000BE94 DllPokeList:0x0000C470 DllPokeList:0x0000CBC8 DllPokeList:0x0000D320
+DllPokeList:0x00010448,slot,app::pokelist::OperatorBase,6,DllPokeList:0x00010448 DllPokeList:0x0001047C DllPokeList:0x000104B0 DllPokeList:0x000104E4 DllPokeList:0x00010518 DllPokeList:0x0001054C
+DllPokeList:0x00003588,slot,app::pokelist::OperatorBase,8,DllPokeList:0x00003588 DllPokeList:0x0000402C DllPokeList:0x0000BF74 DllPokeList:0x0000C550 DllPokeList:0x0000CCA8 DllPokeList:0x0000D400
+DllUSSecretBase:0x0000EE38,slot,field::secretBase::SecretBaseGoodsModel,5,DllUSSecretBase:0x0000EE38 DllUSSecretBase:0x0000F108 DllUSSecretBase:0x0000F18C DllUSSecretBase:0x0000F720 DllUSSecretBase:0x0000F79C DllUSSecretBase:0x0001069C
+0x004CA910,copies,,,0x004CA910 0x004CA9C4 0x004CAA3C 0x004CAA94 0x004CAB34 0x004CB7E0
+DllBattle:0x000D7264,copies,,,DllBattle:0x000D7264 DllBattle:0x000D7544 DllBattle:0x000D78E0 DllHologramMail:0x0000DB94 DllSangoZukan:0x0002B2D4 DllTrainerCase:0x00003DF4
+DllBattle:0x000D72BC,copies,,,DllBattle:0x000D72BC DllBattle:0x000D759C DllBattle:0x000D7938 DllHologramMail:0x0000DBEC DllSangoZukan:0x0002B32C DllTrainerCase:0x00001B80
+DllBattleMatch:0x00002C78,copies,,,DllBattleMatch:0x00002C78 DllBattleMatch:0x00002E34 DllBattleMatch:0x0000312C DllBattleMatch:0x0000348C DllBattleMatch:0x000042D4 DllBattleMatch:0x000194C0
+DllCommendation:0x00000F5C,copies,,,DllCommendation:0x00000F5C DllDialogCommon:0x000008D0 DllField:0x00014128 DllPssRuleSelect:0x00001F4C DllStartMenu:0x00001638 DllSubScreenTutorial:0x00000F48
+DllField:0x000DB474,copies,,,DllField:0x000DB474 DllField:0x000DCF38 DllField:0x000DE244 DllField:0x000DF2DC DllField:0x000DF78C DllField:0x000DF8FC
+DllField:0x000DEEA8,copies,,,DllField:0x000DEEA8 DllField:0x000DEF04 DllField:0x000DEF60 DllField:0x000DEFBC DllField:0x000DF018 DllField:0x000DF074
+0x0036E57C,slot,gfl::base::Thread,4,0x0036E57C 0x003AD778 0x0042C540 0x0042EE50 0x004335D4
+0x0033DE28,slot,app::ui::UIView,8,0x0033DE28 0x0033EB4C 0x00341E20 0x00344A90 0x00354340
+0x0036FB7C,slot,gfl::ui::Device,2,0x0036FB7C 0x0036FC3C 0x0036FC50 0x00370528 0x0037086C
+0x003759D8,slot,gfl::grp::g3d::H3dContent,5,0x003759D8 0x0037A2A0 0x00381BD0 0x00381E80 0x00382B08
+0x00375A50,slot,gfl::grp::g3d::H3dContent,6,0x00375A50 0x0037A318 0x00381C48 0x00381EF8 0x00382B80
+0x0048252C,slot,xy_system::StringSortBinary,1,0x0048252C 0x00482580 0x00482FC4 0x00484DB4 0x004854C0
+DllBattle:0x000022E8,slot,btl::BattleViewSystem,9,DllBattle:0x000022E8 DllBattle:0x00003B14 DllContest:0x0000EE3C DllContestOhirome:0x00001454 DllContestResult:0x00001824
+DllBattle:0x00037CE8,slot,btl::BattleViewSystem,10,DllBattle:0x00037CE8 DllBattle:0x00003360 DllContest:0x0000E004 DllContestOhirome:0x000009EC DllContestResult:0x00000A04
+DllBattle:0x000D0D88,slot,btl::BattleViewSystem,73,DllBattle:0x000D0D88 DllBattle:0x000D1498 DllContest:0x00012D34 DllContestOhirome:0x00002ABC DllContestResult:0x0000327C
+DllColosseum:0x00001C2C,slot,app::ui::UIInputListener,2,DllColosseum:0x00001C2C DllFriendEntry:0x00001440 DllRandomTrade:0x00003534 DllTrainerCase:0x0000077C DllTrainerCase:0x000008D0
+DllColosseum:0x00000B2C,slot,app::ui::UIInputListener,6,DllColosseum:0x00000B2C DllFriendEntry:0x00000598 DllRandomTrade:0x00003458 DllTrainerCase:0x00000738 DllTrainerCase:0x00000890
+DllField:0x000E2F24,slot,field::mmodel::FieldMoveModelEffectIconBase,12,DllField:0x000E2F24 DllField:0x000E3438 DllField:0x000E48EC DllField:0x000E4E14 DllField:0x000E4E58
+DllTitle:0x00018C7C,slot,MoLive::Stream,1,DllTitle:0x00018C7C DllTitle:0x00018D9C DllTitle:0x00018EF8 DllTitle:0x000190D0 DllTitle:0x0001B784
+DllTitle:0x0001BCD0,slot,MoLive::Stream,2,DllTitle:0x0001BCD0 DllTitle:0x0001BD9C DllTitle:0x0001BF0C DllTitle:0x0001BF78 DllTitle:0x0001C184
+DllTitle:0x00018C0C,slot,MoLive::Stream,3,DllTitle:0x00018C0C DllTitle:0x00018D18 DllTitle:0x00018EC8 DllTitle:0x00018FA8 DllTitle:0x0001B76C
+DllTitle:0x0001BD40,slot,MoLive::Stream,5,DllTitle:0x0001BD40 DllTitle:0x0001BE44 DllTitle:0x0001BF3C DllTitle:0x0001C098 DllTitle:0x0001C1AC
+DllTitle:0x00018C9C,slot,MoLive::Stream,6,DllTitle:0x00018C9C DllTitle:0x00018DC0 DllTitle:0x00018F1C DllTitle:0x000190F4 DllTitle:0x0001B7AC
+DllUSSecretBase:0x00006FE4,slot,field::secretBase::SecretBaseGoodsModel,8,DllUSSecretBase:0x00006FE4 DllUSSecretBase:0x0000F5BC DllUSSecretBase:0x0000F680 DllUSSecretBase:0x0001063C DllUSSecretBase:0x000106BC
+DllWazaOboe:0x000016A4,slot,app::wazaoboe::Base,3,DllWazaOboe:0x000016A4 DllWazaOboe:0x00002258 DllWazaOboe:0x00002B98 DllWazaOboe:0x00004898 DllWazaOboe:0x000056B8
+0x0013EB2C,copies,,,0x0013EB2C DllField:0x0008097C DllFriendEntry:0x00001B5C DllGift:0x0000489C DllTitle:0x00012B48
+0x003A22D8,copies,,,0x003A22D8 0x003A24B0 0x003A2888 0x003A2A60 0x003A2C38
+DllBattle:0x000AEF30,copies,,,DllBattle:0x000AEF30 DllBattle:0x000B11A8 DllBattle:0x000B43C8 DllBattle:0x000B445C DllBattle:0x000C966C
+DllField:0x0000D99C,copies,,,DllField:0x0000D99C DllField:0x00010E04 DllField:0x00013840 DllField:0x0001509C DllPssFavorite:0x00001EA8
+DllField:0x00026548,copies,,,DllField:0x00026548 DllField:0x000265C0 DllField:0x00026728 DllField:0x000267A0 DllField:0x00026894
+DllField:0x00030BD4,copies,,,DllField:0x00030BD4 DllField:0x00031890 DllField:0x0003246C DllField:0x00032950 DllField:0x000335CC
+DllField:0x000EF7B0,copies,,,DllField:0x000EF7B0 DllField:0x000EF8D8 DllField:0x000EFA00 DllField:0x000EFB28 DllField:0x000EFC50
+DllSequence:0x00009564,copies,,,DllSequence:0x00009564 DllSequence:0x0000CFA8 DllSequence:0x0000D300 DllSequence:0x00011D8C DllSequence:0x00012510
+DllBattle:0x000D70A0,slot,N3gfl4math9TransBaseIfEE,3,DllBattle:0x000D70A0 DllBattle:0x000D7140 DllBattle:0x000D71D0 DllBattle:0x000D070C
+0x0033D1A4,slot,app::ui::UIView,9,0x0033D1A4 0x003630BC 0x00341D44 0x00344A80
+0x00342AFC,slot,app::pss::pss_profile::PssProfileCategory,4,0x00342AFC 0x00342E5C 0x003430FC 0x0034359C
+0x00342C28,slot,app::pss::pss_profile::PssProfileCategory,7,0x00342C28 0x00342E4C 0x003432A8 0x003436B8
+0x004C7928,slot,gfl::ui::Device,3,0x004C7928 0x004C7E4C 0x004C8724 0x004C85D8
+0x004C77FC,slot,gfl::ui::Device,4,0x004C77FC 0x004C7D9C 0x004C809C 0x004C8304
+0x0047C1DC,slot,xy_system::player_icon::PlayerIcon,9,0x0047C1DC 0x0047E0DC 0x0047E4AC 0x0047F0BC
+DllBattle:0x000D2BDC,slot,btl::BattleViewSystem,55,DllBattle:0x000D2BDC DllContest:0x00012CD4 DllContestOhirome:0x00002A54 DllContestResult:0x00003214
+DllBattle:0x000D2C2C,slot,btl::BattleViewSystem,56,DllBattle:0x000D2C2C DllContest:0x00012CE0 DllContestOhirome:0x00002A60 DllContestResult:0x00003220
+DllBattle:0x00046478,slot,btl::BattleViewSystem,65,DllBattle:0x00046478 DllContest:0x000008F8 DllContestOhirome:0x00000448 DllContestResult:0x000004B0
+DllBattle:0x0003E9B0,slot,btl::BattleViewSystem,77,DllBattle:0x0003E9B0 DllContest:0x0000E9E8 DllContestOhirome:0x000010D8 DllContestResult:0x0000110C
+DllBattle:0x0003DD40,slot,btl::BattleViewSystem,78,DllBattle:0x0003DD40 DllContest:0x0000E7BC DllContestOhirome:0x00000FF0 DllContestResult:0x00001024
+DllBattle:0x0003C1F8,slot,btl::BattleViewSystem,80,DllBattle:0x0003C1F8 DllContest:0x0000E488 DllContestOhirome:0x00000CD4 DllContestResult:0x00000D08
+DllBattle:0x0003F93C,slot,btl::BattleViewSystem,85,DllBattle:0x0003F93C DllContest:0x0000EAE0 DllContestOhirome:0x000011D0 DllContestResult:0x00001204
+DllBattle:0x000132AC,slot,btl::BtlvObject,16,DllBattle:0x000132AC DllBattle:0x00029A50 DllBattle:0x000CF7A4 DllBattle:0x00033694
+DllBattle:0x00013294,slot,btl::BtlvObject,17,DllBattle:0x00013294 DllBattle:0x000299C8 DllBattle:0x000CF71C DllBattle:0x0003360C
+DllBattle:0x00029984,slot,btl::BtlvObject,32,DllBattle:0x00029984 DllBattle:0x0002BF60 DllBattle:0x000CF638 DllBattle:0x0004BF40
+DllUSSecretBase:0x00003BF0,slot,field::secretBase::SecretBaseGoodsModel,15,DllUSSecretBase:0x00003BF0 DllUSSecretBase:0x00007678 DllUSSecretBase:0x00006084 DllUSSecretBase:0x00006134
+DllWazaOboe:0x00000C50,slot,app::wazaoboe::Base,2,DllWazaOboe:0x00000C50 DllWazaOboe:0x000022AC DllWazaOboe:0x00002C34 DllWazaOboe:0x00003E44
+0x0017D700,copies,,,0x0017D700 0x0055A224 0x0055B524 0x0055C038
+0x0036DEEC,copies,,,0x0036DEEC 0x0036DF48 0x004F0B10 0x004F0B6C
+0x003B0C20,copies,,,0x003B0C20 0x003B0E0C 0x003B174C 0x003B2620
+0x0045A460,copies,,,0x0045A460 0x0045BC2C 0x0045CE38 0x0045F6C8
+0x0045C8CC,copies,,,0x0045C8CC 0x0045E340 0x0045EFE8 0x00464AC4
+0x00492D94,copies,,,0x00492D94 0x00492EEC 0x00496738 0x00496890
+DllField:0x00078024,copies,,,DllField:0x00078024 DllField:0x00078044 DllField:0x00086AD4 DllField:0x00086C60
+DllField:0x000DD9B8,copies,,,DllField:0x000DD9B8 DllField:0x000DE1B8 DllField:0x000DF714 DllField:0x000DF748
+DllField:0x000DE04C,copies,,,DllField:0x000DE04C DllField:0x000DE08C DllField:0x000E0D84 DllField:0x000E13B8
+DllField:0x000DF490,copies,,,DllField:0x000DF490 DllField:0x000DF4EC DllField:0x000DF548 DllField:0x000DF5A4
+DllFieldDemo:0x0000175C,copies,,,DllFieldDemo:0x0000175C DllPorocCase:0x00002340 DllSangoIntro:0x0000112C DllSangoStaffroll:0x00001060
+DllFieldDemo:0x000019DC,copies,,,DllFieldDemo:0x000019DC DllPorocCase:0x000024E4 DllSangoIntro:0x00001380 DllSangoStaffroll:0x0000135C
+DllSequence:0x0000715C,copies,,,DllSequence:0x0000715C DllSequence:0x000096CC DllSequence:0x0000C498 DllSequence:0x0000D120
+DllSequence:0x000087B0,copies,,,DllSequence:0x000087B0 DllSequence:0x0000D690 DllSequence:0x0000E5BC DllSequence:0x0000F1C4
+DllTitle:0x0001C38C,copies,,,DllTitle:0x0001C38C DllTitle:0x0001C3B4 DllTitle:0x0001C3DC DllTitle:0x0001C404
+DllPokeList:0x00002830,slot,app::pokelist::OperatorBase,4,DllPokeList:0x00002830 DllPokeList:0x00003B64 DllPokeList:0x0000470C
+0x00430E48,slot,gflnet::delivery::DeliverySystem,3,0x00430E48 0x00431FF4 0x00432C4C
+0x0036E368,slot,gfl::base::Thread,2,0x0036E368 0x0042EACC 0x004332F8
+0x0034AD84,slot,app::tool::MenuWindowDrawer,17,0x0034AD84 0x00351138 0x00354978
+0x0036B9E0,slot,gfl::fs::File,2,0x0036B9E0 0x0036BF60 0x00128F90
+0x0036BB60,slot,gfl::fs::File,3,0x0036BB60 0x0036C0B8 0x0036F27C
+0x0036BA9C,slot,gfl::fs::File,4,0x0036BA9C 0x0036BFFC 0x0036F1C8
+0x0036BB08,slot,gfl::fs::File,6,0x0036BB08 0x0036C060 0x0036F230
+0x004C7078,slot,gfl::fs::File,7,0x004C7078 0x004C7170 0x004C7580
+0x004C7010,slot,gfl::fs::File,8,0x004C7010 0x004C7108 0x004C7530
+0x0036B800,slot,gfl::fs::File,9,0x0036B800 0x0036BD2C 0x0036F170
+0x004C7034,slot,gfl::fs::File,10,0x004C7034 0x004C712C 0x004C7554
+0x004C7044,slot,gfl::fs::File,11,0x004C7044 0x004C713C 0x004C7564
+0x0039AED4,slot,gfl::grp::g3d::H3dModel,5,0x0039AED4 0x0039AE98 0x00489BC4
+0x003A9A50,slot,gfl::heap::GflHeapBase,5,0x003A9A50 0x003A9E88 0x003AA10C
+0x003A9A60,slot,gfl::heap::GflHeapBase,9,0x003A9A60 0x003A9E98 0x003AA11C
+0x003A9B24,slot,gfl::heap::GflHeapBase,10,0x003A9B24 0x003A9EA8 0x003AA170
+0x003A9B5C,slot,gfl::heap::GflHeapBase,11,0x003A9B5C 0x003A9EE8 0x003AA180
+0x003A99C0,slot,gfl::heap::GflHeapBase,20,0x003A99C0 0x003A9DC8 0x003AA0CC
+0x003A9A24,slot,gfl::heap::GflHeapBase,21,0x003A9A24 0x003A9E5C 0x003AA0EC
+0x003A9964,slot,gfl::heap::GflHeapBase,22,0x003A9964 0x003A9D18 0x003AA0B4
+0x003A9C04,slot,gfl::heap::GflHeapBase,23,0x003A9C04 0x003A9EF8 0x003AA1B0
+0x003ADD38,slot,gfl::motion::MotionBase,2,0x003ADD38 0x003BEE04 DllKawaigari:0x00037C74
+0x003AEA74,slot,gfl::motion::MotionBase,3,0x003AEA74 0x003BEE58 DllKawaigari:0x00037CC8
+0x003AEA8C,slot,gfl::motion::MotionBase,4,0x003AEA8C DllKawaigari:0x00037C04 0x003C1BEC
+0x003AED80,slot,gfl::motion::MotionBase,5,0x003AED80 DllKawaigari:0x00037C58 0x003C1CC4
+0x003EC43C,slot,field::EventMapChangeDefault,6,0x003EC43C 0x003EDEDC 0x003EEE9C
+0x003EC4D4,slot,field::EventMapChangeDefault,7,0x003EC4D4 0x003EDF54 0x003EEF34
+0x0043171C,slot,gflnet::delivery::DeliverySystem,4,0x0043171C 0x0043293C 0x00433180
+0x0047DEF8,slot,xy_system::player_icon::PlayerIcon,7,0x0047DEF8 0x0047E3C8 0x0047EBD4
+0x0047C078,slot,xy_system::player_icon::PlayerIcon,8,0x0047C078 0x0047DD68 0x0047EAA4
+0x0048EFB8,slot,xy_system::weather::EffectFallBase,3,0x0048EFB8 0x00490984 0x00491B78
+0x004902AC,slot,xy_system::weather::EffectFallBase,6,0x004902AC 0x0048EDF8 0x00491AE0
+0x0049306C,slot,xy_system::dress_up::DressUpIModel,2,0x0049306C 0x00494C54 0x00496AF4
+0x004931F0,slot,xy_system::dress_up::DressUpIModel,3,0x004931F0 0x00494CAC 0x00496C78
+0x004987FC,slot,xy_system::dress_up::DressUpIModelCore,4,0x004987FC 0x00498D18 0x0049975C
+0x004989CC,slot,xy_system::dress_up::DressUpIModelCore,5,0x004989CC 0x00498D28 0x0049992C
+0x00499E78,slot,xy_system::dress_up::DressUpIModelResource,2,0x00499E78 0x0049EB30 0x004A0A34
+0x0049E510,slot,xy_system::dress_up::DressUpIModelResource,3,0x0049E510 0x0049ED80 0x004A55D4
+DllBag:0x0000A0B4,slot,app::tool::PaneList::CallBack,2,DllBag:0x0000A0B4 DllBoxSearch:0x0000237C DllGts:0x00002408
+DllBattle:0x00002220,slot,btl::BattleViewSystem,58,DllBattle:0x00002220 DllBattle:0x00003A44 DllBattle:0x0003CF30
+DllBattle:0x00002298,slot,btl::BattleViewSystem,93,DllBattle:0x00002298 DllBattle:0x00003AC4 DllBattle:0x000464D8
+DllBattle:0x0000222C,slot,btl::BattleViewSystem,94,DllBattle:0x0000222C DllBattle:0x00003A50 DllBattle:0x00064100
+DllContest:0x0000E3D4,slot,btl::BattleViewSystem,96,DllContest:0x0000E3D4 DllContestOhirome:0x00000CBC DllContestResult:0x00000CF0
+DllBattle:0x00013308,slot,btl::BtlvObject,39,DllBattle:0x00013308 DllBattle:0x000CF830 DllBattle:0x0004BFD0
+DllBattle:0x000131A0,slot,btl::BtlvObject,40,DllBattle:0x000131A0 DllBattle:0x0004BF78 DllContest:0x00000794
+DllBattle:0x0002C6C8,slot,btl::BtlvModel,52,DllBattle:0x0002C6C8 DllBattle:0x0002DC34 DllBattle:0x000CF9A0
+DllBattle:0x0002C4F8,slot,btl::BtlvModel,53,DllBattle:0x0002C4F8 DllBattle:0x0002CAA4 DllBattle:0x000CF6C0
+DllBattle:0x00098FA4,slot,btl::app::IWazaSelect,6,DllBattle:0x00098FA4 DllBattle:0x0009D21C DllBattle:0x0009E4B0
+DllBattle:0x0005BB0C,slot,btl::app::IWazaSelect,7,DllBattle:0x0005BB0C DllBattle:0x0009D424 DllBattle:0x0009E6C8
+DllBattle:0x000992FC,slot,btl::app::IWazaSelect,8,DllBattle:0x000992FC DllBattle:0x0009D4DC DllBattle:0x0009E780
+DllColosseum:0x00000B6C,slot,app::ui::UIInputListener,0,DllColosseum:0x00000B6C DllFriendEntry:0x00000AFC DllRandomTrade:0x000034F4
+DllField:0x000E3458,slot,field::mmodel::FieldMoveModelEffectIconBase,13,DllField:0x000E3458 DllField:0x000E490C DllField:0x000E4E34
+DllField:0x000AEE64,slot,field::subscreen::FM_Base,2,DllField:0x000AEE64 DllField:0x000B1B78 DllField:0x000C6270
+DllField:0x000B3858,slot,field::subscreen::pss::subproc::PssSubProcBase,2,DllField:0x000B3858 DllField:0x000B85C8 DllField:0x000C25CC
+DllSkyTrip:0x00000D08,slot,app::skyTrip::BuildModel,3,DllSkyTrip:0x00000D08 DllSkyTrip:0x0000219C DllSkyTrip:0x0000C254
+DllSparring:0x00016EA8,slot,actor::ActorBase,37,DllSparring:0x00016EA8 DllSparring:0x000165E8 DllSparring:0x00016840
+DllUSSecretBase:0x0000F338,slot,field::secretBase::SecretBaseGoodsModel,13,DllUSSecretBase:0x0000F338 DllUSSecretBase:0x0000F95C DllUSSecretBase:0x0000FDE8
+DllUSSecretBase:0x00003584,slot,field::secretBase::SecretBaseGoodsModel,20,DllUSSecretBase:0x00003584 DllUSSecretBase:0x00003B70 DllUSSecretBase:0x00005768
+0x0011F1EC,copies,,,0x0011F1EC 0x0011F2C0 0x0011F508
+0x001351E0,copies,,,0x001351E0 DllBattle:0x00002188 DllSequence:0x00000D00
+0x00387F4C,copies,,,0x00387F4C 0x003880DC 0x00388124
+0x003B98B4,copies,,,0x003B98B4 0x003B9D74 0x003B9E44
+0x003B9984,copies,,,0x003B9984 0x003B9FF0 0x003BA0C0
+0x003E70D4,copies,,,0x003E70D4 0x003E7138 0x003E767C
+0x004B2AFC,copies,,,0x004B2AFC DllBackGround:0x000021B0 DllDendouDemo:0x00001F6C
+0x004C8C30,copies,,,0x004C8C30 0x004C8C88 0x004C8CE0
+0x004CD070,copies,,,0x004CD070 DllBattle:0x000D3828 DllField:0x000D8F50
+DllBattle:0x0005426C,copies,,,DllBattle:0x0005426C DllBattle:0x00054DD4 DllBattle:0x000564BC
+DllBattle:0x00054394,copies,,,DllBattle:0x00054394 DllBattle:0x00054EFC DllBattle:0x00056648
+DllBattle:0x000554C8,copies,,,DllBattle:0x000554C8 DllBattle:0x0005598C DllBattle:0x00055E04
+DllBattle:0x0005907C,copies,,,DllBattle:0x0005907C DllBattle:0x0005D04C DllBattle:0x0005D3F0
+DllBattle:0x000AFECC,copies,,,DllBattle:0x000AFECC DllBattle:0x000B12EC DllBattle:0x000B1ABC
+DllBattle:0x000B00A4,copies,,,DllBattle:0x000B00A4 DllBattle:0x000B0480 DllBattle:0x000B3C5C
+DllBattle:0x000BA164,copies,,,DllBattle:0x000BA164 DllBattle:0x000C2D08 DllBattle:0x000C3274
+DllBattle:0x000C51AC,copies,,,DllBattle:0x000C51AC DllBattle:0x000C7BDC DllBattle:0x000CF048
+DllBattle:0x000C9ED4,copies,,,DllBattle:0x000C9ED4 DllBattle:0x000CA1CC DllBattle:0x000CB1B4
+DllBattle:0x000D0858,copies,,,DllBattle:0x000D0858 DllField:0x000842B8 DllSequence:0x00000D54
+DllBattleMatch:0x000023AC,copies,,,DllBattleMatch:0x000023AC DllBattleMatch:0x00004100 DllBattleMatch:0x0001932C
+DllBattleMatch:0x0000242C,copies,,,DllBattleMatch:0x0000242C DllBattleMatch:0x00004180 DllBattleMatch:0x000193AC
+DllBattleMatch:0x00004B0C,copies,,,DllBattleMatch:0x00004B0C DllCommWait:0x00000810 DllLiveCup:0x000034D8
+DllContest:0x000054C8,copies,,,DllContest:0x000054C8 DllContestOhirome:0x000021EC DllContestResult:0x00001E20
+DllContest:0x00007C14,copies,,,DllContest:0x00007C14 DllContest:0x00007D58 DllContest:0x0000C2B8
+DllContest:0x00011C7C,copies,,,DllContest:0x00011C7C DllContestOhirome:0x00000828 DllContestResult:0x000007D4
+DllContest:0x00011CA0,copies,,,DllContest:0x00011CA0 DllContestOhirome:0x0000084C DllContestResult:0x000007F8
+DllContest:0x00011D98,copies,,,DllContest:0x00011D98 DllContestOhirome:0x00000944 DllContestResult:0x0000095C
+DllEggDemo:0x00001568,copies,,,DllEggDemo:0x00001568 DllFieldDemo:0x00001F5C DllTradeDemo:0x000018C8
+DllEshop:0x00001B50,copies,,,DllEshop:0x00001B50 DllPhotoViewer:0x00000E80 DllSecretBaseQR:0x000032B8
+DllField:0x00011FB0,copies,,,DllField:0x00011FB0 DllField:0x00014624 DllPssAssistPower:0x00000BE8
+DllField:0x0001FFD4,copies,,,DllField:0x0001FFD4 DllField:0x0001FFF4 DllField:0x00020020
+DllField:0x00031758,copies,,,DllField:0x00031758 DllField:0x00032334 DllField:0x00033494
+DllField:0x000318EC,copies,,,DllField:0x000318EC DllField:0x000324C8 DllField:0x00033628
+DllField:0x0004670C,copies,,,DllField:0x0004670C DllField:0x00046A4C DllField:0x0004A6E0
+DllField:0x000E0DF8,copies,,,DllField:0x000E0DF8 DllField:0x000E1BC8 DllField:0x000E1FD8
+DllField:0x000E2F4C,copies,,,DllField:0x000E2F4C DllField:0x000E3550 DllField:0x000E4938
+DllKawaigari:0x000114F4,copies,,,DllKawaigari:0x000114F4 DllKawaigari:0x000137B0 DllKawaigari:0x00021FE8
+DllKawaigari:0x0001FB80,copies,,,DllKawaigari:0x0001FB80 DllKawaigari:0x000208FC DllKawaigari:0x00021E88
+DllPokeList:0x000047BC,copies,,,DllPokeList:0x000047BC DllPokeList:0x00005014 DllPokeList:0x00005194
+DllPokeList:0x0000EB50,copies,,,DllPokeList:0x0000EB50 DllPokeList:0x0000EBC0 DllPokeList:0x0000EC28
+DllPorocCase:0x00002008,copies,,,DllPorocCase:0x00002008 DllSangoIntro:0x00000DF4 DllSangoStaffroll:0x00000D28
+DllSequence:0x000012DC,copies,,,DllSequence:0x000012DC DllSequence:0x000051B4 DllSequence:0x00005370
+DllSequence:0x0000D848,copies,,,DllSequence:0x0000D848 DllSequence:0x0000D9C4 DllSequence:0x0000E604
+DllSequence:0x0000D8CC,copies,,,DllSequence:0x0000D8CC DllSequence:0x0000DA48 DllSequence:0x0000E688
+DllSequence:0x0000E1AC,copies,,,DllSequence:0x0000E1AC DllSequence:0x0000E328 DllSequence:0x0000F20C
+DllSequence:0x0000E244,copies,,,DllSequence:0x0000E244 DllSequence:0x0000E3C0 DllSequence:0x0000F2A4
+0x00389400,slot,gfl::grp::g3d::SceneNode,2,0x00389400 0x0047BF00
+0x0011FBB8,copies,,,0x0011FBB8 0x0012FF20
+0x0013FA78,copies,,,0x0013FA78 0x004F2D98
+0x00152510,copies,,,0x00152510 DllSparring:0x00009490
+0x00160294,copies,,,0x00160294 0x0050DE08
+0x0016F538,copies,,,0x0016F538 0x00553AD0
+0x001F7CD8,copies,,,0x001F7CD8 0x0036F4EC
+0x002CD55C,copies,,,0x002CD55C 0x004109D8
+0x002DB47C,copies,,,0x002DB47C DllSkyTrip:0x000008F0
+0x002DB798,copies,,,0x002DB798 DllField:0x00083BD4
+0x0034AB24,copies,,,0x0034AB24 0x00354714
+0x0034ACC4,copies,,,0x0034ACC4 0x003548B8
+0x0034AD0C,copies,,,0x0034AD0C 0x00354900
+0x0034AD54,copies,,,0x0034AD54 0x00354948
+0x00362B48,copies,,,0x00362B48 0x00362BD0
+0x00362DE4,copies,,,0x00362DE4 0x00362EA0
+0x003680C0,copies,,,0x003680C0 0x0036A964
+0x00387230,copies,,,0x00387230 0x00387B84
+0x0038C1E4,copies,,,0x0038C1E4 0x0038FBC0
+0x0038EBB8,copies,,,0x0038EBB8 0x0038FB10
+0x0038FB78,copies,,,0x0038FB78 0x00390278
+0x00390370,copies,,,0x00390370 0x00391978
+0x0039102C,copies,,,0x0039102C 0x003913BC
+0x00391414,copies,,,0x00391414 0x003917A0
+0x003918EC,copies,,,0x003918EC 0x00391CEC
+0x00391F74,copies,,,0x00391F74 0x00391FA8
+0x00399A00,copies,,,0x00399A00 0x004CDC14
+0x00399A38,copies,,,0x00399A38 0x004CDC4C
+0x003A3618,copies,,,0x003A3618 0x003A378C
+0x003A810C,copies,,,0x003A810C 0x003A9574
+0x003AA7C8,copies,,,0x003AA7C8 DllField:0x000835C4
+0x003B138C,copies,,,0x003B138C 0x003B1458
+0x003B63DC,copies,,,0x003B63DC 0x004D38E0
+0x003BA790,copies,,,0x003BA790 0x003BA898
+0x003BA7E4,copies,,,0x003BA7E4 0x003BA8EC
+0x003BAB00,copies,,,0x003BAB00 0x003BABF8
+0x003BAB54,copies,,,0x003BAB54 0x003BAC4C
+0x003C4E64,copies,,,0x003C4E64 0x003C4E88
+0x003D6738,copies,,,0x003D6738 0x003D67A8
+0x003DCF98,copies,,,0x003DCF98 0x003DCFE4
+0x003E9C78,copies,,,0x003E9C78 0x003F1918
+0x003EF7B0,copies,,,0x003EF7B0 0x003EF7D4
+0x00403254,copies,,,0x00403254 0x004038EC
+0x00403FB4,copies,,,0x00403FB4 0x0040404C
+0x0040AEDC,copies,,,0x0040AEDC 0x0040B288
+0x0040D43C,copies,,,0x0040D43C 0x0040D4CC
+0x0040D480,copies,,,0x0040D480 0x0040D510
+0x0040ED94,copies,,,0x0040ED94 0x0040EED4
+0x00410CE8,copies,,,0x00410CE8 0x00410D48
+0x0041E740,copies,,,0x0041E740 DllPorocCase:0x000090F8
+0x0041FE64,copies,,,0x0041FE64 0x0042807C
+0x0041FEA8,copies,,,0x0041FEA8 0x004280C0
+0x00421534,copies,,,0x00421534 0x00421584
+0x0043ED1C,copies,,,0x0043ED1C 0x0043ED4C
+0x00448BD4,copies,,,0x00448BD4 0x00448C18
+0x0044E114,copies,,,0x0044E114 0x0044FDE8
+0x00453880,copies,,,0x00453880 0x00453A08
+0x0045A920,copies,,,0x0045A920 0x004E81F8
+0x0045B164,copies,,,0x0045B164 0x004E87EC
+0x0045BC9C,copies,,,0x0045BC9C 0x0045BCCC
+0x0045BF10,copies,,,0x0045BF10 0x0045BF8C
+0x0045C498,copies,,,0x0045C498 0x0045C874
+0x0046C800,copies,,,0x0046C800 0x0046CC04
+0x0046C950,copies,,,0x0046C950 0x0046CB88
+0x00480A2C,copies,,,0x00480A2C 0x004868E8
+0x004924D0,copies,,,0x004924D0 0x00495B54
+0x00492C4C,copies,,,0x00492C4C 0x004965F0
+0x00492C7C,copies,,,0x00492C7C 0x00496620
+0x00492CF4,copies,,,0x00492CF4 0x00496698
+0x00492D6C,copies,,,0x00492D6C 0x00496710
+0x00492DBC,copies,,,0x00492DBC 0x00496760
+0x00492E50,copies,,,0x00492E50 0x004967F4
+0x00492EA8,copies,,,0x00492EA8 0x0049684C
+0x00493014,copies,,,0x00493014 0x004969D0
+0x00493288,copies,,,0x00493288 0x00496D10
+0x00493448,copies,,,0x00493448 0x00496ED0
+0x004936BC,copies,,,0x004936BC 0x00497144
+0x00497EF0,copies,,,0x00497EF0 0x00498E48
+0x0049804C,copies,,,0x0049804C 0x00498FA4
+0x00498924,copies,,,0x00498924 0x00499884
+0x0049ADEC,copies,,,0x0049ADEC 0x004A1B80
+0x0049D2BC,copies,,,0x0049D2BC 0x004A4370
+0x004C50E8,copies,,,0x004C50E8 0x004C631C
+0x004C516C,copies,,,0x004C516C 0x004C63A0
+0x004C51D4,copies,,,0x004C51D4 0x004C6408
+0x004C70CC,copies,,,0x004C70CC 0x004C71C4
+0x004C9A08,copies,,,0x004C9A08 DllField:0x000D8EB4
+0x004C9A80,copies,,,0x004C9A80 DllField:0x000D8F2C
+0x004CDE1C,copies,,,0x004CDE1C 0x004CDE40
+0x004CEE4C,copies,,,0x004CEE4C DllField:0x000D8F74
+0x004DC3A0,copies,,,0x004DC3A0 0x004E3438
+0x004DD124,copies,,,0x004DD124 0x004DEB58
+0x004E0B2C,copies,,,0x004E0B2C 0x004E1784
+0x004E0C48,copies,,,0x004E0C48 0x004E0D5C
+0x004E0DC4,copies,,,0x004E0DC4 0x004E0ED8
+0x004E13D8,copies,,,0x004E13D8 0x004E2084
+0x004E5FBC,copies,,,0x004E5FBC 0x004E600C
+0x004E75D0,copies,,,0x004E75D0 0x004E7624
+0x004E7718,copies,,,0x004E7718 0x004E7A64
+0x004EA4FC,copies,,,0x004EA4FC 0x004EA5C0
+0x004F25FC,copies,,,0x004F25FC 0x004F2624
+0x004F8D9C,copies,,,0x004F8D9C 0x00500ED4
+0x004F9164,copies,,,0x004F9164 0x004FBF0C
+0x005524C0,copies,,,0x005524C0 0x00552F10
+0x0056B238,copies,,,0x0056B238 DllField:0x0008D2AC
+0x005729B4,copies,,,0x005729B4 DllGts:0x00011638
+0x00575458,copies,,,0x00575458 DllBattleVideoPlayer:0x0000887C
+DllBag:0x00002A40,copies,,,DllBag:0x00002A40 DllBag:0x00006F18
+DllBattle:0x00002168,copies,,,DllBattle:0x00002168 DllSangoZukan:0x00002170
+DllBattle:0x00002474,copies,,,DllBattle:0x00002474 DllBattle:0x00002E90
+DllBattle:0x00002498,copies,,,DllBattle:0x00002498 DllBattle:0x00002EB4
+DllBattle:0x0002B8F8,copies,,,DllBattle:0x0002B8F8 DllBattle:0x0002BBE0
+DllBattle:0x00053A54,copies,,,DllBattle:0x00053A54 DllBattle:0x0005726C
+DllBattle:0x00053EF8,copies,,,DllBattle:0x00053EF8 DllBattle:0x00054A60
+DllBattle:0x00064AAC,copies,,,DllBattle:0x00064AAC DllSangoZukan:0x00018F08
+DllBattle:0x0008BC34,copies,,,DllBattle:0x0008BC34 DllBattle:0x0008BCE4
+DllBattle:0x0009A824,copies,,,DllBattle:0x0009A824 DllBattle:0x0009A8B0
+DllBattle:0x0009B57C,copies,,,DllBattle:0x0009B57C DllBattle:0x0009B608
+DllBattle:0x0009C9A0,copies,,,DllBattle:0x0009C9A0 DllBattle:0x0009CA2C
+DllBattle:0x0009D734,copies,,,DllBattle:0x0009D734 DllBattle:0x0009E9D8
+DllBattle:0x0009DD44,copies,,,DllBattle:0x0009DD44 DllBattle:0x0009EF2C
+DllBattle:0x0009DEE4,copies,,,DllBattle:0x0009DEE4 DllBattle:0x0009F0CC
+DllBattle:0x000A9430,copies,,,DllBattle:0x000A9430 DllBattle:0x000A94F0
+DllBattle:0x000AD9D0,copies,,,DllBattle:0x000AD9D0 DllBattle:0x000ADAA0
+DllBattle:0x000AF3D0,copies,,,DllBattle:0x000AF3D0 DllBattle:0x000AFF8C
+DllBattle:0x000AF528,copies,,,DllBattle:0x000AF528 DllBattle:0x000C6840
+DllBattle:0x000AFB18,copies,,,DllBattle:0x000AFB18 DllBattle:0x000B11D4
+DllBattle:0x000AFC58,copies,,,DllBattle:0x000AFC58 DllBattle:0x000C7484
+DllBattle:0x000B0438,copies,,,DllBattle:0x000B0438 DllBattle:0x000B0960
+DllBattle:0x000B0798,copies,,,DllBattle:0x000B0798 DllBattle:0x000B2BC8
+DllBattle:0x000B117C,copies,,,DllBattle:0x000B117C DllBattle:0x000C6D7C
+DllBattle:0x000B46FC,copies,,,DllBattle:0x000B46FC DllBattle:0x000CD9B4
+DllBattle:0x000B49EC,copies,,,DllBattle:0x000B49EC DllBattle:0x000CCEC0
+DllBattle:0x000B915C,copies,,,DllBattle:0x000B915C DllBattle:0x000BDF0C
+DllBattle:0x000B9E58,copies,,,DllBattle:0x000B9E58 DllBattle:0x000BDCDC
+DllBattle:0x000BBB14,copies,,,DllBattle:0x000BBB14 DllBattle:0x000C0068
+DllBattle:0x000BFBA4,copies,,,DllBattle:0x000BFBA4 DllBattle:0x000CBBC0
+DllBattle:0x000C0978,copies,,,DllBattle:0x000C0978 DllBattle:0x000CCA54
+DllBattle:0x000C1D14,copies,,,DllBattle:0x000C1D14 DllBattle:0x000C3050
+DllBattle:0x000C3850,copies,,,DllBattle:0x000C3850 DllBattle:0x000CBA00
+DllBattle:0x000C3A90,copies,,,DllBattle:0x000C3A90 DllBattle:0x000CD598
+DllBattle:0x000CAAF4,copies,,,DllBattle:0x000CAAF4 DllBattle:0x000CC980
+DllBattle:0x000CB7E0,copies,,,DllBattle:0x000CB7E0 DllBattle:0x000CC228
+DllBattleMatch:0x0000470C,copies,,,DllBattleMatch:0x0000470C DllBattleMatch:0x0000F068
+DllBattleMatch:0x0000DC04,copies,,,DllBattleMatch:0x0000DC04 DllBattleVideoPlayer:0x00000B88
+DllBattleMatch:0x0000E160,copies,,,DllBattleMatch:0x0000E160 DllBattleVideoPlayer:0x00001358
+DllBattleMatch:0x0000E1FC,copies,,,DllBattleMatch:0x0000E1FC DllBattleVideoPlayer:0x000010E4
+DllBattleMatch:0x0000EC38,copies,,,DllBattleMatch:0x0000EC38 DllBattleMatch:0x0000ED14
+DllBattleMatch:0x0000EE0C,copies,,,DllBattleMatch:0x0000EE0C DllBattleMatch:0x0000F0B0
+DllBattleMatch:0x00010EF0,copies,,,DllBattleMatch:0x00010EF0 DllBattleMatch:0x00013CC4
+DllBattleMatch:0x00010F14,copies,,,DllBattleMatch:0x00010F14 DllBattleMatch:0x00013CE8
+DllBattleMatch:0x00012F00,copies,,,DllBattleMatch:0x00012F00 DllBattleMatch:0x00017514
+DllBattleMatch:0x00012F24,copies,,,DllBattleMatch:0x00012F24 DllBattleMatch:0x00017538
+DllBattleMatch:0x0001B95C,copies,,,DllBattleMatch:0x0001B95C DllBattleMatch:0x0001BBA8
+DllBattleMatch:0x0001B980,copies,,,DllBattleMatch:0x0001B980 DllBattleMatch:0x0001BBCC
+DllBox:0x00009F38,copies,,,DllBox:0x00009F38 DllBox:0x00014610
+DllCommendation:0x00000494,copies,,,DllCommendation:0x00000494 DllSubScreenTutorial:0x000004CC
+DllContest:0x0000274C,copies,,,DllContest:0x0000274C DllContestResult:0x00001DF0
+DllContest:0x00007E9C,copies,,,DllContest:0x00007E9C DllContest:0x00007FE0
+DllContestPhoto:0x00001538,copies,,,DllContestPhoto:0x00001538 DllPhotoSaverSecretBase:0x00001128
+DllEshop:0x00000C38,copies,,,DllEshop:0x00000C38 DllSecretBaseQR:0x00002C70
+DllEshop:0x000021CC,copies,,,DllEshop:0x000021CC DllEshop:0x00002730
+DllField:0x00011FE8,copies,,,DllField:0x00011FE8 DllVSDemo:0x00002890
+DllField:0x00012AC8,copies,,,DllField:0x00012AC8 DllVSDemo:0x00002858
+DllField:0x00016AB0,copies,,,DllField:0x00016AB0 DllField:0x00016B68
+DllField:0x0002ADDC,copies,,,DllField:0x0002ADDC DllFieldEventSkatePipe:0x00001144
+DllField:0x0002FEBC,copies,,,DllField:0x0002FEBC DllField:0x00030448
+DllField:0x0002FF60,copies,,,DllField:0x0002FF60 DllField:0x000304EC
+DllField:0x00030AA4,copies,,,DllField:0x00030AA4 DllField:0x00032708
+DllField:0x00030C30,copies,,,DllField:0x00030C30 DllField:0x000329AC
+DllField:0x00032D74,copies,,,DllField:0x00032D74 DllField:0x00033A14
+DllField:0x00039B34,copies,,,DllField:0x00039B34 DllField:0x000462D4
+DllField:0x000466B8,copies,,,DllField:0x000466B8 DllField:0x0004A68C
+DllField:0x00047FA4,copies,,,DllField:0x00047FA4 DllField:0x0004815C
+DllField:0x0006FFA8,copies,,,DllField:0x0006FFA8 DllField:0x00070330
+DllField:0x0008ADEC,copies,,,DllField:0x0008ADEC DllField:0x000DA790
+DllField:0x0008F6EC,copies,,,DllField:0x0008F6EC DllField:0x00090314
+DllField:0x00096148,copies,,,DllField:0x00096148 DllField:0x00096768
+DllField:0x0009AA80,copies,,,DllField:0x0009AA80 DllField:0x0009B23C
+DllField:0x0009AAD8,copies,,,DllField:0x0009AAD8 DllField:0x0009B1E4
+DllField:0x0009B134,copies,,,DllField:0x0009B134 DllField:0x0009B18C
+DllField:0x000A8170,copies,,,DllField:0x000A8170 DllField:0x000AC638
+DllField:0x000D476C,copies,,,DllField:0x000D476C DllField:0x000D4ED8
+DllField:0x000D4880,copies,,,DllField:0x000D4880 DllField:0x000D4F38
+DllField:0x000D9C58,copies,,,DllField:0x000D9C58 DllField:0x000E5EA4
+DllField:0x000DCE50,copies,,,DllField:0x000DCE50 DllField:0x000DF600
+DllField:0x000DD750,copies,,,DllField:0x000DD750 DllField:0x000DD7B8
+DllField:0x000DD874,copies,,,DllField:0x000DD874 DllField:0x000E0A10
+DllField:0x000DE0F0,copies,,,DllField:0x000DE0F0 DllField:0x000DE14C
+DllField:0x000DE124,copies,,,DllField:0x000DE124 DllField:0x000DE188
+DllField:0x000DFAB8,copies,,,DllField:0x000DFAB8 DllField:0x000E0FF8
+DllField:0x000E010C,copies,,,DllField:0x000E010C DllField:0x000E02D0
+DllField:0x000E062C,copies,,,DllField:0x000E062C DllField:0x000E1724
+DllField:0x000E0D58,copies,,,DllField:0x000E0D58 DllField:0x000E138C
+DllField:0x000E0DD0,copies,,,DllField:0x000E0DD0 DllField:0x000E1404
+DllField:0x000E31D4,copies,,,DllField:0x000E31D4 DllField:0x000E33A0
+DllField:0x000E4ACC,copies,,,DllField:0x000E4ACC DllField:0x000E4B3C
+DllField:0x000EAD9C,copies,,,DllField:0x000EAD9C DllGts:0x0001C39C
+DllField:0x000ED070,copies,,,DllField:0x000ED070 DllField:0x000ED69C
+DllField:0x000ED1A8,copies,,,DllField:0x000ED1A8 DllField:0x000ED6F4
+DllFieldDemo:0x0000084C,copies,,,DllFieldDemo:0x0000084C DllSangoStaffroll:0x00000740
+DllFieldEventEntranceIn:0x00000AA4,copies,,,DllFieldEventEntranceIn:0x00000AA4 DllFieldEventEntranceIn:0x00001184
+DllFieldEventPlayer:0x00000698,copies,,,DllFieldEventPlayer:0x00000698 DllFieldEventPlayer:0x000009B8
+DllFieldEventSkatePipe:0x00001024,copies,,,DllFieldEventSkatePipe:0x00001024 DllFieldEventSkatePipe:0x00001784
+DllFieldEventSkatePipe:0x00001164,copies,,,DllFieldEventSkatePipe:0x00001164 DllFieldEventSkatePipe:0x000014AC
+DllGts:0x00003530,copies,,,DllGts:0x00003530 DllGts:0x000169FC
+DllGts:0x0000D130,copies,,,DllGts:0x0000D130 DllGts:0x0000F178
+DllHeading:0x00003980,copies,,,DllHeading:0x00003980 DllNuts:0x000053B4
+DllKawaigari:0x00003B7C,copies,,,DllKawaigari:0x00003B7C DllKawaigari:0x000119E8
+DllKawaigari:0x00003C54,copies,,,DllKawaigari:0x00003C54 DllKawaigari:0x00011AC0
+DllKawaigari:0x00004AD0,copies,,,DllKawaigari:0x00004AD0 DllKawaigari:0x00012130
+DllKawaigari:0x00013754,copies,,,DllKawaigari:0x00013754 DllKawaigari:0x00037B18
+DllKawaigari:0x0002007C,copies,,,DllKawaigari:0x0002007C DllKawaigari:0x00021620
+DllKawaigari:0x00020A2C,copies,,,DllKawaigari:0x00020A2C DllKawaigari:0x00021FB8
+DllKawaigari:0x00020A5C,copies,,,DllKawaigari:0x00020A5C DllKawaigari:0x000220C0
+DllKawaigari:0x000214BC,copies,,,DllKawaigari:0x000214BC DllKawaigari:0x00024458
+DllLangSelect:0x00001A34,copies,,,DllLangSelect:0x00001A34 DllNumberInput:0x0000190C
+DllPokeList:0x000021D0,copies,,,DllPokeList:0x000021D0 DllPokeList:0x0000222C
+DllSangoIntro:0x00000B24,copies,,,DllSangoIntro:0x00000B24 DllSangoStaffroll:0x00000A2C
+DllSangoIntro:0x0000156C,copies,,,DllSangoIntro:0x0000156C DllSangoStaffroll:0x00003678
+DllSequence:0x00005750,copies,,,DllSequence:0x00005750 DllSequence:0x00005880
+DllSequence:0x00006C7C,copies,,,DllSequence:0x00006C7C DllSequence:0x00008F24
+DllSequence:0x00006D34,copies,,,DllSequence:0x00006D34 DllSequence:0x00006EB0
+DllSequence:0x000074E8,copies,,,DllSequence:0x000074E8 DllSequence:0x00008A30
+DllSequence:0x00007D2C,copies,,,DllSequence:0x00007D2C DllSequence:0x00009F98
+DllSequence:0x00007DAC,copies,,,DllSequence:0x00007DAC DllSequence:0x0000A018
+DllSequence:0x00007E24,copies,,,DllSequence:0x00007E24 DllSequence:0x0000A054
+DllSequence:0x000082BC,copies,,,DllSequence:0x000082BC DllSequence:0x0000850C
+DllSequence:0x000082EC,copies,,,DllSequence:0x000082EC DllSequence:0x0000853C
+DllSequence:0x000083D8,copies,,,DllSequence:0x000083D8 DllSequence:0x00008628
+DllSequence:0x0000D90C,copies,,,DllSequence:0x0000D90C DllSequence:0x0000E6C8
+DllSequence:0x0000E270,copies,,,DllSequence:0x0000E270 DllSequence:0x0000F2D0
+DllSequence:0x0000E7AC,copies,,,DllSequence:0x0000E7AC DllSequence:0x0001019C
+DllSequence:0x0000F4A4,copies,,,DllSequence:0x0000F4A4 DllSequence:0x0000FF64
+DllSequence:0x0000F524,copies,,,DllSequence:0x0000F524 DllSequence:0x0000FFE4
+DllSequence:0x0000F544,copies,,,DllSequence:0x0000F544 DllSequence:0x00010004
+DllSequence:0x00010984,copies,,,DllSequence:0x00010984 DllSequence:0x000131B4
+DllSequence:0x00010AE0,copies,,,DllSequence:0x00010AE0 DllSequence:0x0001337C
+DllSequence:0x00010B28,copies,,,DllSequence:0x00010B28 DllSequence:0x00012730
+DllSequence:0x00010BA4,copies,,,DllSequence:0x00010BA4 DllSequence:0x000127AC
+DllSequence:0x00010C28,copies,,,DllSequence:0x00010C28 DllSequence:0x00012824
+DllSequence:0x00012988,copies,,,DllSequence:0x00012988 DllSequence:0x00012CF4
+DllSequence:0x00012BC8,copies,,,DllSequence:0x00012BC8 DllSequence:0x00012FFC
+DllSkyTrip:0x00004280,copies,,,DllSkyTrip:0x00004280 DllSkyTrip:0x000042B4
+DllStatus:0x000030E8,copies,,,DllStatus:0x000030E8 DllStatus:0x00005D84
+DllStatus:0x0000713C,copies,,,DllStatus:0x0000713C DllStatus:0x000071F8
+DllStatus:0x000078A0,copies,,,DllStatus:0x000078A0 DllStatus:0x0000795C
+DllTitle:0x00014008,copies,,,DllTitle:0x00014008 DllTitle:0x00014044
+DllTradelist:0x000089E4,copies,,,DllTradelist:0x000089E4 DllTradelist:0x0000B974
+DllTradelist:0x0000A0D0,copies,,,DllTradelist:0x0000A0D0 DllTradelist:0x0000B998
+DllUSAreaBridge:0x00000BEC,copies,,,DllUSAreaBridge:0x00000BEC DllUSAreaBridge:0x0000199C
+DllUSPassage:0x000026F4,copies,,,DllUSPassage:0x000026F4 DllUSSecretBase:0x00010748
+DllUSSecretBase:0x0000ECA4,copies,,,DllUSSecretBase:0x0000ECA4 DllUSSecretBase:0x0000ED20
+DllVSDemo:0x00000D8C,copies,,,DllVSDemo:0x00000D8C DllVSDemo:0x0000220C
+DllVSDemo:0x00000DD4,copies,,,DllVSDemo:0x00000DD4 DllVSDemo:0x00002254
+DllVSDemo:0x00000FAC,copies,,,DllVSDemo:0x00000FAC DllVSDemo:0x000023F8
+DllVSDemo:0x0000158C,copies,,,DllVSDemo:0x0000158C DllVSDemo:0x0000176C
+DllWazaOmoidashi:0x00002284,copies,,,DllWazaOmoidashi:0x00002284 DllWazaOmoidashi:0x000044FC
+DllWazaOmoidashi:0x00002A70,copies,,,DllWazaOmoidashi:0x00002A70 DllWazaOmoidashi:0x00002CD4

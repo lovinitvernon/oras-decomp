@@ -31,8 +31,8 @@ struct Unk_Script;
 
 Unk_EventContext* f_DllField_00001048();
 
-//! DllField:0x0005B164 f_DllField_0005B164 set=fpreg
-s32 f_DllField_0005B164(Unk_Script* script) {
+//! DllField:0x0005B164 ScrCmd_PlayerAttachDebonScope set=fpreg
+s32 ScrCmd_PlayerAttachDebonScope(Unk_Script* script) {
     Unk_AddEvent<field::EventDebonScope>(f_DllField_00001048()->m_level->m_field->m_owner->m_events);
     return 0;
 }

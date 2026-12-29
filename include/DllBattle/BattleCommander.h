@@ -87,16 +87,14 @@ struct Unk_Commander {
 };
 
 struct Unk_CausePair {
-    Unk_BattlePokemon* pokemon;
+    BattlePokemon* pokemon;
     u16 move;
 };
-
-struct Unk_Remembered;
 
 extern "C" {
 void f_DllBattle_00000488(void* a, u32 b, u32 c);
 u32 f_DllBattle_00009468(Unk_Commander* me, u32 a, u32 b, u8* c);
-void f_DllBattle_0002A904(Unk_BattlePokemon* pokemon);
+void f_DllBattle_0002A904(BattlePokemon* pokemon);
 void f_DllBattle_0003A02C(Unk_View* view, u32 a);
 bool f_DllBattle_0003A284(Unk_View* view);
 bool f_DllBattle_0003A460(Unk_View* view);
@@ -128,10 +126,10 @@ void f_DllBattle_000456E8(Unk_View* view, u32 a, u32 b);
 void f_DllBattle_00045CEC(Unk_View* view, u32 a);
 void f_DllBattle_00046D4C(Unk_View* view, u32 a, u32 b);
 void f_DllBattle_00051104(void* a);
-void f_DllBattle_00075FD0(Unk_BattlePokemon* pokemon, const Unk_Remembered* a);
+void f_DllBattle_00075FD0(BattlePokemon* pokemon, const BattleHit* hit);
 void f_DllBattle_00076134(Unk_Rules* rules, u32 a);
 void f_DllBattle_00076970(void* a, Unk_Party* party, u32 b);
-void f_DllBattle_00076B00(Unk_BattlePokemon* pokemon, u32 a, u32 b);
+void f_DllBattle_00076B00(BattlePokemon* pokemon, u32 a, u32 b);
 u32 f_DllBattle_00077840(Unk_PlayRule* rule);
 bool f_DllBattle_00077990(Unk_Commander* me);
 bool f_DllBattle_00077A8C(Unk_Commander* me);
@@ -139,14 +137,14 @@ void f_DllBattle_00077B18(Unk_Commander* me);
 u32 f_DllBattle_00077BDC(Unk_PlayRule* rule);
 bool f_DllBattle_00077C50(Unk_View* view, u32 a);
 void f_DllBattle_00077CD0(Unk_View* view, u32 a);
-u32 f_DllBattle_00077D8C(Unk_BattlePokemon* pokemon);
+u32 f_DllBattle_00077D8C(BattlePokemon* pokemon);
 bool f_DllBattle_00077E40(Unk_View* view);
 void f_DllBattle_00077E70(Unk_View* view, u32 a, u32 b, u32 c, u32 d, u32 e);
 bool f_DllBattle_00078254(Unk_View* view, u32 a);
 void f_DllBattle_000783BC(Unk_View* view, u32 a, u32 b);
 bool f_DllBattle_00078580(Unk_View* view);
 void f_DllBattle_000786B8(Unk_View* view, u32 a);
-void f_DllBattle_000786E4(Unk_BattlePokemon* pokemon);
+void f_DllBattle_000786E4(BattlePokemon* pokemon);
 void f_DllBattle_000788E8(Unk_View* view, u32 a, const u32* b);
 u32 f_DllBattle_00078E88(void* a, u32 b);
 void f_DllBattle_0007A4E8(void* a, u32 b);
@@ -160,7 +158,7 @@ bool f_DllBattle_0007B2EC(Unk_View* view);
 void f_DllBattle_0007B45C(Unk_View* view);
 bool f_DllBattle_0007C68C(Unk_View* view);
 void f_DllBattle_0007C6A0(Unk_View* view, u32 a);
-void f_DllBattle_000D1150(void* a, Unk_BattlePokemon* pokemon, const Unk_CausePair* b);
+void f_DllBattle_000D1150(void* a, BattlePokemon* pokemon, const Unk_CausePair* b);
 
 extern u8 data_DllBattle_00007AA2[0x18];
 extern u8 data_DllBattle_00007ABA[5][10];

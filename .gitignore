@@ -19,6 +19,7 @@ probes/
 objdiff.json
 
 __pycache__/
+.venv/
 *.o
 
 # Obsidian opens a folder as a vault and keeps its own settings in it

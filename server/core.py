@@ -8,6 +8,7 @@ the transports (REST, MCP: web.py) only find the user of a key and call these.
     submit       an answer for a claimed function; the server verifies it and is the only judge
     giveup       release a claim; never counts against anyone
     flag         say what blocks a function (a missing field, a wrong boundary)
+    name_task, name_answer, name_skip    a group of functions to name (server/naming.py)
     message_maintainers
     whoami, scoreboard
 
@@ -89,7 +90,7 @@ RECENT = (
 class Core:
     def __init__(self, store, work, verifier, clock=time.time, rng=None, context=None,
                  router=None, leases=None, tried=None, notes=None, service=None, latest=None,
-                 local_efficiency=None, near=None, topics=None, best=None, notice=None):
+                 local_efficiency=None, near=None, topics=None, best=None, notice=None, naming=None):
         self.store, self.work, self.verifier, self.clock = store, work, verifier, clock
         self.context = context          # server/context.py, or None: packets are then facts only
         self.rng = rng or random.Random()
@@ -103,6 +104,7 @@ class Core:
         self.topics = topics or Topics(work.facts)      # server/topics.py: parts of the game by name
         self.best = best                # where -> the closest source tried so far, comments out, or None
         self.notice = notice            # () -> one line of news for every contributor, or None (server/notice.py)
+        self.naming = naming            # server/naming.py: names for groups of functions, or None
         self._told = {}                 # login -> (line, day): whose packet carried it already
         self._topics = (0, [])
         self.service = dict(service or {}, started=self.clock())
@@ -528,6 +530,24 @@ class Core:
     def flag(self, user, where, text):
         row = self._row(where)
         return {"flag": self._note(user, row["where"], "flag", text)}
+
+    def _naming(self, user):
+        if self.naming is None:
+            raise Refused("this server has no names to look for")
+        if user["tier"] < 1:
+            raise Refused(f"names come after practice: {self._next_tier(user)}")
+        return self.naming
+
+    def name_task(self, user):
+        return self._news(self._naming(user).task(user["login"], Refused), once_a_day_for=user["login"])
+
+    def name_answer(self, user, group, name, does, why, sure, others=None, model=None):
+        # printed on a maintainer's screen: no control characters, nothing that cannot be written down
+        model = " ".join("".join(ch if ch.isprintable() else " " for ch in model).split())[:80] or None if model else None
+        return self._naming(user).answer(user["login"], group, name, does, why, sure, others, model, Refused)
+
+    def name_skip(self, user, group, why):
+        return self._naming(user).skip(user["login"], group, why, Refused)
 
     def message_maintainers(self, user, text):
         return {"message": self._note(user, None, "message", text)}

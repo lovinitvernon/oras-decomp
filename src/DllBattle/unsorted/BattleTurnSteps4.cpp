@@ -70,9 +70,9 @@ struct Unk_Asker {
 };
 
 extern "C" {
-Unk_BattlePokemon* f_DllBattle_00079530(Unk_Rule*, Unk_Field*, Unk_BattlePokemon*);
-u32 f_DllBattle_00026018(Unk_Flow*, Unk_BattlePokemon*, Unk_BattlePokemon*, Unk_HitInfo*, u32);
-void f_DllBattle_0002AAA0(Unk_BattlePokemon* pokemon, void* a, void* data);
+BattlePokemon* f_DllBattle_00079530(Unk_Rule*, Unk_Field*, BattlePokemon*);
+u32 f_DllBattle_00026018(Unk_Flow*, BattlePokemon*, BattlePokemon*, Unk_HitInfo*, u32);
+void f_DllBattle_0002AAA0(BattlePokemon* pokemon, void* a, void* data);
 void f_DllBattle_00001A48(void* data, u32 a);
 void f_DllBattle_00001A50(void* data, u32 a);
 void f_DllBattle_00001A58(void* data, u32 a);
@@ -85,7 +85,7 @@ bool f_DllBattle_00000318(void*, u32, u32, u32);
 void f_DllBattle_0007AD00(void*, const Unk_Side2** out);
 }
 
-static Unk_BattlePokemon* Get(Unk_Field* field, u8 id) {
+static BattlePokemon* Get(Unk_Field* field, u8 id) {
     if (id >= 0x18) {
         f_DllBattle_000003A8(0, 0, 0);
     }
@@ -97,10 +97,10 @@ static Unk_BattlePokemon* Get(Unk_Field* field, u8 id) {
 
 //! DllBattle:0x00069A1C f_DllBattle_00069A1C set=fpreg
 extern "C" u32 f_DllBattle_00069A1C(Unk_Flow* flow, u8 first, u8 second, u16 move) {
-    Unk_BattlePokemon* user = Get(flow->field, first);
-    Unk_BattlePokemon* target = Get(flow->field, second);
+    BattlePokemon* user = Get(flow->field, first);
+    BattlePokemon* target = Get(flow->field, second);
     flow->unk_1080++;
-    if (target->unk_1B_6) {
+    if (target->hasIllusion) {
         target = f_DllBattle_00079530(flow->rule, flow->field, target);
     }
     Unk_HitInfo hit;
@@ -114,11 +114,11 @@ static Unk_Entry::One* Side(Unk_Entry* entry, u8 side) {
     return entry->one[side].side != 0xFF ? &entry->one[side] : 0;
 }
 
-static bool IsDown(Unk_BattlePokemon* pokemon) {
-    return f_DllBattle_0007A934(pokemon, 0xD) == 0;
+static bool IsDown(BattlePokemon* pokemon) {
+    return f_DllBattle_0007A934(pokemon, VALUE_HEALTH) == 0;
 }
 
-static bool Fights(Unk_BattlePokemon* pokemon) {
+static bool Fights(BattlePokemon* pokemon) {
     return !IsDown(pokemon);
 }
 
@@ -132,7 +132,7 @@ extern "C" void f_DllBattle_0006B408(Unk_Flow* flow, Unk_Walker* walker) {
         Unk_Entry::One* one = Side(flow->unk_0, side);
         if (one != 0) {
             for (u8 i = 0; i < one->unk_9; i++) {
-                Unk_BattlePokemon* pokemon = one->party->Get(i);
+                BattlePokemon* pokemon = one->party->Get(i);
                 if (pokemon != 0 && Fights(pokemon)) {
                     walker->side = side;
                     walker->done = 0;
@@ -144,34 +144,34 @@ extern "C" void f_DllBattle_0006B408(Unk_Flow* flow, Unk_Walker* walker) {
     }
 }
 
-static void WriteMoves(Unk_BattlePokemon* pokemon) {
-    void* to = pokemon->unk_0;
+static void WriteMoves(BattlePokemon* pokemon) {
+    void* to = pokemon->savedPokemon;
     for (u32 i = 0; i < 4; i++) {
         f_DllBattle_000002E8(to, static_cast<u8>(i), pokemon->moves[i].own.move);
-        f_DllBattle_00001A60(to, static_cast<u8>(i), pokemon->moves[i].own.unk_4);
+        f_DllBattle_00001A60(to, static_cast<u8>(i), pokemon->moves[i].own.pointUps);
         f_DllBattle_00000488(to, static_cast<u8>(i), pokemon->moves[i].own.points);
     }
 }
 
 //! DllBattle:0x00076C38 f_DllBattle_00076C38 set=fpreg
-extern "C" void f_DllBattle_00076C38(Unk_BattlePokemon* pokemon, u32 a) {
-    void* data = pokemon->unk_0;
-    f_DllBattle_0002AAA0(pokemon, pokemon->unk_10C, data);
-    f_DllBattle_00001A48(data, pokemon->unk_8);
-    f_DllBattle_00001A50(data, pokemon->unk_10);
-    if (pokemon->unk_10 != 0) {
+extern "C" void f_DllBattle_00076C38(BattlePokemon* pokemon, u32 a) {
+    void* data = pokemon->savedPokemon;
+    f_DllBattle_0002AAA0(pokemon, &pokemon->efforts, data);
+    f_DllBattle_00001A48(data, pokemon->experience);
+    f_DllBattle_00001A50(data, pokemon->health);
+    if (pokemon->health != 0) {
         f_DllBattle_00001A58(data, f_DllBattle_0007399C(pokemon));
     } else {
         f_DllBattle_00001A58(data, 0);
     }
     WriteMoves(pokemon);
-    f_DllBattle_00000478(data, (a | pokemon->unk_1B_5) != 0 ? pokemon->unk_1B_0 : pokemon->unk_153);
-    f_DllBattle_00000738(data, pokemon->unk_12);
+    f_DllBattle_00000478(data, (a | pokemon->isTransformed) != 0 ? pokemon->originalForm : pokemon->form);
+    f_DllBattle_00000738(data, pokemon->item);
 }
 
 //! DllBattle:0x000777A0 f_DllBattle_000777A0
-extern "C" u32 f_DllBattle_000777A0(Unk_BattlePokemon* pokemon) {
-    double share = static_cast<double>(pokemon->unk_10 * 100u) / static_cast<double>(pokemon->unk_E);
+extern "C" u32 f_DllBattle_000777A0(BattlePokemon* pokemon) {
+    double share = static_cast<double>(pokemon->health * 100u) / static_cast<double>(pokemon->maxHealth);
     return static_cast<s32>(share > 0.0 ? share * 4096.0 + 0.5 : share * 4096.0 - 0.5);
 }
 
@@ -179,7 +179,7 @@ static u32 Highest(Unk_Party* party) {
     u32 most = 0;
     u32 count = party->count;
     for (u32 i = 0; i < count; i++) {
-        u32 level = f_DllBattle_0007A934(party->Get(i), 0xF);
+        u32 level = f_DllBattle_0007A934(party->Get(i), VALUE_LEVEL);
         if (most < level) {
             most = level;
         }

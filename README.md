@@ -38,7 +38,7 @@ New accounts start with a few practice functions. The server runs on the maintai
 
 ## Setup
 
-You need Windows, [Git](https://git-scm.com), [Python](https://www.python.org) 3.10 or newer, and your own Alpha Sapphire with the v1.4 update, decrypted and extracted. The game is the hardest part: you need your own 3DS and to know already how to dump it, because the project cannot explain that or send files.
+You need Windows, or Linux with [Wine](https://www.winehq.org) (32-bit support too), [Git](https://git-scm.com), [Python](https://www.python.org) 3.10 or newer, and your own Alpha Sapphire with the v1.4 update, decrypted and extracted. The game is the hardest part: you need your own 3DS and to know already how to dump it, because the project cannot explain that or send files.
 
 **1. Get the project**
 
@@ -92,6 +92,8 @@ python -I scripts/report.py record                         # record your matches
 | see a worked example | [How it works](https://lovinitvernon.github.io/oras-decomp/how.html) |
 | know every step and rule | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | let an AI agent help | [AGENTS.md](AGENTS.md) |
+| find the right script | [Scripts](scripts/README.md) |
+| match many functions at once | [Drafting guide](scripts/drafting/README.md) |
 | learn how the claim server works | [server/JOIN.md](server/JOIN.md) |
 | see claims and open questions | [Status](docs/status.md) |
 | learn tricks for writing matching code | [Tricks](docs/findings/tricks.md) |

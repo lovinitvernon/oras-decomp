@@ -1,3 +1,4 @@
+#include "DllBattle/BattlePokemon.h"
 #include "types.h"
 
 // More functions that choose by a `switch` with a jump table. All names are guesses.
@@ -96,11 +97,6 @@ struct Unk_FighterData {
     Unk_FighterKind* unk_10;
 };
 
-struct Unk_FighterSlot {
-    u8 pad_0[0x19];
-    u8 unk_19;
-};
-
 struct Unk_FighterScene {
     u8 pad_0[0x8fc];
     void* unk_8FC;
@@ -124,7 +120,7 @@ public:
     virtual void vf13();
     virtual void vf14();
     virtual void vf15();
-    virtual Unk_FighterSlot* GetSlot(u32 kind);
+    virtual BattlePokemon* GetSlot(u32 kind);
     virtual void vf17();
     virtual void vf18();
     virtual void vf19();
@@ -167,7 +163,7 @@ public:
 };
 
 extern "C" {
-u8 f_DllBattle_0008A32C(Unk_FighterSlot*);
+u8 f_DllBattle_0008A32C(BattlePokemon*);
 void f_DllBattle_00064200(void*, u32, u32, u32);
 }
 

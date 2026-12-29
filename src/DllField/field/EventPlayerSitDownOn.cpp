@@ -30,8 +30,8 @@ extern "C" void* data_005F46D0;
 Unk_EventPlayer* f_DllField_000E5DC8(Unk_EventField* field);
 void f_DllField_00000D00(field::EventPlayerSitDownOn* event, Unk_EventPlayer* player, u8 a2);
 
-//! DllField:0x00059118 f_DllField_00059118 set=fpreg
-s32 f_DllField_00059118(Unk_Script* script, const Unk_CommandArgs* args) {
+//! DllField:0x00059118 ScrCmd_CallPlayerSitDownOn set=fpreg
+s32 ScrCmd_CallPlayerSitDownOn(Unk_Script* script, const Unk_CommandArgs* args) {
     u8 a2 = args->m_args[0];
     Unk_EventLevel* level = f_DllField_00001048()->m_level;
     gamesystem::Unk_GameEventManager* events = level->m_events;
@@ -41,8 +41,8 @@ s32 f_DllField_00059118(Unk_Script* script, const Unk_CommandArgs* args) {
     return 0;
 }
 
-//! DllField:0x00061D28 f_DllField_00061D28 set=fpreg
-s32 f_DllField_00061D28(Unk_Script* script, const Unk_CommandArgs* args) {
+//! DllField:0x00061D28 ScrCmd_SecretBaseEventPlayerSitDownOn set=fpreg
+s32 ScrCmd_SecretBaseEventPlayerSitDownOn(Unk_Script* script, const Unk_CommandArgs* args) {
     u8 a2 = args->m_args[0];
     Unk_EventContext* context = f_DllField_00001048();
     Unk_EventLevel* level = context->m_level;

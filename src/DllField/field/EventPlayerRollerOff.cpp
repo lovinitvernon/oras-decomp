@@ -73,8 +73,8 @@ void f_DllField_00000C98(field::EventPlayerStealthyStepsOff* event, Unk_EventPla
 void f_DllField_00000C38(field::EventPlayerCycleOff* event, Unk_EventPlayer* player, u32 a2, u32 a3);
 void f_DllField_00000D30(field::EventPlayerDowsingOff* event, Unk_EventPlayer* player, u32 a2);
 
-//! DllField:0x0005C558 f_DllField_0005C558 set=fpreg
-s32 f_DllField_0005C558(Unk_Script* script, const Unk_CommandArgs* args) {
+//! DllField:0x0005C558 ScrCmd_PlayerSetFormToNormalForce set=fpreg
+s32 ScrCmd_PlayerSetFormToNormalForce(Unk_Script* script, const Unk_CommandArgs* args) {
     u32 a2 = (u8)args->m_args[0];
     Unk_EventContext* context = f_DllField_00001048();
     Unk_EventPlayer* player = f_DllField_000E5DC8(context->m_level->m_field);

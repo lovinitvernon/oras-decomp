@@ -36,8 +36,8 @@ Unk_Ride* f_DllField_000022B8(void* a0, u32 a1);
 void f_DllField_00000330(u32 a0, u32 a1, u32 a2);
 void f_DllField_000030B0(field::EventPlayerC02PokeRideOn* event, Unk_EventPlayer* player, Unk_Ride* ride);
 
-//! DllField:0x0005BAF0 f_DllField_0005BAF0 set=fpreg
-s32 f_DllField_0005BAF0(Unk_Script* script, const Unk_CommandArgs* args) {
+//! DllField:0x0005BAF0 ScrCmd_CallPlayerC02PokeRideOn set=fpreg
+s32 ScrCmd_CallPlayerC02PokeRideOn(Unk_Script* script, const Unk_CommandArgs* args) {
     u32 a0 = args->m_args[0];
     Unk_EventContext* context = f_DllField_00001048();
     Unk_EventLevel* level = context->m_level;

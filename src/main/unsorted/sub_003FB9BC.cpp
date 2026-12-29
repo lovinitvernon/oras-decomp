@@ -1,6 +1,6 @@
 #include "types.h"
 
-// marks a part of the system for a redraw. All names are guesses.
+// marks a part of the system for a redraw. Names are guesses, but ScrCmd_ ones are the game's.
 
 struct Unk_Inner {
     u8 pad_0[0x24];
@@ -27,8 +27,8 @@ static inline Unk_System* GetSystem() {
     return data_005F46FC;
 }
 
-//! 0x003FB9BC sub_003FB9BC
-extern "C" u32 sub_003FB9BC() {
+//! 0x003FB9BC ScrCmd_PSSSendBeacon
+extern "C" u32 ScrCmd_PSSSendBeacon() {
     void* object = sub_0041B650(GetSystem()->unk_C->unk_24);
     sub_0043D8D0();
     sub_0012CD18(object, 1);

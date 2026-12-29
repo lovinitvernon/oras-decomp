@@ -12,6 +12,7 @@ old baselines in [log/](log/). The rules for evidence: [evidence.md](findings/ev
 
 | Subsystem | Notes |
 |---|---|
+| A Pokemon in battle: what the game remembers about it, in plain words (DllBattle) | [findings/battle-pokemon.md](findings/battle-pokemon.md) |
 | Field movement models: `MoveModel`, `MoveModelBase`, `DrawCodeBase` (DllField) | [findings/movemodel.md](findings/movemodel.md) |
 | Class families and batches: `ICommand`, `MoveCodeBase`, `SaveDataInterface`, `gfl::base::Thread` | [findings/class-backlog.md](findings/class-backlog.md) |
 | Record collection (Cycle 12) | [cycle12_record_decomp.md](log/cycle12_record_decomp.md) |

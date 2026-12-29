@@ -35,15 +35,15 @@ void f_DllField_00003170(field::EventGymEsper* event, Unk_EventField* field);
 struct Unk_Script;
 void f_DllField_00003188(field::EventGymEsper* event, Unk_EventField* field, u8 a2);
 
-//! DllField:0x0005D5B8 f_DllField_0005D5B8 set=fpreg
-s32 f_DllField_0005D5B8() {
+//! DllField:0x0005D5B8 ScrCmd_GymEsperWarpEvent set=fpreg
+s32 ScrCmd_GymEsperWarpEvent() {
     Unk_EventField* field = f_DllField_00001048()->m_level->m_field;
     f_DllField_00003170(Unk_AddEvent<field::EventGymEsper>(field->m_owner->m_events), field);
     return 0;
 }
 
-//! DllField:0x0005DC48 f_DllField_0005DC48 set=fpreg
-s32 f_DllField_0005DC48(Unk_Script* script, const Unk_CommandArgs* args) {
+//! DllField:0x0005DC48 ScrCmd_GymEsperSwitchRailEvent set=fpreg
+s32 ScrCmd_GymEsperSwitchRailEvent(Unk_Script* script, const Unk_CommandArgs* args) {
     u8 a2 = args->m_args[0];
     Unk_EventField* field = f_DllField_00001048()->m_level->m_field;
     f_DllField_00003188(Unk_AddEvent<field::EventGymEsper>(field->m_owner->m_events), field, a2);

@@ -257,6 +257,40 @@ class ClaimTests(unittest.TestCase):
         self.assertIn("usage is 50 %", claim.why_stop(auto, 0, 50, at(23)))
         self.assertIn("never guess", claim.why_stop(auto, 0, None, at(23)))
 
+    def test_a_known_name_is_shown_and_a_missing_list_changes_nothing(self):
+        import contextlib
+        from unittest import mock
+        import names
+        path = self.dir / "names.csv"
+        load = names.load
+        got = {"claimed": [{"where": "DllA:0x00000180", "size": 8, "band": "practice"}, {"where": "0x00100000", "size": 4, "band": "<256"}],
+               "minutes": 120}
+
+        def answers(req, timeout=None):
+            return Reply(json.dumps({"where": "DllA:0x00000180", "symbol": "f_DllA_00000180"}).encode())
+
+        def run():
+            out, shown = [], io.StringIO()
+            with mock.patch.object(names, "load", lambda: load(path)), contextlib.redirect_stdout(shown), \
+                    mock.patch.object(claim, "Client", lambda server: client):
+                claim.print_claims(got, out.append)
+                claim.main(["packet", "DllA:0x00000180"])
+            return out, json.loads(shown.getvalue())
+        client = claim.Client("http://127.0.0.1:8780", self.dir / "s", answers)
+        client.keep("oras_k")
+        out, packet = run()                             # no list here
+        self.assertEqual(len(out), 3)
+        self.assertNotIn("known", " ".join(out))
+        self.assertEqual(packet, {"where": "DllA:0x00000180", "symbol": "f_DllA_00000180"})
+        path.write_text("where,name,from,status\nDllA:0x00000180,ScrCmd_One,script-command,proven\n", encoding="utf-8")
+        out, packet = run()
+        self.assertIn("known name: ScrCmd_One", out[0])
+        self.assertNotIn("known name", out[1])
+        self.assertEqual(packet["symbol"], "f_DllA_00000180")
+        self.assertIn("`//! DllA:0x00000180 ScrCmd_One`", packet["known_name"]["use"])
+        with mock.patch.dict(sys.modules, {"names": None}):         # an older copy has no names.py
+            self.assertEqual(claim.known_names(["DllA:0x00000180"]), {})
+
     def test_the_next_batch_finishes_what_is_held_and_keeps_to_the_day(self):
         from datetime import datetime
         state, asked = self.dir / "s", []

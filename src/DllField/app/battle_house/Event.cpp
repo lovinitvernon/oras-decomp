@@ -45,8 +45,8 @@ struct Unk_Game {
 Unk_Game* f_DllField_000013E0();
 void f_DllField_00008AA0(app::battle_house::Event* event, u32 a1, u32 a2);
 
-//! DllField:0x0009529C f_DllField_0009529C set=fpreg
-s32 f_DllField_0009529C(Unk_Script* script, const Unk_ScriptArgs* args) {
+//! DllField:0x0009529C ScrCmd_SelectPartner set=fpreg
+s32 ScrCmd_SelectPartner(Unk_Script* script, const Unk_ScriptArgs* args) {
     u16 a1 = args->unk_4;
     Unk_EventContext* context = f_DllField_00001048();
     Unk_Game* game = f_DllField_000013E0();

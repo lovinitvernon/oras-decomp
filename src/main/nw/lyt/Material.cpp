@@ -105,8 +105,8 @@ void TextBoxPane::SetTextColor(u32 idx, const u32* color) {
     m_textColorsU32[idx >> 1] = *color;
 }
 
-//! 0x003278F0 _ZN2nw3lyt13DeleteTextBoxEPv
-void DeleteTextBox(void* obj) {
+//! 0x003278F0 _ZN2nw3lyt14DeleteBoundingEPv
+void DeleteBounding(void* obj) {
     sub_002FFAAC(sub_00323038(obj));
 }
 

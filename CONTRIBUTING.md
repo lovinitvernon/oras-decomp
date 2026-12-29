@@ -56,7 +56,8 @@ Both need the setup below.
    larger functions show, are still to be decided by sweeping larger matches.
 
 3. **Python 3.10+** with `capstone` (`pip install capstone`). Run every tool with `python -I`,
-   from the repository's root. Windows for now: the tools run `armcc.exe` directly.
+   from the repository's root. On Linux, `armcc.exe` runs through Wine: install it with 32-bit support
+   (Debian, Ubuntu: `wine` and `wine32:i386`). `python -m venv .venv` keeps `capstone` where `python -I` finds it.
 
 Nothing under `orig/`, `toolchain/` or `build/` is ever committed.
 
@@ -177,12 +178,18 @@ file). `check` answers `MATCH` (counts), `HACK` (equal bytes by a trick: does no
 progress report counts only the matches in it whose sources have not changed since. Never edit
 it by hand.
 
+Which script does what: [scripts/README.md](scripts/README.md). For more than a handful of functions,
+[scripts/drafting/README.md](scripts/drafting/README.md) shows how to find ones that are alike and check them together.
+
 ## Writing a source
 
 - One line above each function: `//! 0x00100000 <symbol>`.
 - Something without a name carries its address: `sub_00100000` (code.bin),
   `f_DllBattle_00000180` (a module), `data_00500000`. A name we give goes in
   `config/as-v1.4/symbols.txt` (`name = 0x00100000`).
+- Names we know before a function is matched are in `config/as-v1.4/names.csv`: use them. Those marked `ours` are
+  guesses; the maintainer changes the list (`python -I scripts/names.py check`), so report a better name
+  instead of editing it. A function without a name there is matched all the same.
 - Write from what the function does, with real types in `include/`. Never paste a decompiler's
   output or transcribe the instructions.
 - Sources are by program (`src/main/`, `src/<Module>/`), then by namespace and class; without a known class, in

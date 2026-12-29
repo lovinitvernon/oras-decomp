@@ -46,8 +46,8 @@ struct Unk_LevelData {
 void* f_DllField_000010A8(void* a0, u32 a1);
 void f_DllField_00002BF8(field::EventDiving* event, void* a1);
 
-//! DllField:0x000557EC f_DllField_000557EC set=fpreg
-s32 f_DllField_000557EC(Unk_Script* script, const Unk_CommandArgs* args) {
+//! DllField:0x000557EC ScrCmd_CallDivingEffect set=fpreg
+s32 ScrCmd_CallDivingEffect(Unk_Script* script, const Unk_CommandArgs* args) {
     u32 a1 = args->m_args[0];
     Unk_EventLevel* level = f_DllField_00001048()->m_level;
     field::EventDiving* event = Unk_AddEvent<field::EventDiving>(level->m_field->m_owner->m_events);

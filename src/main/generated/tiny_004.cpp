@@ -3511,12 +3511,6 @@ void sub_0048AF74()
 {
 }
 
-//! 0x0048AF78 sub_0048AF78
-void sub_0048AF78(u32 a0, u8 *a1)
-{
-    sub_0048AF80(*(u32 *)(a1 + 4));
-}
-
 //! 0x0048AFF0 sub_0048AFF0
 u32 sub_0048AFF0(u32 a0)
 {
