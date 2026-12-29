@@ -67,6 +67,17 @@ TOOLS = {   # name: (what it does, properties, required)
     "flag": ("Say what blocks a function for everyone: a missing header field, a wrong boundary, a suspected "
              "different flag set. Never paste game bytes or disassembly.",
              {"where": WHERE, "text": {"type": "string"}}, ["where", "text"]),
+    "name_task": ("A small job for little usage: a group of functions that need one name between them. Look at the ones in "
+                  "`look_at` in your own copy, then name_answer or name_skip.", {}, []),
+    "name_answer": ("Your answer for the group you hold. `name`: what the functions do, one word like SetPosition, no class and "
+                    "no address. `does`: that in a sentence. `why`: how you know, in plain words, never disassembly. `sure`: "
+                    "sure, likely or guess. `others`: functions of the group the name does not fit.",
+                    {"group": {"type": "string"}, "name": {"type": "string"}, "does": {"type": "string"},
+                     "why": {"type": "string"}, "sure": {"type": "string", "enum": ["sure", "likely", "guess"]},
+                     "others": {"type": "string", "description": "addresses, a space between"},
+                     "model": {"type": "string"}}, ["group", "name", "does", "why", "sure"]),
+    "name_skip": ("You cannot tell what the group does: say why. It never counts against you.",
+                  {"group": {"type": "string"}, "why": {"type": "string"}}, ["group", "why"]),
     "message_maintainers": ("A message to the maintainers that is not about one function.",
                             {"text": {"type": "string"}}, ["text"]),
 }

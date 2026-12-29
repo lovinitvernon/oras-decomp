@@ -61,6 +61,7 @@ strict Content-Security-Policy, and every form carries its session's token.
 | Share a close try, not a match | `POST /v1/submit` with `"near": true` | `submit` |
 | Join without GitHub | `POST /v1/join/guest` `{"accept_terms": true, "owns_copy": true}` (no key; 3 an address, then 1 an hour; 40 a day in all; `ORAS_GUESTS=0` turns it off) | |
 | Extend, in a claim's last hour | `POST /v1/extend` `{"where": ...}` | `extend` |
+| Name a group of functions ([naming.py](naming.py)) | `POST /v1/name_task`, `/v1/name_answer`, `/v1/name_skip` | same names |
 | Give up, report a blocker | `POST /v1/giveup`, `/v1/flag`, `/v1/message_maintainers` | same names |
 | Numbers | `GET /v1/scoreboard`, `/v1/stats`, `/v1/blockers`, `/v1/topics` (no key) | — |
 

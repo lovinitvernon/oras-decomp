@@ -46,6 +46,7 @@ me any time to work on another part, or to go on in the background."
 | nothing special | `claim.py claim --topic needed`, or what `start` says |
 | "battles", "the map", "contests" ... | `claim --topic <topic>` from the list below; it is remembered |
 | a module, class or address | `claim --topic DllGts`, `claim --topic nn::nex`, `claim 0x...` |
+| little usage left, or tired of matching | `claim.py name`: names for groups of functions, a few questions each, no compiling |
 | "what can I work on?" | show `claim.py topics` in plain words |
 | "finish what others began" | `claim --topic almost-done`: somebody's try is a few words away |
 | "run in the background" | step 5 |

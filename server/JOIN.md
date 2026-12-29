@@ -47,6 +47,7 @@ python -I scripts/claim.py submit <file> ...     checks here first, sends only a
 python -I scripts/claim.py near <file> ...       stuck but close: shares your try and gives it back
 python -I scripts/claim.py extend <where>        in a claim's last hour: renew it to its full length
 python -I scripts/claim.py giveup <where> <why>  free, and it helps the next one
+python -I scripts/claim.py name                  a small job: name a group of functions, no compiling
 ```
 
 An agent that speaks MCP can use the server directly instead of `claim.py`: `POST /mcp` with

@@ -5,6 +5,8 @@
     python -m server adduser <github login> [--tier N]     a key without GitHub (soft launch, tests)
     python -m server block <login> | unblock <login>
     python -m server flags                                  open flags and messages
+    python -m server naming [--limit N]                     names contributors propose (server/naming.py), and what to do
+    python -m server naming --accept GROUP NAME [--others WHERE ...] | --drop GROUP | --write FOLDER
     python -m server notice ["TEXT" | --off]                one line of news every contributor sees (server/notice.py)
     python -m server accepted                               verified submissions: waiting, held, integrated
     python -m server blockers [--limit N]                   what stops several functions from compiling
@@ -60,6 +62,12 @@ def main():
         sub.add_parser(name).add_argument("login")
     sub.add_parser("flags")
     sub.add_parser("accepted")
+    s = sub.add_parser("naming")
+    s.add_argument("--limit", type=int, default=20)
+    s.add_argument("--accept", nargs=2, metavar=("GROUP", "NAME"))
+    s.add_argument("--others", nargs="*", metavar="WHERE", help="with --accept: functions the name is not for")
+    s.add_argument("--drop", metavar="GROUP", help="no name fits this group")
+    s.add_argument("--write", metavar="FOLDER", help="add the accepted names to this checkout's names.csv")
     s = sub.add_parser("notice", help="one line of news every contributor sees")
     s.add_argument("text", nargs="?")
     s.add_argument("--off", action="store_true")
@@ -123,6 +131,13 @@ def main():
         for r in store.all("SELECT * FROM flags WHERE closed = 0 ORDER BY time"):
             print(f"#{r['id']} {time.strftime('%Y-%m-%d %H:%M', time.gmtime(r['time']))} {r['login']} "
                   f"{r['kind']} {r['place'] or ''}\n    {r['text']}")
+    elif a.cmd == "naming":
+        from . import naming
+        found = naming.load(store, ROOT / "config" / "as-v1.4")
+        if found is None:
+            raise SystemExit("no config/as-v1.4/naming_groups.csv here")
+        sys.stdout.reconfigure(errors="replace")        # contributors write in every alphabet
+        naming.command(found, a)
     elif a.cmd == "accepted":
         for r in store.all("SELECT d.place, d.login, s.id, s.size, s.folder, i.target, h.why FROM done d "
                            "JOIN submissions s ON s.id = d.submission "
@@ -280,6 +295,16 @@ def main():
                 except (OSError, ValueError, KeyError) as e:
                     print(f"the project's topics were not read ({e}); the ones here stay", flush=True)
                 try:
+                    if core.naming:
+                        from .naming import groups_of, named_of
+                        texts = []
+                        for name in ("naming_groups.csv", "names.csv"):
+                            with urllib.request.urlopen(url.rsplit("/", 1)[0] + "/" + name, timeout=60) as r:
+                                texts.append(r.read(16 * 1024 * 1024).decode("utf-8"))
+                        core.naming.refresh(groups_of(texts[0]), named_of(texts[1]))
+                except Exception as e:      # whatever is wrong with the lists: matching goes on
+                    print(f"the project's names were not read ({type(e).__name__}: {e}); the ones here stay", flush=True)
+                try:
                     core.near = {**core.near, **core.near_now()}
                 except Exception as e:      # the attempts store is busy: the ones known stay
                     print(f"the closest tries were not read ({type(e).__name__})", flush=True)
@@ -378,6 +403,8 @@ def build(store, verifier, derived):
     kw["notice"] = Notice(ROOT / "build" / "server" / "notice.txt").read
     from .topics import Topics
     kw["topics"] = Topics(work.facts, (ROOT / "config" / "topics.json").read_text(encoding="utf-8"))
+    from .naming import load as load_naming
+    kw["naming"] = load_naming(store, config.CONFIG, work.sizes)
     core = Core(store, work, verifier, context=context, router=router,
                 service={"verify_host": verifier is not None and not getattr(verifier, "refuses", False),
                          "derived_context": derived, "attempts_store": attempts.is_file()}, **kw)

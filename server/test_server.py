@@ -571,7 +571,8 @@ class WebTests(Base):
         self.assertEqual((code, init["result"]["protocolVersion"]), (200, "2025-03-26"))
         self.assertEqual(self.call("/mcp", {"jsonrpc": "2.0", "method": "notifications/initialized"})[0], 202)
         names = [t["name"] for t in rpc("tools/list", key=None)[1]["result"]["tools"]]
-        self.assertEqual(names, ["whoami", "list_bands", "list_topics", "claim", "packet", "submit", "extend", "giveup", "flag", "message_maintainers"])
+        self.assertEqual(names, ["whoami", "list_bands", "list_topics", "claim", "packet", "submit", "extend", "giveup", "flag",
+                                 "name_task", "name_answer", "name_skip", "message_maintainers"])
         self.assertEqual(rpc("tools/call", {"name": "claim", "arguments": {"band": "0-64"}}, key=None)[0], 401)
         code, out = rpc("tools/call", {"name": "claim", "arguments": {"band": "513-1024"}})
         got = json.loads(out["result"]["content"][0]["text"])

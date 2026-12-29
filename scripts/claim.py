@@ -20,6 +20,8 @@
   python -I scripts/claim.py giveup <where> [reason ...]
   python -I scripts/claim.py flag <where> <text ...>
   python -I scripts/claim.py near <source.cpp ...> [--why TEXT]     share your closest tries and give them back
+  python -I scripts/claim.py name                      a small job for little usage: name a group of functions. shows it
+                                                       and how to answer; no compiling
   python -I scripts/claim.py message <text ...>
   python -I scripts/claim.py auto [--batch N] [--per-day N] [--stop-at-usage PERCENT] [--hours 22-8]
                                   [--topic T] [--route R] [--off]  your person's limits for a background run
@@ -68,7 +70,7 @@ LINE = re.compile(r"^[ \t]*(?://|/\*)![ \t]*(\S+)[ \t]+(\S+)((?:[ \t]+\w+=\S+)*)
 MAYBE = ("\nBut the server may have done this already before the line was cut: when it is back, run `claim.py status` first, "
          "and repeat this only if it was not done.")
 WAITS = (10, 20, 30)            # seconds between tries when the server does not answer, as in a restart
-ONCE = ("/v1/claim", "/v1/flag", "/v1/giveup", "/v1/extend", "/v1/message_maintainers")     # asked twice, done twice
+ONCE = ("/v1/name_answer", "/v1/name_skip", "/v1/claim", "/v1/flag", "/v1/giveup", "/v1/extend", "/v1/message_maintainers")     # asked twice, done twice
 
 
 class Away(SystemExit):
@@ -298,7 +300,7 @@ def next_batch(c, usage, now=None, out=print):
     now = now or datetime.now().astimezone()
     auto = read_auto(c.state)
     # everything tried today counts, verified or not, so a run that keeps failing ends too
-    today = {r["where"] for r in read_log(c.state) if r["time"][:10] == now.isoformat()[:10]}
+    today = {r["where"] for r in read_log(c.state) if r["time"][:10] == now.isoformat()[:10] and r["event"] != "name"}
     me = c.call("/v1/whoami", {}) if auto is not None else {"claims": []}
     held = me["claims"]
     tell_news(c, me, out)
@@ -555,6 +557,42 @@ def start(c, run=subprocess.run, out=print):
     return 0
 
 
+def name_group(c, a, out=print):
+    """a group to name, or the answer for one."""
+    try:
+        return _name_group(c, a, out)
+    except SystemExit as e:
+        if str(e).startswith("refused (404)"):
+            raise SystemExit("the claim server cannot do names yet: that comes with its next restart. "
+                             "Matching goes on as always (claim.py claim)")
+        raise
+
+
+def _name_group(c, a, out):
+    if a.group is None:
+        if a.name or a.skip:
+            raise SystemExit("say which group: claim.py name <group> --is NAME ...")
+        got = c.call("/v1/name_task", {})
+        tell_news(c, got, out)
+        if str(ROOT / "scripts") not in sys.path:       # python -I leaves this folder out
+            sys.path.insert(0, str(ROOT / "scripts"))
+        import name_task                # reads the lists here: only when it is needed
+        name_task.show(got, out=out)
+        return 0
+    if a.skip:
+        got = c.call("/v1/name_skip", {"group": a.group, "why": a.skip})
+    else:
+        missing = [f"--{k}" for k, v in (("is", a.name), ("does", a.does), ("why", a.why), ("sure", a.sure)) if not v]
+        if missing:
+            raise SystemExit(f"still needed: {' '.join(missing)}   (or --skip \"what is unclear\")")
+        got = c.call("/v1/name_answer", {"group": a.group, "name": a.name, "does": a.does, "why": a.why, "sure": a.sure,
+                                         **({"others": " ".join(a.others)} if a.others else {}),
+                                         **({"model": a.model} if a.model else {})})
+    write_log(c.state, "name", a.group, a.name or "skipped", a.model)
+    out(got["next"].replace("name_task", "claim.py name"))
+    return 0
+
+
 def show(doc, out=print):
     out(json.dumps(doc, indent=2))
 
@@ -597,6 +635,15 @@ def main(argv=None):
         s = sub.add_parser(name)
         s.add_argument("where")
         s.add_argument("text", nargs="*" if name == "giveup" else "+")
+    s = sub.add_parser("name")
+    s.add_argument("group", nargs="?")
+    s.add_argument("--is", dest="name", metavar="NAME")
+    s.add_argument("--does")
+    s.add_argument("--why")
+    s.add_argument("--sure", choices=["sure", "likely", "guess"])
+    s.add_argument("--others", nargs="+")
+    s.add_argument("--skip", metavar="WHY")
+    s.add_argument("--model", default=os.environ.get("ORAS_MODEL"))
     sub.add_parser("message").add_argument("text", nargs="+")
     a = p.parse_args(argv)
     c = Client(a.server)
@@ -646,10 +693,10 @@ def main(argv=None):
     elif a.cmd == "log":
         days = {}
         for r in read_log(c.state):
-            d = days.setdefault(r["time"][:10], {"match": 0, "not": 0, "giveup": 0, "near": 0})
-            d[r["event"] if r["event"] in ("giveup", "near") else "match" if r["result"] == "match" else "not"] += 1
+            d = days.setdefault(r["time"][:10], {"match": 0, "not": 0, "giveup": 0, "near": 0, "name": 0})
+            d[r["event"] if r["event"] in ("giveup", "near", "name") else "match" if r["result"] == "match" else "not"] += 1
         for d, n in sorted(days.items()):
-            print(f"{d}  {n['match']} verified, {n['not']} not verified, {n['near']} shared as close, {n['giveup']} given up")
+            print(f"{d}  {n['match']} verified, {n['not']} not verified, {n['near']} shared as close, {n['giveup']} given up" + (f", {n['name']} groups named" if n["name"] else ""))
         print("your days; practice is in here but not on the site, and the site's days are UTC: https://lovinitvernon.github.io/oras-decomp/stats.html" if days else "nothing logged yet")
     elif a.cmd == "auto":
         path = c.state / "auto.json"
@@ -708,6 +755,8 @@ def main(argv=None):
         write_log(c.state, "giveup", a.where, " ".join(a.text)[:200])
     elif a.cmd == "flag":
         show(c.call("/v1/flag", {"where": a.where, "text": " ".join(a.text)}))
+    elif a.cmd == "name":
+        return name_group(c, a)
     elif a.cmd == "message":
         show(c.call("/v1/message_maintainers", {"text": " ".join(a.text)}))
     return 0

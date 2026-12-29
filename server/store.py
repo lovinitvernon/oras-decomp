@@ -212,6 +212,10 @@ class Store:
         if old is None or old["blocked"] or not old["login"].startswith(GUEST) or old["login"] == login:
             return 0
         with self.batch():
+            if self.one("SELECT 1 FROM sqlite_master WHERE name = 'name_answers'"):        # server/naming.py
+                self.run("UPDATE OR IGNORE name_answers SET login = ? WHERE login = ?", login, old["login"])
+                self.run("DELETE FROM name_answers WHERE login = ?", old["login"])      # the same person twice counts once
+                self.run("DELETE FROM name_leases WHERE login = ?", old["login"])       # they may have answered it already
             for table in ("claims", "done", "submissions", "flags"):
                 self.run(f"UPDATE {table} SET login = ? WHERE login = ?", login, old["login"])
             self.run("UPDATE users SET matches = matches + ?, practice = practice + ?, bytes = bytes + ?, tier = MAX(tier, ?) "
