@@ -82,6 +82,16 @@ GUARD_CASES = [   # (answer, must be refused)
     ('#include "/abs/path.h"\n', True),
     ('#include "../orig/as-v1.4/exheader.bin"\n', True),
     ('#include "app/pss/Proc.h"\n#pragma once\nint f() { return 0; }\n', False),
+    ('/*\n*/ #include "../../x.h"\n', True),
+    ('/**/ #include "../../x.h"\n', True),
+    ('typedef int zz;\r#include "../../x.h"\n', True),
+    ('#/*\n*/include "../../x.h"\n', True),
+    ('%\\\n:pragma weak zz\n', True),
+    ('_Pra\\\ngma("once")\n', True),
+    ('int f() { return 1; }\n// ' + 'a' * 100000 + '\n', True),
+    ('/*\n// */ #import "../../x.h"\n', True),
+    ('// as in include/version.h, #else and the import table\n#include "app/A.h" // for A\r\nint f() { return 0; }\n', True),
+    ('// as in include/version.h\n#include "app/A.h" // for A\r\n#include <version.h>\nint f() { return 0; }\n', False),
 ]
 
 

@@ -22,6 +22,7 @@ import traceback
 
 from . import guard
 from .context import problems
+from .notice import FOR as NOTICE_FOR
 from .route import CATEGORY, ROUTES, Router, blocker_of
 from .leases import distance
 from .store import GUEST
@@ -88,7 +89,7 @@ RECENT = (
 class Core:
     def __init__(self, store, work, verifier, clock=time.time, rng=None, context=None,
                  router=None, leases=None, tried=None, notes=None, service=None, latest=None,
-                 local_efficiency=None, near=None, topics=None, best=None):
+                 local_efficiency=None, near=None, topics=None, best=None, notice=None):
         self.store, self.work, self.verifier, self.clock = store, work, verifier, clock
         self.context = context          # server/context.py, or None: packets are then facts only
         self.rng = rng or random.Random()
@@ -101,6 +102,8 @@ class Core:
         self.near = near or {}          # {where: fewest words differing}: instruction blockers, `almost-done`
         self.topics = topics or Topics(work.facts)      # server/topics.py: parts of the game by name
         self.best = best                # where -> the closest source tried so far, comments out, or None
+        self.notice = notice            # () -> one line of news for every contributor, or None (server/notice.py)
+        self._told = {}                 # login -> (line, day): whose packet carried it already
         self._topics = (0, [])
         self.service = dict(service or {}, started=self.clock())
         self._blockers = (0, [])
@@ -144,12 +147,24 @@ class Core:
             sql += " AND status NOT IN ('match', 'queued') AND (near IS NULL OR status IN ('refused', 'error', 'hack'))"
         return self.store.one(sql, login, self.clock() - seconds)[0]
 
+    def _news(self, out, once_a_day_for=None):
+        """out, with the maintainers' line of news when there is one."""
+        line = self.notice() if self.notice else None
+        if line and once_a_day_for:
+            mark = (line, int(self.clock() // DAY))
+            if self._told.get(once_a_day_for) == mark:
+                return out
+            self._told[once_a_day_for] = mark
+        if line:
+            return {"notice": {"text": line, "for": NOTICE_FOR}, **out}     # first: nobody cuts it off
+        return out
+
     # tools
 
     def whoami(self, user):
         tier = self._tier(user)
         now = self.clock()
-        return {"login": user["login"], "tier": user["tier"], "matches": user["matches"],
+        return self._news({"login": user["login"], "tier": user["tier"], "matches": user["matches"],
                 "bytes": user["bytes"], "practice": user["practice"], "strikes": user["strikes"],
                 "limits": {"claims": tier["claims"], "submissions_a_day": tier["submissions"],
                            "failed_a_day": tier["failures"]},
@@ -157,7 +172,7 @@ class Core:
                 "claims": [{"where": c["place"], "minutes_left": int((c["until"] - now) // 60),
                             "may_extend": c["until"] - now <= EXTEND_WINDOW}
                            for c in self.store.claims_of(user["login"], now)],
-                "terms": user["terms"], "terms_current": TERMS_VERSION}
+                "terms": user["terms"], "terms_current": TERMS_VERSION})
 
     def _next_tier(self, user):
         if user["tier"] == 0:
@@ -284,7 +299,7 @@ class Core:
         if not got:
             raise Refused("nothing free there now: someone holds it, or it is verified already"
                           + ("; pick another topic (list_topics)" if topic else ""))
-        return {"claimed": got, "minutes": min(g["minutes"] for g in got)}
+        return self._news({"claimed": got, "minutes": min(g["minutes"] for g in got)})
 
     def packet(self, user, where):
         row = self._held(user, where)
@@ -327,7 +342,7 @@ class Core:
                 self.store.run("INSERT INTO flags (login, place, kind, text, time) VALUES (?, ?, 'server', ?, ?)",
                                "server", row["where"], "packet context withheld: it looked like instruction text", self.clock())
             out["context"] = ctx
-        return out
+        return self._news(out, once_a_day_for=user["login"])
 
     def history(self, where):
         """what was tried at a function before, so nobody repeats it: earlier submissions' results

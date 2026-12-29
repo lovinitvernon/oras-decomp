@@ -8,6 +8,7 @@ python -m server serve [--host 127.0.0.1] [--port 8780] [--no-verify] [--no-deri
 python -m server adduser <github login> [--tier N]
 python -m server block <login>      python -m server unblock <login>
 python -m server flags              python -m server accepted
+python -m server notice ["TEXT" | --off]      one line of news for every contributor
 python -m server blockers [--resolve KIND ENTITY | --reopen KIND ENTITY] [--how TEXT]
 python -m server routes             python -m server efficiency
 python -m server automate [--count N] [--tries N] [--dry-run]
@@ -232,6 +233,9 @@ Helpers cannot work while the server is off, so it is changed seldom:
 
 - `config/topics.json` (the parts of the game, what is needed most) and the match list are read from
   master every hour. Changing them needs no restart.
+- News for everybody: `python -m server notice "One sentence."` (300 characters at most) shows at
+  once, without a restart, in `whoami`, `claim` and one packet a day. Write it to the person, not
+  as an order to their agent ("tell your agent if it may take them"); `--off` takes it away.
 - A change to `server/*.py` or `scripts/runner.py` in the server's own folder makes it stop within
   10 minutes, until a new safety check. Collect such changes, test them in another folder, then do
   one update: stop, update, safety check, start (about 5 minutes).

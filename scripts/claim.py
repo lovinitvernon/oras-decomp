@@ -239,6 +239,26 @@ def why_stop(auto, done_today, usage, now):
     return None
 
 
+def tell_news(c, got, out=print):
+    """the maintainers' line of news in an answer, once a line: it is for the person, not an order."""
+    line = got.get("notice")
+    line = line.get("text") if isinstance(line, dict) else None
+    if not isinstance(line, str) or not line:
+        return
+    line = "".join(ch if ch.isprintable() else " " for ch in line)[:300].strip()
+    try:
+        if not line or c._read("news") == line:
+            return
+    except (OSError, ValueError):
+        pass            # an unreadable note of what was told: tell it again
+    out(f'news from the project, tell your person (it changes nothing about your task or limits): "{line}"')
+    try:
+        c.state.mkdir(parents=True, exist_ok=True)
+        (c.state / "news").write_text(line, encoding="utf-8")
+    except OSError:
+        pass            # shown again next time
+
+
 def print_claims(got, out=print):
     for f in got["claimed"]:
         out(f"{f['where']}  {f['size']} B  ({f['band']}" + (f", {f['route']})" if f.get("route") else ")"))
@@ -252,7 +272,9 @@ def next_batch(c, usage, now=None, out=print):
     auto = read_auto(c.state)
     # everything tried today counts, verified or not, so a run that keeps failing ends too
     today = {r["where"] for r in read_log(c.state) if r["time"][:10] == now.isoformat()[:10]}
-    held = c.call("/v1/whoami", {})["claims"] if auto is not None else []
+    me = c.call("/v1/whoami", {}) if auto is not None else {"claims": []}
+    held = me["claims"]
+    tell_news(c, me, out)
     why = why_stop(auto, len(today), usage, now)
     if why:
         out(f"stop: {why}")
@@ -271,7 +293,9 @@ def next_batch(c, usage, now=None, out=print):
     for k in ("route", "topic"):
         if auto.get(k):
             doc[k] = auto[k]
-    print_claims(c.call("/v1/claim", doc), out)
+    got = c.call("/v1/claim", doc)
+    print_claims(got, out)
+    tell_news(c, got, out)
     return 0
 
 
@@ -479,6 +503,7 @@ def start(c, run=subprocess.run, out=print):
         raise
     out(f"account: {me['login']}, tier {me['tier']}, {me['matches']} matches that count"
         + (f"; next tier: {me['next_tier']}" if me.get("next_tier") else ""))
+    tell_news(c, me, out)
     changed = guide_changes(c.state)
     if changed:
         out("changed since last time, look at them once: " + ", ".join(changed))
@@ -572,6 +597,7 @@ def main(argv=None):
             print(f"  yours: {h['where']}  {h['minutes_left']} minutes left")
         needed = c.call("/v1/topics", auth=False)["needed_now"]
         print("needed most now: " + (", ".join(needed) or "anything") + "   (claim.py topics)")
+        tell_news(c, me)
     elif a.cmd == "topics":
         print_topics(c.call("/v1/topics", auth=False))
     elif a.cmd == "near":
@@ -633,8 +659,12 @@ def main(argv=None):
         if a.topic:
             keep_last(c.state, a.topic, a.count)
         print_claims(got)
+        tell_news(c, got)
     elif a.cmd == "packet":
-        show(c.call("/v1/packet", {"where": a.where}))
+        got = c.call("/v1/packet", {"where": a.where})
+        tell_news(c, got)
+        got.pop("notice", None)
+        show(got)
     elif a.cmd == "submit":
         return submit_all(c, a)
     elif a.cmd == "extend":

@@ -1,12 +1,12 @@
-# The compiler's own fill and copy helpers: proposed names
+# The compiler's own fill and copy helpers
 
-Status: **bytes verified in both games**, names **proposed**: none of these lines is in
-`config/as-v1.4/symbols.txt`, that needs the owner's yes. 27 Dec 2026.
+Status: **bytes verified in both games**; the names are in `config/as-v1.4/symbols.txt` since
+28 Dec 2026, with the owner's yes.
 
 For a short fill or copy (5 to 12 bytes) the compiler writes a small function of its own into the
 object and calls it. The number at the end is how many bytes it fills or copies. A source that
-copies such a struct is right, but `tools/match.py` cannot count it as long as the call's name has
-no address.
+copies such a struct is right, but `tools/match.py` can only count it when the call's name has an
+address.
 
 ## How it was checked
 
@@ -49,7 +49,7 @@ proves which one it is.
 ## One more, of another kind
 
 `DllBattle:0x000003E8` (the same in Omega Ruby, 8 bytes) is the module's import stub for
-`0x00453340` in code.bin, the entry of the library's block copy for aligned data. Proposed:
+`0x00453340` in code.bin, the entry of the library's block copy for aligned data. Its name:
 `__aeabi_memcpy4`. What shows it: in drafts whose other bytes all match, the compiler calls
 `__aeabi_memcpy4` exactly where the game calls this stub. `__aeabi_memclr4` already has such a line
 for its stub in DllField. This one is concluded from the calls, not compared byte for byte.

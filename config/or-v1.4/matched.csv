@@ -1051,6 +1051,7 @@ DllBattle:0x000759D8,f_DllBattle_000759D8,src/DllBattle/unsorted/EffectQueueSkip
 DllBattle:0x00075B9C,f_DllBattle_00075B9C,src/DllBattle/unsorted/BattlePokemonReads.cpp,4ff7a21ac9c3f955
 DllBattle:0x00075D34,f_DllBattle_00075D34,src/DllBattle/unsorted/BattleTables2.cpp,eaeb8eeb34045447
 DllBattle:0x00075E58,f_DllBattle_00075E58,src/DllBattle/unsorted/f_DllBattle_00075E58.cpp,c22a68deba21afe6
+DllBattle:0x00075FD0,f_DllBattle_00075FD0,src/DllBattle/unsorted/RecentRows.cpp,7859a0e3f0da3c8b
 DllBattle:0x00076090,f_DllBattle_00076090,src/DllBattle/unsorted/f_DllBattle_00076090.cpp,a8b2e3ea9cf2a3db
 DllBattle:0x0007611C,f_DllBattle_0007611C,src/DllBattle/unsorted/ByteFill.cpp,655238e824ee1d4a
 DllBattle:0x00076134,f_DllBattle_00076134,src/DllBattle/unsorted/BattleTables2.cpp,d31b7ea990d91c5d

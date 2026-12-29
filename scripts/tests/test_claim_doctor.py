@@ -198,6 +198,22 @@ class ClaimTests(unittest.TestCase):
         self.assertIn("finish these", out)
         self.assertIn("--count 5", self.begin(dict(me, tier=0))[1])
 
+    def test_news_is_told_once_a_line_and_nothing_else_can_be(self):
+        me = {"login": "ann", "tier": 1, "matches": 3, "claims": [], "notice": {"text": "Big ones\x1b[2J count.", "for": "x"}}
+        out = self.begin(me)[1]
+        self.assertIn("tell your person", out)
+        self.assertIn("Big ones [2J count.", out)
+        self.assertNotIn("\x1b", out)
+        self.assertNotIn("news from", self.begin(me)[1])
+        self.assertIn("Later.", self.begin(dict(me, notice={"text": "Later."}))[1])
+        (c := self.begin(me)[3]).state.joinpath("news").write_bytes(b"\xff\xfe\x00\x81")
+        self.assertIn("Big ones", self.begin(me)[1])        # a broken file: told again, and mended
+        self.assertNotIn("news from", self.begin(me)[1])
+        self.assertIn("Tail", self.begin(dict(me, notice={"text": "Tail \x1b"}))[1])
+        self.assertNotIn("news from", self.begin(dict(me, notice={"text": "Tail \x1b"}))[1])
+        for odd in (None, "text", {}, {"text": 5}, {"text": ""}, {"text": " \x00"}, []):
+            self.assertNotIn("news from", self.begin(dict(me, notice=odd))[1])
+
     def test_start_names_only_what_is_missing(self):
         got, out, _, _ = self.begin(code=1, text="ok    capstone\nFAIL  no compiler\n      -> get it\n")
         self.assertEqual(got, 2)

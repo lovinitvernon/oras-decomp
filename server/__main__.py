@@ -5,6 +5,7 @@
     python -m server adduser <github login> [--tier N]     a key without GitHub (soft launch, tests)
     python -m server block <login> | unblock <login>
     python -m server flags                                  open flags and messages
+    python -m server notice ["TEXT" | --off]                one line of news every contributor sees (server/notice.py)
     python -m server accepted                               verified submissions: waiting, held, integrated
     python -m server blockers [--limit N]                   what stops several functions from compiling
     python -m server blockers --resolve KIND ENTITY [--how TEXT] | --reopen KIND ENTITY
@@ -59,6 +60,9 @@ def main():
         sub.add_parser(name).add_argument("login")
     sub.add_parser("flags")
     sub.add_parser("accepted")
+    s = sub.add_parser("notice", help="one line of news every contributor sees")
+    s.add_argument("text", nargs="?")
+    s.add_argument("--off", action="store_true")
     s = sub.add_parser("backup", help="a safe copy of the helpers' accounts, matches and sources")
     s.add_argument("--to", default=os.environ.get("ORAS_BACKUP"), help="folder, best on another drive (default: ORAS_BACKUP)")
     s = sub.add_parser("blockers")
@@ -90,6 +94,20 @@ def main():
     from .store import Store
     state = ROOT / "build" / "server"
     state.mkdir(parents=True, exist_ok=True)
+    if a.cmd == "notice":
+        from .notice import Notice
+        notice = Notice(state / "notice.txt")
+        try:
+            if a.off:
+                notice.off()
+            elif a.text is not None:
+                notice.write(a.text)
+        except ValueError as e:
+            raise SystemExit(str(e))
+        except OSError as e:
+            raise SystemExit(f"the notice was not changed, try again: {e}")
+        print(f"{notice.path}: {notice.read() or 'no notice'}")
+        return
     store = Store(state / "server.sqlite")
 
     if a.cmd == "adduser":
@@ -356,6 +374,8 @@ def build(store, verifier, derived):
         near = {}
     router = Router(work, context.leads, near, strategy_targets())
     kw["near"] = near
+    from .notice import Notice
+    kw["notice"] = Notice(ROOT / "build" / "server" / "notice.txt").read
     from .topics import Topics
     kw["topics"] = Topics(work.facts, (ROOT / "config" / "topics.json").read_text(encoding="utf-8"))
     core = Core(store, work, verifier, context=context, router=router,

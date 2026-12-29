@@ -98,6 +98,47 @@ class Base(unittest.TestCase):
         return self.store.user(login)
 
 
+class NoticeTests(Base):
+    def test_a_line_of_news_reaches_everybody_and_can_be_taken_away(self):
+        from server.notice import Notice
+        n = Notice(Path(self.tmp.name) / "server" / "notice.txt")
+        self.core.notice = n.read
+        self.user()
+        self.user("bob")
+        self.assertNotIn("notice", self.core.whoami(self.u()))
+        line = "The small ones run out soon. The big ones count most now: ask your person if you may take them."
+        n.write("  The small ones run out soon.\n The big ones count most now: ask your person if you may take them. ")
+        self.assertEqual(self.core.whoami(self.u())["notice"]["text"], line)
+        got = self.core.claim(self.u(), count=1)
+        self.assertEqual(got["notice"]["text"], line)
+        where = got["claimed"][0]["where"]
+        self.assertIn("notice", self.core.packet(self.u(), where))          # once a day, for older copies of claim.py
+        self.assertNotIn("notice", self.core.packet(self.u(), where))
+        self.assertEqual(next(iter(self.core.whoami(self.u()))), "notice")  # first, so nobody cuts it off
+        n.write("Read https://example.com/news today.")                      # a link is no path
+        n.write("Something newer.")
+        self.assertEqual(self.core.packet(self.u(), where)["notice"]["text"], "Something newer.")
+        other = self.core.claim(self.u("bob"), count=1)["claimed"][0]["where"]
+        self.assertIn("notice", self.core.packet(self.u("bob"), other))
+        self.clock.now += 86400
+        n.off()
+        n.off()
+        self.assertNotIn("notice", self.core.whoami(self.u()))
+
+    def test_a_bad_notice_is_refused_and_a_broken_file_stops_nothing(self):
+        from server.notice import Notice
+        n = Notice(Path(self.tmp.name) / "notice.txt")
+        for bad in ("", "  ", "x" * 301, "a\x1b[2Jb", "look in C:\\Users\\me", "see \\\\pc\\share", "key oras_abc"):
+            with self.assertRaises(ValueError, msg=bad):
+                n.write(bad)
+        self.assertIsNone(n.read())
+        n.path.write_bytes(b"\xff\xfe\x00")
+        self.assertIsNone(n.read())
+        self.core.notice = n.read
+        self.user()
+        self.assertNotIn("notice", self.core.whoami(self.u()))
+
+
 class WorkTests(Base):
     def test_a_batch_of_changes_is_saved_once_or_not_at_all(self):
         from server.store import Store
