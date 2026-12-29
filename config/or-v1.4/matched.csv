@@ -835,6 +835,7 @@ DllBattle:0x00054A60,f_DllBattle_00054A60,src/DllBattle/unsorted/f_DllBattle_000
 DllBattle:0x00054DD4,f_DllBattle_00054DD4,src/DllBattle/unsorted/MenuMoves.cpp,ba4dacd29faaed3a
 DllBattle:0x00054EFC,f_DllBattle_00054EFC,src/DllBattle/unsorted/MenuMoves.cpp,8eed717fb4dc8e2b
 DllBattle:0x00054FC8,f_DllBattle_00054FC8,src/DllBattle/unsorted/SwitchSteps.cpp,d4c9d1d17538cbee
+DllBattle:0x0005507C,f_DllBattle_0005507C,src/DllBattle/unsorted/f_DllBattle_0005507C.cpp,bb81abadb742e82b
 DllBattle:0x00055264,f_DllBattle_00055264,src/DllBattle/generated/tiny_000.cpp,b7d3f6018537108f
 DllBattle:0x0005526C,_ZN3btl3app16TargetSelect3vs3D2Ev,src/DllBattle/unsorted/AppViewEnds.cpp,fa3b5534d7006ede
 DllBattle:0x000554C8,f_DllBattle_000554C8,src/DllBattle/unsorted/MenuPartyRows.cpp,da6f3115da50dbd4
@@ -855,6 +856,7 @@ DllBattle:0x00056648,f_DllBattle_00056648,src/DllBattle/unsorted/MenuMoves.cpp,6
 DllBattle:0x00056714,f_DllBattle_00056714,src/DllBattle/unsorted/BattlePokemonReads.cpp,e3439f1268b95f6e
 DllBattle:0x0005674C,f_DllBattle_0005674C,src/DllBattle/unsorted/f_DllBattle_0005674C.cpp,3ed487681564978d
 DllBattle:0x0005686C,f_DllBattle_0005686C,src/DllBattle/unsorted/SwitchSteps.cpp,2b07f8f934f4f797
+DllBattle:0x00056910,f_DllBattle_00056910,src/DllBattle/unsorted/f_DllBattle_00056910.cpp,6e271148da13a11e
 DllBattle:0x00056AF4,f_DllBattle_00056AF4,src/DllBattle/unsorted/f_DllBattle_00056AF4.cpp,a22bc11e9eb7566e
 DllBattle:0x00056B08,f_DllBattle_00056B08,src/DllBattle/unsorted/MenuTexts.cpp,93b4c610555bb007
 DllBattle:0x00056C8C,f_DllBattle_00056C8C,src/DllBattle/unsorted/BattlePanelPokemon.cpp,a1db6c1d008afad8
@@ -4351,8 +4353,10 @@ DllBoxSearch:0x00000E34,f_DllBoxSearch_00000E34,src/DllBoxSearch/unsorted/f_DllB
 DllBoxSearch:0x00001198,f_DllBoxSearch_00001198,src/DllBoxSearch/unsorted/SwitchFunctions.cpp,fda12814758b5514
 DllBoxSearch:0x00001674,f_DllBoxSearch_00001674,src/DllBoxSearch/unsorted/f_DllBoxSearch_00001674.cpp,c1970e75dd509612
 DllBoxSearch:0x00002378,f_DllBoxSearch_00002378,src/DllBoxSearch/generated/tiny_000.cpp,abb54002d1b6bc43
+DllBoxSearch:0x00002BA0,f_DllBoxSearch_00002BA0,src/DllBoxSearch/unsorted/f_DllBoxSearch_00002BA0.cpp,ab6aa6c12fb348cd
 DllBoxSearch:0x00003484,f_DllBoxSearch_00003484,src/DllBoxSearch/generated/tiny_000.cpp,f04c4c45f2fcdc74
 DllBoxSearch:0x00003630,f_DllBoxSearch_00003630,src/DllBoxSearch/unsorted/f_DllBoxSearch_00003630.cpp,4310ea9d80cd3208
+DllBoxSearch:0x000038B8,f_DllBoxSearch_000038B8,src/DllBoxSearch/unsorted/f_DllBoxSearch_000038B8.cpp,9b41eb47de804928
 DllBoxSearch:0x00003C88,f_DllBoxSearch_00003C88,src/DllBoxSearch/unsorted/f_DllBoxSearch_00003C88.cpp,cc4692501a36e064
 DllBoxSearch:0x000046C4,_ZN3app10box_search10MainSystemD0Ev,src/DllBoxSearch/app/box_search/MainSystem.cpp,4e7a96eae96da8e1
 DllBoxSearch:0x000046E4,_ZN3app10box_search10MainSystemD1Ev,src/DllBoxSearch/app/box_search/MainSystem_dtor.cpp,477943996d58cb35
@@ -4912,6 +4916,7 @@ DllDendouPC:0x0000064C,f_DllDendouPC_0000064C,src/DllDendouPC/generated/tiny_000
 DllDendouPC:0x00000650,f_DllDendouPC_00000650,src/DllDendouPC/generated/twins_000.cpp,8c65c996635f59fc
 DllDendouPC:0x000013A0,f_DllDendouPC_000013A0,src/DllDendouPC/unsorted/f_DllDendouPC_000013A0.cpp,a548911577dd477a
 DllDendouPC:0x000021AC,f_DllDendouPC_000021AC,src/DllDendouPC/unsorted/f_DllDendouPC_000021AC.cpp,80918276d6b29e7d
+DllDendouPC:0x000027DC,f_DllDendouPC_000027DC,src/DllDendouPC/unsorted/f_DllDendouPC_000027DC.cpp,673ea707655240e5
 DllDendouPC:0x00002A14,f_DllDendouPC_00002A14,src/DllDendouPC/unsorted/f_DllDendouPC_00002A14.cpp,61b6a0dff41727e8
 DllDendouPC:0x00002C18,f_DllDendouPC_00002C18,src/DllDendouPC/unsorted/SwitchForms.cpp,e736cc5de45fff22
 DllDendouPC:0x00002D50,f_DllDendouPC_00002D50,src/DllDendouPC/unsorted/f_DllDendouPC_00002D50.cpp,b34a9fd0d1d8efc6
@@ -9520,6 +9525,7 @@ DllFieldEventPokeRideAction:0x00000514,f_DllFieldEventPokeRideAction_00000514,sr
 DllFieldEventPokeRideAction:0x00000520,f_DllFieldEventPokeRideAction_00000520,src/DllFieldEventPokeRideAction/field/EventPokeRideAction/f_DllFieldEventPokeRideAction_00000520.cpp,f97ef2eb530d10d0
 DllFieldEventPokeRideAction:0x00000528,f_DllFieldEventPokeRideAction_00000528,src/DllFieldEventPokeRideAction/unsorted/f_DllFieldEventPokeRideAction_00000528.cpp,eb107eea875f1bd5
 DllFieldEventPokeRideAction:0x00000750,f_DllFieldEventPokeRideAction_00000750,src/DllFieldEventPokeRideAction/unsorted/f_DllFieldEventPokeRideAction_00000750.cpp,b4f10fca131c3273
+DllFieldEventPokeRideAction:0x000007DC,f_DllFieldEventPokeRideAction_000007DC,src/DllFieldEventPokeRideAction/unsorted/f_DllFieldEventPokeRideAction_000007DC.cpp,b2caf2be3e1fe508
 DllFieldEventPokeRideAction:0x00000AB8,f_DllFieldEventPokeRideAction_00000AB8,src/DllFieldEventPokeRideAction/unsorted/f_DllFieldEventPokeRideAction_00000AB8.cpp,b7ddd4716adfd5c5
 DllFieldEventPokeRideAction:0x00000AE4,f_DllFieldEventPokeRideAction_00000AE4,src/DllFieldEventPokeRideAction/nn/ro/ModuleControl.cpp,f517e415e528aae9
 DllFieldEventScreenEffect:0x00000280,f_DllFieldEventScreenEffect_00000280,src/DllFieldEventScreenEffect/unsorted/f_DllFieldEventScreenEffect_00000280.cpp,3504376789b79a50
@@ -10068,6 +10074,8 @@ DllGts:0x0000D19C,f_DllGts_0000D19C,src/DllGts/unsorted/f_DllGts_0000D19C.cpp,aa
 DllGts:0x0000E7F8,_ZN17t_DllGts_0000E7F8D1Ev,src/DllGts/unsorted/f_DllGts_0000E7F8.cpp,256345d6996a55ee
 DllGts:0x0000EED8,f_DllGts_0000EED8,src/DllGts/unsorted/f_DllGts_0000EED8.cpp,925eaa574c2ad079
 DllGts:0x0000F178,f_DllGts_0000F178,src/DllGts/unsorted/f_DllGts_0000F178.cpp,91589c5a0c98a490
+DllGts:0x0000FC08,_ZN10Unk_Buffer6assignIPKhEEvT_S3_,src/DllGts/unsorted/f_DllGts_0000FC08.cpp,cc455fb917130507
+DllGts:0x000103C4,_ZN10Unk_Buffer6assignIPhEEvT_S2_,src/DllGts/unsorted/f_DllGts_000103C4.cpp,373345e739207d94
 DllGts:0x0001157C,_ZN2nn3nex30_DDL_DataStorePreparePostParamD1Ev,src/DllGts/unsorted/f_DllGts_0001157C.cpp,a7250495c29e2f14
 DllGts:0x00011AD0,_ZN2nn3nex22_DDL_DataStoreMetaInfoD1Ev,src/DllGts/unsorted/f_DllGts_00011AD0.cpp,d4e5ba185eebc1c8
 DllGts:0x00011B8C,f_DllGts_00011B8C,src/DllGts/generated/tiny_000.cpp,b6ef0d6d4b412e05
@@ -10836,6 +10844,7 @@ DllNuts:0x000037E8,_ZN3app5nuts25ModelD0Ev,src/DllNuts/app/nuts2/Parts.cpp,8857c
 DllNuts:0x00003898,_ZN3app5nuts25ModelD1Ev,src/DllNuts/app/nuts2/Parts.cpp,d0b1ca625f1dd57c
 DllNuts:0x00003944,f_DllNuts_00003944,src/DllNuts/app/nuts2/Parts.cpp,ff7f2f9c4f91d6c8
 DllNuts:0x00003CC4,f_DllNuts_00003CC4,src/DllNuts/unsorted/f_DllNuts_00003CC4.cpp,8a1c026478f35432
+DllNuts:0x00004354,f_DllNuts_00004354,src/DllNuts/unsorted/f_DllNuts_00004354.cpp,d400e539f43c6662
 DllNuts:0x000048BC,f_DllNuts_000048BC,src/DllNuts/unsorted/f_DllNuts_000048BC.cpp,8be2eaa8a141ed4d
 DllNuts:0x000049C8,f_DllNuts_000049C8,src/DllNuts/unsorted/BerryPickerParts.cpp,80b4c2d3895cbfca
 DllNuts:0x00004B10,f_DllNuts_00004B10,src/DllNuts/unsorted/BerryPickerParts.cpp,d480eb652b0a4673
@@ -14619,6 +14628,7 @@ DllUSSecretBase:0x000090AC,f_DllUSSecretBase_000090AC,src/DllUSSecretBase/genera
 DllUSSecretBase:0x000092AC,f_DllUSSecretBase_000092AC,src/DllUSSecretBase/unsorted/GoodsLists.cpp,4e87a0d403543c50
 DllUSSecretBase:0x00009724,f_DllUSSecretBase_00009724,src/DllUSSecretBase/unsorted/GoodsLists.cpp,76a9a415f3b265cb
 DllUSSecretBase:0x00009744,f_DllUSSecretBase_00009744,src/DllUSSecretBase/unsorted/GoodsLists.cpp,1eabc49deb13469a
+DllUSSecretBase:0x000098B0,f_DllUSSecretBase_000098B0,src/DllUSSecretBase/unsorted/f_DllUSSecretBase_000098B0.cpp,53ec7c375be3701d
 DllUSSecretBase:0x0000A188,f_DllUSSecretBase_0000A188,src/DllUSSecretBase/unsorted/GoodsLists.cpp,781c485bf178cd3e
 DllUSSecretBase:0x0000A1A8,f_DllUSSecretBase_0000A1A8,src/DllUSSecretBase/unsorted/GoodsLists.cpp,c5094128cf621876
 DllUSSecretBase:0x0000A4C8,f_DllUSSecretBase_0000A4C8,src/DllUSSecretBase/field/secret_base/SecretBaseView/f_DllUSSecretBase_0000A4C8.cpp,744e95d5e8bbe836
@@ -17359,6 +17369,7 @@ code.bin:0x0028B65C,sub_0028B65C,src/main/nn/nex/JobConnectSecureEndPoint/sub_00
 0x0028B7FC,sub_0028B7FC,src/main/unsorted/sub_0028B7FC.cpp,2a15747cff893d64
 0x0028BA10,_ZN7Unk_Job12sub_0028BA10EjjRK9Unk_ParamjbjjjjjPKhb,src/main/nn/nex/JobDataStoreUpdateObject/sub_0028BA10.cpp,5041eb05b19a609a
 0x0028BB8C,sub_0028BB8C,src/main/unsorted/sub_0028BB8C.cpp,0e109d70cc89b2ce
+0x0028BBFC,_ZN15Unk_Job0028BBFC12sub_0028BBFCEv,src/main/unsorted/sub_0028BBFC.cpp,34510cd326abfe45
 0x0028BF1C,_ZN7Unk_Job12sub_0028BF1CEv,src/main/unsorted/sub_0028BF1C.cpp,0e4829ccdd0e8d6f
 0x0028C030,_ZN7Unk_Job12sub_0028C030Ev,src/main/unsorted/sub_0028C030.cpp,82346f862ee236c9
 0x0028C1A8,sub_0028C1A8,src/main/unsorted/sub_0028C1A8.cpp,ef1f875aecb4c08a
@@ -20674,6 +20685,8 @@ code.bin:0x0040B000,sub_0040B000,src/main/unsorted/sub_0040B000.cpp,4b95c1c776c2
 0x0040D480,sub_0040D480,src/main/unsorted/sub_0040D480.cpp,b4408766ea456749
 0x0040D4CC,sub_0040D4CC,src/main/unsorted/sub_0040D4CC.cpp,3f1d787580a0a21c
 0x0040D510,sub_0040D510,src/main/unsorted/sub_0040D510.cpp,582e915cae14807f
+0x0040D55C,sub_0040D55C,src/main/unsorted/sub_0040D55C.cpp,2d89faae4a63ee80
+0x0040D7E0,sub_0040D7E0,src/main/unsorted/sub_0040D7E0.cpp,b76463e6db9dbebe
 0x0040ED94,sub_0040ED94,src/main/unsorted/sub_0040ED94.cpp,36e80d894927552a
 0x0040EED4,sub_0040EED4,src/main/unsorted/sub_0040EED4.cpp,9c7fd4a694c73a55
 0x0040F054,sub_0040F054,src/main/unsorted/sub_0040F054.cpp,16b1820bfc478263
@@ -21988,6 +22001,7 @@ code.bin:0x00467BDC,sub_00467BDC,src/main/savedata/ZukanData/sub_00467BDC.cpp,90
 0x0046A364,sub_0046A364,src/main/generated/tiny_004.cpp,9d8962ca1d66c165
 0x0046A390,sub_0046A390,src/main/generated/tiny_004.cpp,3e381ac1b840975c
 0x0046AC3C,sub_0046AC3C,src/main/generated/tiny_004.cpp,c4c292e344dcb52a
+0x0046AE74,_ZN9poke_tool11PokemonSortC1EjjPv,src/main/unsorted/sub_0046AE74.cpp,1d061e040a051389
 0x0046B0A4,sub_0046B0A4,src/main/generated/twins_001.cpp,5d7b9decf324a548
 0x0046B0B4,_ZN9poke_tool11PokemonSortD1Ev,src/main/unsorted/sub_0046B0B4.cpp,9a785ad0f479c01c
 0x0046B338,sub_0046B338,src/main/poke_tool/PersonalSort/sub_0046B338.cpp,6e4169ac61fb459d
@@ -22319,8 +22333,10 @@ code.bin:0x00498D10,sub_00498D10,src/main/xy_system/dress_up/DressUpIModelCore/s
 0x00499B10,sub_00499B10,src/main/generated/tiny_005.cpp,8c2f6d9df157e139
 0x00499B28,sub_00499B28,src/main/unsorted/sub_00499B28.cpp,0932a42eb72f5f0a
 0x00499C78,sub_00499C78,src/main/generated/twins_001.cpp,bb59dc85fc29f14a
+0x00499C88,sub_00499C88,src/main/unsorted/sub_00499C88.cpp,8f9bbed97868be98
 0x0049A2FC,sub_0049A2FC,src/main/unsorted/sub_0049A2FC.cpp,ac9697f53c6a9da3
 0x0049A4B8,sub_0049A4B8,src/main/unsorted/sub_0049A4B8.cpp,23c694eea8a341a0
+0x0049E510,sub_0049E510,src/main/unsorted/sub_0049E510.cpp,d9134bf36da24152
 0x0049E810,_ZN9xy_system8dress_up20DressUpIHeroResourceD0Ev,src/main/xy_system/dress_up/DressUpIHeroResource.cpp,a21ccef04dc23066
 0x0049E84C,_ZN9xy_system8dress_up20DressUpIHeroResourceD1Ev,src/main/xy_system/dress_up/DressUpIHeroResource.cpp,dc74b64616b22e5d
 0x0049E95C,sub_0049E95C,src/main/unsorted/sub_0049E95C.cpp,f6268bf619a5b1a4
@@ -24661,6 +24677,7 @@ code.bin:0x005361AC,sub_005361AC,src/main/nn/nex/PseudoGlobalVariable/sub_005361
 0x00538044,_ZN2nn3nex21JobDataStoreGetObjectINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE1EEEED1Ev,src/main/unsorted/sub_00538044.cpp,212d29bc735b29de
 0x005380DC,_ZN7Unk_Job12sub_005380DCEjjRK9Unk_ParamjbjjjjjjPKvb,src/main/nn/nex/JobDataStorePostObject/sub_005380DC.cpp,00a56299bbc8e96c
 0x005382C0,sub_005382C0,src/main/unsorted/sub_005382C0.cpp,42c0ea497c486ffe
+0x00538340,_ZN15Unk_Job0053834012sub_00538340Ev,src/main/unsorted/sub_00538340.cpp,fabbea78b7e07a80
 0x00538660,_ZN7Unk_Job12sub_00538660Ev,src/main/unsorted/sub_00538660.cpp,68e42fd5975871f2
 0x00538774,_ZN7Unk_Job12sub_00538774Ev,src/main/unsorted/sub_00538774.cpp,cf8252b347858c13
 0x00538934,_ZN16Unk_Job_0053893412sub_00538934Ev,src/main/unsorted/sub_00538934.cpp,a5165e234ad30054
@@ -24669,6 +24686,7 @@ code.bin:0x005361AC,sub_005361AC,src/main/nn/nex/PseudoGlobalVariable/sub_005361
 0x00538B9C,_ZN2nn3nex22JobDataStorePostObjectINS0_25DataStoreApiVersionTraitsILNS0_21DATASTORE_API_VERSIONE0EEEED1Ev,src/main/unsorted/sub_00538B9C.cpp,7a96c4c57e14f4ed
 0x00538C48,_ZN7Unk_Job12sub_00538C48EjjRK9Unk_ParamjbjjjjjjPKvb,src/main/nn/nex/JobDataStorePostObject/sub_00538C48.cpp,6f90c99a14bee1c5
 0x00538E40,sub_00538E40,src/main/unsorted/sub_00538E40.cpp,19000e960a3f006d
+0x00538EC4,_ZN15Unk_Job00538EC412sub_00538EC4Ev,src/main/unsorted/sub_00538EC4.cpp,116820b73a63f7a0
 0x005391E4,_ZN7Unk_Job12sub_005391E4Ev,src/main/unsorted/sub_005391E4.cpp,9a9a8d695dacc935
 0x005392F8,_ZN7Unk_Job12sub_005392F8Ev,src/main/unsorted/sub_005392F8.cpp,30625ed1c371bde4
 0x005394B8,_ZN16Unk_Job_005394B812sub_005394B8Ev,src/main/unsorted/sub_005394B8.cpp,b3d554831b9b1145
@@ -24932,4 +24950,8 @@ code.bin:0x0056DE50,sub_0056DE50,src/main/gfl/math/TransLiner/sub_0056DE50.cpp,3
 0x0056ECA8,sub_0056ECA8,src/main/unsorted/sub_0056ECA8.cpp,906d1bbede1cc4b6
 0x0056F34C,sub_0056F34C,src/main/generated/tiny_006.cpp,fc79d97696ba82bb
 0x00571664,sub_00571664,src/main/unsorted/sub_00571664.cpp,3a021716a2a005f9
+0x00573EC0,_ZNSt6vectorIh13Unk_AllocatorIhEE13_C_insert_auxEPhjRKh,src/main/unsorted/sub_00573EC0.cpp,82d471b612764bf5
+0x005743D0,_ZN10Unk_Buffer6assignIPKhEEvT_S3_,src/main/unsorted/sub_005743D0.cpp,e7bc6b5d428ab8fd
+0x0057466C,sub_0057466C,src/main/unsorted/sub_0057466C.cpp,8048727da1c04536
+0x005748FC,sub_005748FC,src/main/unsorted/sub_005748FC.cpp,ab08754c664f6b62
 0x0057961C,sub_0057961C,src/main/generated/tiny_006.cpp,7f5dcd5945b085da
