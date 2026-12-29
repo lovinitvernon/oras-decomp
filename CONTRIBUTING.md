@@ -177,6 +177,9 @@ file). `check` answers `MATCH` (counts), `HACK` (equal bytes by a trick: does no
 progress report counts only the matches in it whose sources have not changed since. Never edit
 it by hand.
 
+Which script does what: [scripts/README.md](scripts/README.md). For more than a handful of functions,
+[scripts/drafting/README.md](scripts/drafting/README.md) shows how to find ones that are alike and check them together.
+
 ## Writing a source
 
 - One line above each function: `//! 0x00100000 <symbol>`.

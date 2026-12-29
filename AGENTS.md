@@ -57,6 +57,7 @@ For ordinary matching work:
 - Run `tools/match.py` (`show`, `check`).
 - Read `include/`, `src/`, and `config/<version>/`.
 - Run `scripts/scan.py` to identify matching candidates.
+- Match many functions at once with [scripts/drafting/](scripts/drafting/README.md): find look-alikes, check batches of drafts, reword near misses. Every other script, by what you want to do: [scripts/README.md](scripts/README.md).
 - Use existing read-only candidate discovery and analysis tools.
 - Use `tools/local/packets.py` to collect function evidence and class context.
 - Use `tools/local/permute.py` for bounded source-variation experiments in `build/`.

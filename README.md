@@ -92,6 +92,8 @@ python -I scripts/report.py record                         # record your matches
 | see a worked example | [How it works](https://lovinitvernon.github.io/oras-decomp/how.html) |
 | know every step and rule | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | let an AI agent help | [AGENTS.md](AGENTS.md) |
+| find the right script | [Scripts](scripts/README.md) |
+| match many functions at once | [Drafting guide](scripts/drafting/README.md) |
 | learn how the claim server works | [server/JOIN.md](server/JOIN.md) |
 | see claims and open questions | [Status](docs/status.md) |
 | learn tricks for writing matching code | [Tricks](docs/findings/tricks.md) |
