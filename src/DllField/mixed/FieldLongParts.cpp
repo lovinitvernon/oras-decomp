@@ -1,7 +1,7 @@
 #include "types.h"
 
 // Longer parts of the map code: turns, buttons, shops and drawers.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 
 class Unk_Heap;
 
@@ -134,8 +134,8 @@ extern "C" void f_DllField_0001DC74(Unk_Drawer* drawer, u32 a1, u32 a2, u32 a3, 
     delete text;
 }
 
-//! DllField:0x00061E90 f_DllField_00061E90 set=fpreg
-extern "C" s32 f_DllField_00061E90(Unk_Script* script, const s32* args) {
+//! DllField:0x00061E90 ScrCmd_SecretBaseRegistHimitunoNakama set=fpreg
+extern "C" s32 ScrCmd_SecretBaseRegistHimitunoNakama(Unk_Script* script, const s32* args) {
     void* nests = f_DllField_00001048()->unk_C->unk_1C->unk_0->unk_20400;
     if (!f_DllField_00003460(nests)) {
         return 0;
@@ -152,8 +152,8 @@ extern "C" s32 f_DllField_00061E90(Unk_Script* script, const s32* args) {
     return 0;
 }
 
-//! DllField:0x00062A50 f_DllField_00062A50 set=fpreg
-extern "C" s32 f_DllField_00062A50(Unk_Script* script, const s32* args) {
+//! DllField:0x00062A50 ScrCmd_SecretBaseUnRegistHimitunoNakamaAfter set=fpreg
+extern "C" s32 ScrCmd_SecretBaseUnRegistHimitunoNakamaAfter(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     Unk_Shop* shop = f_DllField_00001048()->unk_C->unk_48->unk_1A0;
     if (shop == 0) {

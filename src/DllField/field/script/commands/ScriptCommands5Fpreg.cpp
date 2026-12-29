@@ -2,7 +2,7 @@
 #include "Vec3.h"
 
 // Commands of the field scripts, fifth part: see ScriptCommands.cpp.
-// Every name here is a guess: only the offsets, the types, the calls and the numbers are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the types, the calls and the numbers.
 // fpreg (docs/decisions/0010): the default set was tried with the same sources and differs; every function here
 // matches as a whole with this one.
 
@@ -45,8 +45,8 @@ void f_DllField_00002C98(Unk_Level* a0, Unk_Save* a1, Unk_Heap* heap, u16 a3, u3
 void f_DllField_00002CA0(Unk_Level* a0, Unk_Save* a1, Unk_Heap* heap, u32 a3, u8 a4);
 
 // Script command: PokeMemorySet
-//! DllField:0x0004CB18 f_DllField_0004CB18 set=fpreg
-extern "C" s32 f_DllField_0004CB18(Unk_Script* script, const s32* args) {
+//! DllField:0x0004CB18 ScrCmd_PokeMemorySet set=fpreg
+extern "C" s32 ScrCmd_PokeMemorySet(Unk_Script* script, const s32* args) {
     s16 index = args[1];
     u8 kind = args[2];
     s32 value = args[3];
@@ -82,8 +82,8 @@ extern "C" s32 f_DllField_0004CB18(Unk_Script* script, const s32* args) {
 }
 
 // Script command: PokePartySetParam
-//! DllField:0x0004EB6C f_DllField_0004EB6C set=fpreg
-extern "C" s32 f_DllField_0004EB6C(Unk_Script* script, const s32* args) {
+//! DllField:0x0004EB6C ScrCmd_PokePartySetParam set=fpreg
+extern "C" s32 ScrCmd_PokePartySetParam(Unk_Script* script, const s32* args) {
     u16 index = args[1];
     u16 kind = args[2];
     u16 value = args[3];
@@ -162,8 +162,8 @@ extern "C" s32 f_DllField_0004EB6C(Unk_Script* script, const s32* args) {
 }
 
 // Script command: WordSetRegister
-//! DllField:0x000565E0 f_DllField_000565E0 set=fpreg
-extern "C" s32 f_DllField_000565E0(Unk_Script* script, const s32* args) {
+//! DllField:0x000565E0 ScrCmd_WordSetRegister set=fpreg
+extern "C" s32 ScrCmd_WordSetRegister(Unk_Script* script, const s32* args) {
     u32 kind = args[1];
     s32 value = args[2];
     Unk_Context* context = f_DllField_00001048();
@@ -208,8 +208,8 @@ extern "C" s32 f_DllField_000565E0(Unk_Script* script, const s32* args) {
 }
 
 // Script command: EVCameraSetInitParam
-//! DllField:0x000967C0 f_DllField_000967C0 set=fpreg
-extern "C" s32 f_DllField_000967C0(Unk_Script* script, const s32* args) {
+//! DllField:0x000967C0 ScrCmd_EVCameraSetInitParam set=fpreg
+extern "C" s32 ScrCmd_EVCameraSetInitParam(Unk_Script* script, const s32* args) {
     Vec3 a;
     Vec3 b;
     Unk_ViewParam* view = reinterpret_cast<Unk_ViewParam*>(&f_DllField_00001048()->m_work->unk_28);

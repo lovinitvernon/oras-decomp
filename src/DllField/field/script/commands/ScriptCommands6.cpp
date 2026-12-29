@@ -1,7 +1,7 @@
 #include "DllField/ScriptCommand.h"
 
 // More commands of the field scripts.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 
 struct Unk_ShopData {
     u8 pad_0[2];
@@ -91,8 +91,8 @@ static inline Unk_EventData* GetEventData(Unk_Level* level) {
 }
 
 // Script command: ReportWait
-//! DllField:0x0005F080 f_DllField_0005F080
-extern "C" s32 f_DllField_0005F080(Unk_Script* script, const s32* args) {
+//! DllField:0x0005F080 ScrCmd_ReportWait
+extern "C" s32 ScrCmd_ReportWait(Unk_Script* script, const s32* args) {
     Unk_Context* context = f_DllField_00001048();
     Unk_Game* game = context->m_level->m_game;
     u32 state = f_DllField_00003240(game);
@@ -108,8 +108,8 @@ extern "C" s32 f_DllField_0005F080(Unk_Script* script, const s32* args) {
 }
 
 // Script command: ReportStart
-//! DllField:0x0005F0D0 f_DllField_0005F0D0
-extern "C" s32 f_DllField_0005F0D0(Unk_Script* script, const s32* args) {
+//! DllField:0x0005F0D0 ScrCmd_ReportStart
+extern "C" s32 ScrCmd_ReportStart(Unk_Script* script, const s32* args) {
     Unk_Context* context = f_DllField_00001048();
     Unk_Heap* heap = f_DllField_00000278(8);
     Unk_Game* game = context->m_level->m_game;
@@ -121,8 +121,8 @@ extern "C" s32 f_DllField_0005F0D0(Unk_Script* script, const s32* args) {
 }
 
 // Script command: FieldNutsPlant
-//! DllField:0x0005F148 f_DllField_0005F148 set=fpreg
-extern "C" s32 f_DllField_0005F148(Unk_Script* script, const s32* args) {
+//! DllField:0x0005F148 ScrCmd_FieldNutsPlant set=fpreg
+extern "C" s32 ScrCmd_FieldNutsPlant(Unk_Script* script, const s32* args) {
     u16 item = args[1];
     u16 move = args[2];
     u8* list = f_DllField_00001048()->m_level->m_game->m_save + 0x19DDC;
@@ -131,8 +131,8 @@ extern "C" s32 f_DllField_0005F148(Unk_Script* script, const s32* args) {
 }
 
 // Script command: CycleRaceScoreSet
-//! DllField:0x0005F5C8 f_DllField_0005F5C8
-extern "C" s32 f_DllField_0005F5C8(Unk_Script* script, const s32* args) {
+//! DllField:0x0005F5C8 ScrCmd_CycleRaceScoreSet
+extern "C" s32 ScrCmd_CycleRaceScoreSet(Unk_Script* script, const s32* args) {
     const s32* values = args + 1;
     u16 item = values[0];
     u16 count = values[1];
@@ -141,8 +141,8 @@ extern "C" s32 f_DllField_0005F5C8(Unk_Script* script, const s32* args) {
 }
 
 // Script command: Camera3DIsEndLoadMap
-//! DllField:0x0005F9D8 f_DllField_0005F9D8 set=fpreg
-extern "C" s32 f_DllField_0005F9D8(Unk_Script* script, const s32* args) {
+//! DllField:0x0005F9D8 ScrCmd_Camera3DIsEndLoadMap set=fpreg
+extern "C" s32 ScrCmd_Camera3DIsEndLoadMap(Unk_Script* script, const s32* args) {
     Unk_MapHolder* map = f_DllField_00001048()->m_level->m_field->unk_10C;
     s32* result;
     f_DllField_000022E8(script, args[1], &result);
@@ -151,8 +151,8 @@ extern "C" s32 f_DllField_0005F9D8(Unk_Script* script, const s32* args) {
 }
 
 // Script command: FieldNutsPlantRebirth
-//! DllField:0x0005FBC8 f_DllField_0005FBC8 set=fpreg
-extern "C" s32 f_DllField_0005FBC8(Unk_Script* script, const s32* args) {
+//! DllField:0x0005FBC8 ScrCmd_FieldNutsPlantRebirth set=fpreg
+extern "C" s32 ScrCmd_FieldNutsPlantRebirth(Unk_Script* script, const s32* args) {
     u16 slot = args[1];
     u8* list = f_DllField_00001048()->m_level->m_game->m_save + 0x19DDC;
     Unk_ShopData data;
@@ -164,8 +164,8 @@ extern "C" s32 f_DllField_0005FBC8(Unk_Script* script, const s32* args) {
 }
 
 // Script command: SecretBaseGoodsAction
-//! DllField:0x0005FD44 f_DllField_0005FD44 set=fpreg
-extern "C" s32 f_DllField_0005FD44(Unk_Script* script, const s32* args) {
+//! DllField:0x0005FD44 ScrCmd_SecretBaseGoodsAction set=fpreg
+extern "C" s32 ScrCmd_SecretBaseGoodsAction(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     u16 value = args[2];
     Unk_EventData* data = GetEventData(f_DllField_00001048()->m_level);
@@ -174,16 +174,16 @@ extern "C" s32 f_DllField_0005FD44(Unk_Script* script, const s32* args) {
 }
 
 // Script command: SecretBaseIsGoodsExist
-//! DllField:0x000600B8 f_DllField_000600B8
-extern "C" bool f_DllField_000600B8(const void* script, const s32* args) {
+//! DllField:0x000600B8 ScrCmd_SecretBaseIsGoodsExist
+extern "C" bool ScrCmd_SecretBaseIsGoodsExist(const void* script, const s32* args) {
     u16 id = args[0];
     Unk_EventData* data = GetEventData(f_DllField_00001048()->m_level);
     return f_DllField_00003378(data->unk_2C, id) != 0;
 }
 
 // Script command: TrainerEyeSetBattleWin
-//! DllField:0x00060104 f_DllField_00060104
-extern "C" s32 f_DllField_00060104(Unk_Script* script, const s32* args) {
+//! DllField:0x00060104 ScrCmd_TrainerEyeSetBattleWin
+extern "C" s32 ScrCmd_TrainerEyeSetBattleWin(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     Unk_Level* level = f_DllField_00001048()->m_level;
     f_DllField_00003380(level->m_game->unk_190, id, 1);
@@ -193,8 +193,8 @@ extern "C" s32 f_DllField_00060104(Unk_Script* script, const s32* args) {
 }
 
 // Script command: Camera3DStartPetitAnime
-//! DllField:0x00060288 f_DllField_00060288
-extern "C" s32 f_DllField_00060288(Unk_Script* script, const s32* args) {
+//! DllField:0x00060288 ScrCmd_Camera3DStartPetitAnime
+extern "C" s32 ScrCmd_Camera3DStartPetitAnime(Unk_Script* script, const s32* args) {
     Unk_Level* level = f_DllField_00001048()->m_level;
     Unk_ScreenParts* parts = level->m_field->unk_100->unk_AA0;
     Unk_EventCamera* camera = &parts->unk_1A4;
@@ -204,8 +204,8 @@ extern "C" s32 f_DllField_00060288(Unk_Script* script, const s32* args) {
 }
 
 // Script command: SecretBaseGetGridGoodsNo
-//! DllField:0x00060A08 f_DllField_00060A08 set=fpreg
-extern "C" s32 f_DllField_00060A08(Unk_Script* script, const s32* args) {
+//! DllField:0x00060A08 ScrCmd_SecretBaseGetGridGoodsNo set=fpreg
+extern "C" s32 ScrCmd_SecretBaseGetGridGoodsNo(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     u16 kind = args[2];
     Unk_EventData* data = GetEventData(f_DllField_00001048()->m_level);
@@ -218,8 +218,8 @@ extern "C" s32 f_DllField_00060A08(Unk_Script* script, const s32* args) {
 }
 
 // Script command: TrainerEyeIsBattleEnable
-//! DllField:0x00060B00 f_DllField_00060B00
-extern "C" s32 f_DllField_00060B00(Unk_Script* script, const s32* args) {
+//! DllField:0x00060B00 ScrCmd_TrainerEyeIsBattleEnable
+extern "C" s32 ScrCmd_TrainerEyeIsBattleEnable(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     Unk_Level* level = f_DllField_00001048()->m_level;
     if (f_DllField_00000EC0(level->m_game->m_save + 0x3418) != 0) {
@@ -229,8 +229,8 @@ extern "C" s32 f_DllField_00060B00(Unk_Script* script, const s32* args) {
 }
 
 // Script command: SecretBaseIsGoodsAnimationEnd
-//! DllField:0x00061BB0 f_DllField_00061BB0
-extern "C" s32 f_DllField_00061BB0(Unk_Script* script, const s32* args) {
+//! DllField:0x00061BB0 ScrCmd_SecretBaseIsGoodsAnimationEnd
+extern "C" s32 ScrCmd_SecretBaseIsGoodsAnimationEnd(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     Unk_EventData* data = GetEventData(f_DllField_00001048()->m_level);
     Unk_ModelFound* found = static_cast<Unk_ModelFound*>(f_DllField_00003378(data->unk_2C, id));
@@ -242,8 +242,8 @@ extern "C" s32 f_DllField_00061BB0(Unk_Script* script, const s32* args) {
 }
 
 // Script command: SecretBaseDeleteOthersBaseBefore
-//! DllField:0x000622B4 f_DllField_000622B4
-extern "C" s32 f_DllField_000622B4(Unk_Script* script, const s32* args) {
+//! DllField:0x000622B4 ScrCmd_SecretBaseDeleteOthersBaseBefore
+extern "C" s32 ScrCmd_SecretBaseDeleteOthersBaseBefore(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     if (id == 0xFFFF) {
         f_DllField_00000330(0, 0, 0);
@@ -254,8 +254,8 @@ extern "C" s32 f_DllField_000622B4(Unk_Script* script, const s32* args) {
 }
 
 // Script command: GetMyWinCount
-//! DllField:0x00095248 f_DllField_00095248 set=fpreg
-extern "C" s32 f_DllField_00095248(Unk_Script* script, const s32* args) {
+//! DllField:0x00095248 ScrCmd_GetMyWinCount set=fpreg
+extern "C" s32 ScrCmd_GetMyWinCount(Unk_Script* script, const s32* args) {
     bool flag = args[1] != 0;
     u8 kind = args[2];
     return f_DllField_000036A0(f_DllField_00001048()->m_level->m_game->m_save + 0x195E0, kind, flag);

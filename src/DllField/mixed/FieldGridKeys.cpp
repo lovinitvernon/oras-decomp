@@ -1,7 +1,7 @@
 #include "types.h"
 
-// Grid keys, load rows and page steps. Names are guesses.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Grid keys, load rows and page steps. Names are guesses, but ScrCmd_ ones are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 
 struct Unk_Script;
 class Unk_Heap;
@@ -288,8 +288,8 @@ extern "C" bool f_DllField_00026E28(Unk_Spawner* spawner, u32 a1, u32 a2, void* 
     return false;
 }
 
-//! DllField:0x0005EBC8 f_DllField_0005EBC8
-extern "C" u32 f_DllField_0005EBC8(Unk_Script* script, const s32* args) {
+//! DllField:0x0005EBC8 ScrCmd_PokeIconsIsLoaded
+extern "C" u32 ScrCmd_PokeIconsIsLoaded(Unk_Script* script, const s32* args) {
     Unk_ContextPart* part = f_DllField_00001048()->unk_C;
     void* files = f_DllField_0008886C(part->unk_48);
     if (data_DllField_00142288.unk_4 == 0) {

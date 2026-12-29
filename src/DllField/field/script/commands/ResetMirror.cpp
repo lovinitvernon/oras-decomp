@@ -1,7 +1,7 @@
 // Script command: ResetMirror
 #include "types.h"
 
-// hands the objects of the map to a part of it. All names are guesses.
+// hands the objects of the map to a part of it. Names are guesses, but ScrCmd_ ones are the game's.
 
 struct Unk_Scene {
     u8 pad_0[0x28];
@@ -66,8 +66,8 @@ static inline Unk_Place* GetPlace(void* model) {
     return state != 0 ? &state->place : 0;
 }
 
-//! DllField:0x0004BE20 f_DllField_0004BE20
-extern "C" u32 f_DllField_0004BE20() {
+//! DllField:0x0004BE20 ScrCmd_ResetMirror
+extern "C" u32 ScrCmd_ResetMirror() {
     Unk_Hero* hero = f_DllField_00001048()->unk_C;
     Unk_Map* map = hero->unk_48;
     Unk_Part* part = f_DllField_000E5D98(map);

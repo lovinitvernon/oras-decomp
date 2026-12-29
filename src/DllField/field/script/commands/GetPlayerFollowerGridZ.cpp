@@ -4,7 +4,7 @@
 // Class names with Unk_ or t_ and all field names are guesses.
 
 
-//! DllField:0x00097A2C f_DllField_00097A2C set=fpreg
+//! DllField:0x00097A2C ScrCmd_GetPlayerFollowerGridZ set=fpreg
 struct Unk_Character;
 struct Unk_Holder;
 struct Unk_Pair164 {
@@ -52,7 +52,7 @@ static s32 Look(Unk_Level* level, u16 steps, Unk_Character* character, u8 direct
     f_DllField_0008A7D8(&grid, &x, &z);
     return z;
 }
-extern "C" s32 f_DllField_00097A2C(void* script, const s32* args) {
+extern "C" s32 ScrCmd_GetPlayerFollowerGridZ(void* script, const s32* args) {
     u16 steps = args[1];
     Unk_Level* level = f_DllField_00001048()->unk_C;
     Unk_Character* character = f_DllField_000E5DC8(level->unk_48)->unk_C;

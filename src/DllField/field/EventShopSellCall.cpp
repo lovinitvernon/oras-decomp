@@ -23,8 +23,8 @@ public:
 
 }  // namespace field
 
-//! DllField:0x00059810 f_DllField_00059810 set=fpreg
-s32 f_DllField_00059810() {
+//! DllField:0x00059810 ScrCmd_CallFriendlyShopSell set=fpreg
+s32 ScrCmd_CallFriendlyShopSell() {
     Unk_CallEvent<field::EventShopSellCall>(f_DllField_00001048()->m_level->m_events);
     return 0;
 }

@@ -1,7 +1,7 @@
 #include "DllField/ScriptCommand.h"
 
 // Commands of the field scripts for contests and prizes, and what runs after them.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 
 struct Unk_ContestWork {
     u8 pad_0[0xAC0];
@@ -84,8 +84,8 @@ static inline Unk_PrizeRow* GetPrizeRow(u16 id) {
     return f_DllField_00004878(f_DllField_00001048()->unk_10, id);
 }
 
-//! DllField:0x00095058 f_DllField_00095058 set=fpreg
-extern "C" s32 f_DllField_00095058(Unk_Script* script, const s32* args) {
+//! DllField:0x00095058 ScrCmd_GetWinCount set=fpreg
+extern "C" s32 ScrCmd_GetWinCount(Unk_Script* script, const s32* args) {
     bool flag = args[1] != 0;
     u8 kind = args[2];
     Unk_ContestLevel* level = GetLevel();
@@ -95,31 +95,31 @@ extern "C" s32 f_DllField_00095058(Unk_Script* script, const s32* args) {
     return f_DllField_000036A0(level->m_game->m_save + 0x195E0, kind, flag);
 }
 
-//! DllField:0x000950B4 f_DllField_000950B4 set=fpreg
-extern "C" s32 f_DllField_000950B4(Unk_Script* script, const s32* args) {
+//! DllField:0x000950B4 ScrCmd_StartBattle set=fpreg
+extern "C" s32 ScrCmd_StartBattle(Unk_Script* script, const s32* args) {
     bool first = args[1] != 0;
     bool second = args[2] != 0;
     f_DllField_000036A8(GetLevel()->unk_64, first, second);
     return 0;
 }
 
-//! DllField:0x0009511C f_DllField_0009511C set=fpreg
-extern "C" s32 f_DllField_0009511C(Unk_Script* script, const s32* args) {
+//! DllField:0x0009511C ScrCmd_ClearWinCount set=fpreg
+extern "C" s32 ScrCmd_ClearWinCount(Unk_Script* script, const s32* args) {
     u8* save = GetLevel()->m_game->m_save + 0x195E0;
     u8 rank = f_DllField_000036B8(save);
     f_DllField_000036C8(save, rank, f_DllField_000036C0(save));
     return 0;
 }
 
-//! DllField:0x00095444 f_DllField_00095444 set=fpreg
-extern "C" s32 f_DllField_00095444(Unk_Script* script, const s32* args) {
+//! DllField:0x00095444 ScrCmd_GetMaxWinCount set=fpreg
+extern "C" s32 ScrCmd_GetMaxWinCount(Unk_Script* script, const s32* args) {
     bool flag = args[1] != 0;
     u8 kind = args[2];
     return f_DllField_000036E8(GetLevel()->m_game->m_save + 0x195E0, kind, flag);
 }
 
-//! DllField:0x00095614 f_DllField_00095614 set=fpreg
-extern "C" s32 f_DllField_00095614(Unk_Script* script, const s32* args) {
+//! DllField:0x00095614 ScrCmd_AddTrainerObjOnGrid set=fpreg
+extern "C" s32 ScrCmd_AddTrainerObjOnGrid(Unk_Script* script, const s32* args) {
     u16 kind = args[1];
     bool flag = args[2] != 0;
     u16 b = args[3];
@@ -129,8 +129,8 @@ extern "C" s32 f_DllField_00095614(Unk_Script* script, const s32* args) {
     return 0;
 }
 
-//! DllField:0x00095BF0 f_DllField_00095BF0 set=fpreg
-extern "C" s32 f_DllField_00095BF0(Unk_Script* script, const s32* args) {
+//! DllField:0x00095BF0 ScrCmd_AddCommMultiTrainerObjOnGrid set=fpreg
+extern "C" s32 ScrCmd_AddCommMultiTrainerObjOnGrid(Unk_Script* script, const s32* args) {
     u16 a = args[1];
     u16 b = args[2];
     u16 c = args[3];
@@ -138,8 +138,8 @@ extern "C" s32 f_DllField_00095BF0(Unk_Script* script, const s32* args) {
     return 0;
 }
 
-//! DllField:0x00095DEC f_DllField_00095DEC
-extern "C" s32 f_DllField_00095DEC(Unk_Script* script, const s32* args) {
+//! DllField:0x00095DEC ScrCmd_BattleHouse_DecideCommVsTrainer
+extern "C" s32 ScrCmd_BattleHouse_DecideCommVsTrainer(Unk_Script* script, const s32* args) {
     Unk_ContestWork* work = GetLevel()->unk_64;
     if (work->unk_B7C) {
         s32 first = f_DllField_00003680(work, -1);
@@ -152,8 +152,8 @@ extern "C" s32 f_DllField_00095DEC(Unk_Script* script, const s32* args) {
     return 0;
 }
 
-//! DllField:0x00096214 f_DllField_00096214 set=fpreg
-extern "C" s32 f_DllField_00096214(Unk_Script* script, const s32* args) {
+//! DllField:0x00096214 ScrCmd_IEMdlAcmdSet set=fpreg
+extern "C" s32 ScrCmd_IEMdlAcmdSet(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     u16 count = args[2];
     u8 place = args[3];
@@ -165,8 +165,8 @@ extern "C" s32 f_DllField_00096214(Unk_Script* script, const s32* args) {
     return 0;
 }
 
-//! DllField:0x000962BC f_DllField_000962BC set=fpreg
-extern "C" s32 f_DllField_000962BC(Unk_Script* script, const s32* args) {
+//! DllField:0x000962BC ScrCmd_IEReqChangeScript set=fpreg
+extern "C" s32 ScrCmd_IEReqChangeScript(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     u16 count = args[2];
     bool flag = args[3] != 0;
@@ -192,8 +192,8 @@ extern "C" void f_DllField_000970C0(Unk_ChosenWork* work) {
     }
 }
 
-//! DllField:0x000974A0 f_DllField_000974A0
-extern "C" s32 f_DllField_000974A0(Unk_Script* script, const s32* args) {
+//! DllField:0x000974A0 ScrCmd_AIGetOption
+extern "C" s32 ScrCmd_AIGetOption(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     Unk_PrizeRow* row = GetPrizeRow(id);
     if (row != 0) {
@@ -203,8 +203,8 @@ extern "C" s32 f_DllField_000974A0(Unk_Script* script, const s32* args) {
     return 0;
 }
 
-//! DllField:0x000974E0 f_DllField_000974E0 set=fpreg
-extern "C" s32 f_DllField_000974E0(Unk_Script* script, const s32* args) {
+//! DllField:0x000974E0 ScrCmd_AIMdlAcmdSet set=fpreg
+extern "C" s32 ScrCmd_AIMdlAcmdSet(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     u16 count = args[2];
     u8 place = args[3];
@@ -216,8 +216,8 @@ extern "C" s32 f_DllField_000974E0(Unk_Script* script, const s32* args) {
     return 0;
 }
 
-//! DllField:0x00097560 f_DllField_00097560
-extern "C" s32 f_DllField_00097560(Unk_Script* script, const s32* args) {
+//! DllField:0x00097560 ScrCmd_AIGetForceStopFlag
+extern "C" s32 ScrCmd_AIGetForceStopFlag(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     Unk_PrizeRow* row = GetPrizeRow(id);
     if (row != 0) {
@@ -227,8 +227,8 @@ extern "C" s32 f_DllField_00097560(Unk_Script* script, const s32* args) {
     return 0;
 }
 
-//! DllField:0x00097AA4 f_DllField_00097AA4
-extern "C" s32 f_DllField_00097AA4(Unk_Script* script, const s32* args) {
+//! DllField:0x00097AA4 ScrCmd_AICommonWeakReserveGetWkNo
+extern "C" s32 ScrCmd_AICommonWeakReserveGetWkNo(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     u16 index = args[2];
     Unk_PrizeRow* row = GetPrizeRow(id);
@@ -238,8 +238,8 @@ extern "C" s32 f_DllField_00097AA4(Unk_Script* script, const s32* args) {
     return 0;
 }
 
-//! DllField:0x00097BA0 f_DllField_00097BA0
-extern "C" s32 f_DllField_00097BA0(Unk_Script* script, const s32* args) {
+//! DllField:0x00097BA0 ScrCmd_AICommonWeakReserveGetScrId
+extern "C" s32 ScrCmd_AICommonWeakReserveGetScrId(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     u16 index = args[2];
     Unk_PrizeRow* row = GetPrizeRow(id);
@@ -249,8 +249,8 @@ extern "C" s32 f_DllField_00097BA0(Unk_Script* script, const s32* args) {
     return 2000;
 }
 
-//! DllField:0x00097BE8 f_DllField_00097BE8
-extern "C" s32 f_DllField_00097BE8(Unk_Script* script, const s32* args) {
+//! DllField:0x00097BE8 ScrCmd_AICommonWeakReserveGetWkVal
+extern "C" s32 ScrCmd_AICommonWeakReserveGetWkVal(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     u16 index = args[2];
     Unk_PrizeRow* row = GetPrizeRow(id);
@@ -260,8 +260,8 @@ extern "C" s32 f_DllField_00097BE8(Unk_Script* script, const s32* args) {
     return 0;
 }
 
-//! DllField:0x00097CC8 f_DllField_00097CC8 set=fpreg
-extern "C" s32 f_DllField_00097CC8(Unk_Script* script, const s32* args) {
+//! DllField:0x00097CC8 ScrCmd_AIDelete set=fpreg
+extern "C" s32 ScrCmd_AIDelete(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     void* parts = reinterpret_cast<void**>(f_DllField_00001048())[6];
     if (f_DllField_00004890(parts, id)) {

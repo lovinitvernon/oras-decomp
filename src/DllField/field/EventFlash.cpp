@@ -27,8 +27,8 @@ public:
 extern "C" void* data_005F46E4;
 void f_DllField_00002BA8(field::EventFlash* event, Unk_EventField* field);
 
-//! DllField:0x00054EB0 f_DllField_00054EB0 set=fpreg
-s32 f_DllField_00054EB0() {
+//! DllField:0x00054EB0 ScrCmd_CallFlashEffect set=fpreg
+s32 ScrCmd_CallFlashEffect() {
     Unk_EventField* field = f_DllField_00001048()->m_level->m_field;
     f_DllField_00002BA8(Unk_AddModuleEvent<field::EventFlash>(field->m_owner->m_events, data_005F46E4), field);
     return 0;

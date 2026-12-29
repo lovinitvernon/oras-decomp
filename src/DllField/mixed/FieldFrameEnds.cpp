@@ -1,7 +1,7 @@
 #include "types.h"
 
 // Shared flags of a page, the closing step of a frame, the end of a slot and a bag script command.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 #include "Unk_Vector3.h"
 
 struct Unk_VScene;
@@ -231,8 +231,8 @@ extern "C" void f_DllField_0000A930(Unk_AtA930* a0, const Unk_VSlot* a1) {
     }
 }
 
-//! DllField:0x000608A4 f_DllField_000608A4
-extern "C" u32 f_DllField_000608A4(void* a0) {
+//! DllField:0x000608A4 ScrCmd_SecretBaseGetCurrentFlag
+extern "C" u32 ScrCmd_SecretBaseGetCurrentFlag(void* a0) {
     Unk_VSceneC* scene = f_DllField_00001048()->unk_C;
     u8** game = scene->unk_1C;
     void* bag = *game + 0x20400;

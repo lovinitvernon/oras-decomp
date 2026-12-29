@@ -1,7 +1,7 @@
 // Script command: MdlSetMoveSpeedZero
 #include "Unk_Vector3.h"
 
-// The class, its fields and their names are guesses: only the offsets are the game's.
+// The class, its fields and their names are guesses, but ScrCmd_ ones are the game's, like the offsets.
 struct Unk_Script;
 
 struct Unk_Field59328;
@@ -21,8 +21,8 @@ void* f_DllField_0008C078(Unk_Field59328* field);
 void* f_DllField_000022B8(void* models, u16 id);
 void f_DllField_00000C68(void* model, const Vec3* v);
 
-//! DllField:0x00059328 f_DllField_00059328
-s32 f_DllField_00059328(Unk_Script* script, const u32* args) {
+//! DllField:0x00059328 ScrCmd_MdlSetMoveSpeedZero
+s32 ScrCmd_MdlSetMoveSpeedZero(Unk_Script* script, const u32* args) {
     u16 id = args[1];
     void* model = f_DllField_000022B8(f_DllField_0008C078(f_DllField_00001048()->m_level->m_field), id);
     if (model) {

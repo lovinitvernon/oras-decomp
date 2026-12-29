@@ -1,7 +1,7 @@
 #include "types.h"
 
-// Dolls, places and pages of the field. Names are guesses.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Dolls, places and pages of the field. Names are guesses, but ScrCmd_ ones are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 
 class Unk_Freed {
 public:
@@ -510,8 +510,8 @@ extern "C" void f_DllField_00035F94(Unk_PairRows* rows) {
     rows->unk_64 = 0;
 }
 
-//! DllField:0x0005ECF4 f_DllField_0005ECF4
-extern "C" s32 f_DllField_0005ECF4(Unk_Script* script, const s32* args) {
+//! DllField:0x0005ECF4 ScrCmd_PokeIconsPreDelete
+extern "C" s32 ScrCmd_PokeIconsPreDelete(Unk_Script* script, const s32* args) {
     Unk_ContextPart* part = f_DllField_00001048()->unk_C;
     f_DllField_0008886C(part->unk_48);
     if (data_DllField_00142288.unk_4 == 0) {

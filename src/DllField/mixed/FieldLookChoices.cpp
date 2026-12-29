@@ -1,7 +1,7 @@
 #include "types.h"
 
-// Choices of looks, texts and steps in the map code, a voice picker and two starts of events. Every name is a guess: only the offsets, the calls and the numbers are the game's.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Choices of looks, texts and steps in the map code, a voice picker and two starts of events. Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the calls and the numbers.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 #include "Unk_Vector3.h"
 
 struct Unk_Times;
@@ -338,8 +338,8 @@ extern "C" void f_DllField_000331C4(Unk_At331C4* a0) {
     f_DllField_00001AA0(model, 0x1000000);
 }
 
-//! DllField:0x00061C40 f_DllField_00061C40 set=fpreg
-extern "C" s32 f_DllField_00061C40() {
+//! DllField:0x00061C40 ScrCmd_SecretBaseCallGoodsLayoutEvent set=fpreg
+extern "C" s32 ScrCmd_SecretBaseCallGoodsLayoutEvent() {
     Unk_GC* game = f_DllField_00001048()->unk_C;
     Unk_Save28* save = game->unk_1C;
     if (f_DllField_00001C38(save->unk_28) != 10) {

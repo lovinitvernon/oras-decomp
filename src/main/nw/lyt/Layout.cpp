@@ -117,8 +117,8 @@ void Pane::UnbindAnimationOne(bool bRecur) {
     UnbindAnimation(0, bRecur);
 }
 
-//! 0x00323024 _ZN2nw3lyt14DeleteBoundingEPv
-void DeleteBounding(void* obj) {
+//! 0x00323024 _ZN2nw3lyt10DeletePaneEPv
+void DeletePane(void* obj) {
     sub_002FFAAC(sub_00323038(obj));
 }
 

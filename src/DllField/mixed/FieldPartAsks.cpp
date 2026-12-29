@@ -1,7 +1,7 @@
 #include "types.h"
 
 // What a page does with the part it holds, and a few steps that ask the people on the map.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 #include "Unk_Vector3.h"
 
 struct Unk_XKey;
@@ -296,8 +296,8 @@ extern "C" bool f_DllField_00030584(Unk_At2FFF8* a0, Unk_XHold48* a1) {
     return false;
 }
 
-//! DllField:0x00051808 f_DllField_00051808 set=fpreg
-extern "C" u32 f_DllField_00051808(void* a0, const u32* a1) {
+//! DllField:0x00051808 ScrCmd_SetMirror set=fpreg
+extern "C" u32 ScrCmd_SetMirror(void* a0, const u32* a1) {
     Unk_XPart* scene = f_DllField_00001048()->unk_C;
     Unk_XField* field = scene->unk_48;
     Unk_XView* view = f_DllField_000E5D98(field);
@@ -327,8 +327,8 @@ extern "C" u32 f_DllField_00051808(void* a0, const u32* a1) {
     return 0;
 }
 
-//! DllField:0x0005B0C4 f_DllField_0005B0C4 set=fpreg
-extern "C" u32 f_DllField_0005B0C4(Unk_At5B0C4* a0, const u32* a1) {
+//! DllField:0x0005B0C4 ScrCmd_MdlIsHalfSitSkelPreset set=fpreg
+extern "C" u32 ScrCmd_MdlIsHalfSitSkelPreset(Unk_At5B0C4* a0, const u32* a1) {
     s16 who = a1[1];
     Unk_XField* field = f_DllField_00001048()->unk_C->unk_48;
     Unk_XMap* map = f_DllField_000E5DC8(field);

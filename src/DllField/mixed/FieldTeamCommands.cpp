@@ -1,7 +1,7 @@
 #include "types.h"
 
-// Script commands and small steps of the field parts. Names are guesses.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Script commands and small steps of the field parts. Names are guesses, but ScrCmd_ ones are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 
 class Unk_Member {
 public:
@@ -503,8 +503,8 @@ extern "C" void f_DllField_0001B670(Unk_Doll2* doll, u32 kind) {
     doll->unk_4->vfCC(0, 0.0f);
 }
 
-//! DllField:0x0004C474 f_DllField_0004C474 set=fpreg
-extern "C" s32 f_DllField_0004C474(Unk_Script* script, const s32* args) {
+//! DllField:0x0004C474 ScrCmd_PokePartyAdd set=fpreg
+extern "C" s32 ScrCmd_PokePartyAdd(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     bool marked = args[2] != 0;
     Unk_ContextPart* part = f_DllField_00001048()->unk_C;
@@ -546,8 +546,8 @@ extern "C" s32 f_DllField_0005BD44(Unk_Script* script, const s32* args) {
     return 1;
 }
 
-//! DllField:0x0005E388 f_DllField_0005E388
-extern "C" s32 f_DllField_0005E388(Unk_Script* script, const s32* args) {
+//! DllField:0x0005E388 ScrCmd_BallSetAnime
+extern "C" s32 ScrCmd_BallSetAnime(Unk_Script* script, const s32* args) {
     u16 index = args[1];
     u16 kind = args[2];
     if (data_DllField_00142288 == 0) {
@@ -649,8 +649,8 @@ extern "C" void f_DllField_00097290(Unk_Door* door) {
     }
 }
 
-//! DllField:0x00097AEC f_DllField_00097AEC
-extern "C" s32 f_DllField_00097AEC(Unk_Script* script, const s32* args) {
+//! DllField:0x00097AEC ScrCmd_AICommonWeakReserveSetData
+extern "C" s32 ScrCmd_AICommonWeakReserveSetData(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     u16 first = args[2];
     u16 second = args[3];

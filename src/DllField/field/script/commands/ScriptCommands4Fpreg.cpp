@@ -2,7 +2,7 @@
 #include "Unk_Vector3.h"
 
 // Commands of the field scripts, second part: see ScriptCommands.cpp.
-// Every name here is a guess: only the offsets, the types, the calls and the numbers are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the types, the calls and the numbers.
 // fpreg (docs/decisions/0010): the default set was tried with the same sources and differs; every function here
 // matches as a whole with this one.
 
@@ -112,8 +112,8 @@ void f_DllField_00001238(Unk_WordSet* a0, Unk_CardText* a1, const Unk_CardText* 
 void f_DllField_00002970(void* a0, s32 a1, Unk_CardText* a2);
 
 // Script command: BoxMonsNoExists
-//! DllField:0x0004D384 f_DllField_0004D384 set=fpreg
-extern "C" s32 f_DllField_0004D384(Unk_Script* script, const s32* args) {
+//! DllField:0x0004D384 ScrCmd_BoxMonsNoExists set=fpreg
+extern "C" s32 ScrCmd_BoxMonsNoExists(Unk_Script* script, const s32* args) {
     u16 number = args[1];
     bool eggs = args[2] != 0;
     Unk_Game* game = f_DllField_00001048()->m_level->m_game;
@@ -140,8 +140,8 @@ extern "C" s32 f_DllField_0004D384(Unk_Script* script, const s32* args) {
 }
 
 // Script command: ListMenuAdd
-//! DllField:0x00051F34 f_DllField_00051F34 set=fpreg
-extern "C" s32 f_DllField_00051F34(Unk_Script* script, const s32* args) {
+//! DllField:0x00051F34 ScrCmd_ListMenuAdd set=fpreg
+extern "C" s32 ScrCmd_ListMenuAdd(Unk_Script* script, const s32* args) {
     s32 name = args[1];
     s32 place = args[2];
     void* source = 0;
@@ -180,8 +180,8 @@ extern "C" s32 f_DllField_00051F34(Unk_Script* script, const s32* args) {
 }
 
 // Script command: NiceWordComp
-//! DllField:0x0005251C f_DllField_0005251C set=fpreg
-extern "C" s32 f_DllField_0005251C(Unk_Script* script, const s32* args) {
+//! DllField:0x0005251C ScrCmd_NiceWordComp set=fpreg
+extern "C" s32 ScrCmd_NiceWordComp(Unk_Script* script, const s32* args) {
     Unk_Heap* heap = f_DllField_00000278(8);
     Unk_Interview* interview = script->m_owner->m_event->unk_134;
     void* memory = f_DllField_000001F8(sizeof(Unk_Text), heap);
@@ -202,8 +202,8 @@ extern "C" s32 f_DllField_0005251C(Unk_Script* script, const s32* args) {
 }
 
 // Script command: MapChangeCore
-//! DllField:0x00054B4C f_DllField_00054B4C set=fpreg
-extern "C" s32 f_DllField_00054B4C(Unk_Script* script, const s32* args) {
+//! DllField:0x00054B4C ScrCmd_MapChangeCore set=fpreg
+extern "C" s32 ScrCmd_MapChangeCore(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     Unk_Vec3 position(args[2] * 18, args[3], args[4] * 18);
     u8 direction = args[5];
@@ -225,8 +225,8 @@ extern "C" s32 f_DllField_00054B4C(Unk_Script* script, const s32* args) {
 }
 
 // Script command: ListMenuStart_Seq
-//! DllField:0x00057388 f_DllField_00057388 set=fpreg
-extern "C" s32 f_DllField_00057388(Unk_Script* script, const s32* args) {
+//! DllField:0x00057388 ScrCmd_ListMenuStart_Seq set=fpreg
+extern "C" s32 ScrCmd_ListMenuStart_Seq(Unk_Script* script, const s32* args) {
     Unk_ScriptEvent* event = script->m_owner->m_event;
     Unk_EventState* state = reinterpret_cast<Unk_EventState*>(&event->unk_4);
     Unk_ScriptWork* work = f_DllField_00001048()->m_work;
@@ -281,8 +281,8 @@ extern "C" s32 f_DllField_00057388(Unk_Script* script, const s32* args) {
 }
 
 // Script command: CallPokePartyNameInput
-//! DllField:0x0005ADAC f_DllField_0005ADAC set=fpreg
-extern "C" s32 f_DllField_0005ADAC(Unk_Script* script, const s32* args) {
+//! DllField:0x0005ADAC ScrCmd_CallPokePartyNameInput set=fpreg
+extern "C" s32 ScrCmd_CallPokePartyNameInput(Unk_Script* script, const s32* args) {
     u16 a = args[1];
     u16 b = args[2];
     u16 index = args[3];
@@ -314,8 +314,8 @@ extern "C" s32 f_DllField_0005ADAC(Unk_Script* script, const s32* args) {
 }
 
 // Script command: WordSetContestPortraitNickname
-//! DllField:0x0005CB88 f_DllField_0005CB88 set=fpreg
-extern "C" s32 f_DllField_0005CB88(Unk_Script* script, const s32* args) {
+//! DllField:0x0005CB88 ScrCmd_WordSetContestPortraitNickname set=fpreg
+extern "C" s32 ScrCmd_WordSetContestPortraitNickname(Unk_Script* script, const s32* args) {
     s32 word = args[1];
     u32 kind = args[2];
     u32 index = args[3];

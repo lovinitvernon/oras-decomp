@@ -1,7 +1,7 @@
 // Script command: GlobalSetChildParam
 #include "types.h"
 
-// A script command: passes two arguments on to the object of the script. All names are guesses.
+// A script command: passes two arguments on to the object of the script. Names are guesses, but ScrCmd_ ones are the game's.
 
 struct Unk_State {
     u8 pad_0[0x90];
@@ -14,8 +14,8 @@ struct Unk_Vm {
 
 void f_DllField_00002F38(void*, u32, u32);
 
-//! DllField:0x000592E0 f_DllField_000592E0
-u32 f_DllField_000592E0(Unk_Vm* vm, const u32* args) {
+//! DllField:0x000592E0 ScrCmd_GlobalSetChildParam
+u32 ScrCmd_GlobalSetChildParam(Unk_Vm* vm, const u32* args) {
     u32 a = args[1];
     u32 b = args[2];
     f_DllField_00002F38(vm->unk_44->unk_90, a, b);

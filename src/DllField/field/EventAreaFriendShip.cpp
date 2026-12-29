@@ -30,8 +30,8 @@ struct Unk_Script;
 Unk_EventContext* f_DllField_00001048();
 void f_DllField_0002A870(field::EventAreaFriendShip* event, Unk_EventField* field, u32 a2);
 
-//! DllField:0x0005D830 f_DllField_0005D830
-s32 f_DllField_0005D830(Unk_Script* script) {
+//! DllField:0x0005D830 ScrCmd_AreaR102AgehantMove
+s32 ScrCmd_AreaR102AgehantMove(Unk_Script* script) {
     Unk_EventField* field = f_DllField_00001048()->m_level->m_field;
     f_DllField_0002A870(Unk_AddEvent<field::EventAreaFriendShip>(field->m_owner->m_events), field, 1);
     return 0;

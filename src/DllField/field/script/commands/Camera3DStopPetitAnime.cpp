@@ -1,7 +1,7 @@
 // Script command: Camera3DStopPetitAnime
 #include "types.h"
 
-// a script command: restarts the animation of the part's model. All names are guesses.
+// a script command: restarts the animation of the part's model. Names are guesses, but ScrCmd_ ones are the game's.
 
 struct Unk_Hero {
     u8 pad_0[0x18];
@@ -33,8 +33,8 @@ void f_DllField_00001568(u32*, u32);
 void f_DllField_00001860(u32*, Unk_Model*, Unk_Part*);
 }
 
-//! DllField:0x0005FE6C f_DllField_0005FE6C
-extern "C" u32 f_DllField_0005FE6C() {
+//! DllField:0x0005FE6C ScrCmd_Camera3DStopPetitAnime
+extern "C" u32 ScrCmd_Camera3DStopPetitAnime() {
     Unk_Model* model;
     u32* player;
     void* map;

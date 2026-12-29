@@ -4,7 +4,7 @@
 // Class names with Unk_ or t_ and all field names are guesses.
 
 
-//! DllField:0x000623C8 f_DllField_000623C8 set=fpreg
+//! DllField:0x000623C8 ScrCmd_SecretBaseIsGetHimitunoNakamaFlag set=fpreg
 struct Unk_NestInfo;
 struct Unk_Nest;
 struct Unk_Save {
@@ -58,7 +58,7 @@ static bool IsOpen(u8* nests, u8 kind) {
     }
     return true;
 }
-extern "C" s32 f_DllField_000623C8(void* script, const s32* args) {
+extern "C" s32 ScrCmd_SecretBaseIsGetHimitunoNakamaFlag(void* script, const s32* args) {
     u8 kind = args[1];
     u8* nests = f_DllField_00001048()->unk_C->unk_1C->unk_0->unk_20400;
     return IsOpen(nests, kind);

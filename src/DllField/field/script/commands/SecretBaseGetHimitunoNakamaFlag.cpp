@@ -1,7 +1,7 @@
 // file: src/DllField/field/script/commands/SecretBaseGetHimitunoNakamaFlag.cpp
 // Script command: SecretBaseGetHimitunoNakamaFlag
 #include "types.h"
-//! DllField:0x00061F28 f_DllField_00061F28 set=fpreg
+//! DllField:0x00061F28 ScrCmd_SecretBaseGetHimitunoNakamaFlag set=fpreg
 // The names of these structs are guesses.
 struct Unk_GameScene {
     u8 pad_0[0x1C];
@@ -59,7 +59,7 @@ static s32 CanTake(u8** game, u8 id) {
     }
     return true;
 }
-extern "C" u32 f_DllField_00061F28(void* a0, Unk_PartAsk* ask) {
+extern "C" u32 ScrCmd_SecretBaseGetHimitunoNakamaFlag(void* a0, Unk_PartAsk* ask) {
     u8 id = ask->m_id;
     u8** game = f_DllField_00001048()->unk_C->unk_1C;
     u8* bag = *game + 0x20400;

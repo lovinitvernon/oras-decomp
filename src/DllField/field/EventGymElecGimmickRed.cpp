@@ -40,8 +40,8 @@ public:
 
 struct Unk_Script;
 
-//! DllField:0x0005D50C f_DllField_0005D50C set=fpreg
-s32 f_DllField_0005D50C(Unk_Script* script, const Unk_CommandArgs* args) {
+//! DllField:0x0005D50C ScrCmd_GymElecGimmickRed set=fpreg
+s32 ScrCmd_GymElecGimmickRed(Unk_Script* script, const Unk_CommandArgs* args) {
     Unk_EventField* field = f_DllField_00001048()->m_level->m_field;
     field::EventGymElecGimmickRed* event = Unk_AddEvent<field::EventGymElecGimmickRed>(field->m_owner->m_events);
     u32 a1 = args->m_args[0];

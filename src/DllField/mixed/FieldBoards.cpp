@@ -1,7 +1,7 @@
 #include "types.h"
 
-// Cards and boards that change side. Names are guesses.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Cards and boards that change side. Names are guesses, but ScrCmd_ ones are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 
 class Unk_Screen {
 public:
@@ -186,8 +186,8 @@ extern "C" void f_DllField_00071DC8(Unk_Card* card, u32 side) {
     }
 }
 
-//! DllField:0x00095C2C f_DllField_00095C2C
-extern "C" s32 f_DllField_00095C2C(Unk_Script* script, const s32* args) {
+//! DllField:0x00095C2C ScrCmd_BattleHouse_SetCommVsTariner
+extern "C" s32 ScrCmd_BattleHouse_SetCommVsTariner(Unk_Script* script, const s32* args) {
     Unk_ContextPart* part = f_DllField_00001048()->unk_C;
     s32 on = args[1];
     SetBoard(part->unk_64, on != 0);

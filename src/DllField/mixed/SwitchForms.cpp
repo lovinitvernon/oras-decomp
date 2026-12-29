@@ -1,6 +1,6 @@
 #include "types.h"
 
-// More functions that choose by a `switch` with a jump table. All names are guesses.
+// More functions that choose by a `switch` with a jump table. Names are guesses, but ScrCmd_ ones are the game's.
 
 class Unk_WarpView {
 public:
@@ -187,8 +187,8 @@ u32 f_DllField_00002B70(Unk_PlaceText*);
 u32 f_DllField_00002B78(Unk_PlaceText*);
 }
 
-//! DllField:0x00054978 f_DllField_00054978
-extern "C" u32 f_DllField_00054978(void* object, const Unk_PlaceArgs* args) {
+//! DllField:0x00054978 ScrCmd_TrainerGetInfo
+extern "C" u32 ScrCmd_TrainerGetInfo(void* object, const Unk_PlaceArgs* args) {
     f_DllField_00001048();
     void* heap = f_DllField_00000278(8);
     u16 id = args->unk_4;

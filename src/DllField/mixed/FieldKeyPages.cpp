@@ -1,7 +1,7 @@
 #include "types.h"
 
 // Pages of the map: what a key does next, the parts they show and hide, and a few steps of walking
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 
 struct Vec3 {
     f32 x;
@@ -494,8 +494,8 @@ extern "C" void f_DllField_00038A1C(Unk_Doll* doll, f32 speed) {
     f_DllField_00000330(0, 0, 0);
 }
 
-//! DllField:0x0005F8F4 f_DllField_0005F8F4
-extern "C" s32 f_DllField_0005F8F4(Unk_Script* script, const s32* args) {
+//! DllField:0x0005F8F4 ScrCmd_SecretBaseTryRankUp
+extern "C" s32 ScrCmd_SecretBaseTryRankUp(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     Unk_Nest nest;
     f_DllField_00001210(&nest, f_DllField_00001048()->unk_C->unk_1C->unk_0->unk_20400, id, 0);

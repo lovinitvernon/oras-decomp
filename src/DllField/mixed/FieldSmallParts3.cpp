@@ -1,7 +1,7 @@
 #include "types.h"
 
-// Panes switched on, cards asked for an answer, and the step counter. Every name is a guess: only the offsets, the calls and the numbers are the game's.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Panes switched on, cards asked for an answer, and the step counter. Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the calls and the numbers.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 
 struct Unk_Script;
 
@@ -168,8 +168,8 @@ extern "C" bool f_DllField_00014608(Unk_At14608* a0) {
     return true;
 }
 
-//! DllField:0x000603A4 f_DllField_000603A4
-extern "C" u32 f_DllField_000603A4(Unk_Script* script, const s32* args) {
+//! DllField:0x000603A4 ScrCmd_SecretBaseGetGoodsParam
+extern "C" u32 ScrCmd_SecretBaseGetGoodsParam(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     u8 kind = args[2];
     if (kind != 0) {

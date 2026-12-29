@@ -1,7 +1,7 @@
 #include "types.h"
 
-// Grids, vectors and rows copied, and thin steps of the field. Every name is a guess: only the offsets, the calls and the numbers are the game's.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Grids, vectors and rows copied, and thin steps of the field. Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the calls and the numbers.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 
 struct Unk_Script;
 
@@ -311,8 +311,8 @@ extern "C" void f_DllField_0008F50C(Unk_Head8* a0, const Unk_Head8* a1) {
     a0->unk_8 = a1->unk_8;
 }
 
-//! DllField:0x00095210 f_DllField_00095210
-extern "C" s32 f_DllField_00095210(Unk_Script* script, const s32* args) {
+//! DllField:0x00095210 ScrCmd_DelTrainerObj
+extern "C" s32 ScrCmd_DelTrainerObj(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     bool on = args[2] != 0;
     f_DllField_000036D0(f_DllField_00001048()->unk_C->unk_64, static_cast<s16>(id), on);

@@ -4,7 +4,7 @@
 #include "DllField/FieldEvent.h"
 
 // A script command: gives the map the middle of a square of the grid, which is 18 units wide.
-// Every name here is a guess: only the offsets are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets.
 // set=fpreg (docs/decisions/0010): the default set gives other registers; with fpreg it matches whole.
 
 struct Unk_Script;
@@ -19,8 +19,8 @@ struct Unk_SquareArgs {
     s32 m_z;
 };
 
-//! DllField:0x0005A60C f_DllField_0005A60C set=fpreg
-s32 f_DllField_0005A60C(Unk_Script* script, const Unk_SquareArgs* args) {
+//! DllField:0x0005A60C ScrCmd_MapperBlockCalcPosSet set=fpreg
+s32 ScrCmd_MapperBlockCalcPosSet(Unk_Script* script, const Unk_SquareArgs* args) {
     Unk_EventContext* context = f_DllField_00001048();
     Unk_EventMap* map = context->m_level->m_field->m_map;
     Unk_Vector3 position(args->m_x * 18 + 9, args->m_y, args->m_z * 18 + 9);

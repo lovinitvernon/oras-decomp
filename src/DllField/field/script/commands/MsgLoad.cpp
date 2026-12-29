@@ -2,7 +2,7 @@
 #include "DllField/ScriptCommand.h"
 
 // A command of the field scripts that opens the bag with a text of its own.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 
 void* f_DllField_0008886C(Unk_Field* field);
 
@@ -108,8 +108,8 @@ static inline u32 GetBagText(u32 kind) {
     }
 }
 
-//! DllField:0x0005D008 f_DllField_0005D008 set=fpreg
-extern "C" s32 f_DllField_0005D008(Unk_Script* script, const s32* args) {
+//! DllField:0x0005D008 ScrCmd_MsgLoad set=fpreg
+extern "C" s32 ScrCmd_MsgLoad(Unk_Script* script, const s32* args) {
     bool flag = args[1] != 0;
     u32 kind = args[2];
     void* id = f_DllField_00000200(8);

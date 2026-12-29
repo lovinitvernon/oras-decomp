@@ -2,7 +2,7 @@
 // Script command: MdlSetVisible
 #include "types.h"
 // Type, field and helper names are guesses; only the offsets are the game's.
-//! DllField:0x0004CA70 f_DllField_0004CA70 set=fpreg
+//! DllField:0x0004CA70 ScrCmd_MdlSetVisible set=fpreg
 struct Unk_Level { u8 pad_0[0x48]; void* m_field; };
 struct Unk_Root { u8 pad_0[0xc]; Unk_Level* m_level; };
 extern "C" Unk_Root* f_DllField_00001048();
@@ -10,7 +10,7 @@ extern "C" void* f_DllField_0008C078(void*);
 extern "C" void* f_DllField_000022B8(void*, u32);
 extern "C" void f_DllField_00001D30(void*, u32);
 extern "C" void f_DllField_00001AA0(void*, u32);
-extern "C" s32 f_DllField_0004CA70(void* script, const s32* args) {
+extern "C" s32 ScrCmd_MdlSetVisible(void* script, const s32* args) {
     u16 id = args[1];
     u16 on = args[2];
     void* actors = f_DllField_0008C078(f_DllField_00001048()->m_level->m_field);

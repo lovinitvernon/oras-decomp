@@ -1,7 +1,7 @@
 #include "types.h"
 
-// Loading, freeing and switching of the map code's parts, with a few checks of places. Every name is a guess: only the offsets, the calls and the numbers are the game's.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Loading, freeing and switching of the map code's parts, with a few checks of places. Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the calls and the numbers.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 #include "Unk_Vector3.h"
 
 struct Unk_Quad4;
@@ -681,8 +681,8 @@ extern "C" bool f_DllField_0002D6C0(void* a0, s32 a1, s32 a2, s32 a3, u32 a4, u3
     return false;
 }
 
-//! DllField:0x0005E464 f_DllField_0005E464 set=fpreg
-extern "C" bool f_DllField_0005E464() {
+//! DllField:0x0005E464 ScrCmd_BallsIsLoaded set=fpreg
+extern "C" bool ScrCmd_BallsIsLoaded() {
     Unk_GameC* game = f_DllField_00001048()->unk_C;
     void* files = f_DllField_0008886C(game->unk_48);
     if (data_DllField_00142288 == 0) {

@@ -1,7 +1,7 @@
 #include "types.h"
 
-// More small steps, getters and script commands of the field. Every name is a guess: only the offsets, the calls and the numbers are the game's.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// More small steps, getters and script commands of the field. Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the calls and the numbers.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 
 struct Unk_Script;
 
@@ -552,8 +552,8 @@ extern "C" void f_DllField_0002FE44(Unk_At2FE44* a0, u32 id, u32 way) {
     f_DllField_00001248(a0->unk_98[id], way);
 }
 
-//! DllField:0x000515F4 f_DllField_000515F4
-extern "C" s32 f_DllField_000515F4(Unk_At515F4* a0, const s32* args) {
+//! DllField:0x000515F4 ScrCmd_FlagReset
+extern "C" s32 ScrCmd_FlagReset(Unk_At515F4* a0, const s32* args) {
     s32 id = args[1];
     f_DllField_00002880(a0->unk_44->unk_90, static_cast<u16>(id), 0);
     return 0;
@@ -575,8 +575,8 @@ extern "C" bool f_DllField_0005CB64(Unk_At5CB64* a0) {
     return true;
 }
 
-//! DllField:0x0005D8C0 f_DllField_0005D8C0
-extern "C" s32 f_DllField_0005D8C0(Unk_Script* script, const s32* args) {
+//! DllField:0x0005D8C0 ScrCmd_FriendShipDemoStart
+extern "C" s32 ScrCmd_FriendShipDemoStart(Unk_Script* script, const s32* args) {
     Unk_GameC* game = f_DllField_00001048()->unk_C;
     const s32* values = args;
     s32 value = values[1];
@@ -587,14 +587,14 @@ extern "C" s32 f_DllField_0005D8C0(Unk_Script* script, const s32* args) {
     return 0;
 }
 
-//! DllField:0x0005EC80 f_DllField_0005EC80
-extern "C" u32 f_DllField_0005EC80(Unk_Script* script, const s32* args) {
+//! DllField:0x0005EC80 ScrCmd_PokeTemotiGetBall
+extern "C" u32 ScrCmd_PokeTemotiGetBall(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     return f_DllField_000025D0(f_DllField_00000B30(f_DllField_00001048()->unk_C->unk_1C->unk_14, id), 8);
 }
 
-//! DllField:0x0005FAB0 f_DllField_0005FAB0 set=fpreg
-extern "C" s32 f_DllField_0005FAB0(Unk_Script* script, const s32* args) {
+//! DllField:0x0005FAB0 ScrCmd_SodateyaPokeTakeBack set=fpreg
+extern "C" s32 ScrCmd_SodateyaPokeTakeBack(Unk_Script* script, const s32* args) {
     u8 id = args[1];
     s32 value = args[2];
     f_DllField_0001DB90(f_DllField_00001048()->unk_C->unk_48->unk_108, id, value);

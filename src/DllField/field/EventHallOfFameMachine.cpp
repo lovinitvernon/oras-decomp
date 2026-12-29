@@ -28,8 +28,8 @@ public:
 
 void f_DllField_00003190(field::EventHallOfFameMachine* event, Unk_EventField* field);
 
-//! DllField:0x0005DCEC f_DllField_0005DCEC set=fpreg
-s32 f_DllField_0005DCEC() {
+//! DllField:0x0005DCEC ScrCmd_CallHallOfFameMachineEffect set=fpreg
+s32 ScrCmd_CallHallOfFameMachineEffect() {
     Unk_EventContext* context = f_DllField_00001048();
     Unk_EventField* field = context->m_level->m_field;
     f_DllField_00003190(Unk_AddEvent<field::EventHallOfFameMachine>(field->m_owner->m_events), field);

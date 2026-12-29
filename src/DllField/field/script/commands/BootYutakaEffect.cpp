@@ -27,8 +27,8 @@ void* f_DllField_000E5DC8(Unk_Field* field);
 void f_DllField_00087088(void* a0, u32 a1, const Unk_Vector3* a2);
 void f_DllField_0007E308(void* a0);
 }
-//! DllField:0x00055708 f_DllField_00055708 set=fpreg
-extern "C" s32 f_DllField_00055708(Unk_Script* script, const s32* args) {
+//! DllField:0x00055708 ScrCmd_BootYutakaEffect set=fpreg
+extern "C" s32 ScrCmd_BootYutakaEffect(Unk_Script* script, const s32* args) {
     f32 x = args[1] * 18;
     f32 y = args[2] * 18;
     f32 z = args[3] * 18;

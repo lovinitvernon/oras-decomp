@@ -6,8 +6,8 @@ struct Unk_Ctx { u8 pad_00[0x0C]; Unk_Sub0C* sub_0C; };
 extern Unk_Ctx* f_DllField_00001048();
 extern u32 f_DllField_00000EC0(void* ptr);
 
-//! DllField:0x0004C7E8 f_DllField_0004C7E8
-u32 f_DllField_0004C7E8(void* vm, const u32* args) {
+//! DllField:0x0004C7E8 ScrCmd_BadgeGetCount
+u32 ScrCmd_BadgeGetCount(void* vm, const u32* args) {
     (void)vm; (void)args;
     u8* base = *f_DllField_00001048()->sub_0C->ptr_1C;
     return f_DllField_00000EC0(base + 0x3418);

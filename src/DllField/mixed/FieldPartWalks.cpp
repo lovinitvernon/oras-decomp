@@ -1,7 +1,7 @@
 #include "types.h"
 
 // Steps of a character that goes to its part of the map, and a command that opens a map.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 #include "Unk_Vector3.h"
 
 struct Unk_Flags140;
@@ -115,8 +115,8 @@ static f32 Mul18(f32 tile) {
     return tile * 18.0f;
 }
 
-//! DllField:0x00062684 f_DllField_00062684 set=fpreg
-extern "C" s32 f_DllField_00062684(void* a0, const s32* a1) {
+//! DllField:0x00062684 ScrCmd_SecretBaseMapChangeForMyBaseCreate set=fpreg
+extern "C" s32 ScrCmd_SecretBaseMapChangeForMyBaseCreate(void* a0, const s32* a1) {
     Unk_JCtx* context = f_DllField_00001048();
     Unk_JLevel* level = context->unk_C;
     void* save = level->unk_1C;

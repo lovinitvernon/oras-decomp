@@ -2,7 +2,7 @@
 #include "types.h"
 
 // A script command that opens an area by its number.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 #include "Unk_Vector3.h"
 
 struct Unk_Ctx;
@@ -42,8 +42,8 @@ struct Unk_H10 {
     u16 unk_10;
 };
 
-//! DllField:0x000610B8 f_DllField_000610B8 set=fpreg set=fpreg
-extern "C" s32 f_DllField_000610B8(void* a0, const s32* args) {
+//! DllField:0x000610B8 ScrCmd_SecretBaseMapChangeOutSide set=fpreg set=fpreg
+extern "C" s32 ScrCmd_SecretBaseMapChangeOutSide(void* a0, const s32* args) {
     u8* flags;
     u16 area;
     u16 id = args[1];

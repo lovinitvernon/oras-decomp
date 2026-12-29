@@ -27,8 +27,8 @@ public:
 
 struct Unk_Script;
 
-//! DllField:0x00095B54 f_DllField_00095B54 set=fpreg
-s32 f_DllField_00095B54(Unk_Script* script, const Unk_CommandArgs* args) {
+//! DllField:0x00095B54 ScrCmd_TrialHouse_CallBtlResultApp set=fpreg
+s32 ScrCmd_TrialHouse_CallBtlResultApp(Unk_Script* script, const Unk_CommandArgs* args) {
     bool set = args->m_args[0] != 0;
     Unk_EventLevel* level = f_DllField_00001048()->m_level;
     Unk_EventField* field = level->m_field;

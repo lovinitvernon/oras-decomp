@@ -3,7 +3,7 @@
 #include "types.h"
 // Struct and field names are guesses.
 
-//! DllField:0x00057B9C f_DllField_00057B9C set=fpreg
+//! DllField:0x00057B9C ScrCmd_CallContestConnect set=fpreg
 struct Unk_Level2 { u8 pad_0[0x18]; void* m_events; };
 struct Unk_Context { u8 pad_0[0xC]; Unk_Level2* m_level; };
 struct Unk_Owner90 { u8 pad_0[0x90]; f32 unk_90; };
@@ -25,7 +25,7 @@ static void* CallEvent(void* events) {
     f_DllField_00002940(context);
     return event;
 }
-extern "C" s32 f_DllField_00057B9C(void* script, const Unk_Args* args) {
+extern "C" s32 ScrCmd_CallContestConnect(void* script, const Unk_Args* args) {
     u32 id = args->unk_4;
     u32 flag = args->unk_C;
     f32 height = args->unk_8;

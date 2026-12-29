@@ -26,7 +26,7 @@ Scripts are the small programs in the game's data that tell a story scene what t
 
 | Folder | What is in it |
 |---|---|
-| `commands/` | those commands. The file names are the game's own: `ReserveScript.cpp`. The `ScriptCommands...` files hold many at once; the comment beside a function names it |
+| `commands/` | those commands. The file names are the game's own: `ReserveScript.cpp`. The `ScriptCommands...` files hold many at once, the `SmallCommands...` files the smallest ones; each function there is `ScrCmd_` and the command's name |
 | `shared/` | what the commands need to work |
 | `PostmanAction.../` | what the postman hands over |
 

@@ -1,6 +1,6 @@
 #include "types.h"
 
-// Functions that choose by a `switch` with a jump table. All names are guesses.
+// Functions that choose by a `switch` with a jump table. Names are guesses, but ScrCmd_ ones are the game's.
 
 struct Unk_FlagRow {
     u16 unk_0;
@@ -321,8 +321,8 @@ static inline Unk_PlaceState* GetPlaceState() {
     return reinterpret_cast<Unk_PlaceManager*>(f_DllField_00001048())->unk_C->unk_1C;
 }
 
-//! DllField:0x000563E4 f_DllField_000563E4
-extern "C" u32 f_DllField_000563E4(void* script, const u32* arguments) {
+//! DllField:0x000563E4 ScrCmd_BattleGetResult
+extern "C" u32 ScrCmd_BattleGetResult(void* script, const u32* arguments) {
     Unk_PlaceState* state = GetPlaceState();
     u32* out;
     f_DllField_000022E8(script, arguments[1], &out);
@@ -358,8 +358,8 @@ extern "C" u32 f_DllField_000563E4(void* script, const u32* arguments) {
     return 0;
 }
 
-//! DllField:0x000589AC f_DllField_000589AC
-extern "C" u32 f_DllField_000589AC() {
+//! DllField:0x000589AC ScrCmd_SkyBattleResultGet
+extern "C" u32 ScrCmd_SkyBattleResultGet() {
     switch (f_DllField_00001048()->unk_C->unk_1C->unk_1D0) {
     case 8:
         return 1;

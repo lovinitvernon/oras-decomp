@@ -1,7 +1,7 @@
 #include "types.h"
 
-// Pages that ask for another page, and steps of parts of the field module. Names are guesses.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Pages that ask for another page, and steps of parts of the field module. Names are guesses, but ScrCmd_ ones are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 #include "Unk_Vector3.h"
 
 class Unk_Vt8b;
@@ -577,8 +577,8 @@ extern "C" Unk_Entry17C* f_DllField_00036770(Unk_At36770* a0, u32 a1, u32 a2) {
     return 0;
 }
 
-//! DllField:0x0005E9A4 f_DllField_0005E9A4 set=fpreg
-extern "C" u32 f_DllField_0005E9A4() {
+//! DllField:0x0005E9A4 ScrCmd_PokeIconsDelete set=fpreg
+extern "C" u32 ScrCmd_PokeIconsDelete() {
     Unk_Scn48* scene = f_DllField_00001048()->unk_C;
     void* view = f_DllField_0008886C(scene->unk_48);
     if (data_DllField_00142288.unk_4 == 0) {

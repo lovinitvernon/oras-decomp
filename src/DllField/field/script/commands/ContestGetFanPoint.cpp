@@ -8,7 +8,7 @@ struct Unk_Ctx_00058524 { u8 pad_00[0x0C]; Unk_Ctx_00058524_C* owner_0c; };
 extern Unk_Ctx_00058524* f_DllField_00001048();
 extern u32 f_DllField_00002EB0(void* p);
 
-//! DllField:0x00058524 f_DllField_00058524
-u32 f_DllField_00058524(void* vm, u32* args) {
+//! DllField:0x00058524 ScrCmd_ContestGetFanPoint
+u32 ScrCmd_ContestGetFanPoint(void* vm, u32* args) {
     return f_DllField_00002EB0(f_DllField_00001048()->owner_0c->ptr_1c->ptr_00->sub_1fff8);
 }

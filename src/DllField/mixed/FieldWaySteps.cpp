@@ -1,7 +1,7 @@
 #include "types.h"
 
 // Steps along a way, questions about the save, text rows and buffers of the map code.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 
 struct Vec3 {
     f32 x;
@@ -396,8 +396,8 @@ extern "C" bool f_DllField_00031AF0(Unk_Countdown* count, void* owner) {
     return true;
 }
 
-//! DllField:0x0005F6BC f_DllField_0005F6BC set=fpreg
-extern "C" s32 f_DllField_0005F6BC(Unk_Script* script, const s32* args) {
+//! DllField:0x0005F6BC ScrCmd_SecretBasePreOpen set=fpreg
+extern "C" s32 ScrCmd_SecretBasePreOpen(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     u16 kind = args[2];
     Unk_FieldMap* map = f_DllField_00001048()->unk_C->unk_48;
@@ -405,8 +405,8 @@ extern "C" s32 f_DllField_0005F6BC(Unk_Script* script, const s32* args) {
     return 0;
 }
 
-//! DllField:0x00061618 f_DllField_00061618 set=fpreg
-extern "C" s32 f_DllField_00061618(Unk_Script* script, const s32* args) {
+//! DllField:0x00061618 ScrCmd_SecretBaseCallGuildPhotoApp set=fpreg
+extern "C" s32 ScrCmd_SecretBaseCallGuildPhotoApp(Unk_Script* script, const s32* args) {
     Unk_Context* context = f_DllField_00001048();
     Unk_ScriptWork* base = script->unk_44;
     Unk_ContextPart* part = context->unk_C;
@@ -421,8 +421,8 @@ extern "C" s32 f_DllField_00061618(Unk_Script* script, const s32* args) {
     return 0;
 }
 
-//! DllField:0x000616A0 f_DllField_000616A0
-extern "C" s32 f_DllField_000616A0(Unk_Script* script, const s32* args) {
+//! DllField:0x000616A0 ScrCmd_SecretBaseGetOthersBaseFlag
+extern "C" s32 ScrCmd_SecretBaseGetOthersBaseFlag(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     u8 kind = args[2];
     Unk_Nest nest;
@@ -437,8 +437,8 @@ extern "C" s32 f_DllField_000616A0(Unk_Script* script, const s32* args) {
     return result;
 }
 
-//! DllField:0x0006172C f_DllField_0006172C set=fpreg
-extern "C" s32 f_DllField_0006172C(Unk_Script* script, const s32* args) {
+//! DllField:0x0006172C ScrCmd_SecretBaseSetOthersBaseFlag set=fpreg
+extern "C" s32 ScrCmd_SecretBaseSetOthersBaseFlag(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     u8 kind = args[2];
     s32 value = args[3];
@@ -454,8 +454,8 @@ extern "C" s32 f_DllField_0006172C(Unk_Script* script, const s32* args) {
     return 0;
 }
 
-//! DllField:0x00061DF0 f_DllField_00061DF0
-extern "C" s32 f_DllField_00061DF0(Unk_Script* script, const s32* args) {
+//! DllField:0x00061DF0 ScrCmd_SecretBaseGetOthersBasePlayLog
+extern "C" s32 ScrCmd_SecretBaseGetOthersBasePlayLog(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     Unk_Context* context = f_DllField_00001048();
     Unk_Nest nest;
@@ -471,8 +471,8 @@ extern "C" s32 f_DllField_00061DF0(Unk_Script* script, const s32* args) {
     return result;
 }
 
-//! DllField:0x00062328 f_DllField_00062328
-extern "C" s32 f_DllField_00062328(Unk_Script* script, const s32* args) {
+//! DllField:0x00062328 ScrCmd_SecretBaseIncOthersBaseSkillCount
+extern "C" s32 ScrCmd_SecretBaseIncOthersBaseSkillCount(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     Unk_Nest nest;
     f_DllField_00003508(&nest, f_DllField_00001048()->unk_C->unk_1C->unk_0->unk_20400, id);
@@ -487,8 +487,8 @@ extern "C" s32 f_DllField_00062328(Unk_Script* script, const s32* args) {
     return count;
 }
 
-//! DllField:0x000625B8 f_DllField_000625B8
-extern "C" s32 f_DllField_000625B8(Unk_Script* script, const s32* args) {
+//! DllField:0x000625B8 ScrCmd_SecretBaseGetOthersBaseShitappaSex
+extern "C" s32 ScrCmd_SecretBaseGetOthersBaseShitappaSex(Unk_Script* script, const s32* args) {
     const s32* values = args + 1;
     u16 id = values[0];
     u16 kind = values[1];
@@ -508,8 +508,8 @@ extern "C" s32 f_DllField_000625B8(Unk_Script* script, const s32* args) {
     return result;
 }
 
-//! DllField:0x00062AE0 f_DllField_00062AE0
-extern "C" s32 f_DllField_00062AE0(Unk_Script* script, const s32* args) {
+//! DllField:0x00062AE0 ScrCmd_SecretBaseGetOthersBaseShitappaBtlFlag
+extern "C" s32 ScrCmd_SecretBaseGetOthersBaseShitappaBtlFlag(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     u16 kind = args[2];
     Unk_Nest nest;
@@ -597,8 +597,8 @@ extern "C" void f_DllField_0008E5B0(Unk_TurnWork* work, u32 direction, bool flag
     }
 }
 
-//! DllField:0x000944B8 f_DllField_000944B8 set=fpreg
-extern "C" s32 f_DllField_000944B8(Unk_Script* script, const s32* args) {
+//! DllField:0x000944B8 ScrCmd_SecretBaseSetOthersBaseShitappaBtlFlag set=fpreg
+extern "C" s32 ScrCmd_SecretBaseSetOthersBaseShitappaBtlFlag(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     u16 kind = args[2];
     s32 value = args[3];

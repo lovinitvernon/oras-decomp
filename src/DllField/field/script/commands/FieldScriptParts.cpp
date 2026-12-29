@@ -2,7 +2,7 @@
 #include "Unk_Vector3.h"
 
 // Script commands: the place of a window, the blur of the picture, a kind of an item.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 
 void f_DllField_00000240(void* a0);
 
@@ -31,8 +31,8 @@ bool f_DllField_00002FC0(Unk_SaveItem* item, u8 a1);
 s32 f_DllField_00002FC8(Unk_SaveItem* item);
 
 // Script command: SetMoneyWinPos
-//! DllField:0x0005415C f_DllField_0005415C set=fpreg set=fpreg
-extern "C" s32 f_DllField_0005415C(Unk_Script* script, const s32* args) {
+//! DllField:0x0005415C ScrCmd_SetMoneyWinPos set=fpreg set=fpreg
+extern "C" s32 ScrCmd_SetMoneyWinPos(Unk_Script* script, const s32* args) {
     s32 y;
     s32 x = args[1];
     y = args[2];
@@ -53,8 +53,8 @@ extern "C" s32 f_DllField_0005415C(Unk_Script* script, const s32* args) {
 }
 
 // Script command: ControlMotionBlur
-//! DllField:0x00056C84 f_DllField_00056C84 set=fpreg set=fpreg
-extern "C" s32 f_DllField_00056C84(Unk_Script* script, const s32* args) {
+//! DllField:0x00056C84 ScrCmd_ControlMotionBlur set=fpreg set=fpreg
+extern "C" s32 ScrCmd_ControlMotionBlur(Unk_Script* script, const s32* args) {
     int a = args[2];
     f32 b = args[1];
     f32 c = reinterpret_cast<const f32&>(args[3]);
@@ -68,8 +68,8 @@ extern "C" s32 f_DllField_00056C84(Unk_Script* script, const s32* args) {
 }
 
 // Script command: MezameruPowerGetType
-//! DllField:0x00059CE4 f_DllField_00059CE4
-extern "C" s32 f_DllField_00059CE4(Unk_Script* script, const s32* args) {
+//! DllField:0x00059CE4 ScrCmd_MezameruPowerGetType
+extern "C" s32 ScrCmd_MezameruPowerGetType(Unk_Script* script, const s32* args) {
         u16 index = args[1];
         if (f_DllField_00002F58(0x151) != 0xED) {
             f_DllField_00000330(0, 0, 0);

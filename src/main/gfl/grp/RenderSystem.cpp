@@ -1,7 +1,6 @@
 #include "types.h"
 
 extern "C" void* sub_00376A70(void* obj);
-extern "C" void* sub_003A8174(void* obj);
 extern "C" void sub_002FFAAC(void* ptr);
 
 namespace gfl {
@@ -87,11 +86,6 @@ void RenderSystem::NotifyCallback() {
 }
 
 } // namespace g3d
-
-//! 0x003A4CA8 _ZN3gfl3grp14DeleteViewportEPv
-void DeleteViewport(void* obj) {
-    sub_002FFAAC(sub_003A8174(obj));
-}
 
 } // namespace grp
 } // namespace gfl

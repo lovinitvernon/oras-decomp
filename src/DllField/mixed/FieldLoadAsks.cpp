@@ -1,7 +1,7 @@
 #include "types.h"
 
 // A script command that loads a work area, a page ask and a flag setup.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 #include "Unk_Vector3.h"
 
 class Unk_Freed;
@@ -174,8 +174,8 @@ extern "C" const u32 data_DllField_000FB86C[2];
 
 extern "C" const Unk_CardAsk data_DllField_000FA908[2];
 
-//! DllField:0x00060158 f_DllField_00060158 set=fpreg
-extern "C" s32 f_DllField_00060158(void* a0, const s32* a1) {
+//! DllField:0x00060158 ScrCmd_Camera3DIsOverrideAlert set=fpreg
+extern "C" s32 ScrCmd_Camera3DIsOverrideAlert(void* a0, const s32* a1) {
     s32* found;
     s32* second;
     f_DllField_000022E8(a0, a1[1], &found);

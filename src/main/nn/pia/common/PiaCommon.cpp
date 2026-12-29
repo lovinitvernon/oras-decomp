@@ -42,8 +42,8 @@ u32 GetModuleBits(u32 a, u32 b, const ResultWord* res) {
     return res->m_value & 0x3FC00;
 }
 
-//! 0x002C2E88 _ZN2nn3pia6common24DeletePayloadSizeManagerEPv
-void DeletePayloadSizeManager(void* obj) {
+//! 0x002C2E88 _ZN2nn3pia6common12DeleteThreadEPv
+void DeleteThread(void* obj) {
     sub_002C2298(sub_003BBDDC(obj));
 }
 

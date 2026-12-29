@@ -1,7 +1,7 @@
 // Script command: SecretBaseGetGeneralParam
 #include "types.h"
 
-// Small functions that choose by one `switch`. All names are guesses.
+// Small functions that choose by one `switch`. Names are guesses, but ScrCmd_ ones are the game's.
 
 struct Unk_GameData {
     u8 unk_0[0x1C];
@@ -30,8 +30,8 @@ u32 f_DllField_00003468(void*, u32);
 u32 f_DllField_00003410(void*);
 }
 
-//! DllField:0x00060B48 f_DllField_00060B48
-extern "C" u32 f_DllField_00060B48(void*, const Unk_Args* args) {
+//! DllField:0x00060B48 ScrCmd_SecretBaseGetGeneralParam
+extern "C" u32 ScrCmd_SecretBaseGetGeneralParam(void*, const Unk_Args* args) {
     u8 kind = args->kind;
     u8* data = *f_DllField_00001048()->unk_C->unk_1C + 0x20400;
     switch (kind) {

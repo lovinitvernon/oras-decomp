@@ -35,8 +35,8 @@ void f_DllField_00000330(u32 a0, u32 a1, u32 a2);
 void f_DllField_00001F00(Unk_Ride* a0, u32 a1);
 void f_DllField_00002B88(field::EventPlayerSitWaitForm* event, Unk_EventPlayer* player);
 
-//! DllField:0x00054C4C f_DllField_00054C4C set=fpreg
-s32 f_DllField_00054C4C(Unk_Script* script, const Unk_CommandArgs* args) {
+//! DllField:0x00054C4C ScrCmd_MdlSetSitWait set=fpreg
+s32 ScrCmd_MdlSetSitWait(Unk_Script* script, const Unk_CommandArgs* args) {
     u32 a0 = args->m_args[0];
     Unk_EventField* field = f_DllField_00001048()->m_level->m_field;
     Unk_Ride* ride = f_DllField_000022B8(f_DllField_0008C078(field), a0);

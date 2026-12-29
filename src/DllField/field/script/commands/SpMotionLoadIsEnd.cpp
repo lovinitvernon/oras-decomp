@@ -7,8 +7,8 @@ extern Unk_Ctx* f_DllField_00001048();
 extern void* f_DllField_0008C078(void* obj);
 extern u32 f_DllField_000018A0(void* obj);
 
-//! DllField:0x000576C8 f_DllField_000576C8
-u32 f_DllField_000576C8(void* vm, const u32* args) {
+//! DllField:0x000576C8 ScrCmd_SpMotionLoadIsEnd
+u32 ScrCmd_SpMotionLoadIsEnd(void* vm, const u32* args) {
     (void)vm; (void)args;
     return f_DllField_000018A0(f_DllField_0008C078(f_DllField_00001048()->sub_0C->ptr_48));
 }

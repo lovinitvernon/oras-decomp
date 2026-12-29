@@ -1,6 +1,6 @@
 #include "types.h"
 
-// More functions that choose by a `switch` with a jump table. All names are guesses.
+// More functions that choose by a `switch` with a jump table. Names are guesses, but ScrCmd_ ones are the game's.
 
 struct Unk_BoxArgs {
     u8 pad_0[0x4];
@@ -41,8 +41,8 @@ void f_DllField_00003548(void**, u8);
 void f_DllField_00003550(void**, u8);
 }
 
-//! DllField:0x0006130C f_DllField_0006130C
-extern "C" u32 f_DllField_0006130C(void* object, const Unk_BoxArgs* args) {
+//! DllField:0x0006130C ScrCmd_SecretBaseSetSaveDataParam
+extern "C" u32 ScrCmd_SecretBaseSetSaveDataParam(void* object, const Unk_BoxArgs* args) {
     u8 kind = args->unk_4;
     u16 value = args->unk_8;
     Unk_BoxField* field = f_DllField_00001048()->unk_C;

@@ -2,5 +2,5 @@
 #include "types.h"
 
 // the constant the function answers; its return type is a guess
-//! DllField:0x0004BA48 f_DllField_0004BA48
-u32 f_DllField_0004BA48() { return 0; }
+//! DllField:0x0004BA48 ScrCmd_CommandNOP
+u32 ScrCmd_CommandNOP() { return 0; }

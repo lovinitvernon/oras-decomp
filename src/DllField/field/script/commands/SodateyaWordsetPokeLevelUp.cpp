@@ -3,7 +3,7 @@
 #include "Unk_Vector3.h"
 
 // Steps of the field's map code.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 
 class Unk_Heap;
 
@@ -184,8 +184,8 @@ Unk_ArgContext* f_DllField_00001048();
 u32 f_DllField_0001DD04(void* a0, void* a1, u32 a2, u8 a3, u32 a4);
 }
 
-//! DllField:0x000615C8 f_DllField_000615C8 set=fpreg
-extern "C" u32 f_DllField_000615C8(void* script, const Unk_Args* args) {
+//! DllField:0x000615C8 ScrCmd_SodateyaWordsetPokeLevelUp set=fpreg
+extern "C" u32 ScrCmd_SodateyaWordsetPokeLevelUp(void* script, const Unk_Args* args) {
     u32 id = args->unk_4;
     u8 kind = args->unk_8;
     u32 value = args->unk_C;

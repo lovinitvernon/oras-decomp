@@ -8,8 +8,8 @@ u32 f_DllField_00002868(void* tmp);
 void f_DllField_00000828(void* tmp);
 
 // queries a temporary handle from f_DllField_00001048()->m_subC->m_sub1C and cleans it up
-//! DllField:0x000511F0 f_DllField_000511F0
-u32 f_DllField_000511F0() {
+//! DllField:0x000511F0 ScrCmd_GetDay
+u32 ScrCmd_GetDay() {
     void* mgr = f_DllField_00001048()->m_subC->m_sub1C;
     u32 tmp[2];
     f_DllField_00000860(tmp);

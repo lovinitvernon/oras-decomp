@@ -1,7 +1,7 @@
 // Script command: CallNaminoriEffect
 #include "types.h"
 
-// a script command: hands an object found by its number to a part of the map. All names are guesses.
+// a script command: hands an object found by its number to a part of the map. Names are guesses, but ScrCmd_ ones are the game's.
 
 struct Unk_Scene {
     u8 pad_0[0x14];
@@ -36,8 +36,8 @@ void* f_DllField_00000B30(void*, u32);
 void f_DllField_000189E0(void*, void*, void*, u32);
 }
 
-//! DllField:0x00058288 f_DllField_00058288
-extern "C" u32 f_DllField_00058288(void*, const Unk_Args* args) {
+//! DllField:0x00058288 ScrCmd_CallNaminoriEffect
+extern "C" u32 ScrCmd_CallNaminoriEffect(void*, const Unk_Args* args) {
     Unk_Hero* hero = f_DllField_00001048()->unk_C;
     void* part = f_DllField_000E5DC8(hero->unk_48);
     void* found = f_DllField_00000B30(hero->unk_1C->unk_14, args->unk_4);

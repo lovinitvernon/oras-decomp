@@ -25,8 +25,8 @@ public:
     u8 unk_28[0x28];
 };
 }
-//! DllField:0x00095164 f_DllField_00095164 set=fpreg
-extern "C" s32 f_DllField_00095164(Unk_Script* script, const Unk_CommandArgs* args) {
+//! DllField:0x00095164 ScrCmd_ConnectFriend set=fpreg
+extern "C" s32 ScrCmd_ConnectFriend(Unk_Script* script, const Unk_CommandArgs* args) {
     u16 a0 = args->m_args[0];
     Unk_EventContext* context = f_DllField_00001048();
     u32 a1 = f_DllField_000013E0(context)->unk_90;

@@ -1,8 +1,8 @@
 // file: src/DllField/field/script/commands/CallBPShopBuy.cpp
 // Script command: CallBPShopBuy
 #include "types.h"
-// All class, struct and member names are guesses.
-//! DllField:0x00052DE8 f_DllField_00052DE8 set=fpreg
+// All class, struct and member names are guesses, but ScrCmd_ ones are the game's.
+//! DllField:0x00052DE8 ScrCmd_CallBPShopBuy set=fpreg
 struct Unk_Game { u8 pad_0[0x18]; void* events; };
 struct Unk_Ctx { u8 pad_0[0xC]; Unk_Game* game; };
 struct Unk_Setup { u32 a, b, c, d, e, f; };
@@ -27,7 +27,7 @@ static void SetUp(Unk_Event* event, u32 kind, u32 a, u32 b, u32 c, u32 d, u32 e,
     event->setup.f = f;
     SetKind(event, kind, 0);
 }
-extern "C" void f_DllField_00052DE8(void* self, const u32* args) {
+extern "C" void ScrCmd_CallBPShopBuy(void* self, const u32* args) {
     u16 kind = args[1];
     u16 a = args[2];
     u16 b = args[3];

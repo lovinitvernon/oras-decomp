@@ -1,7 +1,7 @@
 #include "types.h"
 
-// Asks about the ways, the sides and the people of a map (names are guesses).
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Asks about the ways, the sides and the people of a map (names are guesses, but ScrCmd_ ones are the game's).
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 #include "Unk_Vector3.h"
 
 struct Unk_CtxI;
@@ -251,8 +251,8 @@ extern "C" void f_DllField_00036654(Unk_At36654* a0) {
     }
 }
 
-//! DllField:0x0005FC38 f_DllField_0005FC38 set=fpreg
-extern "C" s32 f_DllField_0005FC38(Unk_At5FC38* a0, const s32* a1) {
+//! DllField:0x0005FC38 ScrCmd_SecretBaseCallPcEvent set=fpreg
+extern "C" s32 ScrCmd_SecretBaseCallPcEvent(Unk_At5FC38* a0, const s32* a1) {
     u16 id = a1[1];
     u16 kind = a1[2];
     Unk_FieldI* field = f_DllField_00001048()->unk_C;

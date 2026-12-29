@@ -86,8 +86,8 @@ void DeleteSoundSystem(void* obj) {
     sub_002FFAAC(sub_003A5648(obj));
 }
 
-//! 0x003A5968 _ZN3gfl3snd17DeleteSoundThreadEPv
-void DeleteSoundThread(void* obj) {
+//! 0x003A5968 _ZN3gfl3snd28DeleteSoundDataManagerThreadEPv
+void DeleteSoundDataManagerThread(void* obj) {
     sub_002FFAAC(sub_003A8174(obj));
 }
 

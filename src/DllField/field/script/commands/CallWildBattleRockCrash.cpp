@@ -4,7 +4,7 @@
 // Type, field and helper names are guesses; only the offsets, values and calls are the game's.
 struct Unk_Flow;
 struct Unk_EventFactor;
-//! DllField:0x0005BBE8 f_DllField_0005BBE8
+//! DllField:0x0005BBE8 ScrCmd_CallWildBattleRockCrash
 struct Unk_Place { u8 pad_0[0x104]; void* unk_104; };
 struct Unk_Level { u8 pad_0[0x48]; Unk_Place* place; };
 struct Unk_Context { u8 pad_0[0xC]; Unk_Level* level; };
@@ -21,7 +21,7 @@ static u32 Check(Unk_Context* self, Unk_Level* level) {
     }
     return 0;
 }
-extern "C" u32 f_DllField_0005BBE8() {
+extern "C" u32 ScrCmd_CallWildBattleRockCrash() {
     Unk_Context* context = f_DllField_00001048();
     return Check(context, context->level);
 }

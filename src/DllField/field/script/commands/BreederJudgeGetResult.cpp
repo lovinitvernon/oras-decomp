@@ -1,7 +1,7 @@
 // Script command: BreederJudgeGetResult
 #include "types.h"
 
-// More functions that choose by a `switch` with a jump table. All names are guesses.
+// More functions that choose by a `switch` with a jump table. Names are guesses, but ScrCmd_ ones are the game's.
 
 struct Unk_StatArgs {
     u8 pad_0[0x4];
@@ -31,8 +31,8 @@ void* f_DllField_000010A8(void*, u32);
 u16 f_DllField_000025D8(void*, u8);
 }
 
-//! DllField:0x0005A28C f_DllField_0005A28C
-extern "C" u32 f_DllField_0005A28C(void* object, const Unk_StatArgs* args) {
+//! DllField:0x0005A28C ScrCmd_BreederJudgeGetResult
+extern "C" u32 ScrCmd_BreederJudgeGetResult(void* object, const Unk_StatArgs* args) {
     u16 slot = args->unk_4;
     u16 kind = args->unk_8;
     void* pokemon = f_DllField_000010A8(f_DllField_00001048()->unk_C->unk_1C->unk_14, slot);

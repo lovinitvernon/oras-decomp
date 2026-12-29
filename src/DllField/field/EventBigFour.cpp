@@ -24,8 +24,8 @@ public:
 
 void f_DllField_00003168(field::EventBigFour* event, Unk_EventField* field);
 
-//! DllField:0x0005D47C f_DllField_0005D47C set=fpreg
-s32 f_DllField_0005D47C() {
+//! DllField:0x0005D47C ScrCmd_CallBigFourEffect set=fpreg
+s32 ScrCmd_CallBigFourEffect() {
     Unk_EventContext* context = f_DllField_00001048();
     Unk_EventField* field = context->m_level->m_field;
     f_DllField_00003168(Unk_AddEvent<field::EventBigFour>(field->m_owner->m_events), field);

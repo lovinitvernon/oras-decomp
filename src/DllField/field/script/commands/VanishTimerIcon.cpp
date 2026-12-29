@@ -7,8 +7,8 @@ struct Unk_Ctx_00055590 { u8 pad_00[0x0C]; Unk_Ctx_00055590_C* owner_0c; };
 extern Unk_Ctx_00055590* f_DllField_00001048();
 extern void f_DllField_00037F8C(void* p);
 
-//! DllField:0x00055590 f_DllField_00055590
-u32 f_DllField_00055590(void* vm, u32* args) {
+//! DllField:0x00055590 ScrCmd_VanishTimerIcon
+u32 ScrCmd_VanishTimerIcon(void* vm, u32* args) {
     void* p = f_DllField_00001048()->owner_0c->ptr_48->ptr_19c;
     if (p != 0) {
         f_DllField_00037F8C(p);

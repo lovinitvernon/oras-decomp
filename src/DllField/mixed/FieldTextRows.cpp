@@ -1,7 +1,7 @@
 #include "types.h"
 
 // Text rows, the place of a bone and a script command.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 #include "Unk_Vector3.h"
 
 struct Unk_Four;
@@ -35,8 +35,8 @@ struct Unk_Work2 {
     Unk_Level2* unk_C;
 };
 
-//! DllField:0x00058324 f_DllField_00058324
-extern "C" s32 f_DllField_00058324(void* a0, const s32* a1) {
+//! DllField:0x00058324 ScrCmd_CheckFieldSkillUse
+extern "C" s32 ScrCmd_CheckFieldSkillUse(void* a0, const s32* a1) {
     f_DllField_00001048();
     Unk_Work2* work = f_DllField_00001048();
     u16 value = a1[1];

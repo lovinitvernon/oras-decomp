@@ -1,7 +1,7 @@
 #include "types.h"
 
 // Pages that open an app and wait for it, and the parts they show.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 
 extern "C" void* memset(void* to, int value, u32 size);
 
@@ -389,8 +389,8 @@ extern "C" bool f_DllField_0001CDA8(Unk_Solved* solved, u32 a1, f32 x, f32 y) {
     return result;
 }
 
-//! DllField:0x0005F82C f_DllField_0005F82C set=fpreg
-extern "C" s32 f_DllField_0005F82C(Unk_Script* script, const s32* args) {
+//! DllField:0x0005F82C ScrCmd_SecretBaseCallQRApp set=fpreg
+extern "C" s32 ScrCmd_SecretBaseCallQRApp(Unk_Script* script, const s32* args) {
     u16 first = args[1];
     u16 second = args[2];
     u16 third = args[3];
@@ -411,8 +411,8 @@ extern "C" s32 f_DllField_0005F82C(Unk_Script* script, const s32* args) {
     return 0;
 }
 
-//! DllField:0x0005FD94 f_DllField_0005FD94
-extern "C" s32 f_DllField_0005FD94(Unk_Script* script, const s32* args) {
+//! DllField:0x0005FD94 ScrCmd_TrainerEyeBattleStart
+extern "C" s32 ScrCmd_TrainerEyeBattleStart(Unk_Script* script, const s32* args) {
     u16 id = args[1];
     Unk_ContextPart* part = f_DllField_00001048()->unk_C;
     f_DllField_00000D40(part->unk_1C->unk_0->unk_0 + 0x1C8D4, 0xB1);
@@ -429,8 +429,8 @@ extern "C" s32 f_DllField_0005FD94(Unk_Script* script, const s32* args) {
     return 0;
 }
 
-//! DllField:0x000624D4 f_DllField_000624D4
-extern "C" s32 f_DllField_000624D4(Unk_Script* script, const s32* args) {
+//! DllField:0x000624D4 ScrCmd_SecretBaseGetHimitunoNakamaPointNo
+extern "C" s32 ScrCmd_SecretBaseGetHimitunoNakamaPointNo(Unk_Script* script, const s32* args) {
     u8 kind = args[1];
     u8* nests = f_DllField_00001048()->unk_C->unk_1C->unk_0->unk_20400;
     Unk_NestInfo info;
@@ -605,8 +605,8 @@ extern "C" void f_DllField_0009245C(Unk_AskWork* work, u32 first, u32 second, u3
     f_DllField_000006B8(&upper);
 }
 
-//! DllField:0x00094F84 f_DllField_00094F84
-extern "C" s32 f_DllField_00094F84(Unk_Script* script, const s32* args) {
+//! DllField:0x00094F84 ScrCmd_SetTrainer
+extern "C" s32 ScrCmd_SetTrainer(Unk_Script* script, const s32* args) {
     s32 kind = args[1];
     void* list = f_DllField_00001048()->unk_C->unk_64;
     if (static_cast<u8>(kind) != 4) {

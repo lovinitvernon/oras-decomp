@@ -4,7 +4,7 @@
 // Class names with Unk_ or t_ and all field names are guesses.
 
 
-//! DllField:0x00060774 f_DllField_00060774 set=fpreg
+//! DllField:0x00060774 ScrCmd_SodateyaWordsetPokeName set=fpreg
 struct Unk_Character;
 struct Unk_Holder;
 struct Unk_Pair164 {
@@ -40,7 +40,7 @@ extern "C" {
 Unk_Context* f_DllField_00001048();
 void f_DllField_0001DC74(void* map, void* save, u32 id, u8 kind, u32 value);
 }
-extern "C" u32 f_DllField_00060774(void* script, const Unk_Args* args) {
+extern "C" u32 ScrCmd_SodateyaWordsetPokeName(void* script, const Unk_Args* args) {
     u32 id = args->unk_4;
     u8 kind = args->unk_8;
     u32 value = args->unk_C;

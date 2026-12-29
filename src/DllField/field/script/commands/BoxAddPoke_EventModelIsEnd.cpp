@@ -1,7 +1,7 @@
 #include "DllField/ScriptCommand.h"
 
 // Commands of the field scripts, second part: see ScriptCommands.cpp.
-// Every name here is a guess: only the offsets, the types, the calls and the numbers are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the types, the calls and the numbers.
 
 struct Unk_Row {
     u32 unk_0;
@@ -100,8 +100,8 @@ void* f_DllField_000001F8(u32 size, Unk_Heap* heap);
 Unk_Item* f_DllField_00002278(void* a0, Unk_Heap* heap);
 
 // Script command: BoxAddPoke
-//! DllField:0x0004B934 f_DllField_0004B934
-extern "C" s32 f_DllField_0004B934(Unk_Script* script, const s32* args) {
+//! DllField:0x0004B934 ScrCmd_BoxAddPoke
+extern "C" s32 ScrCmd_BoxAddPoke(Unk_Script* script, const s32* args) {
     u16 kind = args[1];
     Unk_Game* game = f_DllField_00001048()->m_level->m_game;
     Unk_Heap* heap = f_DllField_00000278(8);
@@ -127,8 +127,8 @@ extern "C" s32 f_DllField_0004B934(Unk_Script* script, const s32* args) {
 }
 
 // Script command: EventModelIsEnd
-//! DllField:0x000564DC f_DllField_000564DC
-extern "C" s32 f_DllField_000564DC(Unk_Script* script, const s32* args) {
+//! DllField:0x000564DC ScrCmd_EventModelIsEnd
+extern "C" s32 ScrCmd_EventModelIsEnd(Unk_Script* script, const s32* args) {
     Unk_Attraction* model = reinterpret_cast<Unk_Attraction*>(f_DllField_00001048()->m_work->unk_88.unk_1C);
     if (model == 0) {
         f_DllField_00000330(0, 0, 0);

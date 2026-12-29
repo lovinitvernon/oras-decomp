@@ -4,7 +4,7 @@
 // Class names with Unk_ or t_ and all field names are guesses.
 
 
-//! DllField:0x0005FAE4 f_DllField_0005FAE4 set=fpreg
+//! DllField:0x0005FAE4 ScrCmd_TalkTargetObjWorkSet set=fpreg
 struct Unk_Character;
 struct Unk_Holder;
 struct Unk_Pair164 {
@@ -47,7 +47,7 @@ void* f_DllField_000022B8(void* a0, u32 id);
 void f_DllField_000032E8(void* a0, void* a1);
 void f_DllField_00000330(u32 a0, u32 a1, u32 a2);
 }
-extern "C" s32 f_DllField_0005FAE4(Unk_Script* script, const u32* args) {
+extern "C" s32 ScrCmd_TalkTargetObjWorkSet(Unk_Script* script, const u32* args) {
     u32 id = args[1];
     Unk_Context* context = f_DllField_00001048();
     Unk_ScriptWork* work = script->Work();

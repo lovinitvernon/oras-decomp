@@ -1,6 +1,6 @@
 #include "types.h"
 
-// Functions that choose by a `switch` with a jump table. All names are guesses.
+// Functions that choose by a `switch` with a jump table. Names are guesses, but ScrCmd_ ones are the game's.
 
 struct Unk_GameData {
     u8 pad_0[0x1c];
@@ -54,8 +54,8 @@ void* f_DllField_0008C078(void*);
 void f_DllField_0008EBE0(void*, u32, u32);
 }
 
-//! DllField:0x00059B14 f_DllField_00059B14
-extern "C" u32 f_DllField_00059B14(void*, const Unk_Args* args) {
+//! DllField:0x00059B14 ScrCmd_GetContestNewestData
+extern "C" u32 ScrCmd_GetContestNewestData(void*, const Unk_Args* args) {
     u32 kind = args->unk_4;
     Unk_Record record;
     f_DllField_00002F90(*f_DllField_00001048()->unk_C->unk_1C + 0x1FFF8, &record);
@@ -78,8 +78,8 @@ extern "C" u32 f_DllField_00059B14(void*, const Unk_Args* args) {
     return 0;
 }
 
-//! DllField:0x0005F604 f_DllField_0005F604
-extern "C" u32 f_DllField_0005F604(void*, const Unk_Args* args) {
+//! DllField:0x0005F604 ScrCmd_FieldNutsGetParam
+extern "C" u32 ScrCmd_FieldNutsGetParam(void*, const Unk_Args* args) {
     u16 id = args->unk_4;
     u8 kind = args->unk_8;
     Unk_Entry entry;
@@ -100,8 +100,8 @@ extern "C" u32 f_DllField_0005F604(void*, const Unk_Args* args) {
     return 0;
 }
 
-//! DllField:0x0005B000 f_DllField_0005B000 set=fpreg
-extern "C" u32 f_DllField_0005B000(void*, const Unk_Args* args) {
+//! DllField:0x0005B000 ScrCmd_MdlInterestViewSetMode set=fpreg
+extern "C" u32 ScrCmd_MdlInterestViewSetMode(void*, const Unk_Args* args) {
     u16 id = args->unk_4;
     u16 kind = args->unk_8;
     if (f_DllField_000022B8(f_DllField_0008C078(f_DllField_00001048()->unk_C->unk_48), id) != 0) {
@@ -139,8 +139,8 @@ extern "C" {
 void f_DllField_00001D00(u32, u32, u32);
 }
 
-//! DllField:0x000578E0 f_DllField_000578E0 set=fpreg
-extern "C" u32 f_DllField_000578E0(void*, const Unk_Args* args) {
+//! DllField:0x000578E0 ScrCmd_FadeRequestIn_Ex set=fpreg
+extern "C" u32 ScrCmd_FadeRequestIn_Ex(void*, const Unk_Args* args) {
     u8 kind = args->unk_4;
     u8 target = args->unk_8;
     u32 time = args->unk_C;

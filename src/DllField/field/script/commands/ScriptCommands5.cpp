@@ -1,7 +1,7 @@
 #include "DllField/ScriptCommand.h"
 
 // Commands of the field scripts, fifth part: see ScriptCommands.cpp.
-// Every name here is a guess: only the offsets, the types, the calls and the numbers are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the types, the calls and the numbers.
 
 struct Unk_SaveCopy {
     u8 unk_0[0xC];
@@ -72,8 +72,8 @@ bool f_DllField_00068884(void* a0, const Unk_GridPosition* a1, u8 a2, u32 a3);
 void f_DllField_000030E0(void* a0, u8 a1, Unk_Pass* a2);
 void f_DllField_000030E8(void* a0, u8 a1, Unk_Pass* a2);
 
-//! DllField:0x0004F52C f_DllField_0004F52C
-extern "C" s32 f_DllField_0004F52C(Unk_Script* script, const s32* args) {
+//! DllField:0x0004F52C ScrCmd_TrainerTalkTypeGet
+extern "C" s32 ScrCmd_TrainerTalkTypeGet(Unk_Script* script, const s32* args) {
     const s32* found = f_DllField_00002700(script->m_owner, "g_mode");
     s32 mode = found != 0 ? *found : 0;
     u16 move = args[1];
@@ -139,8 +139,8 @@ extern "C" s32 f_DllField_0004F52C(Unk_Script* script, const s32* args) {
     return kind;
 }
 
-//! DllField:0x0005C034 f_DllField_0005C034
-extern "C" s32 f_DllField_0005C034(Unk_Script* script, const s32* args) {
+//! DllField:0x0005C034 ScrCmd_CallFieldDispPokePortrait
+extern "C" s32 ScrCmd_CallFieldDispPokePortrait(Unk_Script* script, const s32* args) {
     u32 kind = args[1];
     u32 index = args[2];
     Unk_Context* context = f_DllField_00001048();

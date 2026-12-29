@@ -2,7 +2,7 @@
 #include "Unk_Vector3.h"
 
 // A script command: turns something on at a height, or off.
-// Every name here is a guess: only the offsets are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets.
 // set=fpreg (docs/decisions/0010): the default set gives other registers; with fpreg it matches whole.
 
 struct Unk_Script;
@@ -38,8 +38,8 @@ void f_DllField_00002958(void* a0, u32 a1);
 void f_DllField_00003068(void* a0, u32 index, const Vec3* position);
 void f_DllField_00003070(void* a0, u32 index, u32 on);
 
-//! DllField:0x0005B398 f_DllField_0005B398 set=fpreg
-s32 f_DllField_0005B398(Unk_Script* script, const Unk_Args5B398* args) {
+//! DllField:0x0005B398 ScrCmd_WeatherEffectFollowSet set=fpreg
+s32 ScrCmd_WeatherEffectFollowSet(Unk_Script* script, const Unk_Args5B398* args) {
     Unk_Context5B398* context = f_DllField_00001048();
     void* target = context->unk_1C;
     bool on = args->m_on != 0;

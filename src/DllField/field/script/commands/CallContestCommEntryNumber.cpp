@@ -2,7 +2,7 @@
 // Script command: CallContestCommEntryNumber
 // The same shape as DllField:0x00057B9C with other constants or offsets; type and field names are guesses.
 #include "types.h"
-//! DllField:0x0005C3D0 f_DllField_0005C3D0 set=fpreg
+//! DllField:0x0005C3D0 ScrCmd_CallContestCommEntryNumber set=fpreg
 struct Unk_Level2 { u8 pad_0[0x18]; void* m_events; };
 struct Unk_Context { u8 pad_0[0xC]; Unk_Level2* m_level; };
 struct Unk_Owner90 { u8 pad_0[0x90]; f32 unk_90; };
@@ -24,7 +24,7 @@ static void* CallEvent(void* events) {
     f_DllField_00002940(context);
     return event;
 }
-extern "C" s32 f_DllField_0005C3D0(void* script, const Unk_Args* args) {
+extern "C" s32 ScrCmd_CallContestCommEntryNumber(void* script, const Unk_Args* args) {
     u32 id = args->unk_4;
     u32 flag = args->unk_C;
     f32 height = args->unk_8;

@@ -1,7 +1,7 @@
 #include "types.h"
 
 // Counters, wide text and pages of the map code.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 
 extern "C" void* memset(void* to, int value, u32 size);
 
@@ -333,8 +333,8 @@ extern "C" u32 f_DllField_0001DDC8(Unk_Drawer* drawer, void* a1, u32 a2, u32 a3,
     return result;
 }
 
-//! DllField:0x0005E708 f_DllField_0005E708 set=fpreg
-extern "C" s32 f_DllField_0005E708(Unk_Script* script, const s32* args) {
+//! DllField:0x0005E708 ScrCmd_BallSetVisible set=fpreg
+extern "C" s32 ScrCmd_BallSetVisible(Unk_Script* script, const s32* args) {
     u32 index = args[1];
     s32 value = args[2];
     if (data_DllField_00142288 == 0) {
@@ -351,8 +351,8 @@ extern "C" s32 f_DllField_0005E708(Unk_Script* script, const s32* args) {
     return 0;
 }
 
-//! DllField:0x000607F0 f_DllField_000607F0
-extern "C" s32 f_DllField_000607F0(Unk_Script* script, const s32* args) {
+//! DllField:0x000607F0 ScrCmd_Camera3DIsExistSavePhoto
+extern "C" s32 ScrCmd_Camera3DIsExistSavePhoto(Unk_Script* script, const s32* args) {
     s32* result;
     f_DllField_000022E8(script, args[1], &result);
     *result = 0;

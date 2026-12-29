@@ -1,7 +1,7 @@
 #include "types.h"
 
 // Whether a character can climb or drop at the place ahead, and two script commands around eggs and cards.
-// Every name is a guess: only the offsets, the values and the calls are the game's.
+// Names are guesses, but ScrCmd_ ones are the game's, like the offsets, the values and the calls.
 #include "Unk_Vector3.h"
 
 struct Unk_WMade;
@@ -143,8 +143,8 @@ extern "C" bool f_DllField_00024AA8(Unk_At89C3C* a0, u8 a1) {
     return false;
 }
 
-//! DllField:0x000611A0 f_DllField_000611A0 set=fpreg
-extern "C" u32 f_DllField_000611A0(void* a0, const u32* a1) {
+//! DllField:0x000611A0 ScrCmd_SecretBaseOthersBaseRandom set=fpreg
+extern "C" u32 ScrCmd_SecretBaseOthersBaseRandom(void* a0, const u32* a1) {
     u32 times = (u8)a1[2];
     u32 who = (u16)a1[1];
     u32 out = a1[3];
@@ -221,8 +221,8 @@ extern "C" bool f_DllField_00089C3C(Unk_At89C3C* a0, u32 a1) {
     return false;
 }
 
-//! DllField:0x00094550 f_DllField_00094550
-extern "C" u32 f_DllField_00094550() {
+//! DllField:0x00094550 ScrCmd_SecretBaseCallOthersTokikakeCommendation
+extern "C" u32 ScrCmd_SecretBaseCallOthersTokikakeCommendation() {
     Unk_WSceneC* scene = f_DllField_00001048()->unk_C;
     void* bag = *scene->unk_1C + 0x20400;
     u32 step[2];

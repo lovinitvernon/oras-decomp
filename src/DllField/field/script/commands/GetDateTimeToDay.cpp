@@ -2,7 +2,7 @@
 // Script command: GetDateTimeToDay
 #include "types.h"
 // Type, field and helper names are guesses; only the offsets are the game's.
-//! DllField:0x0004EF24 f_DllField_0004EF24
+//! DllField:0x0004EF24 ScrCmd_GetDateTimeToDay
 typedef long long s64;
 struct Unk_Small { u32 unk_0[2]; };
 struct Unk_Level { u8 pad_0[0x1c]; void* m_game; };
@@ -12,7 +12,7 @@ extern "C" void f_DllField_00000860(Unk_Small*);
 extern "C" void f_DllField_00002688(void*, Unk_Small*);
 extern "C" s64 f_DllField_00002690(Unk_Small*);
 extern "C" void f_DllField_00000828(Unk_Small*);
-extern "C" s32 f_DllField_0004EF24() {
+extern "C" s32 ScrCmd_GetDateTimeToDay() {
     void* game = f_DllField_00001048()->m_level->m_game;
     Unk_Small small;
     f_DllField_00000860(&small);
