@@ -32,7 +32,7 @@ The game has a table with a number for each move, ability and item, and the func
 | `server/`, `client/`, `adapter/` | one side decides, the other carries it out and shows it, and how they talk |
 | `calc/` | damage, type chart, chance |
 | `conditions/` | sleep, poison, confusion and the like |
-| `pokemon/` | the data of a Pokemon in battle, teams and places; `include/DllBattle/BattlePokemon.h` says what each field is |
+| `pokemon/` | the data of a Pokemon in battle, teams and places; `include/DllBattle/BattlePokemon.h` says what each field is, `docs/findings/battle-pokemon.md` the same in plain words |
 | `field/` | weather and terrain |
 | `opponent/` | how the computer picks its move |
 | `text/` | battle messages |
