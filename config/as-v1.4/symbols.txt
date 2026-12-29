@@ -419,3 +419,38 @@ __ARM_common_memcpy4_6 = DllTradelist:0x0000BA38
 __ARM_common_memcpy4_8 = DllTradelist:0x0000BA4C
 __ARM_common_memcpy4_8 = DllUSSecretBase:0x00007B34
 __aeabi_memcpy4 = DllBattle:0x000003E8  # import stub
+# ARM C runtime: signed 64-bit division with remainder, read at 0x00132128..0x00132180: takes the signs off, calls the unsigned
+# one at 0x0016FAD0, puts them back
+__aeabi_ldivmod = 0x00132128
+# ARM C runtime: 64-bit shift left. DllBattleMatch import veneer to 0x00300D64 of the executable (read there)
+__aeabi_llsl = DllBattleMatch:0x0000075C
+# ARM C runtime: clear words. the body that the DllField veneer 0x00000520 above goes to
+__aeabi_memclr4 = 0x003016E0
+# DllField import veneer to 0x0015EC24, as DllBattle:0x00000420 above
+__aeabi_uidivmod = DllField:0x00001970
+# import veneers of the modules to 0x0010018C (above)
+__aeabi_vec_ctor_nocookie_nodtor = DllHeading:0x00000238
+__aeabi_vec_ctor_nocookie_nodtor = DllKawaigari:0x00000360
+__aeabi_vec_ctor_nocookie_nodtor = DllNuts:0x00000338
+__aeabi_vec_ctor_nocookie_nodtor = DllSequence:0x000001E8
+# ARM C++ runtime: __aeabi_vec_delete(array, dtor). DllField import veneer to 0x00300BDC (Thumb), read there: calls the array
+# destructor helper at 0x001001FC, then operator delete[] (0x002FF2F8)
+__aeabi_vec_delete = DllField:0x00001760
+# import veneers of the modules to 0x00100294 (above)
+__aeabi_vec_dtor = DllBattle:0x000014D8
+__aeabi_vec_dtor = DllField:0x00000720
+__aeabi_vec_dtor = DllFieldEventPokeRideAction:0x000002C0
+__aeabi_vec_dtor = DllPoke3Select:0x00000544
+__aeabi_vec_dtor = DllStatus:0x00000890
+__aeabi_vec_dtor = DllUSGymElec:0x00000284
+__aeabi_vec_dtor = DllUSGymEsper:0x000002F8
+__aeabi_vec_dtor = DllUSGymFighting:0x00000248
+__aeabi_vec_dtor = DllUSPokecen:0x00000290
+# ARM C++ runtime, the guard of a function's static object: import veneers to 0x00302E6E (Thumb; 1 and the guard set when it was 0,
+# else 0) and to 0x001048D4 (Thumb; returns at once)
+__cxa_guard_acquire = DllDendouPC:0x000004C0
+__cxa_guard_acquire = DllFieldEventPokeRideAction:0x00000280
+__cxa_guard_acquire = DllTrainerCase:0x000002A8
+__cxa_guard_release = DllDendouPC:0x000004C8
+__cxa_guard_release = DllFieldEventPokeRideAction:0x00000288
+__cxa_guard_release = DllTrainerCase:0x000002B0
