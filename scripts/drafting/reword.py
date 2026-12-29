@@ -209,7 +209,7 @@ def main(argv=None):
     p.add_argument("--jobs", type=int, default=2, help="functions at once (2)")
     a = p.parse_args(argv)
     jobs = {}
-    for place, name, _, before, own in common.blocks(a.file.read_text(encoding="utf-8")):
+    for place, name, _, before, own in common.blocks(common.read_source(a.file)):
         if not a.only or common.split(place)[1] in {int(x.rpartition(":")[2], 16) for x in a.only}:
             before, own = (variants.shorten(before + "\x00" + own, place, name) + "\x00").split("\x00")[:2]
             if len(variants.Template(before + own)) > 1:

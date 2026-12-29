@@ -55,6 +55,8 @@ def main(argv=None):
     p.add_argument("--module", help="the module of plain addresses (code.bin for the executable)")
     p.add_argument("--most", type=int, default=3, help="declarations printed for each (3)")
     a = p.parse_args(argv)
+    if not a.module and any(re.fullmatch(r"(?=.*\d)[0-9A-Fa-f]{3,8}", x) for x in a.names):
+        p.error("an address alone needs its --module")
     names = [wanted(x, a.module) for x in a.names]
     found, example = declarations(set(names), lines_with(names))
     for name in names:

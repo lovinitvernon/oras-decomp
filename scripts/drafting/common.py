@@ -68,6 +68,14 @@ def flag_sets():
     return {"": (config.DEFAULT_CC, config.DEFAULT_FLAGS), **honest._named}
 
 
+def read_source(path):
+    """the text of a draft or source; a missing one is said in one line."""
+    try:
+        return Path(path).read_text(encoding="utf-8")
+    except FileNotFoundError:
+        raise SystemExit(f"there is no file {path}")
+
+
 # --- one function as lines that can be compared ------------------------------------------------
 
 def text_of(word, address):
@@ -91,11 +99,16 @@ class Game:
 
     def __init__(self, place):
         self.place = place
-        self.image, self.address, self.main = match.locate(place)
         module, main = split(place)
-        entry = functable.table().get(module, {}).get(main)
+        if module not in functable.table():
+            raise SystemExit(f"there is no module {module} (they are named as in functions.csv: DllField, DllBattle ...)")
+        entry = functable.table()[module].get(main)
         if entry is None:
             raise SystemExit(f"{place} is not a function start of functions.csv")
+        try:
+            self.image, self.address, self.main = match.locate(place)
+        except FileNotFoundError:
+            raise SystemExit(f"your copy of the game is not complete in orig/{config.VERSION}/: python -I scripts/doctor.py says what is missing")
         self.size = self.image.translate(entry[0]) - self.address
         self.thumb = entry[2] == "thumb"
 

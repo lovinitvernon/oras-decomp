@@ -145,7 +145,7 @@ def main(argv=None):
     p.add_argument("--jobs", type=int, default=4, help="compilers at once (4)")
     a = p.parse_args(argv)
     forms = defaultdict(list)
-    for place, name, _, before, own in common.blocks(a.file.read_text(encoding="utf-8")):
+    for place, name, _, before, own in common.blocks(common.read_source(a.file)):
         place = common.where(place, a.module)
         short = variants.shorten(before + CUT + own, place, name)
         forms[place, name].append(tuple(short.split(CUT)))

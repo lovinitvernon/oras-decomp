@@ -33,7 +33,7 @@ def check(files, jobs=4):
     sets, by_flags, out = common.flag_sets(), defaultdict(list), []
     for path in files:
         items = defaultdict(list)
-        for m in common.blocks(Path(path).read_text(encoding="utf-8")):
+        for m in common.blocks(common.read_source(path)):
             items[m[2]].append((m[0], m[1]))
         if not items:
             out.append((path, "-", "error", "no //! line"))
@@ -60,8 +60,9 @@ def main(argv=None):
     if a.one:
         print(json.dumps(check(files, a.jobs)))
         return 0
-    if not files:
-        sys.exit("no such files")
+    missing = [f for f in files if not Path(f).is_file()]
+    if missing or not files:
+        sys.exit("no such file: " + " ".join(missing or a.files))
     bad = total = 0
     listing = common.folder("check") / "files.json"
     for version in versions():

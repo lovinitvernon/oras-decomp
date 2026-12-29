@@ -77,6 +77,8 @@ def main(argv=None):
         print("clang-format is not installed: the files are only cleaned")
         a.format = False
     for path in a.files:
+        if not path.is_file():
+            sys.exit(f"there is no file {path}")
         if "generated" in path.parts:
             sys.exit(f"{path}: the tools write generated/, leave it")
         before = path.read_text(encoding="utf-8")
