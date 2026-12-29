@@ -10525,6 +10525,7 @@ DllKawaigari:0x00037C58,f_DllKawaigari_00037C58,src/DllKawaigari/generated/tiny_
 DllKawaigari:0x00037C70,f_DllKawaigari_00037C70,src/DllKawaigari/generated/tiny_000.cpp,93bc1b83c0cc6433
 DllKawaigari:0x00037C74,f_DllKawaigari_00037C74,src/DllKawaigari/unsorted/f_DllKawaigari_00037C74.cpp,5f0d99a11c1d0d3c
 DllKawaigari:0x00037CC8,f_DllKawaigari_00037CC8,src/DllKawaigari/generated/tiny_000.cpp,4fe94bdc47a1015c
+DllKawaigari:0x00037D64,_ZN4proj6motion11MotionModelD1Ev,src/DllKawaigari/unsorted/f_DllKawaigari_00037D64.cpp,11767a1bea639747
 DllKawaigari:0x00037DE4,f_DllKawaigari_00037DE4,src/DllKawaigari/unsorted/f_DllKawaigari_00037DE4.cpp,9735892423968c2b
 DllKawaigari:0x00037E58,f_DllKawaigari_00037E58,src/DllKawaigari/unsorted/f_DllKawaigari_00037E58.cpp,b75c3df3a26c6dc8
 DllKawaigari:0x00037EAC,f_DllKawaigari_00037EAC,src/DllKawaigari/generated/tiny_000.cpp,52b8c97adf16616e
@@ -20000,6 +20001,7 @@ code.bin:0x003BD3F8,sub_003BD3F8,src/main/pead/PrintStreamSrc/sub_003BD3F8.cpp,1
 0x003BE2A4,sub_003BE2A4,src/main/unsorted/sub_003BE2A4.cpp,d693762bc946a691
 0x003BE334,sub_003BE334,src/main/generated/tiny_003.cpp,5c60287468786719
 0x003BEE58,sub_003BEE58,src/main/generated/tiny_004.cpp,b421716a013dc5ad
+0x003BF140,_ZN4proj6motion11MotionModelD1Ev,src/main/unsorted/sub_003BF140.cpp,b020f51785da84a4
 0x003BF4E4,sub_003BF4E4,src/main/generated/tiny_003.cpp,cd516f713a2ad9df
 0x003BF4F8,4proj6motion13MotionReplaceD0Ev,src/main/unsorted/RttiStructors.cpp,70680a0ed794634a
 0x003BF734,sub_003BF734,src/main/generated/tiny_003.cpp,05bd7b68c2911726
