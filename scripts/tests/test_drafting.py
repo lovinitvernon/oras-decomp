@@ -239,6 +239,11 @@ class Commands(unittest.TestCase):
         self.assertEqual(len(template), 6)
         self.assertIn("f_DllField_00001048(door, on); door->unk_8 = on;", template.fill((2, 1)))
 
+    def test_or_in_every_kind_of_choice(self):
+        self.assertEqual(variants.Template("{{x = a OR b;; y = 2}}").fill((0,)), "x = a || b; y = 2;")
+        self.assertEqual(variants.Template("f({{a OR b,, c}})").fill((1,)), "f(c, a || b)")
+        self.assertEqual(variants.Template("{{a OR b||c}}").fill((0,)), "a || b")
+
     def test_nothing_of_one_game_or_one_computer_is_written_into_them(self):
         for path in FOLDER.glob("*.py"):
             text = path.read_text(encoding="utf-8")

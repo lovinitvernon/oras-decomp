@@ -40,6 +40,8 @@ Start every command with `python -I`, from the project's folder. `--help` explai
 
 ## A draft file
 
+The code in this example is invented; it shows only how a draft is written.
+
 ```cpp
 #include "types.h"
 
@@ -69,6 +71,10 @@ at once. Past `--tries` wordings the checker climbs from the best one so far, wh
 - A test or a small calculation in a `static` helper of its own changes which registers are used. armcc puts a helper
   in place when it has one caller, so a helper that several functions of a file share can behave differently from the
   same helper alone: `drafts.py` checks each function alone, `check_files.py` the finished file.
+  **This has a limit.** A helper must do something of its own, or be used by two or more functions. A `static` step
+  that only passes its arguments on, or the whole body moved into one with its parameters in another order, is not an
+  honest match, and `tools/honest.py` does not catch it: leave such a function open
+  ([inlined-calls.md](../../docs/findings/inlined-calls.md)).
 - The order in which locals get their first value; a value read once into a local, or read again each time.
 - An early `return` against an `else`, and which side of an `if` comes first.
 - `u32`, `s32`, `u8` and `bool` for the same value, and `const T&` against a value for a parameter.

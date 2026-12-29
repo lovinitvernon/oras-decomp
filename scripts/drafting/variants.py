@@ -97,10 +97,10 @@ class Template:
             if name is None:           # numbered in the order of _walk: outside before inside
                 name = f"#{len(self._seen)}"
             self._seen.setdefault(name, 1)
-            filled = [self._fill(p) for p in parts]
+            filled = [re.sub(r"\bOR\b", "||", self._fill(p)) for p in parts]
             pick = self._chosen[name]
             if sep == "||":
-                out.append(re.sub(r"\bOR\b", "||", filled[pick]))
+                out.append(filled[pick])
             else:
                 order = list(itertools.permutations(x.strip() for x in filled))[pick]
                 out.append(", ".join(order) if sep == ",," else " ".join(x.rstrip(";") + ";" for x in order))
