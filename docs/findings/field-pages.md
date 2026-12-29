@@ -1,7 +1,7 @@
 # Pages and parts of the field module: how their steps were written
 
 Scope: `DllField` of Alpha Sapphire v1.4; the matches hold in both games (27 Dec 2026). Every name is a guess.
-Sources: `src/DllField/unsorted/Field*Page*.cpp`, `FieldAsk*.cpp`, `FieldStepPlaces.cpp`.
+Sources: `Field*Page*.cpp` (in several folders of `src/DllField/`), `FieldAsk*.cpp`, `FieldStepPlaces.cpp`.
 
 - **Asking for another page.** The request block is cleared with `memset(ask, 0, sizeof(X))` of its exact size
   (0x10 to 0x58, by the kind of page), not by a constructor: the row of zero stores is the compiler's expansion.

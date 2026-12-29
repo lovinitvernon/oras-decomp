@@ -1,7 +1,7 @@
 """Check every function of finished sources, in each version of the game you have.
 
   python -I scripts/drafting/check_files.py build/drafting/drafts/*.cpp
-  python -I scripts/drafting/check_files.py src/DllField/unsorted/FieldRowKinds.cpp --jobs 2
+  python -I scripts/drafting/check_files.py src/DllField/mixed/FieldRowKinds.cpp --jobs 2
 
 The same judge as tools/match.py check, for all `//!` lines of the files at once (with their set=).
 The last line is ALL MATCH only when each one matches in each version whose files are in orig/; anything

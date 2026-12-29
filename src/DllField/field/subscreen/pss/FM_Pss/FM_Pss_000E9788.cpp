@@ -2,7 +2,7 @@
 
 // The copy of the deleting destructor that a second base's vtable uses: `this` is moved back by 224
 // bytes first. The first base's vtable uses DllField:0x000B230C, matched in
-// src/DllField/unsorted/f_DllField_000B230C.cpp.
+// src/DllField/field/subscreen/pss/FM_Pss/f_DllField_000B230C.cpp.
 // field::subscreen::pss::FM_Pss is the game's name; every other name and the fields are guesses.
 
 extern "C" {

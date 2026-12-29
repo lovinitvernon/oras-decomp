@@ -1,6 +1,6 @@
 """Take out of a source what nothing in it uses: helpers, types, prototypes and data declarations.
 
-  python -I scripts/drafting/clean_source.py src/DllField/unsorted/FieldRowKinds.cpp ...
+  python -I scripts/drafting/clean_source.py src/DllField/mixed/FieldRowKinds.cpp ...
   python -I scripts/drafting/clean_source.py --format FILE ...     also lays it out with clang-format
   python -I scripts/drafting/clean_source.py --dry-run FILE ...    only says what it would take out
 

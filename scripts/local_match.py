@@ -35,8 +35,8 @@ ROOT = Path(__file__).resolve().parent.parent
 LOCAL = ROOT / "build" / "local"
 # a getter, a setter with arguments, and a copy through one pointer
 EXAMPLES = ["src/DllBattle/btl/BattleViewSystem/f_DllBattle_0003A448.cpp",
-            "src/DllField/unsorted/f_DllField_0002A8CC.cpp",
-            "src/DllField/unsorted/f_DllField_0008461C.cpp"]
+            "src/DllField/field/EventFieldNutsZyoro/f_DllField_0002A8CC.cpp",
+            "src/DllField/shared/f_DllField_0008461C.cpp"]
 GUESS = "// The class, its fields and their names are guesses: only the offsets are the game's."
 
 RULES = """You write C++ for armcc 4.1 (ARM mode, -O3 -Otime, no RTTI, no exceptions) that compiles to

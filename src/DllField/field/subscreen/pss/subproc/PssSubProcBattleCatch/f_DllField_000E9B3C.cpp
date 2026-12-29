@@ -1,0 +1,77 @@
+// file: src/DllField/field/subscreen/pss/subproc/PssSubProcBattleCatch/f_DllField_000E9B3C.cpp
+#include "types.h"
+
+// Destructors of the PSS sub processes, as the second base calls them. The class names are the game's; the
+// members' names are guesses.
+
+class Unk_Part;
+class t_DllField_00000828 {
+public:
+    ~t_DllField_00000828();
+    u8 pad_0[0x18];
+};
+extern "C" void f_DllField_000708C4(void* owner, Unk_Part** part);
+
+class Unk_IrMenu {
+public:
+    virtual ~Unk_IrMenu();
+};
+
+namespace xy_system { namespace event {
+class SystemEventListener {
+public:
+    virtual ~SystemEventListener() {}
+};
+} }
+namespace netapp { namespace ir {
+class IrConnectListener {
+public:
+    virtual void Vf0();
+    virtual void Vf1();
+    virtual void Vf2();
+    virtual void Vf3();
+    virtual void Vf4();
+};
+} }
+namespace app { namespace pss { namespace pss_ir_menu {
+class PssIrMenuUIListener {
+public:
+    virtual void Vf0();
+};
+} } }
+
+namespace field { namespace subscreen { namespace pss { namespace subproc {
+class PssSubProcBase {
+public:
+    virtual ~PssSubProcBase() {
+        Release();
+    }
+    void Release() {
+        if (unk_20 != 0) {
+            f_DllField_000708C4(this, &unk_20);
+        }
+    }
+    virtual void Vf2();
+    virtual void Vf3();
+    virtual void Vf4();
+    virtual void Vf5();
+    u32 unk_4;
+    t_DllField_00000828 unk_8;
+    Unk_Part* unk_20;
+    u8 pad_24[0x14];
+};
+class PssSubProcMatchingLib {
+public:
+    virtual ~PssSubProcMatchingLib() {}
+    u8 pad_4[0x14];
+};
+} } } }
+//! DllField:0x000E9B3C _ZThn56_N5field9subscreen3pss7subproc21PssSubProcBattleCatchD0Ev set=fpreg
+namespace field { namespace subscreen { namespace pss { namespace subproc {
+class PssSubProcBattleCatch : public PssSubProcBase, public PssSubProcMatchingLib {
+public:
+    virtual ~PssSubProcBattleCatch();
+};
+PssSubProcBattleCatch::~PssSubProcBattleCatch() {
+}
+} } } }
