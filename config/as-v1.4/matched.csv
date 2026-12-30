@@ -414,6 +414,7 @@ DllBattle:0x00029A98,f_DllBattle_00029A98,src/DllBattle/btl/BtlvParticle/f_DllBa
 DllBattle:0x00029AAC,_ZN3btl12BtlvParticleD0Ev,src/DllBattle/btl/BtlvParticle/f_DllBattle_00029AAC.cpp,bca7926538a561a7
 DllBattle:0x00029B3C,_ZN3btl12BtlvParticleD2Ev,src/DllBattle/shared/PictureEnds.cpp,24a710f0afeef244
 DllBattle:0x00029DEC,f_DllBattle_00029DEC,src/DllBattle/btl/BtlvUiMsgWin/f_DllBattle_00029DEC.cpp,b06cd5662c797d98
+DllBattle:0x00029E74,f_DllBattle_00029E74,src/DllBattle/unsorted/f_DllBattle_00029E74.cpp,86e02a5c4a9fb13f
 DllBattle:0x0002A18C,f_DllBattle_0002A18C,src/DllBattle/btl/view/upper/BattleWindows.cpp,82335f03f3c6f555
 DllBattle:0x0002A208,_ZN3btl12BtlvUiMsgWin3vf4Ev,src/DllBattle/btl/BtlvUiMsgWin/f_DllBattle_0002A208.cpp,f91ed6172dd6e3ab
 DllBattle:0x0002A418,f_DllBattle_0002A418,src/DllBattle/btl/BtlvUiMsgWin/f_DllBattle_0002A418.cpp,6916844f58894e8b
