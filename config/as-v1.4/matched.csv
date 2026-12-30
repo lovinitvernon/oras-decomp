@@ -37,6 +37,7 @@ DllBag:0x000066EC,f_DllBag_000066EC,src/DllBag/unsorted/SwitchForms.cpp,2e5b3ca7
 DllBag:0x00006C1C,f_DllBag_00006C1C,src/DllBag/unsorted/f_DllBag_00006C1C.cpp,700e96ce2a500b17
 DllBag:0x00006F18,f_DllBag_00006F18,src/DllBag/unsorted/f_DllBag_00006F18.cpp,0dc168934cb0134c
 DllBag:0x00006F58,f_DllBag_00006F58,src/DllBag/unsorted/f_DllBag_00006F58.cpp,89b4357aef15b0dc
+DllBag:0x00007098,f_DllBag_00007098,src/DllBag/unsorted/f_DllBag_00007098.cpp,85e77965c4c2bcef
 DllBag:0x000072A8,f_DllBag_000072A8,src/DllBag/unsorted/f_DllBag_000072A8.cpp,3751570a79b42d65
 DllBag:0x000075D0,f_DllBag_000075D0,src/DllBag/unsorted/f_DllBag_000075D0.cpp,3ea868878689883d
 DllBag:0x00008038,f_DllBag_00008038,src/DllBag/unsorted/f_DllBag_00008038.cpp,8dbcfab84ded26ba
@@ -7879,6 +7880,7 @@ DllField:0x000CAE50,f_DllField_000CAE50,src/DllField/field/subscreen/FieldMenu/f
 DllField:0x000CB344,f_DllField_000CB344,src/DllField/generated/tiny_001.cpp,666bca6639bfa85e
 DllField:0x000CB364,f_DllField_000CB364,src/DllField/field/subscreen/FieldMenu/f_DllField_000CB364.cpp,119894db1a18ff20
 DllField:0x000CB36C,f_DllField_000CB36C,src/DllField/mixed/FieldKeyWaits.cpp,1093f7fa639fe50b
+DllField:0x000CB44C,f_DllField_000CB44C,src/DllField/unsorted/f_DllField_000CB44C.cpp,8a9dd0abaeeb2af7
 DllField:0x000CB69C,f_DllField_000CB69C,src/DllField/field/subscreen/FieldMenu/f_DllField_000CB69C.cpp,fd00f2b338358d94
 DllField:0x000CBD64,f_DllField_000CBD64,src/DllField/field/subscreen/FieldMenu/f_DllField_000CBD64.cpp,c88d41a240a32c7e
 DllField:0x000CBFC0,f_DllField_000CBFC0,src/DllField/field/subscreen/FieldMenu/f_DllField_000CBFC0.cpp,bd4df1ed355cc7c8
@@ -14422,6 +14424,7 @@ DllUSGymFlight:0x00001930,f_DllUSGymFlight_00001930,src/DllUSGymFlight/unsorted/
 DllUSGymFlight:0x00001B30,f_DllUSGymFlight_00001B30,src/DllUSGymFlight/generated/tiny_000.cpp,2e60d88805cbb0d5
 DllUSGymFlight:0x00002388,_ZN5field28FieldUniqueSequenceGymFlightD0Ev,src/DllUSGymFlight/field/FieldUniqueSequenceGymFlight_dtor.cpp,ed0c1c6628d32f99
 DllUSGymFlight:0x000023A8,_ZN5field28FieldUniqueSequenceGymFlightD1Ev,src/DllUSGymFlight/field/FieldUniqueSequenceGymFlight.cpp,3a2b3922fb3570ce
+DllUSGymFlight:0x000023C4,__sti__,src/DllUSGymFlight/unsorted/f_DllUSGymFlight_000023C4.cpp,91cc08369c30ce8e
 DllUSGymFlight:0x000025D0,f_DllUSGymFlight_000025D0,src/DllUSGymFlight/nn/ro/ModuleControl.cpp,646c9b59b5e11ef9
 DllUSGymWater:0x00000418,f_DllUSGymWater_00000418,src/DllUSGymWater/field/EventIceFloorClear/f_DllUSGymWater_00000418.cpp,37d9b6f3ca5cac45
 DllUSGymWater:0x00000420,f_DllUSGymWater_00000420,src/DllUSGymWater/generated/tiny_000.cpp,d7f9cf4cd94e7c56
@@ -14991,6 +14994,7 @@ DllWazaOboe:0x000056B8,f_DllWazaOboe_000056B8,src/DllWazaOboe/unsorted/f_DllWaza
 DllWazaOboe:0x00005700,f_DllWazaOboe_00005700,src/DllWazaOboe/generated/tiny_000.cpp,4d1c2cc9e794d733
 DllWazaOboe:0x00005708,_ZN3app8wazaoboe5UpperD0Ev,src/DllWazaOboe/unsorted/f_DllWazaOboe_00005708.cpp,13de1067328afebe
 DllWazaOboe:0x00005770,_ZN3app8wazaoboe5UpperD1Ev,src/DllWazaOboe/unsorted/f_DllWazaOboe_00005770.cpp,bedc6138efefdf4c
+DllWazaOboe:0x000057D4,f_DllWazaOboe_000057D4,src/DllWazaOboe/unsorted/f_DllWazaOboe_000057D4.cpp,d06a597b8069801c
 DllWazaOboe:0x00005BB4,f_DllWazaOboe_00005BB4,src/DllWazaOboe/unsorted/f_DllWazaOboe_00005BB4.cpp,de059c6b25f2e828
 DllWazaOboe:0x00005BBC,f_DllWazaOboe_00005BBC,src/DllWazaOboe/unsorted/f_DllWazaOboe_00005BBC.cpp,45aec3fc0d370eb9
 DllWazaOboe:0x00005BC4,f_DllWazaOboe_00005BC4,src/DllWazaOboe/unsorted/f_DllWazaOboe_00005BC4.cpp,533cb6d63cc1fd49
