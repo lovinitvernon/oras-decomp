@@ -1478,12 +1478,14 @@ DllBattle:0x0009A8B0,f_DllBattle_0009A8B0,src/DllBattle/btl/app/TargetSelect1vs5
 DllBattle:0x0009AC48,f_DllBattle_0009AC48,src/DllBattle/btl/app/TargetSelect1vs5/PanelSteps_0009A824.cpp,a1cc0c2d3c14a945
 DllBattle:0x0009ACB8,f_DllBattle_0009ACB8,src/DllBattle/btl/app/shared/MenuTargets.cpp,20439ba9f6f69f3b
 DllBattle:0x0009B004,f_DllBattle_0009B004,src/DllBattle/btl/app/TargetSelect1vs5/f_DllBattle_0009B004.cpp,524efdc4529eef4e
+DllBattle:0x0009B014,f_DllBattle_0009B014,src/DllBattle/unsorted/f_DllBattle_0009B014.cpp,b801d728fe30e156
 DllBattle:0x0009B57C,f_DllBattle_0009B57C,src/DllBattle/btl/app/TargetSelect2vs2/PanelSteps_0009B57C.cpp,de5cf2767e046442
 DllBattle:0x0009B5E0,f_DllBattle_0009B5E0,src/DllBattle/btl/app/shared/AppViews_00093880.cpp,514721947e715ce3
 DllBattle:0x0009B608,f_DllBattle_0009B608,src/DllBattle/btl/app/TargetSelect2vs2/PanelSteps_0009B57C.cpp,ef87cdd45d1bb95e
 DllBattle:0x0009BA04,f_DllBattle_0009BA04,src/DllBattle/btl/app/TargetSelect2vs2/PanelSteps_0009B57C.cpp,2d08f0288f934d5b
 DllBattle:0x0009BA74,f_DllBattle_0009BA74,src/DllBattle/btl/app/shared/MenuTargets.cpp,cbac248d88feebf1
 DllBattle:0x0009BDE4,f_DllBattle_0009BDE4,src/DllBattle/btl/app/TargetSelect2vs2/f_DllBattle_0009BDE4.cpp,238e08fb325a2ba8
+DllBattle:0x0009BDF4,f_DllBattle_0009BDF4,src/DllBattle/unsorted/f_DllBattle_0009BDF4.cpp,b3a62d2d04f92f96
 DllBattle:0x0009C9A0,f_DllBattle_0009C9A0,src/DllBattle/btl/app/TargetSelect3vs3/PanelSteps_0009C9A0.cpp,eb9c16134e5202d6
 DllBattle:0x0009CA04,f_DllBattle_0009CA04,src/DllBattle/btl/app/shared/AppViews_00093880.cpp,c31359e16cc7cdce
 DllBattle:0x0009CA2C,f_DllBattle_0009CA2C,src/DllBattle/btl/app/TargetSelect3vs3/PanelSteps_0009C9A0.cpp,ceb0fad833229ff5
