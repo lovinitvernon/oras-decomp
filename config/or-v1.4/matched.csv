@@ -1478,12 +1478,14 @@ DllBattle:0x0009A8B0,f_DllBattle_0009A8B0,src/DllBattle/btl/app/TargetSelect1vs5
 DllBattle:0x0009AC48,f_DllBattle_0009AC48,src/DllBattle/btl/app/TargetSelect1vs5/PanelSteps_0009A824.cpp,d50ce434591d574d
 DllBattle:0x0009ACB8,f_DllBattle_0009ACB8,src/DllBattle/btl/app/shared/MenuTargets.cpp,9627a76189b6cfc4
 DllBattle:0x0009B004,f_DllBattle_0009B004,src/DllBattle/btl/app/TargetSelect1vs5/f_DllBattle_0009B004.cpp,3ad86d3a67638b2f
+DllBattle:0x0009B014,f_DllBattle_0009B014,src/DllBattle/unsorted/f_DllBattle_0009B014.cpp,f1ae4bbe7df899fb
 DllBattle:0x0009B57C,f_DllBattle_0009B57C,src/DllBattle/btl/app/TargetSelect2vs2/PanelSteps_0009B57C.cpp,d6dac62e8187c066
 DllBattle:0x0009B5E0,f_DllBattle_0009B5E0,src/DllBattle/btl/app/shared/AppViews_00093880.cpp,661dd1713c3a981d
 DllBattle:0x0009B608,f_DllBattle_0009B608,src/DllBattle/btl/app/TargetSelect2vs2/PanelSteps_0009B57C.cpp,e1297275e0d12873
 DllBattle:0x0009BA04,f_DllBattle_0009BA04,src/DllBattle/btl/app/TargetSelect2vs2/PanelSteps_0009B57C.cpp,cda35bcb83c7fce0
 DllBattle:0x0009BA74,f_DllBattle_0009BA74,src/DllBattle/btl/app/shared/MenuTargets.cpp,a7a64de8d0420b6b
 DllBattle:0x0009BDE4,f_DllBattle_0009BDE4,src/DllBattle/btl/app/TargetSelect2vs2/f_DllBattle_0009BDE4.cpp,0eb263373fe4b9e6
+DllBattle:0x0009BDF4,f_DllBattle_0009BDF4,src/DllBattle/unsorted/f_DllBattle_0009BDF4.cpp,15ae4a4b42ed9462
 DllBattle:0x0009C9A0,f_DllBattle_0009C9A0,src/DllBattle/btl/app/TargetSelect3vs3/PanelSteps_0009C9A0.cpp,2fd115f855d71ef8
 DllBattle:0x0009CA04,f_DllBattle_0009CA04,src/DllBattle/btl/app/shared/AppViews_00093880.cpp,33fd9ebbeb3393d9
 DllBattle:0x0009CA2C,f_DllBattle_0009CA2C,src/DllBattle/btl/app/TargetSelect3vs3/PanelSteps_0009C9A0.cpp,e246ffac34037e6d
@@ -14840,6 +14842,7 @@ DllVSDemo:0x000004C8,f_DllVSDemo_000004C8,src/DllVSDemo/generated/tiny_000.cpp,d
 DllVSDemo:0x000007F4,f_DllVSDemo_000007F4,src/DllVSDemo/unsorted/SwitchTables.cpp,febe4bd27bbd8bf8
 DllVSDemo:0x0000097C,_ZN3app7vs_demo10MainSystemD0Ev,src/DllVSDemo/unsorted/f_DllVSDemo_0000097C.cpp,b5e1b3b1ba618f72
 DllVSDemo:0x00000A14,_ZN3app7vs_demo10MainSystemD1Ev,src/DllVSDemo/unsorted/f_DllVSDemo_00000A14.cpp,14ed161a8ccb5706
+DllVSDemo:0x00000AA8,f_DllVSDemo_00000AA8,src/DllVSDemo/unsorted/f_DllVSDemo_00000AA8.cpp,f42251ad00ebc189
 DllVSDemo:0x00000D8C,f_DllVSDemo_00000D8C,src/DllVSDemo/unsorted/f_DllVSDemo_00000D8C.cpp,25346b9f4ca2951f
 DllVSDemo:0x00000DD4,f_DllVSDemo_00000DD4,src/DllVSDemo/unsorted/f_DllVSDemo_00000DD4.cpp,8d16bb3205c10328
 DllVSDemo:0x00000E28,f_DllVSDemo_00000E28,src/DllVSDemo/unsorted/f_DllVSDemo_00000E28.cpp,701c2c65a1cb34a1
@@ -14857,6 +14860,7 @@ DllVSDemo:0x00001B5C,f_DllVSDemo_00001B5C,src/DllVSDemo/app/vs_demo/PokemonListV
 DllVSDemo:0x00001B64,f_DllVSDemo_00001B64,src/DllVSDemo/generated/tiny_000.cpp,f661aa8a1a08fccb
 DllVSDemo:0x00001EAC,_ZN3app7vs_demo15PokemonListViewD0Ev,src/DllVSDemo/unsorted/f_DllVSDemo_00001EAC.cpp,c95c94813e96f644
 DllVSDemo:0x00001EEC,_ZN3app7vs_demo15PokemonListViewD1Ev,src/DllVSDemo/unsorted/f_DllVSDemo_00001EEC.cpp,fcab2714ecc832c5
+DllVSDemo:0x00001F28,f_DllVSDemo_00001F28,src/DllVSDemo/unsorted/f_DllVSDemo_00001F28.cpp,5df320a84ac816da
 DllVSDemo:0x0000220C,f_DllVSDemo_0000220C,src/DllVSDemo/unsorted/f_DllVSDemo_0000220C.cpp,0d24cbeb49c53a80
 DllVSDemo:0x00002254,f_DllVSDemo_00002254,src/DllVSDemo/unsorted/f_DllVSDemo_00002254.cpp,c32322867ad8fd62
 DllVSDemo:0x000022A8,f_DllVSDemo_000022A8,src/DllVSDemo/unsorted/f_DllVSDemo_000022A8.cpp,55d171bbceccd091
