@@ -18648,6 +18648,7 @@ code.bin:0x0030F58C,sub_0030F58C,src/main/unsorted/sub_0030F58C.cpp,6a169d0ed3a5
 0x003152F8,sub_003152F8,src/main/unsorted/sub_003152F8.cpp,14d4d471f7899618
 0x003153BC,sub_003153BC,src/main/unsorted/sub_003153BC.cpp,4e8515afb2ff7ffc
 0x00315E2C,sub_00315E2C,src/main/unsorted/sub_00315E2C.cpp,636e22c184115622
+0x00315FA4,sub_00315FA4,src/main/unsorted/sub_00315FA4.cpp,cc305893a3213a3d
 0x00316C9C,sub_00316C9C,src/main/unsorted/sub_00316C9C.cpp,760cdbac1d4514df
 0x00316E28,sub_00316E28,src/main/generated/tiny_002.cpp,bb25bfe08256a358
 0x0031CD38,sub_0031CD38,src/main/generated/tiny_002.cpp,f466d8dbac959fa3
@@ -19603,8 +19604,10 @@ code.bin:0x0038001C,sub_0038001C,src/main/unsorted/sub_0038001C.cpp,704cfd730b9b
 0x00380DC8,sub_00380DC8,src/main/generated/tiny_002.cpp,68a8ec887e9b3426
 0x00380DCC,sub_00380DCC,src/main/generated/tiny_002.cpp,3c28e7dfca45473a
 0x00381CF4,_ZN3gfl3grp3g3d10H3dResBase19ReleaseMaterialAnimEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,478d761c7ce6459c
+0x00381DBC,_ZN3gfl3grp3g3d18H3dResMaterialAnimD0Ev,src/main/unsorted/sub_00381DBC.cpp,018c9399bd1ec006
 0x00381F34,_ZN3gfl3grp3g3d10H3dResBase17ResetSkeletalAnimEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,f828bed3bde5abf4
 0x00381F48,_ZN3gfl3grp3g3d18H3dResSkeletalAnimC2Ev,src/main/gfl/grp/g3d/H3dResSkeletalAnim_Constructor.cpp,1848c0700cb7b5b0
+0x00381F6C,_ZN3gfl3grp3g3d18H3dResSkeletalAnimD0Ev,src/main/unsorted/sub_00381F6C.cpp,66fcdc09a55724cd
 0x003821DC,_ZN3gfl3grp3g3d16PostEffectConfig5ResetEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,75304595cb93c3b6
 0x00382704,_ZN12Unk_SettingsC1Ev,src/main/unsorted/Unk_Settings.cpp,486e3297d217d2f7
 0x00382BBC,_ZN3gfl3grp3g3d10H3dResBase19ResetVisibilityAnimEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,0c22304b55c6fe9a
@@ -19754,6 +19757,8 @@ code.bin:0x003969A8,sub_003969A8,src/main/unsorted/sub_003969A8.cpp,192af51d6027
 0x00399920,sub_00399920,src/main/unsorted/sub_00399920.cpp,0d01b78981c8ac26
 0x0039994C,sub_0039994C,src/main/unsorted/sub_0039994C.cpp,a30a93914159caa5
 0x00399980,sub_00399980,src/main/unsorted/sub_00399980.cpp,0cdf15d14ca2d7ad
+0x00399A00,sub_00399A00,src/main/unsorted/sub_00399A00.cpp,e3491558fa57f0ef
+0x00399A38,_ZN3gfl3grp3g3d8H3dModel23GetJointMatrix_00399A38Ei,src/main/unsorted/sub_00399A38.cpp,dada2db75dee1a7d
 0x00399A70,sub_00399A70,src/main/unsorted/sub_00399A70.cpp,8cb3eb9a52279ee9
 0x00399A94,sub_00399A94,src/main/unsorted/sub_00399A94.cpp,6e0c7a5ab857dce4
 0x00399B88,_ZNK3gfl3grp3g3d8H3dModel18GetTevCombineAlphaEjj,src/main/gfl/grp/g3d/H3dModel.cpp,8ec3a558e2be0afd
@@ -19903,6 +19908,7 @@ code.bin:0x003A7FE8,sub_003A7FE8,src/main/unsorted/sub_003A7FE8.cpp,d6ebebb395a8
 0x003A959C,sub_003A959C,src/main/generated/tiny_003.cpp,77a6cf183781a92e
 0x003A9A50,sub_003A9A50,src/main/generated/tiny_003.cpp,8be93ca8d40b73a6
 0x003A9A60,sub_003A9A60,src/main/generated/tiny_003.cpp,806bac248204740b
+0x003A9AAC,sub_003A9AAC,src/main/unsorted/sub_003A9AAC.cpp,2ad77a34a4d6071a
 0x003A9AD0,sub_003A9AD0,src/main/generated/tiny_003.cpp,17faf60614b6d2c7
 0x003A9B24,sub_003A9B24,src/main/unsorted/sub_003A9B24.cpp,48db65bf08697aaf
 0x003A9B54,sub_003A9B54,src/main/generated/tiny_003.cpp,6b3e0437fef81828
@@ -19922,7 +19928,9 @@ code.bin:0x003A9F70,sub_003A9F70,src/main/unsorted/sub_003A9F70.cpp,f95f2f3b1ff0
 0x003A9F78,sub_003A9F78,src/main/generated/tiny_003.cpp,b75f711eba559ae1
 code.bin:0x003A9F7C,sub_003A9F7C,src/main/gfl/heap/GflHeapBase/sub_003A9F7C.cpp,14e74158d960cd71
 0x003A9F84,sub_003A9F84,src/main/generated/tiny_003.cpp,8ba4303d2c7630c8
+0x003A9F88,sub_003A9F88,src/main/unsorted/sub_003A9F88.cpp,6d0920994e95e2bd
 code.bin:0x003A9FB0,sub_003A9FB0,src/main/gfl/heap/GflHeapBase/sub_003A9FB0.cpp,7131e14421a8c00d
+0x003A9FB8,sub_003A9FB8,src/main/unsorted/sub_003A9FB8.cpp,036c510f5ed03f61
 code.bin:0x003A9FE0,sub_003A9FE0,src/main/gfl/heap/GflHeapBase/sub_003A9FE0.cpp,b9b073c0b26f82a1
 code.bin:0x003A9FE8,sub_003A9FE8,src/main/gfl/heap/GflHeapBase/sub_003A9FE8.cpp,f3c7154e9f05abf0
 code.bin:0x003A9FF0,sub_003A9FF0,src/main/gfl/heap/GflHeapBase/sub_003A9FF0.cpp,a2fdf81427c616d2
@@ -19947,13 +19955,16 @@ code.bin:0x003AA088,Unk_main_vtable_005DE60CD0Ev,src/main/unsorted/Structors.cpp
 0x003AA0EC,sub_003AA0EC,src/main/unsorted/sub_003AA0EC.cpp,f5c708b89bdff5eb
 0x003AA10C,sub_003AA10C,src/main/generated/tiny_003.cpp,8ffdf3c1095d53e4
 0x003AA11C,sub_003AA11C,src/main/generated/tiny_003.cpp,73f2fec5899e4259
+0x003AA12C,sub_003AA12C,src/main/unsorted/sub_003AA12C.cpp,86dbb660151709b1
 0x003AA13C,sub_003AA13C,src/main/generated/tiny_003.cpp,ea71bd34d0f9f551
 0x003AA14C,sub_003AA14C,src/main/generated/tiny_003.cpp,888f56f3ffdb3348
 0x003AA15C,sub_003AA15C,src/main/generated/tiny_003.cpp,7f4e6266ece9756a
 0x003AA160,sub_003AA160,src/main/generated/tiny_003.cpp,a0d7721b0accb8b9
 0x003AA170,sub_003AA170,src/main/generated/tiny_003.cpp,47029ac9c3a6c6b4
 0x003AA180,sub_003AA180,src/main/generated/tiny_003.cpp,1694179caeccfd65
+0x003AA190,sub_003AA190,src/main/unsorted/sub_003AA190.cpp,9b894d481d5c65d3
 0x003AA1A0,sub_003AA1A0,src/main/generated/tiny_003.cpp,3bc9bc725ca44d82
+0x003AA1B0,_ZN3gfl4heap16GflHeapBaseLower10FreeMemoryEPv,src/main/unsorted/sub_003AA1B0.cpp,72c2fd990b405075
 0x003AA1C0,sub_003AA1C0,src/main/generated/tiny_003.cpp,89988e518b8a27b8
 0x003AA1D0,_ZN3gfl4heap16GflHeapBaseLowerD0Ev,src/main/unsorted/sub_003AA1D0.cpp,0d89a80ed3c9c274
 0x003AA1E8,_ZN3gfl4heap16GflHeapBaseLowerD1Ev,src/main/unsorted/sub_003AA1E8.cpp,853347bdb348d0f4
@@ -20005,6 +20016,7 @@ code.bin:0x003B03FC,sub_003B03FC,src/main/unsorted/sub_003B03FC.cpp,eae7bd21de6b
 0x003B058C,_ZN3gfl7imagedb15ImageDBAccessorD1Ev,src/main/unsorted/sub_003B058C.cpp,47d6418751a415ee
 0x003B0788,sub_003B0788,src/main/generated/tiny_003.cpp,9fb207c0ea1eb755
 code.bin:0x003B07AC,Unk_main_vtable_005DE7ECC2Ev,src/main/unsorted/Structors.cpp,953ff02207505b73
+0x003B07FC,_ZN3gfl7imagedb15ImageDBSearcherD2Ev,src/main/unsorted/sub_003B07FC.cpp,dbfcef40f2e3a1fc
 0x003B0830,sub_003B0830,src/main/unsorted/sub_003B0830.cpp,78d52a49a3bad655
 0x003B0948,sub_003B0948,src/main/generated/tiny_003.cpp,2438415edc001f8e
 0x003B0980,_ZN3pml8personal12PersonalDataD0Ev,src/main/unsorted/sub_003B0980.cpp,5c13836edc9a8b01
@@ -23445,10 +23457,12 @@ code.bin:0x004CA904,sub_004CA904,src/main/gfl/grp/g3d/SortingMaterialIdGenerator
 0x004CAA1C,sub_004CAA1C,src/main/unsorted/sub_004CAA1C.cpp,812be22c97378735
 0x004CAA3C,sub_004CAA3C,src/main/unsorted/sub_004CAA3C.cpp,e75deb3250fe0f89
 0x004CAA94,sub_004CAA94,src/main/unsorted/sub_004CAA94.cpp,545123c45cdf71ed
+0x004CAAEC,sub_004CAAEC,src/main/unsorted/sub_004CAAEC.cpp,54d140ec71c089a1
 0x004CAB14,sub_004CAB14,src/main/unsorted/sub_004CAB14.cpp,655f23b560fa15d1
 0x004CAB34,sub_004CAB34,src/main/unsorted/sub_004CAB34.cpp,ecc7bef8e20f53e2
 0x004CABB4,sub_004CABB4,src/main/unsorted/sub_004CABB4.cpp,04c6de9162a8f55d
 0x004CABFC,sub_004CABFC,src/main/unsorted/sub_004CABFC.cpp,8a3e5265f7291dfd
+0x004CAC1C,sub_004CAC1C,src/main/unsorted/sub_004CAC1C.cpp,da102aa84e509d9e
 code.bin:0x004CAC44,sub_004CAC44,src/main/gfl/grp/g3d/Light/sub_004CAC44.cpp,86234671e0764aa3
 code.bin:0x004CAC4C,sub_004CAC4C,src/main/gfl/grp/g3d/Light/sub_004CAC4C.cpp,bf6f3af06bc97ef7
 0x004CAEE0,sub_004CAEE0,src/main/unsorted/sub_004CAEE0.cpp,a6df5e8ef1d25238
@@ -23477,6 +23491,7 @@ code.bin:0x004CB9DC,sub_004CB9DC,src/main/gfl/grp/g3d/Camera/sub_004CB9DC.cpp,50
 0x004CCA8C,sub_004CCA8C,src/main/unsorted/sub_004CCA8C.cpp,ad144e9d9309ca14
 code.bin:0x004CCD4C,sub_004CCD4C,src/main/gfl/grp/g3d/H3dModel/sub_004CCD4C.cpp,3e76c018171ee2bb
 0x004CCD54,sub_004CCD54,src/main/generated/tiny_005.cpp,0073033294bb52db
+0x004CCD64,sub_004CCD64,src/main/unsorted/sub_004CCD64.cpp,fc632464e0ca5e8d
 0x004CCD84,sub_004CCD84,src/main/generated/tiny_005.cpp,74587534109076fe
 code.bin:0x004CCD90,sub_004CCD90,src/main/gfl/grp/g3d/H3dModel/sub_004CCD90.cpp,6c6664abbf873232
 0x004CCF50,sub_004CCF50,src/main/unsorted/sub_004CCF50.cpp,c6e61f82265ad72d
@@ -23511,6 +23526,7 @@ code.bin:0x004CCD90,sub_004CCD90,src/main/gfl/grp/g3d/H3dModel/sub_004CCD90.cpp,
 0x004CDAF4,sub_004CDAF4,src/main/unsorted/sub_004CDAF4.cpp,8fb962fde156872e
 0x004CDB10,sub_004CDB10,src/main/unsorted/sub_004CDB10.cpp,e447246e720722b3
 0x004CDB3C,sub_004CDB3C,src/main/unsorted/sub_004CDB3C.cpp,b5737d3c448333fd
+0x004CDC4C,_ZN3gfl3grp3g3d8H3dModel23GetJointMatrix_004CDC4CEi,src/main/unsorted/sub_004CDC4C.cpp,59c4f60d8f4b6c9b
 0x004CDD5C,sub_004CDD5C,src/main/unsorted/sub_004CDD5C.cpp,4fee64e01ca00285
 0x004CDDBC,sub_004CDDBC,src/main/unsorted/sub_004CDDBC.cpp,8756196bbccb4605
 0x004CDE1C,sub_004CDE1C,src/main/unsorted/sub_004CDE1C.cpp,80b67b4611abf102
