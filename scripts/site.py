@@ -3,6 +3,7 @@
 Run from the repository root: python -I scripts/site.py --repository owner/repo
 """
 import argparse
+import csv
 from datetime import datetime, timezone
 import hashlib
 from html import escape
@@ -19,6 +20,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import credits
+import names
 import report
 
 ROOT = report.ROOT
@@ -636,6 +638,48 @@ def snapshot(server, timeout=15):
         return None
 
 
+def readable(symbol):
+    """the C++ name in a plain mangled symbol (`_ZN3btl3app5YesNoD0Ev` is btl::app::YesNo::~YesNo), or
+    None: placeholders, templates and operators stay an address on the page."""
+    nested = symbol.startswith("_ZN")
+    rest, parts = symbol[3 if nested else 2:].lstrip("K"), []
+    if not symbol.startswith("_Z"):
+        return symbol if names.NAME.fullmatch(symbol) and not names.PLACEHOLDER.fullmatch(symbol) and "Unk_" not in symbol else None
+    while m := re.match(r"[1-9][0-9]*", rest):
+        size = int(m[0])
+        parts.append(rest[m.end():m.end() + size])
+        rest = rest[m.end() + size:]
+        if not nested:
+            break
+    end = re.match(r"([CD])[0-3]E", rest) if nested else None
+    if end and parts:
+        parts.append(("~" if end[1] == "D" else "") + parts[-1])
+    elif nested and not rest.startswith("E"):
+        return None
+    elif rest.startswith("I"):
+        return None
+    name = "::".join(parts)
+    made_up = any(names.PLACEHOLDER.fullmatch(p.lstrip("~")) or "Unk_" in p for p in parts)
+    return name if names.NAME.fullmatch(name) and not made_up else None
+
+
+def function_names(config=None):
+    """names.json: {"proven": {place: name}, "guess": {...}} from config/as-v1.4's names.csv; a matched
+    function without a line there has the name its source gives it, as a guess."""
+    config = config or ROOT / "config" / report.VERSION
+    out = {status: {} for status in names.STATUSES}
+    listed = names.load(config / "names.csv")
+    for at, row in listed.items():
+        out[row["status"]][names.spell(*at)] = row["name"]
+    with open(config / "matched.csv", encoding="utf-8", newline="") as f:
+        for row in csv.DictReader(f):
+            at = names.place(row["where"])
+            name = readable(row["symbol"]) if at and at not in listed else None
+            if name:
+                out["guess"][names.spell(*at)] = name
+    return out
+
+
 def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
 
@@ -688,6 +732,7 @@ def main():
     stats = snapshot(args.server)
     if stats:
         (out / "stats.json").write_text(json.dumps(stats) + "\n", encoding="utf-8")
+    (out / "names.json").write_text(json.dumps(function_names(), separators=(",", ":")) + "\n", encoding="utf-8")
     credit = credits.credits(ROOT)
     if credit is None:
         print("credits skipped: this clone has no whole history", file=sys.stderr)
