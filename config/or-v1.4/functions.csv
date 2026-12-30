@@ -16359,7 +16359,8 @@ code.bin,003E8C5C,003E8C60,4,arm,-,,field::EventBattleReturn,5,vf5,game,003E8C58
 code.bin,003E8C60,003E8C6C,12,arm,-,,field::EventBattleReturn,3,vf3,game,003E8C5C,moved
 code.bin,003E8C6C,003E9318,1708,arm,-,,field::EventBattleReturn,4,vf4,game,003E8C68,moved
 code.bin,003E9318,003E9328,16,arm,-,,field::EventBattleReturn,1,vf1,game,003E9314,moved
-code.bin,003E9328,003E9338,16,arm,-,,field::EventBattleReturn,0,vf0,game,003E9324,moved
+code.bin,003E9328,003E932C,4,arm,-,,field::EventBattleReturn,0,vf0,game,003E9324,moved
+code.bin,003E932C,003E9338,12,arm,-,,,,,game?,003E9328,moved
 code.bin,003E9338,003E9340,8,arm,-,,field::EventOozorawotobu,2,vf2,game,003E9334,moved
 code.bin,003E9340,003E9344,4,arm,-,,field::EventOozorawotobu,5,vf5,game,003E933C,moved
 code.bin,003E9344,003E9348,4,arm,-,,field::EventOozorawotobu,3,vf3,game,003E9340,moved
@@ -27075,7 +27076,8 @@ DllBattle,0002A420,0002A424,4,arm,-,,btl::BtlvUiMsgWin,1,vf1,game,0002A420,same
 DllBattle,0002A424,0002A428,4,arm,-,,btl::BtlvUiMsgWin,0,vf0,game,0002A424,same
 DllBattle,0002A428,0002A554,300,arm,-,,btl::BtlvUiTokWin,2,vf2,game,0002A428,same
 DllBattle,0002A554,0002A560,12,arm,-,,btl::BtlvUiTokWin,3,vf3,game,0002A554,same
-DllBattle,0002A560,0002A6A0,320,arm,-,,btl::BtlvUiTokWin,4,vf4,game,0002A560,same
+DllBattle,0002A560,0002A564,4,arm,-,,btl::BtlvUiTokWin,4,vf4,game,0002A560,same
+DllBattle,0002A564,0002A6A0,316,arm,-,,,,,game?,0002A564,same
 DllBattle,0002A6A0,0002A6A8,8,arm,-,,btl::BtlvUiTokWin,5,vf5,game,0002A6A0,same
 DllBattle,0002A6A8,0002A6AC,4,arm,-,,btl::BtlvUiTokWin,1,vf1,game,0002A6A8,same
 DllBattle,0002A6AC,0002A6B0,4,arm,-,,btl::BtlvUiTokWin,0,vf0,game,0002A6AC,same
@@ -30900,7 +30902,7 @@ DllBattle,000D7CFC,000D7D04,8,arm,-,,,,shared,game?,000D7CFC,same
 DllBattle,000D7D04,000D7D0C,8,arm,-,,,,shared,game?,000D7D04,same
 DllBattle,000D7D0C,000D7D14,8,arm,-,,N3gfl4math9TransBaseIfEE,6,vf6,game,000D7D0C,same
 DllBattle,000D7D14,000D7D1C,8,arm,-,,N3gfl4math9TransBaseIfEE,5,vf5,game,000D7D14,same
-DllBattle,000D7D1C,000D7D20,4,arm,-,,N3gfl4math9TransBaseIfEE,4,vf4,game,000D7D1C,same
+DllBattle,000D7D1C,000D7D24,8,arm,-,,N3gfl4math9TransBaseIfEE,4,vf4,game,000D7D1C,same
 DllBattleHouseConnect,00000300,00000304,4,arm,-,,gfl::proc::BaseProcess,4,vf4,game,00000300,same
 DllBattleHouseConnect,00000304,0000033C,56,arm,-,,gfl::proc::BaseProcess,1,~BaseProcess,game,00000304,same
 DllBattleHouseConnect,0000033C,00000370,52,arm,-,,gfl::proc::BaseProcess,0,~BaseProcess,game,0000033C,same
@@ -33625,7 +33627,8 @@ DllField,0000D8EC,0000D920,52,arm,-,,,,,game?,0000D8EC,same
 DllField,0000D920,0000D99C,124,arm,-,,,,,game?,0000D920,same
 DllField,0000D99C,0000D9D4,56,arm,-,,app::pss::pss_top_list::Proc,5,vf5,game,0000D99C,same
 DllField,0000D9D4,0000D9F4,32,arm,-,,app::pss::pss_top_list::Proc,4,vf4,game,0000D9D4,same
-DllField,0000D9F4,0000DA88,148,arm,-,,app::pss::pss_top_list::Proc,2,vf2,game,0000D9F4,same
+DllField,0000D9F4,0000D9FC,8,arm,-,,app::pss::pss_top_list::Proc,2,vf2,game,0000D9F4,same
+DllField,0000D9FC,0000DA88,140,arm,-,,,,,game?,0000D9FC,same
 DllField,0000DA88,0000DB34,172,arm,-,,,,,game?,0000DA88,same
 DllField,0000DB34,0000DB6C,56,arm,-,,app::pss::pss_top_list::Proc,1,vf1,game,0000DB34,same
 DllField,0000DB6C,0000DBA0,52,arm,-,,app::pss::pss_top_list::Proc,0,vf0,game,0000DB6C,same
@@ -39065,7 +39068,7 @@ DllField,000F0430,000F0438,8,arm,-,,N5field6mmodel19ActionCmdAnalogJumpILNS0_4Ac
 DllField,000F0438,000F0440,8,arm,-,,N5field6mmodel19ActionCmdAnalogMoveILNS0_4AcmdE67ELNS0_10DrawStatusE45EEE,2,vf2,game,000F0438,same
 DllField,000F0440,000F0448,8,arm,-,,N5field6mmodel19ActionCmdAnalogMoveILNS0_4AcmdE71ELNS0_10DrawStatusE48EEE,2,vf2,game,000F0440,same
 DllField,000F0448,000F0450,8,arm,-,,N5field6mmodel19ActionCmdAnalogMoveILNS0_4AcmdE72ELNS0_10DrawStatusE49EEE,2,vf2,game,000F0448,same
-DllField,000F0450,000F0454,4,arm,-,,N5field6mmodel19ActionCmdAnalogMoveILNS0_4AcmdE73ELNS0_10DrawStatusE50EEE,2,vf2,game,000F0450,same
+DllField,000F0450,000F0458,8,arm,-,,N5field6mmodel19ActionCmdAnalogMoveILNS0_4AcmdE73ELNS0_10DrawStatusE50EEE,2,vf2,game,000F0450,same
 DllFieldDebug,00000180,000001AC,44,arm,-,,,,,game?,00000180,same
 DllFieldDebug,000001AC,00000258,172,arm,-,,,,,game?,000001AC,same
 DllFieldDemo,000005D8,000006B0,216,arm,-,,,,,game?,000005D8,same

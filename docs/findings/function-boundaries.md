@@ -352,3 +352,13 @@ Left out:
 
 One split showed that `DllBattle:0x000D0EF8` is the getter that `DllBattle:0x0005B8B0` calls; until then it was taken for
 one the linker had left out. `python tools/tailstarts.py --apply` would add the ones left out again: do not use it as it is.
+
+Five more, reported by helpers and corrected the same day, in both versions:
+
+- Three entries held a second function that other code jumps to: `DllBattle:0x0002A564`, `DllField:0x0000D9FC` and
+  `0x003E9328` (`extra_starts.txt`).
+- `DllBattle:0x000D7D1C` and `DllField:0x000F0450` are the last function of their module and lacked their `bx lr`: the
+  table ended them after one instruction. Nine other modules end the same way and are not corrected yet:
+  `DllBattleMatch:0x0001BF90`, `DllBattleVideoPlayer:0x0000EA24`, `DllGts:0x0001C560`, `DllHologramMail:0x0000DFD0`,
+  `DllPoke3Select:0x000060DC`, `DllPorocCase:0x0000E8C8`, `DllSangoZukan:0x0002B8FC`, `DllTitle:0x0001D5E8` and
+  `DllTrainerCase:0x00003FB8`.
