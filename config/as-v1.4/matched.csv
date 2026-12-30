@@ -187,6 +187,7 @@ DllBattle:0x00003EC4,Unk_DllBattle_vtable_000E5084D0Ev,src/DllBattle/shared/Dele
 DllBattle:0x00003EC8,f_DllBattle_00003EC8,src/DllBattle/generated/tiny_000.cpp,b34485ace0b04acb
 DllBattle:0x00003ECC,f_DllBattle_00003ECC,src/DllBattle/generated/tiny_000.cpp,a0ff9b0f47464b3d
 DllBattle:0x00003ED0,f_DllBattle_00003ED0,src/DllBattle/app/capture/MainScene/f_DllBattle_00003ED0.cpp,efecce85591c3160
+DllBattle:0x00003EE8,f_DllBattle_00003EE8,src/DllBattle/unsorted/f_DllBattle_00003EE8.cpp,c869f9cf90298c05
 DllBattle:0x0000497C,f_DllBattle_0000497C,src/DllBattle/generated/tiny_000.cpp,6ed88c2fc7e0ad5e
 DllBattle:0x00004980,f_DllBattle_00004980,src/DllBattle/generated/tiny_000.cpp,8d017bb77617dbe0
 DllBattle:0x000056D0,f_DllBattle_000056D0,src/DllBattle/btl/client/ClientPokemonCommands3.cpp,f83889d357c5a5b5
