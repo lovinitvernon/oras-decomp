@@ -1051,6 +1051,7 @@ DllBattle:0x00071BC4,f_DllBattle_00071BC4,src/DllBattle/btl/flow/BattleStealQues
 DllBattle:0x00071F64,f_DllBattle_00071F64,src/DllBattle/generated/tiny_000.cpp,a18ad1749ce34bc5
 DllBattle:0x00071F78,f_DllBattle_00071F78,src/DllBattle/btl/server/BattleQueueTexts.cpp,0831eb901b28a96f
 DllBattle:0x00072018,f_DllBattle_00072018,src/DllBattle/btl/pokemon/f_DllBattle_00072018.cpp,b6a0f188a4b4225f
+DllBattle:0x0007224C,f_DllBattle_0007224C,src/DllBattle/unsorted/f_DllBattle_0007224C.cpp,6b671e0722b6a520
 DllBattle:0x00072C28,f_DllBattle_00072C28,src/DllBattle/unsorted/f_DllBattle_00072C28.cpp,d819a9df149f0b4a
 DllBattle:0x00072D10,f_DllBattle_00072D10,src/DllBattle/unsorted/BattleTeams.cpp,9591d7773d06a30b
 DllBattle:0x00072DC0,f_DllBattle_00072DC0,src/DllBattle/btl/main/TrainerInfo.cpp,ef85bed9c9defc39
@@ -1405,6 +1406,7 @@ DllBattle:0x000919A4,f_DllBattle_000919A4,src/DllBattle/btl/view/commands/Comman
 DllBattle:0x00091B3C,f_DllBattle_00091B3C,src/DllBattle/btl/view/commands/f_DllBattle_00091B3C.cpp,2db38f01a98b6def
 DllBattle:0x00091B5C,f_DllBattle_00091B5C,src/DllBattle/btl/view/commands/CommandsBalls.cpp,3ae619f1778a9055
 DllBattle:0x00091CB4,f_DllBattle_00091CB4,src/DllBattle/btl/view/commands/CommandsPlaces.cpp,31a8ec4276f7afdd
+DllBattle:0x00092270,f_DllBattle_00092270,src/DllBattle/unsorted/f_DllBattle_00092270.cpp,d5d086fbccfec9f3
 DllBattle:0x000928D8,f_DllBattle_000928D8,src/DllBattle/unsorted/f_DllBattle_000928D8.cpp,18a387995c6f5967
 DllBattle:0x00092BA0,f_DllBattle_00092BA0,src/DllBattle/generated/tiny_000.cpp,c26b5e0bd17907c8
 DllBattle:0x00092BB4,f_DllBattle_00092BB4,src/DllBattle/btl/app/shared/MenuShows.cpp,31f5f2792d5b453a
@@ -7552,6 +7554,7 @@ DllField:0x0009F620,f_DllField_0009F620,src/DllField/mixed/FieldFreeParts.cpp,2a
 DllField:0x0009F720,f_DllField_0009F720,src/DllField/mixed/FieldShortSlots.cpp,3ca2725f789f3c31
 DllField:0x0009F7B4,f_DllField_0009F7B4,src/DllField/mixed/FieldSmallParts.cpp,1efab73eb5596fde
 DllField:0x0009FB54,f_DllField_0009FB54,src/DllField/mixed/FieldShortSlots.cpp,8b715fe9d55ec00b
+DllField:0x0009FD40,f_DllField_0009FD40,src/DllField/unsorted/f_DllField_0009FD40.cpp,af2d397bcfee3175
 DllField:0x000A0164,f_DllField_000A0164,src/DllField/mixed/FieldShortSlots.cpp,b43052c84920358b
 DllField:0x000A01B8,f_DllField_000A01B8,src/DllField/generated/tiny_001.cpp,a11e9591b96f24c1
 DllField:0x000A01DC,f_DllField_000A01DC,src/DllField/mixed/FieldShortSlots.cpp,3f4f532396d61008
@@ -19744,6 +19747,7 @@ code.bin:0x003A474C,Unk_main_vtable_005DE33CD2Ev,src/main/unsorted/Structors.cpp
 0x003A55C4,_ZN3gfl3snd11SoundSystem10StopHandleEj,src/main/gfl/snd/SoundSystem.cpp,5bba01b286a0d3cb
 0x003A55E8,_ZN3gfl3snd11SoundSystem11PauseHandleEj,src/main/gfl/snd/SoundSystem.cpp,18bf5a242c2c0f57
 0x003A5638,_ZN3gfl3snd17DeleteSoundSystemEPv,src/main/gfl/snd/SoundSystem.cpp,cd2b22e7882c6a67
+0x003A5648,_ZN3gfl3snd11SoundSystemD1Ev,src/main/unsorted/sub_003A5648.cpp,a13e83fbb958673e
 0x003A5968,_ZN3gfl3snd28DeleteSoundDataManagerThreadEPv,src/main/gfl/snd/SoundSystem.cpp,2cd76cc378488dfd
 0x003A5978,3gfl3snd22SoundDataManagerThreadD1Ev,src/main/generated/dtors_000_part_002.cpp,d0205f0a34c0b66b
 0x003A597C,_ZN3gfl3snd9SoundHeapD0Ev,src/main/unsorted/sub_003A597C.cpp,8a6293c2e330c618
@@ -20442,6 +20446,7 @@ code.bin:0x003E9334,sub_003E9334,src/main/field/EventOozorawotobu/sub_003E9334.c
 code.bin:0x003E98E8,sub_003E98E8,src/main/field/EventShopSellCall/sub_003E98E8.cpp,b202987deff0b130
 0x003E98F0,sub_003E98F0,src/main/generated/tiny_003.cpp,41214973b90b856d
 0x003E98F4,sub_003E98F4,src/main/generated/tiny_003.cpp,12601f8da033d055
+0x003E98F8,_ZN5field17EventShopSellCall6UpdateEP13Unk_FieldWork,src/main/unsorted/sub_003E98F8.cpp,9ff5b87e37fc5d28
 0x003E9B24,sub_003E9B24,src/main/field/EventShopSellCall/sub_003E9B24.cpp,ed88f4830a407d13
 0x003E9B34,sub_003E9B34,src/main/generated/tiny_003.cpp,13c633ca27d096ea
 0x003E9C78,sub_003E9C78,src/main/generated/twins_001.cpp,9785a9bc9d384aee
@@ -20458,6 +20463,7 @@ code.bin:0x003EA7A8,sub_003EA7A8,src/main/field/EventMapChangeFake/sub_003EA7A8.
 code.bin:0x003EAC1C,sub_003EAC1C,src/main/field/EventContestConnect/sub_003EAC1C.cpp,d3b962267af3d2b1
 0x003EAC24,sub_003EAC24,src/main/generated/tiny_003.cpp,d05c97d3807654bf
 0x003EAC28,sub_003EAC28,src/main/generated/tiny_003.cpp,31ebdbe7a47f49b2
+0x003EAC2C,_ZN5field19EventContestConnect6UpdateEP13Unk_FieldWork,src/main/unsorted/sub_003EAC2C.cpp,4fbf5ec67dab2bdb
 0x003EAE44,sub_003EAE44,src/main/generated/tiny_003.cpp,2206dbcd901148a2
 0x003EAE68,sub_003EAE68,src/main/unsorted/sub_003EAE68.cpp,faffc2aa974a59a1
 0x003EAEBC,sub_003EAEBC,src/main/field/EventContestConnect/sub_003EAEBC.cpp,fbd679c13fa4ec2c
