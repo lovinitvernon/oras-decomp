@@ -18563,8 +18563,11 @@ code.bin:0x002E701C,Unk_main_vtable_005DB43CD2Ev,src/main/unsorted/Structors.cpp
 0x002E7068,2nw2ut8HeapBaseC1Ev,src/main/generated/dtors_001_part_003.cpp,a0b145dd280e3032
 0x002E7818,_ZN2nw3gfx15AnimBindingStub7Clear08Ev,src/main/nw/gfx/NwGfx.cpp,4f79971807e45954
 0x002E7824,_ZN2nw3gfx15AnimBindingStub15Set08ReturnZeroEPv,src/main/nw/gfx/NwGfx.cpp,2374f9756a4789a8
+0x002E786C,_ZN2nw3gfx11AnimBlenderD1Ev,src/main/unsorted/sub_002E786C.cpp,f195602cd229d551
 0x002E9C10,sub_002E9C10,src/main/unsorted/sub_002E9C10.cpp,73fc814cf07e65f6
 0x002EA8A8,sub_002EA8A8,src/main/generated/tiny_002.cpp,71c358ecd7dc074b
+0x002EAF24,_ZN2nw3gfx11VertexLight3vf9EPv,src/main/unsorted/sub_002EAF24.cpp,bb3711785d03fb07
+0x002EBAC4,_ZN2nw3gfx12AmbientLight3vf9EPv,src/main/unsorted/sub_002EBAC4.cpp,ea640b920c62c2eb
 0x002ECCC0,sub_002ECCC0,src/main/unsorted/sub_002ECCC0.cpp,0ff3d489218cfa5f
 0x002ECD00,sub_002ECD00,src/main/generated/tiny_002.cpp,b7964f3a4c164f25
 0x002ECD04,sub_002ECD04,src/main/generated/tiny_002.cpp,2b97542e699bbc76
@@ -18572,6 +18575,7 @@ code.bin:0x002E701C,Unk_main_vtable_005DB43CD2Ev,src/main/unsorted/Structors.cpp
 code.bin:0x002EFBA0,sub_002EFBA0,src/main/nw/gfx/SceneUpdater/sub_002EFBA0.cpp,45df556e9eab9232
 0x002F0840,_ZN2nw3gfx9ModelStub11SetSkeletonEPv,src/main/nw/gfx/NwGfx.cpp,92eb39a4932af4a9
 0x002F0860,sub_002F0860,src/main/generated/tiny_002.cpp,143cd229a819367d
+0x002F0D74,_ZN2nw3gfx13FragmentLight3vf9EPv,src/main/unsorted/sub_002F0D74.cpp,97eb99604ad4bab0
 0x002F621C,sub_002F621C,src/main/generated/tiny_002.cpp,aae47cc3a114e470
 0x002F6220,sub_002F6220,src/main/generated/tiny_002.cpp,29ccd69c12b0f85f
 0x002F75F0,sub_002F75F0,src/main/generated/tiny_002.cpp,eafc4968432c3760
@@ -18595,6 +18599,7 @@ code.bin:0x002F9410,sub_002F9410,src/main/unsorted/sub_002F9410.cpp,f1062e7c3af1
 0x002F94DC,_ZN2nw3gfx14SceneTraverser3vf9EPNS0_3FogE,src/main/nw/gfx/SceneTraverser.cpp,0f17fce7c9b7cd4a
 0x002F9624,sub_002F9624,src/main/generated/tiny_002.cpp,b5835e3865ae9ea9
 0x002F9628,sub_002F9628,src/main/generated/tiny_002.cpp,f59f2a340b24e304
+0x002F962C,_ZN2nw3gfx15HemiSphereLight3vf9EPv,src/main/unsorted/sub_002F962C.cpp,e79c97833729d90c
 0x002FA0B0,sub_002FA0B0,src/main/generated/tiny_002.cpp,200851e8133f14aa
 0x002FA0B4,sub_002FA0B4,src/main/generated/tiny_002.cpp,15fb2026a41ab6f5
 0x002FC12C,sub_002FC12C,src/main/generated/tiny_002.cpp,fd1e5986b2165410
@@ -18703,6 +18708,7 @@ code.bin:0x0030F58C,sub_0030F58C,src/main/unsorted/sub_0030F58C.cpp,6a169d0ed3a5
 0x00311830,sub_00311830,src/main/unsorted/sub_00311830.cpp,dc54449762c22683
 0x00311BAC,sub_00311BAC,src/main/unsorted/sub_00311BAC.cpp,4ae47c3791ae5469
 0x00312B08,sub_00312B08,src/main/generated/tiny_002.cpp,2b6c932798a7db55
+0x003152B0,_ZN2nw3gfx6Camera3vf9EPv,src/main/unsorted/sub_003152B0.cpp,ee0aaecf563b6f1d
 0x003152F8,sub_003152F8,src/main/unsorted/sub_003152F8.cpp,14d4d471f7899618
 0x003153BC,sub_003153BC,src/main/unsorted/sub_003153BC.cpp,4e8515afb2ff7ffc
 0x00315E2C,sub_00315E2C,src/main/unsorted/sub_00315E2C.cpp,636e22c184115622
