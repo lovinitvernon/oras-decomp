@@ -6630,6 +6630,7 @@ DllField:0x0004DE10,ScrCmd_RomGetLanguageID,src/DllField/field/script/commands/S
 DllField:0x0004DE14,ScrCmd_TrainerSPTypeGet,src/DllField/field/script/commands/ScriptCommands.cpp,f69ca50269ad1918
 DllField:0x0004DE5C,ScrCmd_ZukanGetOpenFlag,src/DllField/field/script/commands/ScriptCommands.cpp,a2feffb36c50473d
 DllField:0x0004DEE8,ScrCmd_ZukanSetOpenFlag,src/DllField/field/script/commands/ScriptCommands.cpp,83af02a45ff0722c
+DllField:0x0004DF8C,f_DllField_0004DF8C,src/DllField/unsorted/f_DllField_0004DF8C.cpp,4663c8bc28413a12
 DllField:0x0004E1D8,ScrCmd_IsContinueRecover,src/DllField/field/script/commands/SmallCommands.cpp,f058c2865e2efdb0
 DllField:0x0004E1F4,ScrCmd_ItemIsWazaMachine,src/DllField/field/script/commands/SmallCommands.cpp,4545edd425be3947
 DllField:0x0004E200,ScrCmd_MdlChangeMoveCode,src/DllField/field/script/commands/ScriptCommands.cpp,4f0407d4327ed9e0
@@ -16522,6 +16523,8 @@ code.bin:0x00206228,sub_00206228,src/main/nn/nex/DefaultCell/sub_00206228.cpp,f3
 0x0020624C,_ZN2nn3nex11DefaultCellD1Ev,src/main/unsorted/sub_0020624C.cpp,e2005ab75ed4aed6
 0x0020625C,_ZN2nn3nex11GameSessionD0Ev,src/main/nn/nex/GameSession.cpp,3382c711faebe480
 0x0020627C,_ZN2nn3nex11GameSessionD1Ev,src/main/nn/nex/GameSession.cpp,efe0fd5348bca221
+0x00206888,_ZN2nn3nex11IDGeneratorD0Ev,src/main/unsorted/sub_00206888.cpp,b92a222e643ee903
+0x002068B4,_ZN2nn3nex11IDGeneratorD1Ev,src/main/unsorted/sub_002068B4.cpp,fa03dd2ffba0b553
 0x002068F4,sub_002068F4,src/main/generated/tiny_000.cpp,f1523c099ee6db6d
 0x002069BC,_ZN2nn3nex11InetAddressD0Ev,src/main/unsorted/sub_002069BC.cpp,40c9c76800801cc4
 0x002069D4,sub_002069D4,src/main/generated/tiny_000.cpp,ff4b1305b81b5451
@@ -16571,6 +16574,7 @@ code.bin:0x0020BD1C,sub_0020BD1C,src/main/nn/nex/_DOC_RootDO/sub_0020BD1C.cpp,ce
 0x0020BD24,sub_0020BD24,src/main/generated/tiny_001.cpp,e26864e2d2cd79ea
 0x0020BD28,sub_0020BD28,src/main/generated/tiny_001.cpp,ba4ea23db825c4a8
 0x0020BD38,sub_0020BD38,src/main/generated/tiny_001.cpp,efa1db1ea8a06e5f
+0x0020BD48,sub_0020BD48,src/main/unsorted/sub_0020BD48.cpp,33c81a21f874d4d7
 0x0020BD68,sub_0020BD68,src/main/nn/nex/_DOC_RootDO/sub_0020BD68.cpp,127a84bea213357b
 0x0020BE98,_ZN2nn3nex11_DOC_RootDOD0Ev,src/main/nn/nex/_DOC_RootDO.cpp,48b12b84d086b01f
 0x0020C8F8,sub_0020C8F8,src/main/unsorted/sub_0020C8F8.cpp,965942c42e22a930
@@ -16670,6 +16674,7 @@ code.bin:0x002169E8,sub_002169E8,src/main/nn/nex/VirtualSocketDriver/Socket/sub_
 0x00219224,sub_00219224,src/main/generated/tiny_001.cpp,5d15e1dfa01a55a7
 0x00219228,sub_00219228,src/main/generated/tiny_001.cpp,c9c7e68dafab524f
 0x00219238,sub_00219238,src/main/generated/tiny_001.cpp,8a246917b8c3f78b
+0x00219248,sub_00219248,src/main/unsorted/sub_00219248.cpp,b07d7c51a9032a8a
 0x00219268,sub_00219268,src/main/nn/nex/_DOC_Station/sub_00219268.cpp,4989f06ddbda2819
 0x002192B0,_ZN2nn3nex12_DOC_StationD0Ev,src/main/nn/nex/_DOC_Station.cpp,5a124abc55429e8c
 0x002197BC,_ZN2nn3nex13BinaryMessageD0Ev,src/main/unsorted/sub_002197BC.cpp,302f6f6711173dc4
@@ -16960,6 +16965,7 @@ code.bin:0x0025045C,sub_0025045C,src/main/nn/nex/TransportAdapter/sub_0025045C.c
 0x00250464,sub_00250464,src/main/generated/tiny_001.cpp,e758f59424b6917d
 0x002505D0,sub_002505D0,src/main/generated/tiny_001.cpp,5a87b025778599c0
 0x002505D4,sub_002505D4,src/main/generated/tiny_001.cpp,e65216d8120b5c0e
+0x00250630,_ZN2nn3nex16TransportAdapterD0Ev,src/main/unsorted/sub_00250630.cpp,03d0a4eb0ed95918
 code.bin:0x00250654,Unk_main_vtable_005D6C50D2Ev,src/main/unsorted/Structors.cpp,e852ee520887cec8
 0x00250664,_ZN2nn3nex16UpdateContextMapC1Ev,src/main/unsorted/sub_00250664.cpp,4d3a56a7ad04a17f
 0x00250704,sub_00250704,src/main/unsorted/sub_00250704.cpp,55bff3e49e307cbf
@@ -16997,6 +17003,7 @@ code.bin:0x00250EB0,sub_00250EB0,src/main/nn/nex/_DOC_DefaultCell/sub_00250EB0.c
 0x00251198,sub_00251198,src/main/generated/tiny_001.cpp,2a76687d930c837a
 0x0025119C,sub_0025119C,src/main/generated/tiny_001.cpp,f357e651a56d70ef
 0x002511AC,sub_002511AC,src/main/generated/tiny_001.cpp,beb34d15005eaf6c
+0x002511BC,sub_002511BC,src/main/unsorted/sub_002511BC.cpp,311797fd0b222918
 0x002511DC,sub_002511DC,src/main/nn/nex/_DOC_IDGenerator/sub_002511DC.cpp,9fb8bee7f9a49d42
 0x00251224,_ZN2nn3nex16_DOC_IDGeneratorD0Ev,src/main/nn/nex/_DOC_IDGenerator.cpp,ee5797f70364cbee
 0x00251234,sub_00251234,src/main/generated/tiny_001.cpp,17a7645345fe31e5
@@ -17050,6 +17057,8 @@ code.bin:0x002546D4,sub_002546D4,src/main/nn/nex/DataStorePostHttpEventListener/
 0x00257E30,sub_00257E30,src/main/generated/tiny_001.cpp,018167f49e94cc42
 0x00257FD0,sub_00257FD0,src/main/generated/tiny_001.cpp,15c4209468fcbecf
 0x00257FD4,sub_00257FD4,src/main/generated/tiny_001.cpp,cc682ca07a1c2373
+0x002581F4,_ZN2nn3nex17PRUDPUserProtocolD0Ev,src/main/unsorted/sub_002581F4.cpp,6f23dcbc18648d57
+0x00258238,_ZN2nn3nex17PRUDPUserProtocolD1Ev,src/main/unsorted/sub_00258238.cpp,2b54c16a7d0ee9ff
 0x00258298,sub_00258298,src/main/generated/tiny_001.cpp,5355c671783ff471
 0x00258338,sub_00258338,src/main/generated/tiny_001.cpp,35cf4c8e0dc3412b
 0x00258540,sub_00258540,src/main/generated/tiny_001.cpp,7bc5e5ead438b204
@@ -17057,6 +17066,7 @@ code.bin:0x002546D4,sub_002546D4,src/main/nn/nex/DataStorePostHttpEventListener/
 0x00258588,sub_00258588,src/main/generated/tiny_001.cpp,5b51cb6008544221
 0x0025858C,sub_0025858C,src/main/generated/tiny_001.cpp,fb2c028fa03cc94b
 0x0025859C,sub_0025859C,src/main/generated/tiny_001.cpp,be27f2eba5eb9128
+0x002585AC,sub_002585AC,src/main/unsorted/sub_002585AC.cpp,a70d1de266c28a15
 0x002585CC,sub_002585CC,src/main/nn/nex/_DOC_SessionClock/sub_002585CC.cpp,79eed40ae1b6b9ac
 0x00258614,_ZN2nn3nex17_DOC_SessionClockD0Ev,src/main/nn/nex/_DOC_SessionClock.cpp,ba66a9ad62786f21
 0x00258624,sub_00258624,src/main/generated/tiny_001.cpp,8216f16e7b9755e0
@@ -17377,6 +17387,7 @@ code.bin:0x0027B558,sub_0027B558,src/main/nn/nex/FaultRecoveryOperation/sub_0027
 0x0027B868,sub_0027B868,src/main/generated/tiny_001.cpp,2b88a151c289a20a
 0x0027B86C,sub_0027B86C,src/main/generated/tiny_001.cpp,67e0346ce25663f7
 0x0027B870,sub_0027B870,src/main/generated/tiny_001.cpp,c05fb01662291a7b
+0x0027B874,sub_0027B874,src/main/unsorted/sub_0027B874.cpp,adb1144fccbcf982
 0x0027B894,sub_0027B894,src/main/generated/tiny_001.cpp,43e9d6c45029fda9
 0x0027B9DC,_ZN2nn3nex22JobCallContextCallbackD0Ev,src/main/unsorted/sub_0027B9DC.cpp,b9570fc88942f535
 0x0027BA40,2nn3nex30JobProtocolCallContextCallbackD1Ev,src/main/generated/dtors_000_part_005.cpp,9bf6725a24e76847
@@ -18118,6 +18129,7 @@ code.bin:0x002AE16C,sub_002AE16C,src/main/nn/nex/EndPoint/sub_002AE16C.cpp,53523
 0x002AEFF4,sub_002AEFF4,src/main/unsorted/sub_002AEFF4.cpp,3f212668db7d0d01
 0x002AF008,_ZN2nn3nex8ScopedCSD0Ev,src/main/unsorted/sub_002AF008.cpp,943019afed7a0cc0
 0x002AF02C,Unk_main_vtable_005DAC48D1Ev,src/main/nn/nex/ScopedCS/Unk_main_vtable_005DAC48.cpp,5b0964cf3f18ee62
+0x002AF154,_ZN2nn3nex8SpinTestD0Ev,src/main/unsorted/sub_002AF154.cpp,8e4eb732a3226f84
 code.bin:0x002AF178,Unk_main_vtable_005DAC58D2Ev,src/main/unsorted/Structors.cpp,f631d169a09b74a0
 0x002AF188,_ZN2nn3nex8TraceLogD0Ev,src/main/unsorted/sub_002AF188.cpp,cde68a20736a6a87
 0x002AF204,_ZN2nn3nex8TraceLogD1Ev,src/main/nn/nex/TraceLog.cpp,a3508888580fbb7a
@@ -21097,12 +21109,17 @@ code.bin:0x0042142C,sub_0042142C,src/main/gflnet/dev/IrAdapter/sub_0042142C.cpp,
 0x00421524,sub_00421524,src/main/gflnet/IrAdapter.cpp,e5c64341f64a16d5
 code.bin:0x0042157C,sub_0042157C,src/main/gflnet/dev/IrAdapter/sub_0042157C.cpp,b6e01545026c4a69
 0x00421664,sub_00421664,src/main/unsorted/sub_00421664.cpp,e89c625b057c8e28
+0x004216D0,sub_004216D0,src/main/unsorted/sub_004216D0.cpp,fd7912a3728c2df2
+0x0042173C,sub_0042173C,src/main/unsorted/sub_0042173C.cpp,8642fb5ba4997b0c
 0x00421798,sub_00421798,src/main/gflnet/ErrManager.cpp,e94f27e8150726f5
+0x00421804,sub_00421804,src/main/unsorted/sub_00421804.cpp,bb208bdcec7f2259
 0x00421824,sub_00421824,src/main/gflnet/ErrManager.cpp,6ee9b7124b9e5b06
 0x00421840,sub_00421840,src/main/unsorted/sub_00421840.cpp,3ea33bf1085f472c
 0x00421894,sub_00421894,src/main/unsorted/sub_00421894.cpp,0cdadc86856bb8e9
+0x004218E4,sub_004218E4,src/main/unsorted/sub_004218E4.cpp,abf91544aae812a9
 0x0042192C,sub_0042192C,src/main/gflnet/ErrManager.cpp,26d94566b3780a59
 0x00421938,sub_00421938,src/main/unsorted/sub_00421938.cpp,35ab02a06ec9dab1
+0x004219F4,sub_004219F4,src/main/unsorted/sub_004219F4.cpp,c13d2c965c7d9a89
 0x00421BC8,sub_00421BC8,src/main/gflnet/ErrManager.cpp,629e769c1381193d
 0x00421C14,sub_00421C14,src/main/unsorted/sub_00421C14.cpp,c894553fe935c26c
 0x00421C24,sub_00421C24,src/main/gflnet/ErrManager.cpp,9202a5270a24cbcb
@@ -22800,6 +22817,7 @@ code.bin:0x004AFD8C,sub_004AFD8C,src/main/nn/nex/UpdateDataSetOperation/sub_004A
 code.bin:0x004B0220,sub_004B0220,src/main/nn/nex/RemoveFromStoreOperation/sub_004B0220.cpp,785ed31bc66c983b
 code.bin:0x004B0250,sub_004B0250,src/main/nn/nex/RendezVousLoginOperation/sub_004B0250.cpp,d45366d7b923a19e
 0x004B0288,sub_004B0288,src/main/unsorted/sub_004B0288.cpp,9e5ad19077ec5877
+0x004B02C0,sub_004B02C0,src/main/unsorted/sub_004B02C0.cpp,75b683a1f184941a
 0x004B02E0,sub_004B02E0,src/main/unsorted/sub_004B02E0.cpp,e09f2833c76bd4f1
 0x004B0344,sub_004B0344,src/main/unsorted/sub_004B0344.cpp,19bdf92cc87c0496
 code.bin:0x004B0394,sub_004B0394,src/main/nn/nex/RendezVousLogoutOperation/sub_004B0394.cpp,64bc6cb297ebbfc8
@@ -24586,6 +24604,7 @@ code.bin:0x005226B4,sub_005226B4,src/main/unsorted/sub_005226B4.cpp,d57e1de7b052
 0x0052D2C4,sub_0052D2C4,src/main/generated/tiny_006.cpp,f5d22c11e7cd522a
 code.bin:0x0052DBFC,Unk_main_vtable_005D6130D2Ev,src/main/unsorted/Structors.cpp,614e2089db16edc9
 code.bin:0x0052DCAC,Unk_main_vtable_005D6140D2Ev,src/main/unsorted/Structors.cpp,1cf754e38054472c
+0x0052DCBC,_ZN2nn3nex14LiteByteStreamILi6EED0Ev,src/main/unsorted/sub_0052DCBC.cpp,c7bb59a5e9c2ceca
 code.bin:0x0052DCE0,Unk_main_vtable_005D6150D2Ev,src/main/unsorted/Structors.cpp,4f8574ac323c6720
 0x0052DCF0,sub_0052DCF0,src/main/unsorted/sub_0052DCF0.cpp,8e8b0f89ab22cfea
 0x0052DE50,sub_0052DE50,src/main/unsorted/sub_0052DE50.cpp,37bdddc232bef4f9
