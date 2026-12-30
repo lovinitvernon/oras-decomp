@@ -333,3 +333,22 @@ their 23 moved ledger paths. `honest.py`: 0 of 8,798 files use a trick.
 eonRS's Thumb atlas corrections were regenerated against this table
 (`scripts/audit_thumb_atlas.py`: 637 rows; 0x00310030 now a 12-byte ARM
 correction, 13 rows redundant).
+
+## Starts behind a removed tail call (30 Dec 2026)
+
+A tail call to the function placed right after is a NOP in the game, so two functions had become one entry, which nobody
+can match. Helpers of the claim server reported many of them. `tools/tailstarts.py` lists 358; **315 are applied, in both
+versions** (approved by the owner on 30 Dec 2026). No matched function was split, the bytes are unchanged, and 8 of 10
+earlier tries that had failed match without a change.
+
+Left out:
+
+- 21 whose halves are entered in the middle by a jump from elsewhere (more starts are missing there).
+- 9 that differ in Omega Ruby, and `DllBattle:0x000D13E4`, whose entry took the second function for a literal pool.
+- 12 after two independent checks. Not a start: `0x00579618` (a jump table's case). Not proven: `0x00300D44`,
+  `0x00301134` (hand-written memory copies), `0x0010F258`, `0x004D2134`, `0x003E6550`, `0x0010238C`, `0x00170C0C`,
+  `DllField:0x00042514`. Import stubs, which need that kind: `DllUSBigFourDragon:0x00000184`,
+  `DllPssPlaySelect:0x000001A0`, `DllFieldEventContactEncount:0x000001E0`.
+
+One split showed that `DllBattle:0x000D0EF8` is the getter that `DllBattle:0x0005B8B0` calls; until then it was taken for
+one the linker had left out. `python tools/tailstarts.py --apply` would add the ones left out again: do not use it as it is.

@@ -435,7 +435,7 @@ DllUSGymElec 00002538  # inside 0000248C: a case of the jump table of 0000248C; 
 DllUSGymElec 00002544  # inside 0000248C: a case of the jump table of 0000248C; nothing outside branches to it
 DllUSGymElec 00002550  # inside 0000248C: a case of the jump table of 0000248C; nothing outside branches to it
 # 255 inside functions that the table ended too early (owner-approved, 23 Dec 2026)
-code.bin 001001DE  # inside 001001B0: not on a 4-byte boundary, so no ARM code ends there; the code before runs into it; 001001B0 is closed at 001001E0, with every word before it reached or read, in both games; no branch from outside
+code.bin 001001DE  # inside 001001D8: not on a 4-byte boundary, so no ARM code ends there; the code before runs into it; 001001D8 is closed at 001001E0, with every word before it reached or read, in both games; no branch from outside
 code.bin 00100300  # inside 001002DC: the code before runs into it; 001002DC is closed at 001003CC, with every word before it reached or read, in both games; no branch from outside
 code.bin 001087E0  # inside 00108704: the code before runs into it; 00108704 is closed at 00108898, with every word before it reached or read, in both games; no branch from outside
 code.bin 001087E4  # inside 00108704: the code before runs into it; 00108704 is closed at 00108898, with every word before it reached or read, in both games; no branch from outside
@@ -564,7 +564,7 @@ code.bin 00330800  # inside 00330780: the code before runs into it; 00330780 is 
 code.bin 00331112  # inside 00331108: not on a 4-byte boundary, so no ARM code ends there; the code before runs into it; 00331108 is closed at 0033114C, with every word before it reached or read, in both games; no branch from outside
 code.bin 00333300  # inside 003332FC: the code before runs into it; 003332FC is closed at 00333378, with every word before it reached or read, in both games; no branch from outside
 code.bin 00333466  # inside 00333378: not on a 4-byte boundary, so no ARM code ends there; the code before runs into it; 00333378 is closed at 00333680, with every word before it reached or read, in both games; no branch from outside
-code.bin 00335E06  # inside 00335B8C: not on a 4-byte boundary, so no ARM code ends there; the code before runs into it; 00335B8C is closed at 00335F28, with every word before it reached or read, in both games; no branch from outside
+code.bin 00335E06  # inside 00335B90: not on a 4-byte boundary, so no ARM code ends there; the code before runs into it; 00335B90 is closed at 00335F28, with every word before it reached or read, in both games; no branch from outside
 code.bin 00336760  # inside 00336744: the code before runs into it; 00336744 is closed at 00336794, with every word before it reached or read, in both games; no branch from outside
 code.bin 00343266  # inside 003430FC: not on a 4-byte boundary, so no ARM code ends there; the code before branches past it; 003430FC is closed at 003432A8, with every word before it reached or read, in both games; no branch from outside
 code.bin 00350014  # inside 0035000C: the code before runs into it; 0035000C is closed at 00350038, with every word before it reached or read, in both games; no branch from outside
