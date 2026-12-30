@@ -231,6 +231,7 @@ DllBattle:0x00009D18,f_DllBattle_00009D18,src/DllBattle/btl/client/ClientPokemon
 DllBattle:0x00009D8C,f_DllBattle_00009D8C,src/DllBattle/btl/client/ClientPokemonCommands.cpp,9bc337cecb287df4
 DllBattle:0x00009DFC,f_DllBattle_00009DFC,src/DllBattle/btl/client/ClientPokemonCommands.cpp,6ba59403f15f7abd
 DllBattle:0x00009F34,f_DllBattle_00009F34,src/DllBattle/btl/client/ClientSteps.cpp,8c9703bed2a71f26
+DllBattle:0x0000A66C,f_DllBattle_0000A66C,src/DllBattle/unsorted/f_DllBattle_0000A66C.cpp,a22a56c0c00d3fae
 DllBattle:0x0000B050,f_DllBattle_0000B050,src/DllBattle/btl/client/ClientViewCommands2.cpp,97527ff6d394ef47
 DllBattle:0x0000B3FC,f_DllBattle_0000B3FC,src/DllBattle/btl/client/ClientPokemonCommands.cpp,9815d2867e386678
 DllBattle:0x0000B4A8,f_DllBattle_0000B4A8,src/DllBattle/btl/client/ClientPokemonCommands.cpp,8384bab0f2e0eb6e
@@ -1454,6 +1455,7 @@ DllBattle:0x000977B4,f_DllBattle_000977B4,src/DllBattle/btl/app/shared/BattlePan
 DllBattle:0x000979DC,f_DllBattle_000979DC,src/DllBattle/btl/app/RepairCommand/PanelSteps_000979DC.cpp,dda9ea8c7835b13c
 DllBattle:0x00097A68,_ZN3btl3app13RepairCommandD0Ev,src/DllBattle/btl/app/shared/AppViewEnds.cpp,743bf6f06d650f1e
 DllBattle:0x00097B40,_ZN3btl3app13RepairCommandD2Ev,src/DllBattle/btl/app/shared/AppViewEnds.cpp,a2e06dbaa9621cc2
+DllBattle:0x00097C0C,f_DllBattle_00097C0C,src/DllBattle/unsorted/f_DllBattle_00097C0C.cpp,182a4ab279d4df79
 DllBattle:0x00097FC0,f_DllBattle_00097FC0,src/DllBattle/btl/app/shared/AppViews_00093880.cpp,9c0839b4ed783f0d
 DllBattle:0x00097FE8,f_DllBattle_00097FE8,src/DllBattle/btl/app/shared/MenuPages.cpp,ef6c03d5a1253c4a
 DllBattle:0x00098180,f_DllBattle_00098180,src/DllBattle/btl/app/shared/MenuButtons.cpp,496ca1a1897b1f53
@@ -1530,6 +1532,7 @@ DllBattle:0x0009F0CC,f_DllBattle_0009F0CC,src/DllBattle/btl/app/RotationWazaSele
 DllBattle:0x0009F284,f_DllBattle_0009F284,src/DllBattle/btl/app/RotationWazaSelect/PanelSteps_0009E6C8.cpp,feaca184ee64e3ce
 DllBattle:0x0009F350,f_DllBattle_0009F350,src/DllBattle/btl/app/RotationWazaSelect/f_DllBattle_0009F350.cpp,f80a8006752ab024
 DllBattle:0x0009F640,f_DllBattle_0009F640,src/DllBattle/btl/app/RotationWazaSelect/f_DllBattle_0009F640.cpp,a2e11c9adacedb1a
+DllBattle:0x0009F650,f_DllBattle_0009F650,src/DllBattle/unsorted/f_DllBattle_0009F650.cpp,ad8eadc2f0d3bba4
 DllBattle:0x0009FA04,f_DllBattle_0009FA04,src/DllBattle/btl/app/shared/AppViews_00093880.cpp,7ca6ba704b14d66b
 DllBattle:0x0009FA2C,f_DllBattle_0009FA2C,src/DllBattle/btl/app/shared/MenuButtons.cpp,56078deadc659e5a
 DllBattle:0x0009FB68,f_DllBattle_0009FB68,src/DllBattle/btl/app/shared/MenuButtons.cpp,4e5829a9879f59e6
@@ -3358,6 +3361,7 @@ DllBattle:0x000D0F28,f_DllBattle_000D0F28,src/DllBattle/btl/BtlvObject/f_DllBatt
 DllBattle:0x000D0F30,f_DllBattle_000D0F30,src/DllBattle/btl/BtlvObject/f_DllBattle_000D0F30.cpp,c9e496d2cf61486c
 DllBattle:0x000D0F38,f_DllBattle_000D0F38,src/DllBattle/btl/BtlvObject/f_DllBattle_000D0F38.cpp,fb496293755546e7
 DllBattle:0x000D0F40,f_DllBattle_000D0F40,src/DllBattle/btl/BtlvObject/f_DllBattle_000D0F40.cpp,e412c75ef80e90ef
+DllBattle:0x000D10D8,f_DllBattle_000D10D8,src/DllBattle/unsorted/f_DllBattle_000D10D8.cpp,bed0554c55beb9b0
 DllBattle:0x000D1410,f_DllBattle_000D1410,src/DllBattle/btl/main/f_DllBattle_000D1410.cpp,ebda15844f2ced6d
 DllBattle:0x000D1440,f_DllBattle_000D1440,src/DllBattle/generated/tiny_000.cpp,c6ed60baca0f0360
 DllBattle:0x000D14D4,f_DllBattle_000D14D4,src/DllBattle/generated/tiny_000.cpp,8dbbce627dff0a27
@@ -3755,6 +3759,7 @@ DllBattleMatch:0x0000BF6C,_ZN6netapp12battle_match4proc15ProcDigitalCardD0Ev,src
 DllBattleMatch:0x0000BFC0,f_DllBattleMatch_0000BFC0,src/DllBattleMatch/unsorted/f_DllBattleMatch_0000BFC0.cpp,1ba287b1e85d7eb1
 DllBattleMatch:0x0000D368,f_DllBattleMatch_0000D368,src/DllBattleMatch/unsorted/f_DllBattleMatch_0000D368.cpp,0b5c7540a49e4759
 DllBattleMatch:0x0000D498,_ZN4__rw9__rb_treeIjSt4pairIKjPN2nn3nex33Unk_Value_DllBattleMatch_0000D498EENS_11__select1stIS7_jEESt4lessIjENS4_12MemAllocatorIS7_EEE5eraseENS_14__rw_tree_iterIS7_iPS7_RS7_NS_17__rw_rb_tree_nodeISD_S7_jS9_EEEESK_,src/DllBattleMatch/nn/nex/TreeEraseRange.cpp,45240769fb30a96c
+DllBattleMatch:0x0000E160,_ZN25t_DllBattleMatch_0000E160C1Ev,src/DllBattleMatch/unsorted/f_DllBattleMatch_0000E160.cpp,8cfa47874e79b48e
 DllBattleMatch:0x0000E74C,f_DllBattleMatch_0000E74C,src/DllBattleMatch/unsorted/SwitchTables.cpp,d06c0cdc286b11de
 DllBattleMatch:0x0000E8A4,f_DllBattleMatch_0000E8A4,src/DllBattleMatch/unsorted/f_DllBattleMatch_0000E8A4.cpp,df77a4c4b741b4ce
 DllBattleMatch:0x0000EB04,f_DllBattleMatch_0000EB04,src/DllBattleMatch/unsorted/f_DllBattleMatch_0000EB04.cpp,8841b4700a7a9b3d
@@ -5663,6 +5668,7 @@ DllField:0x000304EC,f_DllField_000304EC,src/DllField/field/EventFieldSkillKabeku
 DllField:0x00030584,f_DllField_00030584,src/DllField/mixed/FieldPartAsks.cpp,a61692990a365c74
 DllField:0x000309DC,_ZN5field25EventFieldSkillKabekudakiC1EP8Unk_Heap,src/DllField/field/EventFieldSkillKabekudaki.cpp,94bb64eac6cf61ee
 DllField:0x00030A34,_ZN5field25EventFieldSkillKabekudakiD0Ev,src/DllField/unsorted/f_DllField_00030A34.cpp,f00778aebaa40327
+DllField:0x00030A6C,_ZN5field25EventFieldSkillKabekudakiD1Ev,src/DllField/unsorted/f_DllField_00030A6C.cpp,fd4f5b92a15c2425
 DllField:0x00030AA4,f_DllField_00030AA4,src/DllField/mixed/SwitchCases.cpp,60c1199b3f9cb367
 DllField:0x00030BC0,f_DllField_00030BC0,src/DllField/field/EventFieldSkillTeleportIn/f_DllField_00030BC0.cpp,1ac3e6bd29c7d9ae
 DllField:0x00030BCC,f_DllField_00030BCC,src/DllField/field/EventFieldSkillTeleportIn/f_DllField_00030BCC.cpp,6f185bc4d8a74aec
@@ -5758,6 +5764,7 @@ DllField:0x00035550,_ZN5field4nuts14FieldNutsModelD2Ev,src/DllField/field/nuts/F
 DllField:0x00035618,_ZN5field4nuts20FieldNutsEffectModelD0Ev,src/DllField/field/nuts/FieldNutsEffectModel.cpp,08d1832e194fc4b4
 DllField:0x000356C8,_ZN5field4nuts20FieldNutsEffectModelD2Ev,src/DllField/field/nuts/FieldNutsEffectModel.cpp,f05a469cc1423f66
 DllField:0x00035F94,f_DllField_00035F94,src/DllField/mixed/FieldPlacedDolls.cpp,e57ed8b7e04faa27
+DllField:0x00036058,f_DllField_00036058,src/DllField/unsorted/f_DllField_00036058.cpp,0fbd3798d872926e
 DllField:0x00036654,f_DllField_00036654,src/DllField/mixed/FieldSideAsks.cpp,b2b8530e8034862a
 DllField:0x00036770,f_DllField_00036770,src/DllField/mixed/FieldAskPages.cpp,fc55ef8eb8c80dbf
 DllField:0x00036EB8,f_DllField_00036EB8,src/DllField/field/map/f_DllField_00036EB8.cpp,b7780852e5b1d51c
@@ -8654,6 +8661,7 @@ DllField:0x000E4B84,f_DllField_000E4B84,src/DllField/generated/tiny_001.cpp,90e4
 DllField:0x000E4B90,f_DllField_000E4B90,src/DllField/generated/tiny_001.cpp,f7d978af3e4ce411
 DllField:0x000E4B9C,f_DllField_000E4B9C,src/DllField/field/mmodel/MoveCodeAlongWallRightHandLimitChange/f_DllField_000E4B9C.cpp,1d1257e08b502e63
 DllField:0x000E4BA4,f_DllField_000E4BA4,src/DllField/field/mmodel/ActionCmdDirRotateSideForStealthySteps/f_DllField_000E4BA4.cpp,dfaa044e318e9a56
+DllField:0x000E4BAC,f_DllField_000E4BAC,src/DllField/unsorted/f_DllField_000E4BAC.cpp,b5d9f2c8c4f68e86
 DllField:0x000E4DD0,f_DllField_000E4DD0,src/DllField/mixed/Twins.cpp,4d9d0e2de78a1288
 DllField:0x000E4DE0,f_DllField_000E4DE0,src/DllField/field/mmodel/FieldMoveModelEffectFootPrintCycleJump/f_DllField_000E4DE0.cpp,92ff2a282d7e225b
 DllField:0x000E4DE8,f_DllField_000E4DE8,src/DllField/field/mmodel/FieldMoveModelEffectFootPrintCycleJump/f_DllField_000E4DE8.cpp,a637ed13ed6b5d56
@@ -14984,6 +14992,7 @@ DllWazaOboe:0x00005BB4,f_DllWazaOboe_00005BB4,src/DllWazaOboe/unsorted/f_DllWaza
 DllWazaOboe:0x00005BBC,f_DllWazaOboe_00005BBC,src/DllWazaOboe/unsorted/f_DllWazaOboe_00005BBC.cpp,54ec4548eb71a5ae
 DllWazaOboe:0x00005BC4,f_DllWazaOboe_00005BC4,src/DllWazaOboe/unsorted/f_DllWazaOboe_00005BC4.cpp,75549ba63e9a1064
 DllWazaOboe:0x00005BCC,f_DllWazaOboe_00005BCC,src/DllWazaOboe/unsorted/f_DllWazaOboe_00005BCC.cpp,6b7da0ccf75f2a59
+DllWazaOboe:0x00005BD4,f_DllWazaOboe_00005BD4,src/DllWazaOboe/unsorted/f_DllWazaOboe_00005BD4.cpp,b9ab88b7d24c9ff1
 DllWazaOboe:0x00005EB8,f_DllWazaOboe_00005EB8,src/DllWazaOboe/unsorted/f_DllWazaOboe_00005EB8.cpp,e4e67606b2c8744d
 DllWazaOboe:0x00006724,Unk_DllWazaOboe_vtable_00007A38C2Ev,src/DllWazaOboe/unsorted/f_DllWazaOboe_00006724.cpp,e889c83f5f57efb0
 DllWazaOboe:0x00006788,Unk_DllWazaOboe_vtable_00007A38D0Ev,src/DllWazaOboe/app/wazaoboe/Process/Unk_DllWazaOboe_vtable_00007A38.cpp,9fab3c77ebe06973
