@@ -56,8 +56,11 @@ Topics:
 
 {{TOPICS}}
 
-You have to run on the PC that holds the game files. An agent in the cloud cannot do this, and the
-files must never be uploaded to one. Stop and tell your person when a step needs them.
+**Any AI model is fine, cloud models too** (Claude, Codex and others). What counts is where the tools
+run: on the PC that holds the game files. So an agent whose workspace is itself in the cloud cannot do
+this, and the game files and the compiler must never be uploaded to one. On a rented GPU server only the
+model runs; the project, the game and the compiler stay on your person's PC. Stop and tell your person
+when a step needs the files.
 
 ## 1. Get the repository
 
