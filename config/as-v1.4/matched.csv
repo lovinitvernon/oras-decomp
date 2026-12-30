@@ -17860,6 +17860,7 @@ code.bin:0x0029E220,Unk_main_vtable_005DA320D2Ev,src/main/unsorted/Structors.cpp
 0x0029EF28,_ZN2nn3nex36GlobalTradeStationTradePokemonResultD1Ev,src/main/unsorted/sub_0029EF28.cpp,cfdd08dd1e26c64f
 0x0029F11C,24Unk_main_vtable_005DA4CCD1Ev,src/main/generated/dtors_000_part_000.cpp,42c0317042d04f80
 0x0029F238,_ZN2nn3nex37GlobalTradeStationSearchPokemonResultC1Ev,src/main/unsorted/sub_0029F238.cpp,6f584218ed8b4c72
+0x0029F258,_ZN2nn3nex37GlobalTradeStationSearchPokemonResultD0Ev,src/main/unsorted/sub_0029F258.cpp,b265657073235a59
 0x0029F2A8,_ZN2nn3nex37GlobalTradeStationSearchPokemonResultD1Ev,src/main/unsorted/sub_0029F2A8.cpp,e7ad27de55371550
 0x0029F2F4,sub_0029F2F4,src/main/generated/tiny_001.cpp,9496d14faf9dab9b
 0x0029F2F8,_ZN2nn3nex37NintendoAuthenticationDDLDeclarationsC1Ev,src/main/unsorted/sub_0029F2F8.cpp,5f761e60f665cfb1
@@ -17925,6 +17926,7 @@ code.bin:0x0029F71C,sub_0029F71C,src/main/nn/nex/Job/sub_0029F71C.cpp,47e3283026
 0x0029FE68,sub_0029FE68,src/main/nn/nex/NintendoProtocolFoundationDDLDeclarations/sub_0029FE68.cpp,8bfaac0c805821aa
 0x0029FE78,sub_0029FE78,src/main/generated/tiny_001.cpp,78dd17137cfadd49
 0x0029FE7C,_ZN2nn3nex41_DDL_GlobalTradeStationTradePokemonResultD0Ev,src/main/unsorted/sub_0029FE7C.cpp,10590b05711dde13
+0x002A0440,_ZN2nn3nex42_DDL_GlobalTradeStationSearchPokemonResultD0Ev,src/main/unsorted/sub_002A0440.cpp,84f0fce5828f727e
 0x002A0490,_ZN2nn3nex42_DDL_GlobalTradeStationSearchPokemonResultD1Ev,src/main/unsorted/sub_002A0490.cpp,3fb5d71e93cf8f98
 0x002A055C,_ZN2nn3nex43GlobalTradeStationPrepareTradePokemonResultD0Ev,src/main/unsorted/sub_002A055C.cpp,2117b97de0b38ea5
 0x002A0590,_ZN2nn3nex43GlobalTradeStationPrepareTradePokemonResultD1Ev,src/main/unsorted/sub_002A0590.cpp,edb117bd2f36d31d
@@ -19419,6 +19421,8 @@ code.bin:0x00372988,sub_00372988,src/main/gfl/grp/g3d/H3dContent/sub_00372988.cp
 0x003729D4,_ZN3gfl3grp3g3d10H3dCommand10EndCommandEv,src/main/gfl/grp/g3d/H3dCommand.cpp,df307e3f8d385d98
 0x003729F8,_ZN3gfl3grp3g3d10H3dContentD0Ev,src/main/unsorted/sub_003729F8.cpp,8f39425e401005f6
 0x00372A5C,_ZN3gfl3grp3g3d10H3dCommand10SetEnabledEb,src/main/gfl/grp/g3d/H3dCommand.cpp,ad100b243e4f3d0d
+0x00372A78,_ZN3gfl3grp3g3d10H3dResAnimD0Ev,src/main/unsorted/sub_00372A78.cpp,3f7205ffa9900b86
+0x00372AC4,_ZN3gfl3grp3g3d10H3dResAnimD1Ev,src/main/unsorted/sub_00372AC4.cpp,f2e9ad062e5fbb9b
 0x00372B0C,sub_00372B0C,src/main/generated/tiny_002.cpp,67c3479342e3cfb5
 0x00372C10,sub_00372C10,src/main/generated/tiny_002.cpp,1ce2869adcfaac3b
 0x003742C8,Unk_main_vtable_005DDA0CD0Ev,src/main/gfl/grp/g3d/BloomFilter/Unk_main_vtable_005DDA0C.cpp,0c8bcb4d2466974e
@@ -19432,6 +19436,8 @@ code.bin:0x00372988,sub_00372988,src/main/gfl/grp/g3d/H3dContent/sub_00372988.cp
 0x00374F60,sub_00374F60,src/main/generated/tiny_002.cpp,f5216e03b7e2d337
 0x00375A8C,_ZN3gfl3grp3g3d16H3dResShaderBase5ResetEv,src/main/gfl/grp/g3d/H3dCommand.cpp,a5076a4360287b02
 0x00375AA0,_ZN10t_005DDA48C1Ev,src/main/unsorted/sub_00375AA0.cpp,42f1defe435ecc57
+0x00375AC4,_ZN3gfl3grp3g3d12H3dResShaderD0Ev,src/main/unsorted/sub_00375AC4.cpp,0d53c8aa1b14116d
+0x00375B10,_ZN3gfl3grp3g3d12H3dResShaderD1Ev,src/main/unsorted/sub_00375B10.cpp,5188ab7677dbe7de
 0x00375B58,sub_00375B58,src/main/generated/tiny_002.cpp,2caafb9271706b89
 code.bin:0x00376868,sub_00376868,src/main/gfl/grp/g3d/RenderSystem/ModelUserParameterCheckFunctor/sub_00376868.cpp,914ba8b4d579fb16
 0x00376890,sub_00376890,src/main/generated/tiny_002.cpp,4a1da76922d92c86
@@ -19448,6 +19454,8 @@ code.bin:0x00376868,sub_00376868,src/main/gfl/grp/g3d/RenderSystem/ModelUserPara
 0x00379A90,sub_00379A90,src/main/unsorted/SwitchFunctions.cpp,8b9f277f793f707d
 0x0037A354,_ZN3gfl3grp3g3d10H3dResBase12ResetTextureEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,a6d123b8f25b3c3f
 0x0037A368,_ZN3gfl3grp3g3d13H3dResTextureC1Ev,src/main/unsorted/sub_0037A368.cpp,932563978c336163
+0x0037A38C,_ZN3gfl3grp3g3d13H3dResTextureD0Ev,src/main/unsorted/sub_0037A38C.cpp,33c0f48d2eb5a6d6
+0x0037A3D8,_ZN3gfl3grp3g3d13H3dResTextureD1Ev,src/main/unsorted/sub_0037A3D8.cpp,bc1b5e3235cad0fa
 0x0037A6C0,_ZN3gfl3grp3g3d13ObjectManagerD0Ev,src/main/unsorted/sub_0037A6C0.cpp,5a2d9a24e98f48a7
 0x0037A740,_ZN3gfl3grp3g3d13ObjectManagerD1Ev,src/main/unsorted/sub_0037A740.cpp,e9476b0505970ee6
 0x0037A908,_ZN3gfl3grp3g3d14UnitAnimHolder9Forward2CEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,d60d93e6b76716d6
@@ -19480,6 +19488,8 @@ code.bin:0x0038001C,sub_0038001C,src/main/unsorted/sub_0038001C.cpp,704cfd730b9b
 0x003821DC,_ZN3gfl3grp3g3d16PostEffectConfig5ResetEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,75304595cb93c3b6
 0x00382704,_ZN12Unk_SettingsC1Ev,src/main/unsorted/Unk_Settings.cpp,486e3297d217d2f7
 0x00382BBC,_ZN3gfl3grp3g3d10H3dResBase19ResetVisibilityAnimEv,src/main/gfl/grp/g3d/H3dAnimAndShader.cpp,0c22304b55c6fe9a
+0x00382C10,_ZN3gfl3grp3g3d20H3dResVisibilityAnimD0Ev,src/main/unsorted/sub_00382C10.cpp,47e76fc1c41b3e3f
+0x00382C5C,_ZN3gfl3grp3g3d20H3dResVisibilityAnimD1Ev,src/main/unsorted/sub_00382C5C.cpp,9dcdaa5dbe4961b0
 0x0038408C,sub_0038408C,src/main/gfl/grp/g3d/SortingMaterialIdGenerator/sub_0038408C.cpp,206d7c8fcd4e0019
 0x00384C9C,_ZN3gfl3grp3g3d26SortingMaterialIdGeneratorD1Ev,src/main/gfl/grp/g3d/SortingMaterialIdGenerator.cpp,e7a2d7192305f8f4
 0x003856A0,sub_003856A0,src/main/generated/tiny_002.cpp,23cd6facf859d52b
