@@ -164,6 +164,7 @@ DllBattle:0x00003188,f_DllBattle_00003188,src/DllBattle/app/capture/Main/f_DllBa
 DllBattle:0x000031C8,f_DllBattle_000031C8,src/DllBattle/app/travelPokeDemo/BattleProcess.cpp,fd185150a3a4fd28
 DllBattle:0x0000328C,_ZN3app7capture4MainD0Ev,src/DllBattle/shared/PictureEnds.cpp,21ef59dcbe585767
 DllBattle:0x000032F8,_ZN3app7capture4MainD2Ev,src/DllBattle/shared/PictureEnds.cpp,9c1fef960615569e
+DllBattle:0x00003360,f_DllBattle_00003360,src/DllBattle/unsorted/f_DllBattle_00003360.cpp,047b6b61fe72d6a5
 DllBattle:0x00003A04,f_DllBattle_00003A04,src/DllBattle/app/capture/Viewer/f_DllBattle_00003A04.cpp,d77b4e6771bfba01
 DllBattle:0x00003A18,f_DllBattle_00003A18,src/DllBattle/btl/BattleViewSystem/Twins.cpp,512d2d1c011d5209
 DllBattle:0x00003A28,f_DllBattle_00003A28,src/DllBattle/app/capture/Viewer/f_DllBattle_00003A28.cpp,3327c9934d43ff54
@@ -1556,6 +1557,7 @@ DllBattle:0x000A19FC,f_DllBattle_000A19FC,src/DllBattle/btl/app/shared/AppViews_
 DllBattle:0x000A1F34,f_DllBattle_000A1F34,src/DllBattle/btl/app/ItemList/PanelSteps_000A1F34.cpp,aa39061b10bfc2d0
 DllBattle:0x000A2010,_ZN3btl3app8ItemListD0Ev,src/DllBattle/btl/app/shared/AppViewEnds.cpp,0094b4ed12c04c57
 DllBattle:0x000A20B4,_ZN3btl3app8ItemListD2Ev,src/DllBattle/btl/app/shared/AppViewEnds.cpp,af0321c55c78cec4
+DllBattle:0x000A214C,f_DllBattle_000A214C,src/DllBattle/unsorted/f_DllBattle_000A214C.cpp,a4932e35c459d695
 DllBattle:0x000A2638,f_DllBattle_000A2638,src/DllBattle/btl/app/shared/AppViews_00093880.cpp,48218db826517b7e
 DllBattle:0x000A2660,f_DllBattle_000A2660,src/DllBattle/btl/app/shared/BattlePanelPokemon.cpp,90343c0f033a2c01
 DllBattle:0x000A286C,f_DllBattle_000A286C,src/DllBattle/btl/app/shared/MenuSteps2.cpp,1735cdee5ac122fd
@@ -1575,6 +1577,7 @@ DllBattle:0x000A42B8,f_DllBattle_000A42B8,src/DllBattle/btl/app/shared/BattlePan
 DllBattle:0x000A44C4,f_DllBattle_000A44C4,src/DllBattle/btl/app/WazaInfo/PanelSteps_000A44C4.cpp,8d71cb8d96ef4119
 DllBattle:0x000A452C,_ZN3btl3app8WazaInfoD0Ev,src/DllBattle/btl/app/shared/AppViewEnds.cpp,4ec4ca6bd997971d
 DllBattle:0x000A4618,_ZN3btl3app8WazaInfoD2Ev,src/DllBattle/btl/app/shared/AppViewEnds.cpp,740685d0053cd9b8
+DllBattle:0x000A46F8,f_DllBattle_000A46F8,src/DllBattle/unsorted/f_DllBattle_000A46F8.cpp,af55ac69a9c16955
 DllBattle:0x000A4C38,f_DllBattle_000A4C38,src/DllBattle/btl/app/shared/AppViews_00093880.cpp,621ef1c6ec35ce98
 DllBattle:0x000A4C60,f_DllBattle_000A4C60,src/DllBattle/btl/app/shared/MenuButtons.cpp,03588cb962609692
 DllBattle:0x000A4D14,f_DllBattle_000A4D14,src/DllBattle/btl/app/shared/BattlePanelPokemon.cpp,5f8a27610aaef06e
