@@ -218,11 +218,13 @@ class SiteTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             config = Path(tmp)
             (config / "names.csv").write_text("where,name,from,status\n0x00100048,wcsncat,ours,guess\n"
+                                              "0x00100060,A::Get_00100060,ours,guess\n0x00100070,A::Get_00100060,ours,guess\n"
                                               "DllGts:0x00000EE8,nex::A::~A,class-table,proven\n", encoding="utf-8")
             (config / "matched.csv").write_text("where,symbol,source,key\n0x00100048,other,a.cpp,1\nDllGts:0x00000EE8,_ZN1BD0Ev,b.cpp,2\n"
                                                 "code.bin:0x00000F70,_ZN1CD0Ev,c.cpp,3\n0x00000F80,sub_00000F80,d.cpp,4\n", encoding="utf-8")
             self.assertEqual(site.function_names(config), {"proven": {"DllGts:0x00000EE8": "nex::A::~A"},
-                                                           "guess": {"0x00100048": "wcsncat", "0x00000F70": "C::~C"}})
+                                                           "guess": {"0x00100048": "wcsncat", "0x00100060": "A::Get",       # its own address
+                                                                     "0x00100070": "A::Get_00100060", "0x00000F70": "C::~C"}})
 
     def test_snapshot_never_fails_the_build(self):
         self.assertIsNone(site.snapshot(""))

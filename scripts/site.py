@@ -665,18 +665,22 @@ def readable(symbol):
 
 def function_names(config=None):
     """names.json: {"proven": {place: name}, "guess": {...}} from config/as-v1.4's names.csv; a matched
-    function without a line there has the name its source gives it, as a guess."""
+    function without a line there has the name its source gives it, as a guess. two functions of one name end in
+    their addresses in the list; the site shows the address below the name, so it leaves that ending out."""
     config = config or ROOT / "config" / report.VERSION
+
+    def shown(at, name):
+        return name.removesuffix(f"_{at[1]:08X}")
     out = {status: {} for status in names.STATUSES}
     listed = names.load(config / "names.csv")
     for at, row in listed.items():
-        out[row["status"]][names.spell(*at)] = row["name"]
+        out[row["status"]][names.spell(*at)] = shown(at, row["name"])
     with open(config / "matched.csv", encoding="utf-8", newline="") as f:
         for row in csv.DictReader(f):
             at = names.place(row["where"])
             name = readable(row["symbol"]) if at and at not in listed else None
             if name:
-                out["guess"][names.spell(*at)] = name
+                out["guess"][names.spell(*at)] = shown(at, name)
     return out
 
 
