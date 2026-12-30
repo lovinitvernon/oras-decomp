@@ -3277,6 +3277,7 @@ DllBattle:0x000D0824,Unk_DllBattle_vtable_000E623CD2Ev,src/DllBattle/shared/Smal
 DllBattle:0x000D0AB4,f_DllBattle_000D0AB4,src/DllBattle/btl/view/models/ScreenParts.cpp,ab9d2adcb5ebc960
 DllBattle:0x000D0B04,f_DllBattle_000D0B04,src/DllBattle/xy_system/H3dObonShaderModel/f_DllBattle_000D0B04.cpp,6e42c4ccda9efd6d
 DllBattle:0x000D0C04,f_DllBattle_000D0C04,src/DllBattle/generated/tiny_000.cpp,ae9be527e20a1f2a
+DllBattle:0x000D0C8C,_ZN9xy_system18H3dObonShaderModelD0Ev,src/DllBattle/unsorted/f_DllBattle_000D0C8C.cpp,14f17336a84e92ff
 DllBattle:0x000D0CCC,_ZN9xy_system18H3dObonShaderModelD1Ev,src/DllBattle/xy_system/H3dObonShaderModel/f_DllBattle_000D0CCC.cpp,c9f03ec8dc99eff4
 DllBattle:0x000D0D04,f_DllBattle_000D0D04,src/DllBattle/unsorted/f_DllBattle_000D0D04.cpp,c78a95e3eaba0fdc
 DllBattle:0x000D0D0C,f_DllBattle_000D0D0C,src/DllBattle/generated/tiny_000.cpp,af288df48adb3062
