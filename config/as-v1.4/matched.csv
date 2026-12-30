@@ -10528,6 +10528,7 @@ DllHologramMail:0x0000DFB0,f_DllHologramMail_0000DFB0,src/DllHologramMail/gfl/ma
 DllHologramMail:0x0000DFB8,f_DllHologramMail_0000DFB8,src/DllHologramMail/gfl/math/TransVec/f_DllHologramMail_0000DFB8.cpp,9d98945272302aed
 DllHologramMail:0x0000DFC0,f_DllHologramMail_0000DFC0,src/DllHologramMail/gfl/math/TransBase/f_DllHologramMail_0000DFC0.cpp,17ee0f02a61345ca
 DllHologramMail:0x0000DFC8,f_DllHologramMail_0000DFC8,src/DllHologramMail/gfl/math/TransBase/f_DllHologramMail_0000DFC8.cpp,5d0d95416bd06b20
+DllKawaigari:0x00000DC0,f_DllKawaigari_00000DC0,src/DllKawaigari/unsorted/f_DllKawaigari_00000DC0.cpp,8010abd3dd06dcd1
 DllKawaigari:0x00000DF8,f_DllKawaigari_00000DF8,src/DllKawaigari/generated/tiny_000.cpp,16cd62b3052b38e4
 DllKawaigari:0x00000E08,f_DllKawaigari_00000E08,src/DllKawaigari/generated/tiny_000.cpp,bdcd0c48d41c0082
 DllKawaigari:0x00000E18,f_DllKawaigari_00000E18,src/DllKawaigari/generated/twins_000.cpp,1e5421c48e9a9fb6
@@ -13129,6 +13130,7 @@ DllShinkaDemo:0x00003B54,f_DllShinkaDemo_00003B54,src/DllShinkaDemo/unsorted/f_D
 DllShinkaDemo:0x00003B5C,f_DllShinkaDemo_00003B5C,src/DllShinkaDemo/app/shinka_demo/ShinkaDemo/f_DllShinkaDemo_00003B5C.cpp,f8cb5e9a11c037c9
 DllShinkaDemo:0x00003B64,f_DllShinkaDemo_00003B64,src/DllShinkaDemo/unsorted/f_DllShinkaDemo_00003B64.cpp,518341be69b4a90b
 DllShinkaDemo:0x00003C18,f_DllShinkaDemo_00003C18,src/DllShinkaDemo/nn/ro/ModuleControl.cpp,c0dddd3c11137c5e
+DllSkyTrip:0x000008C8,f_DllSkyTrip_000008C8,src/DllSkyTrip/unsorted/f_DllSkyTrip_000008C8.cpp,8ad67946e368ca4a
 DllSkyTrip:0x00000A94,f_DllSkyTrip_00000A94,src/DllSkyTrip/app/skyTrip/BuildModel/f_DllSkyTrip_00000A94.cpp,daca787b47cc3755
 DllSkyTrip:0x00000CF0,f_DllSkyTrip_00000CF0,src/DllSkyTrip/app/skyTrip/BuildModel/f_DllSkyTrip_00000CF0.cpp,c99629bd2016a770
 DllSkyTrip:0x00000D00,f_DllSkyTrip_00000D00,src/DllSkyTrip/generated/tiny_000.cpp,1c9cd9d1ce4dd785
@@ -15924,12 +15926,15 @@ code.bin:0x001951BC,sub_001951BC,src/main/unsorted/sub_001951BC.cpp,1f6547358114
 code.bin:0x001A45FC,sub_001A45FC,src/main/unsorted/sub_001A45FC.cpp,b61e21d4cca39753
 code.bin:0x001A4604,sub_001A4604,src/main/unsorted/sub_001A4604.cpp,61b74e5ba703aed3
 0x001C15D0,sub_001C15D0,src/main/unsorted/sub_001C15D0.cpp,3a77d1eb38ad046c
+0x001C15DC,sub_001C15DC,src/main/unsorted/sub_001C15DC.cpp,6a7a89da58d64d9d
 0x001C1604,sub_001C1604,src/main/unsorted/sub_001C1604.cpp,640fe4fab0e39592
 0x001C1624,sub_001C1624,src/main/unsorted/sub_001C1624.cpp,34718218919fe013
 0x001C1640,sub_001C1640,src/main/unsorted/sub_001C1640.cpp,b29f4aace289d48c
 0x001C165C,sub_001C165C,src/main/unsorted/sub_001C165C.cpp,d6c687be0cefaeed
 0x001C1668,sub_001C1668,src/main/unsorted/sub_001C1668.cpp,1bd9d79e690f95fa
 0x001C1684,sub_001C1684,src/main/unsorted/sub_001C1684.cpp,ab353c35217f3c88
+0x001C16A4,sub_001C16A4,src/main/unsorted/sub_001C16A4.cpp,6926ca0513d49688
+0x001C16E4,sub_001C16E4,src/main/unsorted/sub_001C16E4.cpp,c1719f820d8b1921
 0x001C170C,sub_001C170C,src/main/unsorted/sub_001C170C.cpp,f0c268be612008e8
 0x001C171C,sub_001C171C,src/main/unsorted/sub_001C171C.cpp,b0c2cf9a37842809
 0x001C172C,sub_001C172C,src/main/unsorted/sub_001C172C.cpp,583f157e3912c046
