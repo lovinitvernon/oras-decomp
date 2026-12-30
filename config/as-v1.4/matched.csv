@@ -16797,6 +16797,7 @@ code.bin:0x00242394,Unk_main_vtable_005D6864D2Ev,src/main/unsorted/Structors.cpp
 0x00242EDC,sub_00242EDC,src/main/unsorted/sub_00242EDC.cpp,026faa27d330e025
 0x00242EF0,sub_00242EF0,src/main/generated/tiny_001.cpp,8e98ad5add469454
 0x00243400,sub_00243400,src/main/generated/tiny_001.cpp,467810ce52608e1b
+0x0024371C,sub_0024371C,src/main/unsorted/sub_0024371C.cpp,0c8915a9052e07d9
 0x00243C5C,sub_00243C5C,src/main/generated/tiny_001.cpp,34bfe1aefa265e7f
 code.bin:0x002447C8,sub_002447C8,src/main/nn/nex/DuplicatedObject/sub_002447C8.cpp,2387ad84a7f4c91c
 code.bin:0x00245C4C,sub_00245C4C,src/main/nn/nex/DuplicatedObject/sub_00245C4C.cpp,9dae429afea3cb0a
