@@ -2528,7 +2528,7 @@ DllSangoIntro,00006B44,app::sango_intro::IntroProc,000083C8,0,dtor
 DllSangoIntro,00006B44,gfl::proc::BaseProcess,000083F4,0,ctor
 DllSangoIntro,00006C24,gfl::proc::BaseProcess,000083F4,0,dtor
 DllSangoIntro,00006C5C,gfl::proc::BaseProcess,000083F4,0,dtor
-DllSangoStaffroll,00002408,app::sango_staffroll::StaffrollLayout,0000669C,0,ctor
+DllSangoStaffroll,00002410,app::sango_staffroll::StaffrollLayout,0000669C,0,ctor
 DllSangoStaffroll,0000391C,app::sango_staffroll::StaffrollMain,00006630,0,ctor
 DllSangoStaffroll,0000391C,app::sango_staffroll::StaffrollState,0000668C,0,ctor
 DllSangoStaffroll,00003A5C,app::sango_staffroll::StaffrollMain,00006630,0,dtor
@@ -7169,7 +7169,7 @@ code.bin,003BCEDC,N4pead14SafeStringBaseIcEE,005DE994,0,ctor
 code.bin,003BD310,pead::IDisposer,005DECAC,0,ctor
 code.bin,003BD364,pead::IDisposer,005DECAC,0,dtor
 code.bin,003BD400,pead::ThreadMgr::SingletonDisposer_,005DECBC,0,ctor
-code.bin,003BD4EC,pead::MainThread,005DE908,0,ctor
+code.bin,003BD4F0,pead::MainThread,005DE908,0,ctor
 code.bin,003BD568,pead::ThreadMgr::SingletonDisposer_,005DECBC,0,dtor
 code.bin,003BD5C0,pead::ThreadMgr::SingletonDisposer_,005DECBC,0,dtor
 code.bin,003BD648,pead::ThreadMgr,005DECCC,0,ctor
@@ -8451,8 +8451,8 @@ code.bin,0056A0F0,N4pead14SafeStringBaseIcE8iteratorE,005DE984,0,ctor
 code.bin,0056A394,N4pead14SafeStringBaseIcE8iteratorE,005DE984,0,ctor
 code.bin,0056A634,N4pead14SafeStringBaseIcE8iteratorE,005DE984,0,ctor
 code.bin,0056A8EC,N4pead14SafeStringBaseIcE8iteratorE,005DE984,0,ctor
-code.bin,0056AB9C,N4pead14SafeStringBaseIcE8iteratorE,005DE984,0,ctor
-code.bin,0056ADD0,N4pead14SafeStringBaseIcE8iteratorE,005DE984,0,ctor
+code.bin,0056ABA0,N4pead14SafeStringBaseIcE8iteratorE,005DE984,0,ctor
+code.bin,0056ADD4,N4pead14SafeStringBaseIcE8iteratorE,005DE984,0,ctor
 code.bin,0056B168,N4pead22BufferedSafeStringBaseIcEE,005DEB54,0,ctor
 code.bin,0056B168,N4pead19FixedSafeStringBaseIcLi32EEE,005DEB40,0,ctor
 code.bin,0056B168,N4pead15FixedSafeStringILi32EEE,005DE9F4,0,ctor
