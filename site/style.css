@@ -311,7 +311,11 @@ svg .bar:hover { opacity: 1; }
 .milestones li::before { content: ""; position: absolute; left: -.45rem; top: .45rem; width: .8rem; height: .8rem;
   transform: rotate(45deg); border-radius: .12rem; background: var(--sapphire); }
 .milestones li.next::before { background: transparent; border: 2px dashed var(--gold); }
+.fn-name { font-weight: 600; }
+.fn-place { display: block; font-family: var(--mono); font-size: .78rem; white-space: nowrap; }
+.guess { font-size: .72rem; color: var(--gold); border: 1px solid var(--gold); border-radius: .3rem; padding: 0 .35rem; white-space: nowrap; }
 #blockers td:nth-child(2), #recent td:first-child { white-space: normal; overflow-wrap: anywhere; min-width: 10rem; }
+#recent td:first-child { min-width: 15rem; }
 
 @media (max-width: 900px) {
   .hero, .home-grid, .live-grid, .facts { grid-template-columns: 1fr; }

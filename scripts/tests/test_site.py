@@ -208,6 +208,22 @@ class SiteTests(unittest.TestCase):
         self.assertIn("Nothing of the game leaves your machine.", legal)
         self.assertIn('<details id="terms"', legal)                   # folded, so the page stays short
 
+    def test_names_come_from_the_list_first_and_from_the_source_second(self):
+        for symbol, name in (("_ZN3btl3app5YesNoD0Ev", "btl::app::YesNo::~YesNo"), ("_ZN3btl3app5YesNoC1Ev", "btl::app::YesNo::YesNo"),
+                             ("_ZNK2nn3nex4Data3GetEv", "nn::nex::Data::Get"), ("_Z7wcsncatPw", "wcsncat"), ("memcpy", "memcpy"),
+                             ("sub_003892B8", None), ("f_DllGts_00000F70", None), ("_ZN12sub_003892B8D0Ev", None),
+                             ("_ZN2nn4ListIiE3GetEv", None), ("_ZN2nn4DataaSERKS0_", None), ("_Z3maxIiEvv", None), ("_Z", None), ("_ZN7Unk_Job3RunEv", None)):
+            with self.subTest(symbol=symbol):
+                self.assertEqual(site.readable(symbol), name)
+        with tempfile.TemporaryDirectory() as tmp:
+            config = Path(tmp)
+            (config / "names.csv").write_text("where,name,from,status\n0x00100048,wcsncat,ours,guess\n"
+                                              "DllGts:0x00000EE8,nex::A::~A,class-table,proven\n", encoding="utf-8")
+            (config / "matched.csv").write_text("where,symbol,source,key\n0x00100048,other,a.cpp,1\nDllGts:0x00000EE8,_ZN1BD0Ev,b.cpp,2\n"
+                                                "code.bin:0x00000F70,_ZN1CD0Ev,c.cpp,3\n0x00000F80,sub_00000F80,d.cpp,4\n", encoding="utf-8")
+            self.assertEqual(site.function_names(config), {"proven": {"DllGts:0x00000EE8": "nex::A::~A"},
+                                                           "guess": {"0x00100048": "wcsncat", "0x00000F70": "C::~C"}})
+
     def test_snapshot_never_fails_the_build(self):
         self.assertIsNone(site.snapshot(""))
         with redirect_stdout(io.StringIO()), patch("sys.stderr", io.StringIO()):

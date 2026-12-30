@@ -43,6 +43,15 @@ function setStatus(kind, label, text) {
   statusEl?.replaceChildren(el("span", { class: `pill pill-${kind}` }, label), " ", text);
 }
 
+// the functions' names, from the project when the site was built: {proven: {place: name}, guess: {...}}
+let names = null;
+function called(place) {
+  const proven = names?.proven?.[place], name = proven || names?.guess?.[place];
+  if (!name) return place;
+  return el("span", {}, el("span", { class: "fn-name" }, ...name.split(/(?<=::)/).flatMap(p => [el("wbr"), p])), ...(proven ? [] : [" ", el("small", { class: "guess" }, "guess")]),
+    el("small", { class: "fn-place" }, place));
+}
+
 // where a verified match is on its way into the project
 const STATES = { waiting: "verified", integrated: "checked twice, being merged", held: "verified, a person looks at it",
   project: "in the project" };
@@ -244,7 +253,7 @@ function show(s) {
   service(s);
   people(s);
   routes(s.open_by_route || []);
-  rows("#recent", s.recent || [], v => [v.place, `${fmt(v.size)} B`, v.login, v.model,
+  rows("#recent", s.recent || [], v => [called(v.place), `${fmt(v.size)} B`, v.login, v.model,
     el("time", { datetime: new Date(v.time * 1000).toISOString(), title: day(v.time) }, ago(v.time)), STATES[v.state] || v.state],
     "Nothing verified yet.");
   rows("#topics", s.topics?.topics || [], t => [t.needed ? `${t.name} (needed ${t.needed})` : t.name, fmt(t.open), fmt(t.free),
@@ -289,11 +298,15 @@ async function load() {
   }
 }
 
-async function begin() {
+async function built(file) {
   try {
-    const r = await fetch("credits.json", { cache: "no-cache" });
-    if (r.ok) credits = await r.json();
-  } catch (e) { /* the server's own numbers then */ }
+    const r = await fetch(file, { cache: "no-cache" });
+    return r.ok ? await r.json() : null;
+  } catch (e) { return null; }
+}
+async function begin() {
+  // without them: the server's own numbers, and addresses only
+  [credits, names] = await Promise.all([built("credits.json"), built("names.json")]);
   await load();
 }
 begin();
