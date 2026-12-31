@@ -792,3 +792,9 @@ code.bin 0056ADD4  # 0056ADD0 ends before it: its last instruction is a tail cal
 DllBattle 0002A564  # 0002A560 ends before it: its only instruction is a return; 1 reference from outside (b at 0005BC54), in both games
 DllField 0000D9FC  # 0000D9F4 ends before it: it returns before it; 1 reference from outside (b at 0006CF70), in both games
 code.bin 003E9328  # 003E9324 ends before it: its only instruction is a tail call elsewhere; 1 reference from outside (b at 003D1D50), in both games
+# 5 starts reported by a helper of the claim server (31 Dec 2026)
+DllPorocCase 00002AE8  # 00002AC0 ends before it: its last instruction is a tail call elsewhere; 1 reference from outside (b at 0000A6F4), in both games
+code.bin 002296DC  # 00229644 ends before it: it returns before it; 1 reference from outside (b at 00293920), in both games
+code.bin 00172588  # 001724BC ends before it: it returns before it; 1 reference from outside (b at 00161400), in both games
+DllField 00089B7C  # 00089958 ends before it: it returns before it; 8 references from outside (b at 000265B8, b at 00026630, b at 000266A8, ...), in both games
+DllBattle 000775FC  # 000774A4 ends before it: it returns before it; 4 references from outside (b at 0000A15C, b at 0000A194, b at 0000A1CC, ...), in both games

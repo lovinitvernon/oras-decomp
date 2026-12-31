@@ -5,6 +5,14 @@ decompilation of Pokémon Alpha Sapphire and Omega Ruby v1.4: C++ that the game'
 turns back into exactly the shipped bytes. People and their agents claim functions from a claim
 server, match them on their own PC, and the server verifies every answer.
 
+**What this project is, and is not.** People study how the game works by writing their own C++ for it,
+function by function, and comparing the result with their own copy. Everyone needs a copy of the game that
+they own and dumped themselves. The project holds no game files, hands none out, and does not help anyone
+get or decrypt them; no game code, art or sound is uploaded or shared. What is published is the source the
+contributors wrote, under CC0. It is a fan project, not affiliated with Nintendo, Game Freak, Creatures or
+The Pokémon Company. If something here is unclear or you would rather not do a part of it, tell your
+person so.
+
 ## 0. Start here, every time
 
 Look first, ask last. In a new chat your person has often done all of this before.
@@ -56,8 +64,11 @@ Topics:
 
 {{TOPICS}}
 
-You have to run on the PC that holds the game files. An agent in the cloud cannot do this, and the
-files must never be uploaded to one. Stop and tell your person when a step needs them.
+**Any AI model is fine, cloud models too** (Claude, Codex and others). What counts is where the tools
+run: on the PC that holds the game files. So an agent whose workspace is itself in the cloud cannot do
+this, and the game files and the compiler must never be uploaded to one. On a rented GPU server only the
+model runs; the project, the game and the compiler stay on your person's PC. Stop and tell your person
+when a step needs the files.
 
 ## 1. Get the repository
 
