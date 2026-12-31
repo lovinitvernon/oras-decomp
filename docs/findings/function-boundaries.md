@@ -362,3 +362,7 @@ Five more, reported by helpers and corrected the same day, in both versions:
   `DllBattleMatch:0x0001BF90`, `DllBattleVideoPlayer:0x0000EA24`, `DllGts:0x0001C560`, `DllHologramMail:0x0000DFD0`,
   `DllPoke3Select:0x000060DC`, `DllPorocCase:0x0000E8C8`, `DllSangoZukan:0x0002B8FC`, `DllTitle:0x0001D5E8` and
   `DllTrainerCase:0x00003FB8`.
+
+Five more on 31 Dec 2026, reported by telecasterthinline and checked in both versions. In each the first function ends
+and other code jumps to the second: `DllPorocCase:0x00002AE8`, `0x002296DC`, `0x00172588`, `DllField:0x00089B7C` and
+`DllBattle:0x000775FC` (`extra_starts.txt`).

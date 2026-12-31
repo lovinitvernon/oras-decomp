@@ -2669,7 +2669,8 @@ code.bin,001722D0,001722DC,12,arm,-,,,,,sdk?,001722D0,same
 code.bin,001722DC,001723E8,268,arm,-,,,,,sdk?,001722DC,same
 code.bin,001723E8,00172470,136,arm,-,,nn::nex::_DDL_SubscriptionData,7,vf7,sdk,001723E8,same
 code.bin,00172470,001724BC,76,arm,-,,,,,sdk?,00172470,same
-code.bin,001724BC,00172770,692,arm,-,,,,,sdk?,001724BC,same
+code.bin,001724BC,00172588,204,arm,-,,,,,sdk?,001724BC,same
+code.bin,00172588,00172770,488,arm,-,,,,,sdk?,00172588,same
 code.bin,00172770,00172BAC,1084,arm,-,,,,,sdk?,00172770,same
 code.bin,00172BAC,00172FE8,1084,arm,-,,,,,sdk?,00172BAC,same
 code.bin,00172FE8,00172FEC,4,arm,-,,,,,sdk?,00172FE8,same
@@ -6862,7 +6863,8 @@ code.bin,002294B8,002294D4,28,arm,-,,nn::nex::BundlingPolicy::FlushJob,1,~FlushJ
 code.bin,002294D4,002294E4,16,arm,-,,nn::nex::BundlingPolicy::FlushJob,0,~FlushJob,sdk,002294D4,same
 code.bin,002294E4,002295A8,196,arm,-,,,,,sdk?,002294E4,same
 code.bin,002295A8,00229644,156,arm,-,,nn::nex::BundlingPolicy,1,~BundlingPolicy,sdk,002295A8,moved
-code.bin,00229644,002298CC,648,arm,-,,nn::nex::BundlingPolicy,0,~BundlingPolicy,sdk,00229644,moved
+code.bin,00229644,002296DC,152,arm,-,,nn::nex::BundlingPolicy,0,~BundlingPolicy,sdk,00229644,moved
+code.bin,002296DC,002298CC,496,arm,-,,,,,sdk?,002296DC,moved
 code.bin,002298CC,002298D4,8,arm,-,,nn::nex::RatingClient,6,vf6,sdk,002298CC,same
 code.bin,002298D4,00229960,140,arm,-,,nn::nex::ClientProtocol,22,vf22,sdk,002298D4,same
 code.bin,00229960,00229964,4,arm,-,,nn::nex::ClientProtocol,4,vf4,sdk,00229960,same
@@ -28109,7 +28111,8 @@ DllBattle,00076E3C,00076EF4,184,arm,-,,,,,game?,00076E3C,same
 DllBattle,00076EF4,00077014,288,arm,-,,,,,game?,00076EF4,same
 DllBattle,00077014,000770D4,192,arm,-,,,,,game?,00077014,same
 DllBattle,000770D4,000774A4,976,arm,-,,,,,game?,000770D4,same
-DllBattle,000774A4,00077604,352,arm,-,,,,,game?,000774A4,same
+DllBattle,000774A4,000775FC,344,arm,-,,,,,game?,000774A4,same
+DllBattle,000775FC,00077604,8,arm,-,,,,,game?,000775FC,same
 DllBattle,00077604,00077650,76,arm,-,,,,,game?,00077604,same
 DllBattle,00077650,000776C0,112,arm,-,,,,,game?,00077650,same
 DllBattle,000776C0,000777A0,224,arm,-,,,,,game?,000776C0,same
@@ -36483,7 +36486,8 @@ DllField,000896E0,000897F4,276,arm,-,,,,,game?,000896E0,same
 DllField,000897F4,00089840,76,arm,-,,,,,game?,000897F4,same
 DllField,00089840,00089948,264,arm,-,,,,,game?,00089840,same
 DllField,00089948,00089958,16,arm,-,,,,,game?,00089948,same
-DllField,00089958,00089B9C,,arm,-,,,,,game?,00089958,differs
+DllField,00089958,00089B7C,,arm,-,,,,,game?,00089958,differs
+DllField,00089B7C,00089B9C,32,arm,-,,,,,game?,00089B7C,same
 DllField,00089B9C,00089C18,124,arm,-,,,,,game?,00089B9C,same
 DllField,00089C18,00089C3C,36,arm,-,,,,,game?,00089C18,same
 DllField,00089C3C,00089DA8,364,arm,-,,,,,game?,00089C3C,same
@@ -42493,7 +42497,8 @@ DllPorocCase,000029EC,00002A2C,64,arm,-,,app::poroc_case::select_poroc::View_Low
 DllPorocCase,00002A2C,00002A6C,64,arm,-,,app::poroc_case::select_poroc::View_Lower_Event,5,~View_Lower_Event,game,00002A2C,same
 DllPorocCase,00002A6C,00002A98,44,arm,-,,app::poroc_case::select_poroc::View_Upper_Poroc,9,vf9,game,00002A6C,same
 DllPorocCase,00002A98,00002AC0,40,arm,-,,app::poroc_case::select_poroc::View_Upper_Poroc,6,~View_Upper_Poroc,game,00002A98,same
-DllPorocCase,00002AC0,00002E78,952,arm,-,,app::poroc_case::select_poroc::View_Upper_Poroc,5,~View_Upper_Poroc,game,00002AC0,same
+DllPorocCase,00002AC0,00002AE8,40,arm,-,,app::poroc_case::select_poroc::View_Upper_Poroc,5,~View_Upper_Poroc,game,00002AC0,same
+DllPorocCase,00002AE8,00002E78,912,arm,-,,,,,game?,00002AE8,same
 DllPorocCase,00002E78,00002F08,144,arm,-,,,,,game?,00002E78,same
 DllPorocCase,00002F08,00003144,572,arm,-,,,,,game?,00002F08,same
 DllPorocCase,00003144,0000321C,216,arm,-,,app::poroc_case::select_poroc::View_Lower_Select,15,vf15,game,00003144,same

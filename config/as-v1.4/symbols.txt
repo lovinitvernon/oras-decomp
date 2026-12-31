@@ -740,3 +740,12 @@ _ZNK15Unk_PanelSource7GetKindEv = DllBattle:0x000D0EF8
 _ZN4__rw9__rb_treeIjSt4pairIKjPN2nn3nex18Unk_Value_00188A88EENS_11__select1stIS7_jEESt4lessIjENS4_12MemAllocatorIS7_EEE5eraseENS_14__rw_tree_iterIS7_iPS7_RS7_NS_17__rw_rb_tree_nodeISD_S7_jS9_EEEESK_ = code.bin:0x00188A88
 _ZN4__rw9__rb_treeIjSt4pairIKjPN2nn3nex18Unk_Value_00189228EENS_11__select1stIS7_jEESt4lessIjENS4_12MemAllocatorIS7_EEE5eraseENS_14__rw_tree_iterIS7_iPS7_RS7_NS_17__rw_rb_tree_nodeISD_S7_jS9_EEEESK_ = code.bin:0x00189228
 _ZN4__rw9__rb_treeIjSt4pairIKjP27Unk_Value_DllTitle_0001D110ENS_11__select1stIS5_jEESt4lessIjE17Unk_HeapAllocatorIS5_EE9_C_insertEPNS_17__rw_rb_tree_nodeISB_S5_jS7_EESF_RKS5_ = DllTitle:0x0001D110
+# reported by a helper of the claim server (31 Dec 2026): constructors and a destructor of classes the game itself
+# names (class table, config/as-v1.4/ctors.csv); the parameter types are read from the code. DllBattle's three are
+# import stubs, to 0x0012B740, 0x003A5F30 and 0x0012B7B4 of the executable
+_ZN2nn3nex23MessagingProtocolClientC1Et = 0x001724BC
+_ZN5imgdb11JpegDecoderC1EPKvj = 0x0040A64C
+_ZN5imgdb11JpegEncoderC1EPvjjj = 0x0040AC9C
+_ZN3gfl3str6StrBufC1EjPv = DllBattle:0x00000300
+_ZN3gfl3str6StrBufC1EPKwPv = DllBattle:0x00000A10
+_ZN3gfl3str6StrBufD1Ev = DllBattle:0x00000A20

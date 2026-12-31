@@ -125,6 +125,12 @@ What we know about how the game was built, for people who want the details:
 
 </details>
 
+## Contributors
+
+Everyone who matches functions through the claim server is on the [leaderboard](https://lovinitvernon.github.io/oras-decomp/), and each function keeps the name of who matched it.
+
+Special thanks to [telecasterthinline](https://github.com/telecasterthinline), who has matched thousands of functions and found many mistakes in the project's own function and name lists.
+
 ## Related projects
 
 - [eonRS](https://github.com/lovinitvernon/eonRS): Alpha Sapphire, rebuilt to run on your PC. It uses this project to check its own work. RS stands for Ruby and Sapphire.
