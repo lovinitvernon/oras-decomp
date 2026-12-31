@@ -16952,7 +16952,9 @@ code.bin:0x0021C270,sub_0021C270,src/main/nn/nex/PRUDPEndPoint/sub_0021C270.cpp,
 0x00222C40,sub_00222C40,src/main/nn/nex/ProfilingUnit/sub_00222C40.cpp,ee2bad1cf2bdc541
 0x002245D4,sub_002245D4,src/main/nn/nex/QueuingSocket/sub_002245D4.cpp,b4b3d56b5d5f784f
 0x0022497C,sub_0022497C,src/main/unsorted/sub_0022497C.cpp,0e8b20136a573100
+0x0022499C,_ZN2nn3nex13RC4Encryption3vf4Ejj,src/main/unsorted/sub_0022499C.cpp,277190944fd33b00
 0x002249CC,sub_002249CC,src/main/unsorted/sub_002249CC.cpp,4ebb1124457ff21e
+0x002249EC,_ZN2nn3nex13RC4Encryption3vf2Ejj,src/main/unsorted/sub_002249EC.cpp,d2fa90be97f419f2
 0x00224A80,_ZN2nn3nex13RC4EncryptionD1Ev,src/main/nn/nex/RC4Encryption.cpp,61c347a0de27bf8a
 0x00224B04,_ZN2nn3nex16Unk_Client687D9C12sub_00224B04EPNS0_15Unk_CallContextEjjy,src/main/nn/nex/ProtocolCalls_00687D9C.cpp,5a12f3fefd52f2f1
 0x00224C1C,_ZN2nn3nex16Unk_Client687D9C12sub_00224C1CEPNS0_15Unk_CallContextEPvjy,src/main/nn/nex/ProtocolCalls_00687D9C.cpp,7427a1ebba8871f9
@@ -17829,6 +17831,7 @@ code.bin:0x00289DFC,Unk_main_vtable_005D9068D2Ev,src/main/unsorted/Structors.cpp
 0x00289ED8,_ZN2nn3nex23_DDL_RatingSessionTokenD0Ev,src/main/nn/nex/_DDL_RatingSessionToken.cpp,7628439c3e6e791a
 0x00289EF8,2nn3nex23_DDL_RatingSessionTokenD1Ev,src/main/generated/dtors_000_part_006.cpp,11deb51ba7ee1c81
 0x00289F14,sub_00289F14,src/main/nn/nex/ConnectionOrientedStream/sub_00289F14.cpp,9a54a257c6791513
+0x00289F30,_ZN2nn3nex24ConnectionOrientedStream3vf6Ev,src/main/unsorted/sub_00289F30.cpp,d39ac625f3481134
 0x00289FA4,sub_00289FA4,src/main/generated/tiny_001.cpp,33ec2362f3c071f0
 0x00289FA8,sub_00289FA8,src/main/generated/tiny_002.cpp,ccea27addad25e14
 0x00289FB0,sub_00289FB0,src/main/nn/nex/ConnectionOrientedStream/sub_00289FB0.cpp,581d2a6b6d785ca1
