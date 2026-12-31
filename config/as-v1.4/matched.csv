@@ -10690,6 +10690,7 @@ DllHologramMail:0x0000DFB8,f_DllHologramMail_0000DFB8,src/DllHologramMail/gfl/ma
 DllHologramMail:0x0000DFC0,f_DllHologramMail_0000DFC0,src/DllHologramMail/gfl/math/TransBase/f_DllHologramMail_0000DFC0.cpp,17ee0f02a61345ca
 DllHologramMail:0x0000DFC8,f_DllHologramMail_0000DFC8,src/DllHologramMail/gfl/math/TransBase/f_DllHologramMail_0000DFC8.cpp,5d0d95416bd06b20
 DllKawaigari:0x00000DC0,f_DllKawaigari_00000DC0,src/DllKawaigari/unsorted/f_DllKawaigari_00000DC0.cpp,8010abd3dd06dcd1
+DllKawaigari:0x00000DE8,f_DllKawaigari_00000DE8,src/DllKawaigari/unsorted/f_DllKawaigari_00000DE8.cpp,7855e81276b0e871
 DllKawaigari:0x00000DF8,f_DllKawaigari_00000DF8,src/DllKawaigari/generated/tiny_000.cpp,16cd62b3052b38e4
 DllKawaigari:0x00000E08,f_DllKawaigari_00000E08,src/DllKawaigari/generated/tiny_000.cpp,bdcd0c48d41c0082
 DllKawaigari:0x00000E18,f_DllKawaigari_00000E18,src/DllKawaigari/generated/twins_000.cpp,1e5421c48e9a9fb6
@@ -15534,6 +15535,7 @@ code.bin:0x00112090,Unk_main_vtable_005DE60CC2Ej,src/main/unsorted/Structors.cpp
 0x001236CC,sub_001236CC,src/main/generated/tiny_000.cpp,26108adf80075705
 0x0012403C,sub_0012403C,src/main/generated/tiny_000.cpp,ccd26a61c17b9d9d
 0x00124378,sub_00124378,src/main/unsorted/sub_00124378.cpp,ca49d1df167c2f58
+0x001243D8,sub_001243D8,src/main/unsorted/sub_001243D8.cpp,bb832c2b42bd121e
 0x00124460,sub_00124460,src/main/generated/tiny_000.cpp,80640b0214274aeb
 0x0012450C,sub_0012450C,src/main/unsorted/sub_0012450C.cpp,2a5b30ed91f1bba2
 0x00124BE4,sub_00124BE4,src/main/generated/tiny_000.cpp,2df97333fa08cbbc
@@ -16746,6 +16748,7 @@ code.bin:0x00206228,sub_00206228,src/main/nn/nex/DefaultCell/sub_00206228.cpp,2b
 0x0020624C,_ZN2nn3nex11DefaultCellD1Ev,src/main/unsorted/sub_0020624C.cpp,79032e450a6d4314
 0x0020625C,_ZN2nn3nex11GameSessionD0Ev,src/main/nn/nex/GameSession.cpp,8ce4424fbfe39a9f
 0x0020627C,_ZN2nn3nex11GameSessionD1Ev,src/main/nn/nex/GameSession.cpp,05c4a2d5d7251567
+0x002067AC,_ZN2nn3nex11IDGenerator3vf5Ej,src/main/unsorted/sub_002067AC.cpp,1b81d997822120a3
 0x00206888,_ZN2nn3nex11IDGeneratorD0Ev,src/main/unsorted/sub_00206888.cpp,56f0506034969115
 0x002068B4,_ZN2nn3nex11IDGeneratorD1Ev,src/main/unsorted/sub_002068B4.cpp,a17ad885d6b5a550
 0x002068F4,sub_002068F4,src/main/generated/tiny_000.cpp,5b81f7f8cda6ae40
@@ -17264,6 +17267,7 @@ code.bin:0x00250EB0,sub_00250EB0,src/main/nn/nex/_DOC_DefaultCell/sub_00250EB0.c
 0x00252308,_ZN2nn3nex17CTRHttpConnection5Send3Ejj,src/main/unsorted/sub_00252308.cpp,f8ca5ee2a018b235
 0x00252374,_ZN2nn3nex17CTRHttpConnection5Send5Ejj,src/main/unsorted/sub_00252374.cpp,36a0a3cb1434ffd0
 0x0025261C,sub_0025261C,src/main/generated/tiny_001.cpp,975d9f300f6a4a1f
+0x00252D4C,_ZN2nn3nex17CTRHttpConnection4vf21Ev,src/main/unsorted/sub_00252D4C.cpp,a5fa70ee21e2545f
 0x00252E54,sub_00252E54,src/main/nn/nex/CTRHttpConnection/sub_00252E54.cpp,83b582728b533c8f
 code.bin:0x002536B0,sub_002536B0,src/main/nn/nex/ZLibPlugin/sub_002536B0.cpp,c0dc379ff57a2af3
 0x00253ABC,sub_00253ABC,src/main/generated/tiny_001.cpp,913f827b7a3afe6f
@@ -19218,6 +19222,7 @@ code.bin:0x003372D8,Unk_main_vtable_005DC980D2Ev,src/main/unsorted/Structors.cpp
 0x00337D5C,sub_00337D5C,src/main/generated/tiny_002.cpp,71fdda1f50fecfbb
 0x00337D60,sub_00337D60,src/main/generated/tiny_002.cpp,190bd722a29356e0
 0x00338134,sub_00338134,src/main/generated/tiny_002.cpp,d2761b7ccdb049f2
+0x00338AD0,sub_00338AD0,src/main/unsorted/sub_00338AD0.cpp,6e2ff0c3d3f9514b
 0x003396F8,sub_003396F8,src/main/generated/tiny_002.cpp,76332c0693918bc8
 0x003396FC,sub_003396FC,src/main/unsorted/sub_003396FC.cpp,b8ab5af36a34ce26
 0x00339724,sub_00339724,src/main/generated/tiny_002.cpp,9cfbb47425630a61
@@ -20911,6 +20916,7 @@ code.bin:0x003E8C50,sub_003E8C50,src/main/field/EventBattleReturn/sub_003E8C50.c
 0x003E8C58,sub_003E8C58,src/main/generated/tiny_003.cpp,14b09f4c6265f836
 0x003E8C5C,sub_003E8C5C,src/main/generated/tiny_003.cpp,2462854183fc1061
 0x003E9314,sub_003E9314,src/main/field/EventBattleReturn/sub_003E9314.cpp,a02cbfb8b9d026f6
+0x003E9324,sub_003E9324,src/main/unsorted/sub_003E9324.cpp,a98b49913f01e91d
 code.bin:0x003E9334,sub_003E9334,src/main/field/EventOozorawotobu/sub_003E9334.cpp,943969a5d613d217
 0x003E933C,sub_003E933C,src/main/generated/tiny_003.cpp,b4c1126a094d3b88
 0x003E9340,sub_003E9340,src/main/generated/tiny_003.cpp,850344f639587e04
@@ -21780,6 +21786,7 @@ code.bin:0x00431010,sub_00431010,src/main/unsorted/sub_00431010.cpp,cde2e7e765ce
 0x004335D0,sub_004335D0,src/main/generated/tiny_004.cpp,5cd73fc81ffc9111
 0x004335D4,sub_004335D4,src/main/unsorted/sub_004335D4.cpp,8740506ef8b9d03e
 0x00433694,sub_00433694,src/main/generated/tiny_004.cpp,81bac0561bacf7df
+0x00433698,sub_00433698,src/main/unsorted/sub_00433698.cpp,e91a5b46a6013c06
 0x00433AAC,sub_00433AAC,src/main/generated/tiny_004.cpp,d480bb3c5c7bcb35
 0x00433AB0,sub_00433AB0,src/main/generated/tiny_004.cpp,f043b0e696eeda83
 0x00433AD8,sub_00433AD8,src/main/generated/tiny_004.cpp,3ffefc630c0faad4
