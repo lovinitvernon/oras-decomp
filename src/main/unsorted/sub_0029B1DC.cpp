@@ -1,0 +1,71 @@
+// file: src/main/unsorted/nex.cpp
+//! 0x0029B1DC _ZN2nn3nex31DataStoreChangeMetaCompareParamD1Ev set=fpreg
+// Default set differs. Using fpreg per decision 0010.
+#include "types.h"
+// Types inferred from the PreparePostParam destructor. Fields and container names guessed.
+void sub_00160F18(void*);
+struct t_0018627C {
+    ~t_0018627C();
+    u8 storage[8];
+};
+struct t_00163E4C {
+    ~t_00163E4C();
+    u8 storage[32];
+};
+struct List {
+    void* begin;
+    void* end;
+    void* capacity;
+    ~List() { sub_00160F18(begin); }
+};
+struct Item {
+    virtual ~Item();
+    u32 value;
+};
+template<class T>
+static void Destroy(T* first, T* last) {
+    while (first != last) {
+        T* current = first;
+        current->~T();
+        ++first;
+    }
+}
+template<class T>
+struct Items {
+    T* begin;
+    T* end;
+    T* capacity;
+    ~Items() {
+        T* first = begin;
+        T* last = end;
+        Destroy(first, last);
+        sub_00160F18(begin);
+    }
+};
+template<class T>
+struct Holder {
+    ~Holder() {}
+    Items<T> list;
+};
+namespace nn { namespace nex {
+struct RootObject {};
+struct _DDL_DataStorePermission : RootObject {
+    virtual ~_DDL_DataStorePermission() {}
+    u32 flags;
+    List list;
+};
+struct _DDL_DataStoreChangeMetaCompareParam : RootObject {
+    virtual ~_DDL_DataStoreChangeMetaCompareParam() {}
+    u32 id;
+    t_0018627C name;
+    _DDL_DataStorePermission readPermission, writePermission;
+    u32 unknown38;
+    t_00163E4C metadata;
+
+    Holder<Item> items;
+};
+struct DataStoreChangeMetaCompareParam : _DDL_DataStoreChangeMetaCompareParam {
+    virtual ~DataStoreChangeMetaCompareParam();
+};
+DataStoreChangeMetaCompareParam::~DataStoreChangeMetaCompareParam() {}
+} }
