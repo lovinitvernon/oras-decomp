@@ -118,6 +118,17 @@ class ContextTests(unittest.TestCase):
         self.assertEqual([m["path"] for m in got["same_code"]["matched"]], ["src/main/a/Other.cpp"])
         self.assertEqual(sorted(got["same_code"]), ["matched", "note"])        # no group key, no hash
 
+    def test_the_compiler_s_own_calls_say_what_to_write(self):
+        (self.root / "config/symbols.txt").write_text("# names\n__aeabi_memcpy4 = code.bin:0x00100040\n__ARM_common_memcpy4_8 = 0x00100062\n"
+                                                      "__aeabi_vec_dtor = 0x00100098\n_Z5otherv = 0x00100060\n__aeabi_llsl = M:0x00100040\n")
+        self.words.update({0x100028: 0xFB000000 | bl(0x100028, 0x100060) & 0xFFFFFF, 0x10002C: bl(0x10002C, 0x100090),
+                           0x100090: 0xE28FC001, 0x100094: 0xE12FFF1C, 0x100030: bl(0x100030, 0x100060)})
+        got = self.context().of("0x00100020")
+        self.assertEqual([c["name"] for c in got["compiler"]["calls"]], ["__aeabi_memcpy4", "__ARM_common_memcpy4_8", "__aeabi_vec_dtor"])
+        self.assertIn("a = b", got["compiler"]["calls"][0]["write"])
+        self.assertEqual([c["where"] for c in got["calls"]], ["0x00100060"])
+        self.assertNotIn("compiler", self.context(game=False).of("0x00100020"))
+
     def test_without_the_game_nothing_is_derived(self):
         got = self.context(game=False).of("0x00100020")
         self.assertNotIn("calls", got)

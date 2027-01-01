@@ -8862,10 +8862,6 @@ code.bin,0028FF5C,0028FF5C,same
 code.bin,0028FF6C,0028FF6C,same
 code.bin,0028FF7C,0028FF7C,same
 code.bin,0028FFF8,0028FFF8,same
-code.bin,0028FFFC,0028FFFC,same
-code.bin,00290008,00290008,same
-code.bin,00290028,00290028,same
-code.bin,00290030,00290030,same
 code.bin,00290040,00290040,same
 code.bin,00290084,00290084,same
 code.bin,00290088,00290088,same
@@ -8875,6 +8871,7 @@ code.bin,00290108,00290108,same
 code.bin,00290324,00290324,same
 code.bin,00290328,00290328,same
 code.bin,00290338,00290338,same
+code.bin,0029033C,0029033C,same
 code.bin,00290340,00290340,same
 code.bin,00290370,00290370,same
 code.bin,0029039C,0029039C,same
@@ -14668,11 +14665,6 @@ code.bin,003A0038,003A0038,same
 code.bin,003A0062,003A0062,same
 code.bin,003A0064,003A0064,same
 code.bin,003A006C,003A006C,same
-code.bin,003A0070,003A0070,same
-code.bin,003A0072,003A0072,same
-code.bin,003A0074,003A0074,same
-code.bin,003A0078,003A0078,same
-code.bin,003A0080,003A0080,same
 code.bin,003A00AC,003A00AC,same
 code.bin,003A0200,003A0200,same
 code.bin,003A030C,003A030C,same
@@ -15506,7 +15498,6 @@ code.bin,003B9FF0,003B9FF0,moved
 code.bin,003BA0C0,003BA0C0,moved
 code.bin,003BA190,003BA190,moved
 code.bin,003BA26C,003BA26C,same
-code.bin,003BA270,003BA270,same
 code.bin,003BA368,003BA368,same
 code.bin,003BA378,003BA378,same
 code.bin,003BA488,003BA488,same
@@ -24413,8 +24404,7 @@ code.bin,00501468,00501470,moved
 code.bin,005014EC,005014F4,moved
 code.bin,00501518,00501520,moved
 code.bin,005015C4,005015CC,moved
-code.bin,00501744,0050174C,moved
-code.bin,00501748,00501750,differs
+code.bin,00501744,0050174C,differs
 code.bin,00501E60,00501E68,moved
 code.bin,00501E78,00501E80,moved
 code.bin,00501ED4,00501EDC,moved
@@ -33845,6 +33835,7 @@ DllBattle,000D113C,000D113C,same
 DllBattle,000D1144,000D1144,same
 DllBattle,000D1150,000D1150,same
 DllBattle,000D13D0,000D13D0,same
+DllBattle,000D13E4,000D13E4,same
 DllBattle,000D1410,000D1410,same
 DllBattle,000D1440,000D1440,same
 DllBattle,000D1448,000D1448,same
@@ -59690,6 +59681,7 @@ DllPorocCase,0000CAD0,0000CAD0,same
 DllPorocCase,0000CCB8,0000CCB8,same
 DllPorocCase,0000CFA4,0000CFA4,same
 DllPorocCase,0000CFB4,0000CFB4,same
+DllPorocCase,0000D134,0000D134,same
 DllPorocCase,0000D2F4,0000D2F4,same
 DllPorocCase,0000D430,0000D430,same
 DllPorocCase,0000D490,0000D490,same
@@ -62224,6 +62216,7 @@ DllReport,00001478,00001478,same
 DllReport,000014C8,000014C8,same
 DllReport,00001658,00001658,same
 DllReport,00001858,00001858,same
+DllReport,000019E4,000019E4,same
 DllReport,00001894,00001894,same
 DllReport,000018BC,000018BC,same
 DllReport,000018E4,000018E4,same

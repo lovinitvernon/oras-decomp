@@ -764,5 +764,5 @@ def main(argv=None):
 
 if __name__ == "__main__":
     for stream in (sys.stdout, sys.stderr):         # a pipe on Windows may not know the é in a file's name
-        stream.reconfigure(errors="replace")
+        stream.reconfigure(errors="replace", line_buffering=True)   # an agent reads a pipe: join's link must show at once
     sys.exit(main())
