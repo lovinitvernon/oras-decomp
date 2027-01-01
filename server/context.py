@@ -10,14 +10,16 @@ from the repository's own files (config/<main>/*.csv, include/, src/), which are
     neighbours   the functions before and after it, and their sources when matched
     name_bounds  the names its own name sorts between (tools/bounds.py)
 
-and, only where the game is (the verify host), two facts worked out from the host's copy.
+and, only where the game is (the verify host), three facts worked out from the host's copy.
 they are names and addresses, never code:
 
     calls        the functions it calls: name, declaration, source when matched
+    compiler     the compiler's own functions it calls, and the C++ that makes the compiler
+                 call them (config/<main>/symbols.txt has their names)
     same_code    matched functions whose code is the same once addresses are masked
                  (build/dupes.json, written by scripts/dupes.py)
 
-`python -m server serve --no-derived` leaves those two out. every packet is checked for
+`python -m server serve --no-derived` leaves those three out. every packet is checked for
 text that looks like the game's instructions before it is sent (problems()).
 """
 import csv
@@ -33,6 +35,34 @@ ADDRESS = re.compile(r"([\w.]+):([0-9A-F]{8})")
 # a line of a listing, in a comment or not: an address, then an instruction word, or a mnemonic with registers
 LISTING = re.compile(r"(?im)^[\s/*#;]*(?:0x)?[0-9a-f]{6,8}:?\s+(?:[0-9a-f]{8}\b|(?:[0-9a-f]{2}\s){4})"
                      r"|^[\s/*#;]*(?:push|pop|ldr|str|mov|bl|bx|add|sub|cmp|vldr|vstr)\w*\s+\{?(?:r\d+|sp|lr|pc|s\d+|d\d+)\b[,}]")
+
+# the compiler's own functions, which it usually calls by itself, and what a source says for it
+COMPILER = {
+    "_ZdlPv": "delete p, or a deleting destructor",
+    "_ZdaPv": "delete[] of an array whose elements have no destructor",
+    "_ZnajRKSt9nothrow_t": "new (std::nothrow) T[n]",
+    "__aeabi_vec_ctor_nocookie_nodtor": "an array of objects with a constructor (a member, a local or new T[n])",
+    "__aeabi_vec_dtor": "the end of an array of objects with a destructor (a member or a local)",
+    "__aeabi_vec_delete": "delete[] of an array of objects with a destructor",
+    "__cxa_guard_acquire": "a static object inside a function: its first use",
+    "__cxa_guard_release": "a static object inside a function: its first use",
+    "__aeabi_atexit": "a static object with a destructor",
+    "__aeabi_memcpy4": "a struct or array copied by value (a = b), or memcpy",
+    "__aeabi_memclr4": "a struct or array set to zero, or memset(p, 0, n)",
+    "__aeabi_idivmod": "signed 32-bit / or %",
+    "__aeabi_uidivmod": "unsigned 32-bit / or %",
+    "__aeabi_ldivmod": "signed 64-bit / or %",
+    "__aeabi_llsl": "64-bit <<",
+    "__aeabi_l2d": "a signed 64-bit integer turned into f64",
+    "__ARM_common_memcpy": "a small struct copied by value (a = b)",
+    "__ARM_common_memset": "a small struct or array filled with one value",
+}
+SYMBOL = re.compile(r"^(\S+)\s*=\s*(?:([\w.]+):)?0x([0-9A-Fa-f]{8})", re.M)
+BRIDGE = (0xE28FC001, 0xE12FFF1C)       # the linker's way from ARM to the Thumb function 8 bytes on
+
+
+def written_as(name):
+    return COMPILER.get(name) or COMPILER.get(re.sub(r"4_\d+$", "", name))
 
 
 def problems(text):
@@ -96,6 +126,10 @@ class Context:
                 for m in ADDRESS.finditer(line):
                     self.declared.setdefault((m.group(1), int(m.group(2), 16)),
                                              (line.split("//")[0].strip(), h.relative_to(self.root).as_posix()))
+        names = cfg / "symbols.txt"
+        self.compiler = {(m or "code.bin", int(a, 16)): name                # (module, start): the compiler's name
+                         for name, m, a in SYMBOL.findall(names.read_text(encoding="utf-8") if names.is_file() else "")
+                         if written_as(name)}
         self.twins = {}                                 # (module, start): its group
         if image is not None and dupes and Path(dupes).exists():
             for group in json.loads(Path(dupes).read_text(encoding="utf-8")).values():
@@ -146,25 +180,36 @@ class Context:
                                            self.rows[k]["class"] != cls, k[0] != module, k))
 
     def calls(self, key):
+        """(the functions it calls, the compiler's own ones among them), both None without the game."""
         r = self.rows[key]
         if self.image is None or r["mode"] != "arm":
-            return None
+            return None, None
         if key[0] not in self._images:
             self._images[key[0]] = self.image(key[0])
         im, start, end = self._images[key[0]], key[1], int(r["end"], 16)
-        out, seen = [], set()
+        out, own, seen = [], {}, set()
         for x in range(start, end, 4):
             w = im.word(x)
-            if (w & 0x0E000000) != 0x0A000000 or w >> 28 == 0xF:
-                continue                                # not a b / bl
+            if (w & 0x0E000000) != 0x0A000000:
+                continue                                # not a b / bl / blx
             off = w & 0xFFFFFF
             t = x + 8 + 4 * (off - 0x1000000 if off & 0x800000 else off)
+            if w >> 28 == 0xF:
+                t += (w >> 23) & 2                      # blx: to Thumb code, by half words
+            elif (key[0], t + 8) in self.compiler and (im.word(t), im.word(t + 4)) == BRIDGE:
+                t += 8
+            name = self.compiler.get((key[0], t))
+            if name:
+                own[name] = {"where": spell(key[0], t), "name": name, "write": written_as(name)}
+                continue
+            if w >> 28 == 0xF:
+                continue
             row = self.rows.get((key[0], t))
             if start <= t < end or t in seen or row is None or row["kind"] == "stub":
                 continue
             seen.add(t)
             out.append(self.label((key[0], t)))
-        return out[:12]
+        return out[:12], list(own.values())
 
     def leads(self, where):
         """the cheap part of of(), for routing every open function at once (server/route.py):
@@ -230,9 +275,12 @@ class Context:
         if b and (b["after"] or b["before"]):
             out["name_bounds"] = {"after": b["after"], "before": b["before"],
                                   "note": "its mangled name sorts between these two"}
-        called = self.calls(key)
+        called, own = self.calls(key)
         if called:
             out["calls"] = called
+        if own:
+            out["compiler"] = {"note": "calls the compiler usually makes by itself: write the C++ beside each first. "
+                                       "if that does not match, the address by its sub_ or f_ name also counts", "calls": own}
         twins = [k for k in self.twins.get(key, []) if k != key and k in self.matched]
         if twins:
             shown = self.best(twins, cls, key[0])[:3]

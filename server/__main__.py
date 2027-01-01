@@ -50,7 +50,7 @@ def main():
     s.add_argument("--port", type=int, default=8780)
     s.add_argument("--no-verify", action="store_true")
     s.add_argument("--no-derived", action="store_true",
-                   help="packets without the two facts worked out from the game (calls, same_code)")
+                   help="packets without the facts worked out from the game (calls, compiler, same_code)")
     s.add_argument("--no-sandbox", action="store_true", help="compile without the sandbox (loopback only)")
     s.add_argument("--worker", action="store_true", help="compile in the isolated worker (Windows Sandbox)")
     s.add_argument("--public", action="store_true", help="serve the public: beyond loopback, or behind --trust-proxy (needs a passing security check)")
