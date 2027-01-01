@@ -798,3 +798,8 @@ code.bin 002296DC  # 00229644 ends before it: it returns before it; 1 reference 
 code.bin 00172588  # 001724BC ends before it: it returns before it; 1 reference from outside (b at 00161400), in both games
 DllField 00089B7C  # 00089958 ends before it: it returns before it; 8 references from outside (b at 000265B8, b at 00026630, b at 000266A8, ...), in both games
 DllBattle 000775FC  # 000774A4 ends before it: it returns before it; 4 references from outside (b at 0000A15C, b at 0000A194, b at 0000A1CC, ...), in both games
+# 4 starts reported by helpers of the claim server (1 Jan 2027)
+DllPorocCase 0000D134  # 0000CFB4 ends before it: its last instruction is a tail call elsewhere; 1 reference from outside (b at 00007AC8), in both games
+code.bin 0029033C  # 00290338 ends before it: its only instruction is a tail call elsewhere; 1 reference from outside (b at 0020D92C), in both games
+DllReport 000019E4  # 00001858 ends before it: its last instruction is a tail call to this one, which the linker made a NOP; its other cases reach it by b (000018B8, 000018E0, 00001908, ...), in both games
+DllBattle 000D13E4  # 000D13D0 ends before it: its last instruction is a tail call to this one, which the linker made a NOP (tools/tailstarts.py), in both games

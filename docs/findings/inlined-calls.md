@@ -218,3 +218,16 @@ Found with functions that make an object or a piece of work; each settled a matc
   same way.
 - Evidence: 0x51808, 0x5B0C4, 0x2FFF8, 0x30584, 0x6D34C and 0xB497C match with the calls written
   out. About 25 open functions of DllField show the sign.
+
+## System calls, and tail calls to Thumb code (1 Jan 2027)
+
+- A call to a function that is only `svc` and a return is that `svc` in the caller. `code.bin` has nine such
+  functions; no `bl` goes to any of them, while tail calls (`b`) to them are kept. Write the call by its address:
+  `sub_0019BDF8` (CloseHandle), `sub_0019BE7C` (SignalEvent), `sub_0019BF50` (WaitSynchronization1),
+  `sub_0019BDF0` (ClearEvent). No `__svc`, no assembly.
+- A tail call from ARM to Thumb code goes to `add ip, pc, #1; bx ip` right before the function. The checker takes
+  that for the call itself; nothing is to be written for it. Seen at `0x003C1BEC` and `0x003BEE04` (`new[]`). A call under a condition (`blne`) to
+  Thumb code goes there too.
+- An address in a class's name (`t_DllField_0002E868::SetTarget`) is read as the callee's address. Declare a left-out
+  member on a class without one (`Unk_TargetEvent`, `src/DllField/inlined/EventTarget.cpp`).
+- "1 word on the server, many here" is a missing flag set: `tools/match.py check` now reads `set=` from the `//!` line.

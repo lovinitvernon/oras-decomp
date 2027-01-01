@@ -166,6 +166,7 @@ struct BattlePokemon {
     u16 GetUsedItem() const;
     u8 GetMoveCount() const;
     u8 GetCriticalStage() const;
+    u8 GetLastMoveType() const;
     void* GetSavedPokemon() const;
     u8 Id() const {
         return id;

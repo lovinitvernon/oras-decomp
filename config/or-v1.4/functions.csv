@@ -8861,11 +8861,7 @@ code.bin,0028FF58,0028FF5C,4,arm,-,,nn::nex::RendezVousLogoutOperation,5,vf5,sdk
 code.bin,0028FF5C,0028FF6C,16,arm,-,,nn::nex::RendezVousLogoutOperation,1,vf1,sdk,0028FF5C,same
 code.bin,0028FF6C,0028FF7C,16,arm,-,,nn::nex::RendezVousLogoutOperation,0,vf0,sdk,0028FF6C,same
 code.bin,0028FF7C,0028FFF8,124,arm,-,,,,,sdk?,0028FF7C,same
-code.bin,0028FFF8,0028FFFC,4,thumb,-,,nn::nex::StationDetectionAlgorithm,1,vf1,sdk,0028FFF8,same
-code.bin,0028FFFC,00290008,12,arm,-,,,,,sdk?,0028FFFC,same
-code.bin,00290008,00290028,32,thumb,-,,,,,sdk?,00290008,same
-code.bin,00290028,00290030,8,thumb,-,,,,,sdk?,00290028,same
-code.bin,00290030,00290040,16,arm,-,,,,,sdk?,00290030,same
+code.bin,0028FFF8,00290040,60,arm,-,,nn::nex::StationDetectionAlgorithm,1,vf1,sdk,0028FFF8,same
 code.bin,00290040,00290084,56,arm,-,,nn::nex::StationDetectionAlgorithm,0,vf0,sdk,00290040,same
 code.bin,00290084,00290088,4,arm,thunk,,nn::nex::_DDL_DataStoreDeleteParam,1,vf1,sdk,00290084,same
 code.bin,00290088,0029008C,4,arm,-,,nn::nex::_DDL_DataStoreDeleteParam,0,vf0,sdk,00290088,same
@@ -8874,7 +8870,8 @@ code.bin,002900CC,00290108,60,arm,-,,nn::nex::_DDL_DataStoreReqPostInfo,0,~_DDL_
 code.bin,00290108,00290324,540,arm,-,,,,,sdk?,00290108,same
 code.bin,00290324,00290328,4,arm,-,,nn::nex::_DO_HostMigrationNotifier,8,vf8,sdk,00290324,same
 code.bin,00290328,00290338,16,arm,-,,nn::nex::_DO_HostMigrationNotifier,1,vf1,sdk,00290328,same
-code.bin,00290338,00290340,8,arm,-,,nn::nex::_DO_HostMigrationNotifier,0,vf0,sdk,00290338,same
+code.bin,00290338,0029033C,4,arm,-,,nn::nex::_DO_HostMigrationNotifier,0,vf0,sdk,00290338,same
+code.bin,0029033C,00290340,4,arm,-,,,,,sdk?,0029033C,same
 code.bin,00290340,00290370,48,arm,-,,nn::nex::_DS_StationIdentification,1,~_DS_StationIdentification,sdk,00290340,same
 code.bin,00290370,0029039C,44,arm,-,,nn::nex::_DS_StationIdentification,0,~_DS_StationIdentification,sdk,00290370,same
 code.bin,0029039C,002903AC,16,arm,-,,nn::nex::DataStoreChangeMetaParamV1,1,vf1,sdk,0029039C,same
@@ -14666,12 +14663,7 @@ code.bin,003A0034,003A0038,4,thumb,-,,,,,game?,003A0034,same
 code.bin,003A0038,003A0062,42,thumb,-,,,,,game?,003A0038,same
 code.bin,003A0062,003A0064,2,thumb,-,,,,,game?,003A0062,same
 code.bin,003A0064,003A006C,8,thumb,-,,,,,game?,003A0064,same
-code.bin,003A006C,003A0070,4,thumb,-,,gfl::grp::g3d::Light,4,vf4,game,003A006C,same
-code.bin,003A0070,003A0072,2,arm,-,,,,,game?,003A0070,same
-code.bin,003A0072,003A0074,2,thumb,-,,,,,game?,003A0072,same
-code.bin,003A0074,003A0078,4,arm,-,,,,,game?,003A0074,same
-code.bin,003A0078,003A0080,8,thumb,-,,,,,game?,003A0078,same
-code.bin,003A0080,003A00AC,44,arm,-,,,,,game?,003A0080,same
+code.bin,003A006C,003A00AC,64,arm,-,,gfl::grp::g3d::Light,4,vf4,game,003A006C,same
 code.bin,003A00AC,003A0200,328,arm,-,,gfl::grp::g3d::SceneNode,4,vf4,game,003A00AC,same
 code.bin,003A0200,003A030C,268,arm,-,,,,,game?,003A0200,same
 code.bin,003A030C,003A0330,36,arm,-,,gfl::grp::g3d::SceneNode,1,~SceneNode,game,003A030C,same
@@ -15504,8 +15496,7 @@ code.bin,003B9F14,003B9FF0,220,arm,-,,pead::TextStreamFormat,19,vf19,game,003B9F
 code.bin,003B9FF0,003BA0C0,208,arm,-,,pead::TextStreamFormat,13,vf13,game,003B9FF0,moved
 code.bin,003BA0C0,003BA190,208,arm,-,,pead::TextStreamFormat,14,vf14,game,003BA0C0,moved
 code.bin,003BA190,003BA26C,220,arm,-,,pead::TextStreamFormat,15,vf15,game,003BA190,moved
-code.bin,003BA26C,003BA270,4,arm,-,,,,,game?,003BA26C,same
-code.bin,003BA270,003BA368,248,arm,-,,,,,game?,003BA270,same
+code.bin,003BA26C,003BA368,224,arm,-,,,,,game?,003BA26C,same
 code.bin,003BA368,003BA378,16,arm,-,,,,,game?,003BA368,same
 code.bin,003BA378,003BA488,272,arm,-,,pead::BinaryStreamFormat,10,vf10,game,003BA378,same
 code.bin,003BA488,003BA548,192,arm,-,,pead::BinaryStreamFormat,22,vf22,game,003BA488,same
@@ -24410,8 +24401,7 @@ code.bin,00501470,005014F4,100,arm,-,,,,,game?,00501468,moved
 code.bin,005014F4,00501520,44,arm,-,,,,,game?,005014EC,moved
 code.bin,00501520,005015CC,172,arm,-,,,,,game?,00501518,moved
 code.bin,005015CC,0050174C,336,arm,-,,,,,game?,005015C4,moved
-code.bin,0050174C,00501750,4,arm,-,,,,,game?,00501744,moved
-code.bin,00501750,00501E68,,arm,-,,,,,game?,00501748,differs
+code.bin,0050174C,00501E68,,arm,-,,,,,game?,00501744,differs
 code.bin,00501E68,00501E80,24,arm,-,,,,,game?,00501E60,moved
 code.bin,00501E80,00501EDC,92,arm,-,,,,,game?,00501E78,moved
 code.bin,00501EDC,00501EF4,24,arm,-,,,,,game?,00501ED4,moved
@@ -30730,7 +30720,8 @@ DllBattle,000D1104,000D113C,56,arm,-,,,,,game?,000D1104,same
 DllBattle,000D113C,000D1144,8,arm,-,,btl::BattleViewSystem,22,vf22,game,000D113C,same
 DllBattle,000D1144,000D1150,12,arm,-,,,,,game?,000D1144,same
 DllBattle,000D1150,000D13D0,640,arm,-,,,,,game?,000D1150,same
-DllBattle,000D13D0,000D1410,20,arm,-,,btl::BattleViewSystem,84,vf84,game,000D13D0,same
+DllBattle,000D13D0,000D13E4,20,arm,-,,btl::BattleViewSystem,84,vf84,game,000D13D0,same
+DllBattle,000D13E4,000D1410,44,arm,-,,,,,game?,000D13E4,same
 DllBattle,000D1410,000D1440,48,arm,-,,,,,game?,000D1410,same
 DllBattle,000D1440,000D1448,8,arm,-,,btl::BattleViewSystem,33,vf33,game,000D1440,same
 DllBattle,000D1448,000D1498,80,arm,-,,,,,game?,000D1448,same
@@ -31786,7 +31777,7 @@ DllBattleMatch,0001BE3C,0001BE7C,64,arm,-,,netapp::battle_match::proc::ProcUpdat
 DllBattleMatch,0001BE7C,0001BEB8,60,arm,-,,netapp::battle_match::proc::ProcUpdateRatingbattle,-92:0,,game,0001BE7C,same
 DllBattleMatch,0001BEB8,0001BEE4,44,arm,-,,,,,game?,0001BEB8,same
 DllBattleMatch,0001BEE4,0001BF90,172,arm,-,,,,,game?,0001BEE4,same
-DllBattleMatch,0001BF90,0001BF94,4,arm,-,,,,,game?,0001BF90,same
+DllBattleMatch,0001BF90,0001C364,972,arm,-,,,,,game?,0001BF90,same
 DllBattlePartySelect,000003D0,0000050C,316,arm,-,,,,,game?,000003D0,same
 DllBattlePartySelect,0000050C,000007A8,668,arm,-,,,,,game?,0000050C,same
 DllBattlePartySelect,000007A8,000007C8,32,arm,-,,app::battle_party_select::MainSystem,2,vf2,game,000007A8,same
@@ -31996,7 +31987,7 @@ DllBattleVideoPlayer,0000DE6C,0000DEA8,60,arm,-,,,,,game?,0000DE6C,same
 DllBattleVideoPlayer,0000DEA8,0000E614,1900,arm,-,,,,,game?,0000DEA8,same
 DllBattleVideoPlayer,0000E614,0000E650,60,arm,-,,,,,game?,0000E614,same
 DllBattleVideoPlayer,0000E650,0000EA24,980,arm,-,,,,,game?,0000E650,same
-DllBattleVideoPlayer,0000EA24,0000EA28,4,arm,-,,,,,game?,0000EA24,same
+DllBattleVideoPlayer,0000EA24,0000EB54,304,arm,-,,,,,game?,0000EA24,same
 DllBattleVideoSave,000003F0,00000454,100,arm,-,,app::battle_video_save::ParentView::ViewListener,4,vf4,game,000003F0,same
 DllBattleVideoSave,00000454,00000458,4,arm,-,,app::battle_video_save::ParentView::ViewListener,8,vf8,game,00000454,same
 DllBattleVideoSave,00000458,0000045C,4,arm,-,,app::battle_video_save::ParentView::ViewListener,7,vf7,game,00000458,same
@@ -40480,7 +40471,7 @@ DllGts,0001C528,0001C52C,4,arm,-,,,,,game?,0001C528,same
 DllGts,0001C52C,0001C530,4,arm,-,,,,,game?,0001C52C,same
 DllGts,0001C530,0001C55C,44,arm,-,,N6gflnet3nex19CallContextCallbackIN6netapp3gts3nex27NexGlobalTradeStationClientEEE,3,vf3,game,0001C530,same
 DllGts,0001C55C,0001C560,4,arm,-,,,,,game?,0001C55C,same
-DllGts,0001C560,0001C564,4,arm,-,,,,,game?,0001C560,same
+DllGts,0001C560,0001CCCC,1900,arm,-,,,,,game?,0001C560,same
 DllHeading,00000700,00000714,20,arm,-,,,,,game?,00000700,same
 DllHeading,00000714,00000728,20,arm,-,,,,,game?,00000714,same
 DllHeading,00000728,00000864,316,arm,-,,,,,game?,00000728,same
@@ -40900,7 +40891,7 @@ DllHologramMail,0000DFB0,0000DFB8,8,arm,-,,N3gfl4math8TransVecINS0_10TransLinerI
 DllHologramMail,0000DFB8,0000DFC0,8,arm,-,,N3gfl4math8TransVecINS0_10TransLinerIfEEEE,4,vf4,game,0000DFB8,same
 DllHologramMail,0000DFC0,0000DFC8,8,arm,-,,N3gfl4math9TransBaseIfEE,6,vf6,game,0000DFC0,same
 DllHologramMail,0000DFC8,0000DFD0,8,arm,-,,N3gfl4math9TransBaseIfEE,5,vf5,game,0000DFC8,same
-DllHologramMail,0000DFD0,0000DFD4,4,arm,-,,N3gfl4math9TransBaseIfEE,4,vf4,game,0000DFD0,same
+DllHologramMail,0000DFD0,0000DFD8,8,arm,-,,N3gfl4math9TransBaseIfEE,4,vf4,game,0000DFD0,same
 DllKawaigari,00000DC0,00000DE8,40,arm,-,,,,,game?,00000DC0,same
 DllKawaigari,00000DE8,00000DF8,16,arm,-,,,,,game?,00000DE8,same
 DllKawaigari,00000DF8,00000E08,16,arm,-,,,,,game?,00000DF8,same
@@ -42197,7 +42188,7 @@ DllPoke3Select,000049AC,00006020,5748,arm,-,,,,,game?,000049AC,same
 DllPoke3Select,00006020,000060CC,172,arm,-,,,,,game?,00006020,same
 DllPoke3Select,000060CC,000060D4,8,arm,-,,app::poke3select::TransCurve,6,vf6,game,000060CC,same
 DllPoke3Select,000060D4,000060DC,8,arm,-,,app::poke3select::TransCurve,5,vf5,game,000060D4,same
-DllPoke3Select,000060DC,000060E0,4,arm,-,,app::poke3select::TransCurve,4,vf4,game,000060DC,same
+DllPoke3Select,000060DC,000060E4,8,arm,-,,app::poke3select::TransCurve,4,vf4,game,000060DC,same
 DllPokeList,00000180,00000184,4,arm,-,,app::pokelist::DrawerBase,1,vf1,game,00000180,same
 DllPokeList,000008E4,000008EC,8,arm,-,,app::pokelist::TouchBar,-116:6,,game,000008E4,same
 DllPokeList,000008EC,000008F4,8,arm,-,,app::pokelist::TouchBar,-116:0,,game,000008EC,same
@@ -42624,7 +42615,8 @@ DllPorocCase,0000C9E4,0000CAD0,236,arm,-,,app::poroc_case::blender::View_Lower,1
 DllPorocCase,0000CAD0,0000CCB8,488,arm,-,,app::poroc_case::blender::View_Lower,16,vf16,game,0000CAD0,same
 DllPorocCase,0000CCB8,0000CFA4,748,arm,-,,,,,game?,0000CCB8,same
 DllPorocCase,0000CFA4,0000CFB4,16,arm,-,,app::poroc_case::blender::View_Lower,6,vf6,game,0000CFA4,same
-DllPorocCase,0000CFB4,0000D2F4,832,arm,-,,app::poroc_case::blender::View_Lower,5,~View_Lower,game,0000CFB4,same
+DllPorocCase,0000CFB4,0000D134,380,arm,-,,app::poroc_case::blender::View_Lower,5,~View_Lower,game,0000CFB4,same
+DllPorocCase,0000D134,0000D2F4,432,arm,-,,,,,game?,0000D134,same
 DllPorocCase,0000D2F4,0000D430,316,arm,-,,,,,game?,0000D2F4,same
 DllPorocCase,0000D430,0000D490,96,arm,-,,app::poroc_case::blender::View_Upper,12,vf12,game,0000D430,same
 DllPorocCase,0000D490,0000D4D4,68,arm,-,,app::poroc_case::blender::View_Upper,9,vf9,game,0000D490,same
@@ -42673,7 +42665,7 @@ DllPorocCase,0000E888,0000E88C,4,arm,-,,N3gfl4math10TransLinerIfEE,0,vf0,game,00
 DllPorocCase,0000E88C,0000E8B8,44,arm,-,,N3gfl4math10TransLinerIfEE,2,vf2,game,0000E88C,same
 DllPorocCase,0000E8B8,0000E8C0,8,arm,-,,N3gfl4math10TransLinerIfEE,6,vf6,game,0000E8B8,same
 DllPorocCase,0000E8C0,0000E8C8,8,arm,-,,N3gfl4math10TransLinerIfEE,5,vf5,game,0000E8C0,same
-DllPorocCase,0000E8C8,0000E8CC,4,arm,-,,N3gfl4math10TransLinerIfEE,4,vf4,game,0000E8C8,same
+DllPorocCase,0000E8C8,0000E8D0,8,arm,-,,N3gfl4math10TransLinerIfEE,4,vf4,game,0000E8C8,same
 DllPssAssistPower,00000180,000002E0,352,arm,-,,,,,game?,00000180,same
 DllPssAssistPower,00000610,00000618,8,arm,-,,app::pss::assist_power::Touchbar,-116:6,,game,00000610,same
 DllPssAssistPower,00000618,00000620,8,arm,-,,app::pss::assist_power::Touchbar,-116:0,,game,00000618,same
@@ -43425,7 +43417,8 @@ DllReport,000013E0,00001478,152,arm,-,,,,,game?,000013E0,same
 DllReport,00001478,000014C8,80,arm,-,,,,,game?,00001478,same
 DllReport,000014C8,00001658,400,arm,-,,,,,game?,000014C8,same
 DllReport,00001658,00001858,512,arm,-,,,,,game?,00001658,same
-DllReport,00001858,00001A64,524,arm,-,,,,,game?,00001858,same
+DllReport,00001858,000019E4,396,arm,-,,,,,game?,00001858,same
+DllReport,000019E4,00001A64,128,arm,-,,,,,game?,000019E4,same
 DllReport,00001A64,00001B58,244,arm,-,,,,,game?,00001A64,same
 DllReport,00001B58,00001D2C,468,arm,-,,,,,game?,00001B58,same
 DllReport,00001D2C,00001E14,232,arm,-,,,,,game?,00001D2C,same
@@ -44201,7 +44194,7 @@ DllSangoZukan,0002B8DC,0002B8E4,8,arm,-,,N3gfl4math8TransVecINS0_10TransLinerIfE
 DllSangoZukan,0002B8E4,0002B8EC,8,arm,-,,N3gfl4math8TransVecINS0_10TransLinerIfEEEE,4,vf4,game,0002B8E4,same
 DllSangoZukan,0002B8EC,0002B8F4,8,arm,-,,N3gfl4math9TransBaseIfEE,6,vf6,game,0002B8EC,same
 DllSangoZukan,0002B8F4,0002B8FC,8,arm,-,,N3gfl4math9TransBaseIfEE,5,vf5,game,0002B8F4,same
-DllSangoZukan,0002B8FC,0002B900,4,arm,-,,N3gfl4math9TransBaseIfEE,4,vf4,game,0002B8FC,same
+DllSangoZukan,0002B8FC,0002B904,8,arm,-,,N3gfl4math9TransBaseIfEE,4,vf4,game,0002B8FC,same
 DllSecretBaseQR,000006F8,0000071C,36,arm,-,,nn::crypto::RsaContext,0,vf0,sdk,000006F8,same
 DllSecretBaseQR,0000071C,00000740,36,arm,-,,nn::crypto::RsaContext,1,vf1,sdk,0000071C,same
 DllSecretBaseQR,00000740,00000744,4,arm,-,,nn::crypto::RsaContext,3,vf3,sdk,00000740,same
@@ -46585,7 +46578,7 @@ DllTitle,0001D504,0001D520,28,arm,-,,N5movie11ParentSceneINS_13MovieProcBaseEEE,
 DllTitle,0001D520,0001D580,96,arm,-,,N5movie11ParentSceneINS_13MovieProcBaseEEE,1,~N5movie11ParentSceneINS_13MovieProcBaseEEE,game,0001D520,same
 DllTitle,0001D580,0001D5D8,88,arm,-,,N5movie11ParentSceneINS_13MovieProcBaseEEE,0,~N5movie11ParentSceneINS_13MovieProcBaseEEE,game,0001D580,same
 DllTitle,0001D5D8,0001D5E8,16,arm,-,,,,,game?,0001D5D8,same
-DllTitle,0001D5E8,0001D5EC,4,arm,-,,,,,game?,0001D5E8,same
+DllTitle,0001D5E8,0001D66C,132,arm,-,,,,,game?,0001D5E8,same
 DllTownmap,00000A28,00000A30,8,arm,-,,app::ui::UIInputListener,6,vf6,game,00000A28,same
 DllTownmap,00000A30,00000A38,8,arm,-,,app::ui::UIInputListener,0,vf0,game,00000A30,same
 DllTownmap,00000A38,00000A40,8,arm,-,,app::ui::UIInputListener,2,vf2,game,00000A38,same
@@ -47117,7 +47110,7 @@ DllTrainerCase,00003F98,00003FA0,8,arm,-,,N3gfl4math8TransVecINS0_10TransLinerIf
 DllTrainerCase,00003FA0,00003FA8,8,arm,-,,N3gfl4math8TransVecINS0_10TransLinerIfEEEE,4,vf4,game,00003FA0,same
 DllTrainerCase,00003FA8,00003FB0,8,arm,-,,N3gfl4math9TransBaseIfEE,6,vf6,game,00003FA8,same
 DllTrainerCase,00003FB0,00003FB8,8,arm,-,,N3gfl4math9TransBaseIfEE,5,vf5,game,00003FB0,same
-DllTrainerCase,00003FB8,00003FBC,4,arm,-,,N3gfl4math9TransBaseIfEE,4,vf4,game,00003FB8,same
+DllTrainerCase,00003FB8,00003FC0,8,arm,-,,N3gfl4math9TransBaseIfEE,4,vf4,game,00003FB8,same
 DllTrainingAppManager,000002C0,000002C8,8,arm,-,,app::sparring::SparringNet,4,vf4,game,000002C0,same
 DllTrainingAppManager,000002C8,00000484,444,arm,-,,,,,game?,000002C8,same
 DllTrainingAppManager,00000484,000006DC,600,arm,-,,,,,game?,00000484,same

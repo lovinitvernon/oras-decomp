@@ -7142,11 +7142,11 @@ code.bin,003B9700,N4pead14SafeStringBaseIcEE,005DE994,0,ctor
 code.bin,003B978C,N4pead14SafeStringBaseIcEE,005DE994,0,ctor
 code.bin,003B9818,N4pead14SafeStringBaseIcEE,005DE994,0,ctor
 code.bin,003B9A54,N4pead14SafeStringBaseIcEE,005DE994,0,ctor
-code.bin,003BA270,pead::TextStreamFormat,005DEA20,0,ctor
-code.bin,003BA270,N4pead14SafeStringBaseIcEE,005DE994,0,ctor
-code.bin,003BA270,N4pead22BufferedSafeStringBaseIcEE,005DEB54,0,ctor
-code.bin,003BA270,N4pead19FixedSafeStringBaseIcLi128EEE,005DEB2C,0,ctor
-code.bin,003BA270,N4pead15FixedSafeStringILi128EEE,005DE9E0,0,ctor
+code.bin,003BA26C,pead::TextStreamFormat,005DEA20,0,ctor
+code.bin,003BA26C,N4pead14SafeStringBaseIcEE,005DE994,0,ctor
+code.bin,003BA26C,N4pead22BufferedSafeStringBaseIcEE,005DEB54,0,ctor
+code.bin,003BA26C,N4pead19FixedSafeStringBaseIcLi128EEE,005DEB2C,0,ctor
+code.bin,003BA26C,N4pead15FixedSafeStringILi128EEE,005DE9E0,0,ctor
 code.bin,003BA368,pead::TextStreamFormat,005DEA20,0,ctor
 code.bin,003BB064,N4pead14SafeStringBaseIcEE,005DE994,0,ctor
 code.bin,003BB064,pead::Heap,005DEB68,0,ctor

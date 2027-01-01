@@ -864,3 +864,15 @@ code.bin 00570056  # inside 0056FFB8: 0056FFB8 is closed at 00570208, with every
 code.bin 00570074  # inside 0056FFB8: 0056FFB8 is closed at 00570208, with every word before it reached or read, in both games; no branch from outside
 code.bin 00570076  # inside 0056FFB8: 0056FFB8 is closed at 00570208, with every word before it reached or read, in both games; no branch from outside
 code.bin 00570096  # inside 0056FFB8: 0056FFB8 is closed at 00570208, with every word before it reached or read, in both games; no branch from outside
+# 11 inside four functions cut into pieces, reported by helpers of the claim server (1 Jan 2027)
+code.bin 003BA270  # inside 003BA26C: 003BA26C is its first instruction, before the push; no branch and no word goes to it, in the walk of the whole function from its first instruction
+code.bin 00501748  # inside 00501744: 00501744 is its first instruction, before the push; no branch and no word goes to it, in the walk of the whole function from its first instruction
+code.bin 0028FFFC  # inside 0028FFF8: ARM code from 0028FFF8 to 00290034 and its pool, listed in part as Thumb; no branch and no word goes to it, in the walk of the whole function from its first instruction
+code.bin 00290008  # inside 0028FFF8: ARM code from 0028FFF8 to 00290034 and its pool, listed in part as Thumb; no branch and no word goes to it, in the walk of the whole function from its first instruction
+code.bin 00290028  # inside 0028FFF8: ARM code from 0028FFF8 to 00290034 and its pool, listed in part as Thumb; no branch and no word goes to it, in the walk of the whole function from its first instruction
+code.bin 00290030  # inside 0028FFF8: ARM code from 0028FFF8 to 00290034 and its pool, listed in part as Thumb; no branch and no word goes to it, in the walk of the whole function from its first instruction
+code.bin 003A0070  # inside 003A006C: ARM code from 003A006C to 003A00AC, listed in part as Thumb; words of UTF-16 text look like pointers to it; no branch and no word goes to it, in the walk of the whole function from its first instruction
+code.bin 003A0072  # inside 003A006C: ARM code from 003A006C to 003A00AC, listed in part as Thumb; words of UTF-16 text look like pointers to it; no branch and no word goes to it, in the walk of the whole function from its first instruction
+code.bin 003A0074  # inside 003A006C: ARM code from 003A006C to 003A00AC, listed in part as Thumb; words of UTF-16 text look like pointers to it; no branch and no word goes to it, in the walk of the whole function from its first instruction
+code.bin 003A0078  # inside 003A006C: ARM code from 003A006C to 003A00AC, listed in part as Thumb; words of UTF-16 text look like pointers to it; no branch and no word goes to it, in the walk of the whole function from its first instruction
+code.bin 003A0080  # inside 003A006C: ARM code from 003A006C to 003A00AC, listed in part as Thumb; words of UTF-16 text look like pointers to it; no branch and no word goes to it, in the walk of the whole function from its first instruction
