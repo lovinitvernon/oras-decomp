@@ -6,8 +6,8 @@ Written by `python -I scripts/status.py` from the ledgers, `docs/claims/` and `d
 
 | Version | Functions | Bytes of code | code.bin bytes | Module bytes |
 |---|---:|---:|---:|---:|
-| Alpha Sapphire v1.4 | 25,920 of 48,512 (53.43 %) | 2,006,508 of 9,316,880 (21.54 %) | 649,992 of 4,691,964 (13.85 %) | 1,356,516 of 4,624,916 (29.33 %) |
-| Omega Ruby v1.4 | 25,913 of 48,512 (53.42 %) | 2,005,028 of 9,316,928 (21.52 %) | 649,808 of 4,691,972 (13.85 %) | 1,355,220 of 4,624,956 (29.30 %) |
+| Alpha Sapphire v1.4 | 25,921 of 48,512 (53.43 %) | 2,007,380 of 9,316,880 (21.55 %) | 649,992 of 4,691,964 (13.85 %) | 1,357,388 of 4,624,916 (29.35 %) |
+| Omega Ruby v1.4 | 25,914 of 48,512 (53.42 %) | 2,005,900 of 9,316,928 (21.53 %) | 649,808 of 4,691,972 (13.85 %) | 1,356,092 of 4,624,956 (29.32 %) |
 
 Where the unmatched bytes are (Alpha Sapphire v1.4, by function size):
 
@@ -17,7 +17,7 @@ Where the unmatched bytes are (Alpha Sapphire v1.4, by function size):
 | 65–128 B | 7,516 | 3,461 | 390,656 | 5.34 % |
 | 129–256 B | 7,558 | 2,438 | 966,592 | 13.22 % |
 | 257–512 B | 5,926 | 999 | 1,788,942 | 24.47 % |
-| 513–1024 B | 2,877 | 639 | 1,611,826 | 22.05 % |
+| 513–1024 B | 2,877 | 640 | 1,610,954 | 22.04 % |
 | 1025 B and up | 1,332 | 63 | 2,383,652 | 32.61 % |
 
 ## Claims
