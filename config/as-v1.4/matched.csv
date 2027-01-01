@@ -469,6 +469,7 @@ DllBattle:0x0002BE58,f_DllBattle_0002BE58,src/DllBattle/btl/BtlvGaugeSelf/f_DllB
 DllBattle:0x0002BE70,f_DllBattle_0002BE70,src/DllBattle/btl/BtlvGaugeSelf/BattleGauges.cpp,30b62b9fe7c8b399
 DllBattle:0x0002BF58,f_DllBattle_0002BF58,src/DllBattle/generated/tiny_000.cpp,bae16b0cb9bf8193
 DllBattle:0x0002BF5C,f_DllBattle_0002BF5C,src/DllBattle/generated/tiny_000.cpp,c548f89a2e6ce845
+DllBattle:0x0002BF60,f_DllBattle_0002BF60,src/DllBattle/unsorted/f_DllBattle_0002BF60.cpp,a542d38ee1ddab63
 DllBattle:0x0002C0A4,f_DllBattle_0002C0A4,src/DllBattle/unsorted/f_DllBattle_0002C0A4.cpp,79c470f04125f42d
 DllBattle:0x0002C4F8,f_DllBattle_0002C4F8,src/DllBattle/btl/BtlvModelPoke/BattleModels.cpp,09aea8bf0f857264
 DllBattle:0x0002C578,f_DllBattle_0002C578,src/DllBattle/btl/BtlvModelTrainer/SceneTrainers.cpp,3f1c65547e36cbf6
