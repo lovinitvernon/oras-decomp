@@ -347,6 +347,7 @@ code.bin,001071A8,001071A8,same
 code.bin,001071F8,001071F8,same
 code.bin,0010720C,0010720C,same
 code.bin,00107220,00107220,same
+code.bin,00107380,00107380,same
 code.bin,001073CC,001073CC,same
 code.bin,00107478,00107478,same
 code.bin,0010749C,0010749C,same
@@ -3184,6 +3185,7 @@ code.bin,00186AB8,00186AB8,same
 code.bin,00186E38,00186E38,same
 code.bin,00186E44,00186E44,same
 code.bin,00186E58,00186E58,same
+code.bin,00186EB8,00186EB8,same
 code.bin,00186ED8,00186ED8,same
 code.bin,00186FF8,00186FF8,same
 code.bin,00187054,00187054,same
@@ -5677,6 +5679,7 @@ code.bin,001F2DA4,001F2DA4,same
 code.bin,001F2F80,001F2F80,same
 code.bin,001F3524,001F3524,same
 code.bin,001F37CC,001F37CC,same
+code.bin,001F38BC,001F38BC,same
 code.bin,001F3908,001F3908,same
 code.bin,001F3A70,001F3A70,same
 code.bin,001F3CEC,001F3CEC,same
@@ -10011,7 +10014,9 @@ code.bin,002BA858,002BA858,same
 code.bin,002BA85C,002BA85C,same
 code.bin,002BA860,002BA860,same
 code.bin,002BA8B8,002BA8B8,same
+code.bin,002BA8C8,002BA8C8,same
 code.bin,002BA8D0,002BA8D0,same
+code.bin,002BA914,002BA914,same
 code.bin,002BA940,002BA940,same
 code.bin,002BAE14,002BAE14,same
 code.bin,002BAE60,002BAE60,same
@@ -10291,6 +10296,7 @@ code.bin,002C4774,002C4774,same
 code.bin,002C4778,002C4778,same
 code.bin,002C477C,002C477C,same
 code.bin,002C47A8,002C47A8,same
+code.bin,002C4808,002C4808,same
 code.bin,002C4860,002C4860,moved
 code.bin,002C4980,002C4980,moved
 code.bin,002C4AF4,002C4AF4,same
@@ -11637,6 +11643,7 @@ code.bin,0030CC54,0030CC54,moved
 code.bin,0030CD8C,0030CD8C,same
 code.bin,0030CD98,0030CD98,same
 code.bin,0030D0D8,0030D0D8,same
+code.bin,0030D1F4,0030D1F4,same
 code.bin,0030D328,0030D328,same
 code.bin,0030D47C,0030D47C,same
 code.bin,0030D83C,0030D83C,same
@@ -12218,6 +12225,7 @@ code.bin,0032EE98,0032EE98,same
 code.bin,0032EEA8,0032EEA8,same
 code.bin,0032EFB0,0032EFB0,same
 code.bin,0032F020,0032F020,same
+code.bin,0032F1A0,0032F1A0,same
 code.bin,0032F1A8,0032F1A8,same
 code.bin,0032F1F4,0032F1F4,same
 code.bin,0032F20C,0032F20C,same
@@ -14945,6 +14953,7 @@ code.bin,003A5270,003A5270,same
 code.bin,003A5290,003A5290,same
 code.bin,003A531C,003A531C,same
 code.bin,003A53E0,003A53E0,same
+code.bin,003A5418,003A5418,same
 code.bin,003A543C,003A543C,same
 code.bin,003A5538,003A5538,same
 code.bin,003A5594,003A5594,same
@@ -15384,6 +15393,7 @@ code.bin,003B2B0C,003B2B0C,same
 code.bin,003B2BBC,003B2BBC,same
 code.bin,003B2C14,003B2C14,same
 code.bin,003B2C78,003B2C78,same
+code.bin,003B2CA4,003B2CA4,same
 code.bin,003B2CD0,003B2CD0,same
 code.bin,003B2CFC,003B2CFC,same
 code.bin,003B2D28,003B2D28,same
@@ -15396,10 +15406,14 @@ code.bin,003B2ED0,003B2ED0,same
 code.bin,003B2ED8,003B2ED8,same
 code.bin,003B2F34,003B2F34,same
 code.bin,003B2F8C,003B2F8C,same
+code.bin,003B2FB8,003B2FB8,same
+code.bin,003B2FE4,003B2FE4,same
+code.bin,003B3010,003B3010,same
 code.bin,003B303C,003B303C,same
 code.bin,003B305C,003B305C,same
 code.bin,003B30B0,003B30B0,same
 code.bin,003B3108,003B3108,same
+code.bin,003B3134,003B3134,same
 code.bin,003B3160,003B3160,same
 code.bin,003B3168,003B3168,same
 code.bin,003B323C,003B323C,same
@@ -15423,6 +15437,7 @@ code.bin,003B35CC,003B35CC,same
 code.bin,003B35D4,003B35D4,same
 code.bin,003B360C,003B360C,moved
 code.bin,003B3688,003B3688,moved
+code.bin,003B36B4,003B36B4,moved
 code.bin,003B36BC,003B36BC,same
 code.bin,003B36E8,003B36E8,same
 code.bin,003B36F0,003B36F0,same
@@ -17434,6 +17449,7 @@ code.bin,0040CF34,0040CF3C,moved
 code.bin,0040CF64,0040CF6C,moved
 code.bin,0040CFF4,0040CFFC,moved
 code.bin,0040D004,0040D00C,moved
+code.bin,0040D180,0040D188,moved
 code.bin,0040D1F4,0040D1FC,moved
 code.bin,0040D1F8,0040D200,moved
 code.bin,0040D1FC,0040D204,moved
@@ -22956,6 +22972,8 @@ code.bin,004D0424,004D042C,moved
 code.bin,004D0448,004D0450,moved
 code.bin,004D045C,004D0464,moved
 code.bin,004D0480,004D0488,moved
+code.bin,004D04F0,004D04F8,moved
+code.bin,004D051C,004D0524,moved
 code.bin,004D0524,004D052C,moved
 code.bin,004D05C0,004D05C8,moved
 code.bin,004D065C,004D0664,moved
@@ -30753,6 +30771,7 @@ DllBattle,0005F684,0005F684,same
 DllBattle,0005F938,0005F938,same
 DllBattle,0005F9BC,0005F9BC,same
 DllBattle,0005FA68,0005FA68,same
+DllBattle,0005FCF8,0005FCF8,same
 DllBattle,0005FD7C,0005FD7C,same
 DllBattle,0005FE28,0005FE28,same
 DllBattle,000600D8,000600D8,same
@@ -30815,6 +30834,7 @@ DllBattle,00064328,00064328,same
 DllBattle,000643A4,000643A4,same
 DllBattle,00064484,00064484,same
 DllBattle,00064544,00064544,same
+DllBattle,00064604,00064604,same
 DllBattle,0006487C,0006487C,same
 DllBattle,000648B0,000648B0,same
 DllBattle,000648E8,000648E8,same
@@ -35274,6 +35294,7 @@ DllBattleMatch,0000BF98,0000BF98,same
 DllBattleMatch,0000BFC0,0000BFC0,same
 DllBattleMatch,0000BFFC,0000BFFC,same
 DllBattleMatch,0000C03C,0000C03C,same
+DllBattleMatch,0000C124,0000C124,same
 DllBattleMatch,0000C2C0,0000C2C0,same
 DllBattleMatch,0000C36C,0000C36C,same
 DllBattleMatch,0000C478,0000C478,same
@@ -59952,6 +59973,8 @@ DllPorocCase,0000B4FC,0000B4FC,same
 DllPorocCase,0000B7D8,0000B7D8,same
 DllPorocCase,0000B7E8,0000B7E8,same
 DllPorocCase,0000B9AC,0000B9AC,same
+DllPorocCase,0000BAB8,0000BAB8,same
+DllPorocCase,0000BB14,0000BB14,same
 DllPorocCase,0000BF9C,0000BF9C,same
 DllPorocCase,0000C13C,0000C13C,same
 DllPorocCase,0000C144,0000C144,same
@@ -61796,6 +61819,8 @@ DllPuzzle,00003590,00003590,same
 DllPuzzle,00003718,00003718,same
 DllPuzzle,00003890,00003890,same
 DllPuzzle,000039A0,000039A0,same
+DllPuzzle,00003EE0,00003EE0,same
+DllPuzzle,0000419C,0000419C,same
 DllPuzzle,0000437C,0000437C,same
 DllPuzzle,0000444C,0000444C,same
 DllPuzzle,00004450,00004450,same
@@ -64142,6 +64167,7 @@ DllSangoZukan,0001E678,0001E678,same
 DllSangoZukan,0001E6D8,0001E6D8,same
 DllSangoZukan,0001E7A8,0001E7A8,same
 DllSangoZukan,0001EC20,0001EC20,same
+DllSangoZukan,0001F238,0001F238,same
 DllSangoZukan,0001F568,0001F568,same
 DllSangoZukan,0001F5FC,0001F5FC,same
 DllSangoZukan,0001F700,0001F700,same

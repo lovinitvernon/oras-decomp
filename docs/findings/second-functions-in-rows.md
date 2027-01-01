@@ -68,11 +68,9 @@ except `DllSangoZukan:0x0000F3D8` / `0x0000F654` (one word each). Two things the
 
 A NOP right before a start is a tail call to it (the linker's), not a part of it.
 
-**Still open:** rows of this batch hold more starts that code elsewhere jumps to, without a `push` after a return:
-code.bin `00107380`, `00186EB8`, `001F38BC`, `002BA8C8`, `002BA914`, `002C4808`, `0030D1F4`, `0032F1A0`, `003A5418`,
-`003B2CA4`, `003B2FB8`, `003B2FE4`, `003B3010`, `003B3134`, `003B36B4`, `0040D180`, `004D04F0`, `004D051C`; DllBattle
-`0005FCF8`, `00064604`; DllBattleMatch `0000C124`; DllPorocCase `0000BAB8`, `0000BB14`; DllPuzzle `00003EE0`,
-`0000419C`; DllSangoZukan `0001F238`.
+**Starts without a `push` after a return:** these rows held 26 more starts that code elsewhere jumps to, found in this review
+and split in a second batch the same day (`config/as-v1.4/extra_starts.txt`). All are equal in both games. 16 begin with a
+`push` that stores `lr`, 10 with another instruction or a small body without one (`0x002BA8C8`: `stmib r0, {r1, r2}; bx lr`).
 
 ## Applying
 
