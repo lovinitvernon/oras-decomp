@@ -987,6 +987,7 @@ DllBattle:0x0005EC48,_ZN3btl12BtlvParticleC1EPK17Unk_ParticleSetupP8Unk_Roomj,sr
 DllBattle:0x0005EE90,f_DllBattle_0005EE90,src/DllBattle/btl/app/shared/BattleViewSteps.cpp,ea0f0b5a55035c79
 DllBattle:0x0005F45C,_ZN20t_DllBattle_000E5F6CC1Ejjjj,src/DllBattle/btl/app/WazaList/f_DllBattle_0005F45C.cpp,b39aeac3be5345bc
 DllBattle:0x0005F938,f_DllBattle_0005F938,src/DllBattle/btl/view/lower/f_DllBattle_0005F938.cpp,a21fc49bfc6f2800
+DllBattle:0x00060FF0,_ZN3btl3app8ItemListC1Ejjjj,src/DllBattle/unsorted/f_DllBattle_00060FF0.cpp,0ae4537565e09ecb
 DllBattle:0x00061554,_ZN3gfl4math8TransVecINS0_10TransLinerIfEEEC2ERK13Unk_TransVec3S7_iP13Unk_TransHeap,src/DllBattle/gfl/math/TransVec_TransLiner.cpp,5568bcda647b8343
 DllBattle:0x0006159C,f_DllBattle_0006159C,src/DllBattle/shared/f_DllBattle_0006159C.cpp,c9a7f6a0a1746caf
 DllBattle:0x000615FC,f_DllBattle_000615FC,src/DllBattle/btl/view/models/SceneModels.cpp,64df57c0fe96d4ab
@@ -1137,6 +1138,7 @@ DllBattle:0x000786B8,f_DllBattle_000786B8,src/DllBattle/btl/view/core/BattleView
 DllBattle:0x000788E8,f_DllBattle_000788E8,src/DllBattle/btl/view/core/f_DllBattle_000788E8.cpp,6fca1f18e2d31a5a
 DllBattle:0x00078968,f_DllBattle_00078968,src/DllBattle/btl/view/core/f_DllBattle_00078968.cpp,a197aba65b3e99c4
 DllBattle:0x000789E8,f_DllBattle_000789E8,src/DllBattle/btl/view/core/BattleViewActions.cpp,b7a6a2a0d2eb53e8
+DllBattle:0x00078BD4,f_DllBattle_00078BD4,src/DllBattle/unsorted/f_DllBattle_00078BD4.cpp,75c84a2e0ce3cf7d
 DllBattle:0x00078E80,f_DllBattle_00078E80,src/DllBattle/generated/tiny_000.cpp,0051180d488a3973
 DllBattle:0x00078E88,f_DllBattle_00078E88,src/DllBattle/unsorted/SwitchCases.cpp,df671c1303110503
 DllBattle:0x00078F30,f_DllBattle_00078F30,src/DllBattle/btl/view/core/BattleViewActions.cpp,ca3fe1810eec8b08
@@ -4500,6 +4502,7 @@ DllBoxSearch:0x000005C0,f_DllBoxSearch_000005C0,src/DllBoxSearch/generated/twins
 DllBoxSearch:0x00000E34,f_DllBoxSearch_00000E34,src/DllBoxSearch/unsorted/f_DllBoxSearch_00000E34.cpp,704d784f2d7cba1d
 DllBoxSearch:0x00001198,f_DllBoxSearch_00001198,src/DllBoxSearch/unsorted/SwitchFunctions.cpp,e845076c7c04f762
 DllBoxSearch:0x00001674,f_DllBoxSearch_00001674,src/DllBoxSearch/unsorted/f_DllBoxSearch_00001674.cpp,7b050a6d017cd157
+DllBoxSearch:0x000016CC,f_DllBoxSearch_000016CC,src/DllBoxSearch/unsorted/f_DllBoxSearch_000016CC.cpp,198e108b8eb9b3d5
 DllBoxSearch:0x00002378,f_DllBoxSearch_00002378,src/DllBoxSearch/generated/tiny_000.cpp,4698594c4ab572c1
 DllBoxSearch:0x00002BA0,f_DllBoxSearch_00002BA0,src/DllBoxSearch/unsorted/f_DllBoxSearch_00002BA0.cpp,225570f2f0ef7329
 DllBoxSearch:0x00002DC4,f_DllBoxSearch_00002DC4,src/DllBoxSearch/unsorted/f_DllBoxSearch_00002DC4.cpp,497480751d9ea719
@@ -4745,6 +4748,7 @@ DllContest:0x0000DD28,f_DllContest_0000DD28,src/DllContest/generated/tiny_000.cp
 DllContest:0x0000DE34,_ZN7contest4Main3vf3Ev,src/DllContest/unsorted/f_DllContest_0000DE34.cpp,ea31af89473e9765
 DllContest:0x0000DFFC,f_DllContest_0000DFFC,src/DllContest/generated/tiny_000.cpp,abd6f22161f3e9c9
 DllContest:0x0000E000,f_DllContest_0000E000,src/DllContest/generated/tiny_000.cpp,8e2a2d768a735a92
+DllContest:0x0000E004,_ZN7contest6Viewer4vf10EP8Unk_Heapj,src/DllContest/unsorted/f_DllContest_0000E004.cpp,54b6a1182aaf5672
 DllContest:0x0000E3A0,f_DllContest_0000E3A0,src/DllContest/unsorted/f_DllContest_0000E3A0.cpp,9a834692331a576e
 DllContest:0x0000E3B4,f_DllContest_0000E3B4,src/DllContest/unsorted/Twins.cpp,f012fb04f19f980d
 DllContest:0x0000E3C4,f_DllContest_0000E3C4,src/DllContest/contest/Viewer/f_DllContest_0000E3C4.cpp,fc21ad5bc1dac7dc
@@ -6990,6 +6994,7 @@ DllField:0x000563E4,ScrCmd_BattleGetResult,src/DllField/mixed/SwitchCases.cpp,c1
 DllField:0x000564DC,ScrCmd_EventModelIsEnd,src/DllField/field/script/commands/BoxAddPoke_EventModelIsEnd.cpp,b1277da59f570216
 DllField:0x000565E0,ScrCmd_WordSetRegister,src/DllField/field/script/commands/ScriptCommands5Fpreg.cpp,3dd83d15bdf7ca5b
 DllField:0x00056780,ScrCmd_BootBallPowerBlue,src/DllField/field/script/commands/BootBallPowerBlue.cpp,5c066201b15686e8
+DllField:0x000567C0,f_DllField_000567C0,src/DllField/unsorted/f_DllField_000567C0.cpp,33c8fc45b050dceb
 DllField:0x00056C64,ScrCmd_ContactEncountEnd,src/DllField/field/script/commands/SmallCommands.cpp,09a2a9586bfafcec
 DllField:0x00056C84,ScrCmd_ControlMotionBlur,src/DllField/field/script/commands/FieldScriptParts.cpp,fa1e0611afb593a1
 DllField:0x00056CD8,ScrCmd_FieldMenuPushPage,src/DllField/field/script/commands/ScriptCommands3.cpp,b42f5024ee4c9a76
@@ -11162,6 +11167,7 @@ DllNuts:0x00006830,f_DllNuts_00006830,src/DllNuts/app/nuts2/Process/f_DllNuts_00
 DllNuts:0x00006838,f_DllNuts_00006838,src/DllNuts/unsorted/f_DllNuts_00006838.cpp,460b42c35156bb2e
 DllNuts:0x00007010,f_DllNuts_00007010,src/DllNuts/unsorted/f_DllNuts_00007010.cpp,b1b54ecf35caaa0a
 DllNuts:0x00007110,f_DllNuts_00007110,src/DllNuts/unsorted/BerryPickerParts.cpp,87e4de04222f1ab4
+DllNuts:0x00007270,f_DllNuts_00007270,src/DllNuts/unsorted/f_DllNuts_00007270.cpp,6feb7c0356beda72
 DllNuts:0x00007BEC,f_DllNuts_00007BEC,src/DllNuts/unsorted/f_DllNuts_00007BEC.cpp,482b109aa3fbcf31
 DllNuts:0x00007C58,Unk_DllNuts_vtable_0000E704D0Ev,src/DllNuts/app/nuts2/Process/Unk_DllNuts_vtable_0000E704.cpp,aaa1aaa438819845
 DllNuts:0x00007C90,Unk_DllNuts_vtable_0000E704D2Ev,src/DllNuts/app/nuts2/Process/Unk_DllNuts_vtable_0000E704.cpp,537cb81f4a69ecfa
@@ -12914,6 +12920,7 @@ DllSequence:0x0000A044,f_DllSequence_0000A044,src/DllSequence/xy_system/sequence
 DllSequence:0x0000A054,f_DllSequence_0000A054,src/DllSequence/unsorted/f_DllSequence_0000A054.cpp,6f157c46d56a78ac
 DllSequence:0x0000A0B0,f_DllSequence_0000A0B0,src/DllSequence/unsorted/f_DllSequence_0000A0B0.cpp,5a1693e71f0d35a2
 DllSequence:0x0000A450,f_DllSequence_0000A450,src/DllSequence/generated/tiny_000.cpp,b618bc6c843820aa
+DllSequence:0x0000A518,f_DllSequence_0000A518,src/DllSequence/unsorted/f_DllSequence_0000A518.cpp,f2f34f99d8842828
 DllSequence:0x0000A980,f_DllSequence_0000A980,src/DllSequence/unsorted/f_DllSequence_0000A980.cpp,7cf5b1e301110422
 DllSequence:0x0000AAFC,f_DllSequence_0000AAFC,src/DllSequence/generated/tiny_000.cpp,dc097de48a7571a3
 DllSequence:0x0000AB00,f_DllSequence_0000AB00,src/DllSequence/generated/tiny_000.cpp,e29fb3a971d8dcbc
