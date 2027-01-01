@@ -3441,6 +3441,7 @@ DllBattle:0x000D22EC,f_DllBattle_000D22EC,src/DllBattle/generated/tiny_000.cpp,a
 DllBattle:0x000D22F8,f_DllBattle_000D22F8,src/DllBattle/btl/view/models/ScreenParts.cpp,c8e999810ebee83b
 DllBattle:0x000D2338,f_DllBattle_000D2338,src/DllBattle/unsorted/f_DllBattle_000D2338.cpp,d048caafb952f15c
 DllBattle:0x000D234C,f_DllBattle_000D234C,src/DllBattle/btl/BattleMainProc/f_DllBattle_000D234C.cpp,de50dc457d2777b4
+DllBattle:0x000D2354,f_DllBattle_000D2354,src/DllBattle/unsorted/f_DllBattle_000D2354.cpp,9790f196589e9c42
 DllBattle:0x000D2A3C,f_DllBattle_000D2A3C,src/DllBattle/unsorted/RuleQuestions.cpp,6cfae791c35a3bf1
 DllBattle:0x000D2A98,f_DllBattle_000D2A98,src/DllBattle/btl/BattleViewSystem/f_DllBattle_000D2A98.cpp,b931a1731d3a5db9
 DllBattle:0x000D2AA0,f_DllBattle_000D2AA0,src/DllBattle/btl/BattleViewSystem/f_DllBattle_000D2AA0.cpp,45c52c86b140caa8
@@ -10055,6 +10056,7 @@ DllGift:0x00000B9C,f_DllGift_00000B9C,src/DllGift/generated/tiny_000.cpp,381f509
 DllGift:0x00000BA0,f_DllGift_00000BA0,src/DllGift/generated/tiny_000.cpp,f214c09339e03158
 DllGift:0x00000BA4,f_DllGift_00000BA4,src/DllGift/generated/tiny_000.cpp,97eca3585de338e0
 DllGift:0x00001390,f_DllGift_00001390,src/DllGift/generated/tiny_000.cpp,f3a1b836a3427e87
+DllGift:0x00001398,_ZN6netapp4gift14WonderGiftProc4vf11Ej,src/DllGift/unsorted/f_DllGift_00001398.cpp,b988beb728bf38a1
 DllGift:0x0000177C,f_DllGift_0000177C,src/DllGift/unsorted/f_DllGift_0000177C.cpp,a3d144d001024fa7
 DllGift:0x00001BE8,_ZN6netapp4gift14WonderGiftProc7Handle0Ejb,src/DllGift/netapp/gift/WonderGiftProc/WonderGiftProc_00001BE8.cpp,e23f4c3fed7ca08e
 DllGift:0x00001C0C,f_DllGift_00001C0C,src/DllGift/unsorted/f_DllGift_00001C0C.cpp,8bfa4f592dd8f333
@@ -12582,6 +12584,7 @@ DllSecretBaseQR:0x0000075C,f_DllSecretBaseQR_0000075C,src/DllSecretBaseQR/genera
 DllSecretBaseQR:0x00000760,f_DllSecretBaseQR_00000760,src/DllSecretBaseQR/generated/tiny_000.cpp,f4338d6cccb17a14
 DllSecretBaseQR:0x00000764,Unk_DllSecretBaseQR_vtable_000054B8D0Ev,src/DllSecretBaseQR/gfl/proc/BaseProcess/Unk_DllSecretBaseQR_vtable_000054B8.cpp,af69bc607b2c2873
 DllSecretBaseQR:0x0000079C,Unk_DllSecretBaseQR_vtable_000054B8D2Ev,src/DllSecretBaseQR/gfl/proc/BaseProcess/Unk_DllSecretBaseQR_vtable_000054B8.cpp,5552e19e95489a2a
+DllSecretBaseQR:0x000009A4,_ZN6netapp4sbqr16SecretBaseQRProc3vf3Ej,src/DllSecretBaseQR/unsorted/f_DllSecretBaseQR_000009A4.cpp,819bac64b6cef8fa
 DllSecretBaseQR:0x00000DA4,f_DllSecretBaseQR_00000DA4,src/DllSecretBaseQR/generated/tiny_000.cpp,1b8965a1f526fc10
 DllSecretBaseQR:0x00001654,f_DllSecretBaseQR_00001654,src/DllSecretBaseQR/unsorted/f_DllSecretBaseQR_00001654.cpp,54e65f7b7291c5df
 DllSecretBaseQR:0x0000165C,f_DllSecretBaseQR_0000165C,src/DllSecretBaseQR/unsorted/f_DllSecretBaseQR_0000165C.cpp,824a2b4b112b6a6f
