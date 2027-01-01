@@ -2473,6 +2473,7 @@ DllBattle:0x000BA1A0,f_DllBattle_000BA1A0,src/DllBattle/btl/events/shared/EventH
 DllBattle:0x000BA1F4,f_DllBattle_000BA1F4,src/DllBattle/btl/events/moves/EventHandlersPower3.cpp,31ae9318b028b20e
 DllBattle:0x000BA24C,f_DllBattle_000BA24C,src/DllBattle/btl/events/moves/EventHandlersPower3.cpp,615dbe09f3b6fa0e
 DllBattle:0x000BA2A8,f_DllBattle_000BA2A8,src/DllBattle/btl/events/shared/EventHandlersUse.cpp,44a00d09cbe89256
+DllBattle:0x000BA2E8,f_DllBattle_000BA2E8,src/DllBattle/unsorted/f_DllBattle_000BA2E8.cpp,7f0991faca516c12
 DllBattle:0x000BA4B0,f_DllBattle_000BA4B0,src/DllBattle/btl/events/shared/EventHandlersOther.cpp,228be7294159b386
 DllBattle:0x000BA4EC,f_DllBattle_000BA4EC,src/DllBattle/btl/events/shared/EventHandlersMessage.cpp,765cba4b20b14c92
 DllBattle:0x000BA56C,f_DllBattle_000BA56C,src/DllBattle/btl/events/moves/AncientPower_and_2_more.cpp,fe4361371c74556e
@@ -7020,6 +7021,7 @@ DllField:0x000564DC,ScrCmd_EventModelIsEnd,src/DllField/field/script/commands/Bo
 DllField:0x000565E0,ScrCmd_WordSetRegister,src/DllField/field/script/commands/ScriptCommands5Fpreg.cpp,740970c28cabead9
 DllField:0x00056780,ScrCmd_BootBallPowerBlue,src/DllField/field/script/commands/BootBallPowerBlue.cpp,466d56f62572cb34
 DllField:0x000567C0,f_DllField_000567C0,src/DllField/unsorted/f_DllField_000567C0.cpp,5961c590fea09a92
+DllField:0x00056BC8,f_DllField_00056BC8,src/DllField/unsorted/f_DllField_00056BC8.cpp,ff1207e1f9ecae2c
 DllField:0x00056C64,ScrCmd_ContactEncountEnd,src/DllField/field/script/commands/SmallCommands.cpp,38b5c761ecb00804
 DllField:0x00056C84,ScrCmd_ControlMotionBlur,src/DllField/field/script/commands/FieldScriptParts.cpp,ed0d74854cc6ae52
 DllField:0x00056CD8,ScrCmd_FieldMenuPushPage,src/DllField/field/script/commands/ScriptCommands3.cpp,8bc0efc075e0fa4f
@@ -20457,6 +20459,7 @@ code.bin:0x003AB544,Unk_main_vtable_005DE6F4D2Ev,src/main/gfl/proc/BaseProcess/U
 0x003AB724,sub_003AB724,src/main/generated/tiny_004.cpp,c454ea86d865c7c6
 0x003AB728,sub_003AB728,src/main/generated/tiny_003.cpp,4e5b27bb69085f2e
 0x003AB72C,sub_003AB72C,src/main/generated/tiny_003.cpp,5d26c8d2508c332a
+0x003AB7E8,sub_003AB7E8,src/main/unsorted/sub_003AB7E8.cpp,12958e5ee04d33b0
 0x003AB8A8,sub_003AB8A8,src/main/generated/tiny_003.cpp,3892b375da8f43a9
 0x003AB8AC,sub_003AB8AC,src/main/generated/tiny_003.cpp,9875762e3a003389
 0x003AC04C,sub_003AC04C,src/main/generated/tiny_003.cpp,d3daeea1b1bd6bbb
@@ -20688,6 +20691,7 @@ code.bin:0x003BD3F8,sub_003BD3F8,src/main/pead/PrintStreamSrc/sub_003BD3F8.cpp,1
 0x003BE26C,sub_003BE26C,src/main/unsorted/sub_003BE26C.cpp,e222f6b03743d351
 0x003BE2A4,sub_003BE2A4,src/main/unsorted/sub_003BE2A4.cpp,d693762bc946a691
 0x003BE334,sub_003BE334,src/main/generated/tiny_003.cpp,5c60287468786719
+0x003BEE04,sub_003BEE04,src/main/unsorted/sub_003BEE04.cpp,3cc13bba00f1c9da
 0x003BEE58,sub_003BEE58,src/main/generated/tiny_004.cpp,b421716a013dc5ad
 0x003BF0BC,_ZN4proj6motion11MotionModelD0Ev,src/main/unsorted/sub_003BF0BC.cpp,ff849c616bd28d35
 0x003BF140,_ZN4proj6motion11MotionModelD1Ev,src/main/unsorted/sub_003BF140.cpp,b020f51785da84a4
@@ -20697,6 +20701,7 @@ code.bin:0x003BD3F8,sub_003BD3F8,src/main/pead/PrintStreamSrc/sub_003BD3F8.cpp,1
 0x003C0920,_ZN4proj6motion19BaseMotionCharacterD0Ev,src/main/unsorted/sub_003C0920.cpp,87921e574a276d7a
 0x003C0A2C,_ZN4proj6motion19BaseMotionCharacterD1Ev,src/main/unsorted/sub_003C0A2C.cpp,a1f845d6191e78e1
 0x003C0C40,sub_003C0C40,src/main/unsorted/sub_003C0C40.cpp,ceb4c68d39d5ec40
+0x003C1BEC,sub_003C1BEC,src/main/unsorted/sub_003C1BEC.cpp,35c10af20a3d3d45
 0x003C1C40,sub_003C1C40,src/main/generated/tiny_003.cpp,d894f5c9e08e809d
 0x003C1CC4,sub_003C1CC4,src/main/generated/tiny_004.cpp,63128141dcec2da7
 0x003C4C44,sub_003C4C44,src/main/unsorted/Twins.cpp,c2eb7a185f7939bb
