@@ -42,7 +42,7 @@ old baselines in [log/](log/). The rules for evidence: [evidence.md](findings/ev
 | Near misses every script tried, by group | [findings/near-misses.md](findings/near-misses.md) |
 | RTTI: what the tools missed and recover | [findings/rtti.md](findings/rtti.md); the migration: [log/2026-12-15-rtti-migration.md](log/2026-12-15-rtti-migration.md) |
 | Class names and aliases (plan; carried out in `152fa68`) | [findings/class-name-migration.md](findings/class-name-migration.md) |
-| Function boundaries, Ghidra, the inventory audit | [findings/function-boundaries.md](findings/function-boundaries.md) |
+| Function boundaries, Ghidra, the inventory audit | [findings/function-boundaries.md](findings/function-boundaries.md); second functions inside one row: [findings/second-functions-in-rows.md](findings/second-functions-in-rows.md) |
 | Tool defects and the tools fork | [findings/tools-defects.md](findings/tools-defects.md), [findings/tools-fork-policy.md](findings/tools-fork-policy.md); its questions: [decisions/](decisions/) |
 | Automation roadmap (capabilities C1–C19, checklist, next actions) | [foundation.md](../scripts/foundation.md) (large: jump to the section you need) |
 | Platform roadmap: matching lanes, blockers by dependency, efficiency, dataset, CI, public reporting (R1–R6, measured thresholds) | [findings/platform-roadmap.md](findings/platform-roadmap.md); claim server matrix: [server/PLATFORM.md](../server/PLATFORM.md) |
