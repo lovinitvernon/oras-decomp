@@ -238,6 +238,8 @@ DllBattle:0x00009D8C,f_DllBattle_00009D8C,src/DllBattle/btl/client/ClientPokemon
 DllBattle:0x00009DFC,f_DllBattle_00009DFC,src/DllBattle/btl/client/ClientPokemonCommands.cpp,6ba59403f15f7abd
 DllBattle:0x00009F34,f_DllBattle_00009F34,src/DllBattle/btl/client/ClientSteps.cpp,8c9703bed2a71f26
 DllBattle:0x0000A66C,f_DllBattle_0000A66C,src/DllBattle/unsorted/f_DllBattle_0000A66C.cpp,a22a56c0c00d3fae
+DllBattle:0x0000A984,f_DllBattle_0000A984,src/DllBattle/unsorted/f_DllBattle_0000A984.cpp,6e8728b3bab89498
+DllBattle:0x0000AD34,f_DllBattle_0000AD34,src/DllBattle/unsorted/f_DllBattle_0000AD34.cpp,e0a12d5ab79e1a64
 DllBattle:0x0000B050,f_DllBattle_0000B050,src/DllBattle/btl/client/ClientViewCommands2.cpp,97527ff6d394ef47
 DllBattle:0x0000B3FC,f_DllBattle_0000B3FC,src/DllBattle/btl/client/ClientPokemonCommands.cpp,9815d2867e386678
 DllBattle:0x0000B4A8,f_DllBattle_0000B4A8,src/DllBattle/btl/client/ClientPokemonCommands.cpp,8384bab0f2e0eb6e
@@ -522,6 +524,7 @@ DllBattle:0x0002FD5C,f_DllBattle_0002FD5C,src/DllBattle/unsorted/BattleQueues.cp
 DllBattle:0x000302C4,f_DllBattle_000302C4,src/DllBattle/btl/flow/f_DllBattle_000302C4.cpp,ac4889c75ab58a05
 DllBattle:0x00030660,f_DllBattle_00030660,src/DllBattle/btl/flow/f_DllBattle_00030660.cpp,7f4f355470864658
 DllBattle:0x00030D48,f_DllBattle_00030D48,src/DllBattle/btl/flow/TripleTargets.cpp,2cad6808c5adf3f4
+DllBattle:0x000328C0,f_DllBattle_000328C0,src/DllBattle/unsorted/f_DllBattle_000328C0.cpp,e93c761410d5849b
 DllBattle:0x00032FB4,f_DllBattle_00032FB4,src/DllBattle/generated/tiny_000.cpp,b8936528dee9826b
 DllBattle:0x00032FC8,f_DllBattle_00032FC8,src/DllBattle/btl/view/core/BattleViewSteps2.cpp,364d234253499628
 DllBattle:0x0003321C,f_DllBattle_0003321C,src/DllBattle/unsorted/BattleViewSteps3.cpp,75c639670617d3de
@@ -13469,6 +13472,7 @@ DllSparring:0x0000CF5C,f_DllSparring_0000CF5C,src/DllSparring/unsorted/SparringH
 DllSparring:0x0000DE90,f_DllSparring_0000DE90,src/DllSparring/unsorted/SparringHits.cpp,139c377d88ccaaf0
 DllSparring:0x0000DF10,f_DllSparring_0000DF10,src/DllSparring/generated/twins_001.cpp,195a0660215852c5
 DllSparring:0x0000ED04,f_DllSparring_0000ED04,src/DllSparring/unsorted/SparringHits.cpp,e70bb95df7257853
+DllSparring:0x0000F234,f_DllSparring_0000F234,src/DllSparring/unsorted/f_DllSparring_0000F234.cpp,ff1c7fd2800e6126
 DllSparring:0x0000F688,f_DllSparring_0000F688,src/DllSparring/generated/tiny_000.cpp,331a5dfc85a12434
 DllSparring:0x0000F800,f_DllSparring_0000F800,src/DllSparring/unsorted/f_DllSparring_0000F800.cpp,78f8dc5f586b8951
 DllSparring:0x0000F808,f_DllSparring_0000F808,src/DllSparring/unsorted/SparringHits.cpp,23bbc61666e19b95
@@ -15468,6 +15472,7 @@ code.bin:0x0010F288,sub_0010F288,src/main/unsorted/sub_0010F288.cpp,6541b450f215
 code.bin:0x00112090,Unk_main_vtable_005DE60CC2Ej,src/main/unsorted/Structors.cpp,c353b3197dbd0eb0
 0x001122E4,sub_001122E4,src/main/generated/tiny_000.cpp,2aa792b206f6c1fe
 0x00112308,sub_00112308,src/main/unsorted/sub_00112308.cpp,546e19070352683f
+0x001123C8,sub_001123C8,src/main/unsorted/sub_001123C8.cpp,84843a7721f5f4fc
 0x001127E8,sub_001127E8,src/main/generated/tiny_000.cpp,2c5f445549824593
 0x0011290C,sub_0011290C,src/main/generated/tiny_000.cpp,4685789b217309a7
 0x0011291C,sub_0011291C,src/main/generated/tiny_000.cpp,ef53d1a6f6cfe307
