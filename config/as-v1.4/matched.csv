@@ -498,6 +498,7 @@ DllBattle:0x0002D0DC,f_DllBattle_0002D0DC,src/DllBattle/generated/tiny_000.cpp,d
 DllBattle:0x0002D0E0,f_DllBattle_0002D0E0,src/DllBattle/btl/BtlvModelPoke/BattleModels.cpp,56b92c934eb2ba55
 DllBattle:0x0002D11C,f_DllBattle_0002D11C,src/DllBattle/btl/BtlvModelPoke/BattleModels.cpp,d4bc5dd00f50a08f
 DllBattle:0x0002D15C,f_DllBattle_0002D15C,src/DllBattle/unsorted/f_DllBattle_0002D15C.cpp,e832c63e333983ef
+DllBattle:0x0002D8CC,f_DllBattle_0002D8CC,src/DllBattle/unsorted/f_DllBattle_0002D8CC.cpp,570dde29383d8995
 DllBattle:0x0002DC34,f_DllBattle_0002DC34,src/DllBattle/btl/BtlvModelPoke/f_DllBattle_0002DC34.cpp,103a7f62d74ab4bd
 DllBattle:0x0002DD50,f_DllBattle_0002DD50,src/DllBattle/btl/BtlvModelPoke/f_DllBattle_0002DD50.cpp,c460c38388608d7e
 DllBattle:0x0002DD88,f_DllBattle_0002DD88,src/DllBattle/btl/BtlvModelPoke/BattleModels.cpp,8134d22aed0cb08e
