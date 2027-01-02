@@ -2082,7 +2082,6 @@
 /nn/nex/TransportStreamManager.h
 /nn/nex/UDPTransport.h
 /nn/nex/UPnPProperties.h
-/nn/nex/URLProbe.h
 /nn/nex/URLProbeList.h
 /nn/nex/UdsSocketTransportJob.h
 /nn/nex/UpdateContextMap.h
