@@ -29828,7 +29828,8 @@ DllBattle,00079794,000797F8,100,arm,-,,,,,game?
 DllBattle,000797F8,00079A5C,612,arm,-,,,,,game?
 DllBattle,00079A5C,00079A9C,64,arm,-,,,,,game?
 DllBattle,00079A9C,00079B48,172,arm,-,,,,,game?
-DllBattle,00079B48,00079B78,48,arm,-,,,,,game?
+DllBattle,00079B48,00079B70,40,arm,-,,,,,game?
+DllBattle,00079B70,00079B78,8,arm,-,,,,,game?
 DllBattle,00079B78,0007A01C,1188,arm,-,,,,,game?
 DllBattle,0007A01C,0007A148,300,arm,-,,,,,game?
 DllBattle,0007A148,0007A1C8,128,arm,-,,,,,game?

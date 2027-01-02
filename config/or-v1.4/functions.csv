@@ -28424,7 +28424,8 @@ DllBattle,00079794,000797F8,100,arm,-,,,,,game?,00079794,same
 DllBattle,000797F8,00079A5C,612,arm,-,,,,,game?,000797F8,same
 DllBattle,00079A5C,00079A9C,64,arm,-,,,,,game?,00079A5C,same
 DllBattle,00079A9C,00079B48,172,arm,-,,,,,game?,00079A9C,same
-DllBattle,00079B48,00079B78,48,arm,-,,,,,game?,00079B48,same
+DllBattle,00079B48,00079B70,40,arm,-,,,,,game?,00079B48,same
+DllBattle,00079B70,00079B78,8,arm,-,,,,,game?,00079B70,same
 DllBattle,00079B78,0007A01C,1188,arm,-,,,,,game?,00079B78,same
 DllBattle,0007A01C,0007A148,300,arm,-,,,,,game?,0007A01C,same
 DllBattle,0007A148,0007A1C8,128,arm,-,,,,,game?,0007A148,same
