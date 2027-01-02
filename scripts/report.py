@@ -33,6 +33,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -155,6 +156,18 @@ def markers():
     return found
 
 
+def write_ledger(ledger, rows):
+    """Keep the previous ledger visible until the complete CSV is closed."""
+    ledger.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=ledger.parent) as tmp:
+        staged = Path(tmp) / ledger.name
+        with staged.open("w", encoding="utf-8", newline="") as f:
+            writer = csv.writer(f, lineterminator="\n")
+            writer.writerow(LEDGER_FIELDS)
+            writer.writerows(rows)
+        os.replace(staged, ledger)
+
+
 def record(args):
     """run tools/progress.py and write the ledger from what it says MATCH."""
     version = getattr(args, "version", VERSION)
@@ -177,11 +190,7 @@ def record(args):
             continue
         rows.setdefault(place, (r["where"], r["symbol"], r["source"], keys.of(r["where"], r["source"])))
     ledger = LEDGER if version == VERSION else ROOT / "config" / version / "matched.csv"
-    ledger.parent.mkdir(parents=True, exist_ok=True)
-    with open(ledger, "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(LEDGER_FIELDS)
-        w.writerows(rows[p] for p in sorted(rows))
+    write_ledger(ledger, (rows[p] for p in sorted(rows)))
     print(f"{ledger.relative_to(ROOT).as_posix()}: {len(rows)} functions")
 
 
