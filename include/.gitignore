@@ -2267,7 +2267,6 @@
 /nw/gfx/BaseAnimEvaluator.h
 /nw/gfx/BillboardUpdater.h
 /nw/gfx/CameraProjectionUpdater.h
-/nw/gfx/CameraViewUpdater.h
 /nw/gfx/FrustumProjectionUpdater.h
 /nw/gfx/IMaterialActivator.h
 /nw/gfx/IMaterialIdGenerator.h
@@ -2306,8 +2305,6 @@
 /nw/gfx/TransformAnimEvaluator.h
 /nw/gfx/TransformAnimInterpolator.h
 /nw/gfx/WorldMatrixUpdater.h
-/nw/io/FileStream.h
-/nw/io/IOStream.h
 /nw/io/RomFileStream.h
 /nw/lyt/AnimTransform.h
 /nw/lyt/AnimTransformBasic.h
@@ -2338,14 +2335,12 @@
 /nw/snd/SoundDataManager.h
 /nw/snd/SoundHeap.h
 /nw/snd/SoundStartable.h
-/nw/snd/internal/BasicSound.h
 /nw/snd/internal/BiquadFilterBpf1024.h
 /nw/snd/internal/BiquadFilterBpf2048.h
 /nw/snd/internal/BiquadFilterBpf512.h
 /nw/snd/internal/BiquadFilterHpf.h
 /nw/snd/internal/BiquadFilterLpf.h
 /nw/snd/internal/CachedFileStream.h
-/nw/snd/internal/FsFileStream.h
 /nw/snd/internal/FsSoundArchiveBase.h
 /nw/snd/internal/ISound3DEngine.h
 /nw/snd/internal/PlayerHeapDataManager.h
@@ -2353,7 +2348,6 @@
 /nw/snd/internal/SoundArchiveLoader.h
 /nw/snd/internal/StreamSound.h
 /nw/snd/internal/WaveSound.h
-/nw/snd/internal/driver/BasicSoundPlayer.h
 /nw/snd/internal/driver/Channel/Disposer.h
 /nw/snd/internal/driver/DisposeCallback.h
 /nw/snd/internal/driver/MmlParser.h
@@ -2363,9 +2357,7 @@
 /nw/snd/internal/driver/SequenceSoundPlayer.h
 /nw/snd/internal/driver/SequenceTrack.h
 /nw/snd/internal/driver/SequenceTrackAllocator.h
-/nw/snd/internal/driver/SoundThread/PlayerCallback.h
 /nw/snd/internal/driver/SoundThread/SoundFrameCallback.h
-/nw/snd/internal/driver/StreamSoundPlayer.h
 /nw/snd/internal/driver/WaveSoundPlayer.h
 /nw/ut/FrameHeap.h
 /pead/BinaryStreamFormat.h
