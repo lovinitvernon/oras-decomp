@@ -5,6 +5,7 @@ import sys
 import threading
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from server import naming
 from server.core import Core, Refused
@@ -199,12 +200,12 @@ class NamingTests(Base):
             env = dict(os.environ, ORAS_KEY=key, ORAS_SERVER=f"http://127.0.0.1:{srv.server_address[1]}")
             got = subprocess.run([sys.executable, "-I", "scripts/claim.py", "name"], cwd=root, env=env,
                                  capture_output=True, text=True, timeout=60)
-            kept = TOOLS.pop("name_task")           # a server from before names
-            try:
+            order = tuple(TOOLS)
+            with patch.dict(TOOLS):
+                del TOOLS["name_task"]             # a server from before names
                 old = subprocess.run([sys.executable, "-I", "scripts/claim.py", "name"], cwd=root, env=env,
                                      capture_output=True, text=True, timeout=60)
-            finally:
-                TOOLS["name_task"] = kept
+            self.assertEqual(tuple(TOOLS), order)
         finally:
             srv.shutdown()
             srv.server_close()
