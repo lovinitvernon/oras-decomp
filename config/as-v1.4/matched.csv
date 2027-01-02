@@ -19817,6 +19817,7 @@ code.bin:0x0034AF1C,sub_0034AF1C,src/main/unsorted/sub_0034AF1C.cpp,a1a5e441a5bd
 0x0034CC18,sub_0034CC18,src/main/generated/tiny_002.cpp,289beb4fec66f62a
 0x0034D0F0,sub_0034D0F0,src/main/unsorted/sub_0034D0F0.cpp,7bf0146178e2ae64
 0x0034D1C8,sub_0034D1C8,src/main/unsorted/sub_0034D1C8.cpp,e267d75ac3f48557
+0x0034D2E0,sub_0034D2E0,src/main/unsorted/sub_0034D2E0.cpp,79d96789ca3d843c
 0x0034D744,sub_0034D744,src/main/generated/tiny_002.cpp,9b08c54505d2478c
 0x0034D748,sub_0034D748,src/main/generated/tiny_002.cpp,1e2e0d46013b43eb
 0x0034D74C,sub_0034D74C,src/main/generated/tiny_002.cpp,21ba49fc546e3552
@@ -20396,6 +20397,7 @@ code.bin:0x0038001C,sub_0038001C,src/main/unsorted/sub_0038001C.cpp,704cfd730b9b
 0x00391D78,sub_00391D78,src/main/unsorted/sub_00391D78.cpp,78687b80d78db674
 0x00391D9C,sub_00391D9C,src/main/generated/tiny_003.cpp,de72a25c885acd9f
 0x00391EB0,sub_00391EB0,src/main/generated/tiny_003.cpp,7195eb70f517e944
+0x00391EB4,sub_00391EB4,src/main/unsorted/sub_00391EB4.cpp,4735491710dc5193
 0x00391F64,sub_00391F64,src/main/generated/tiny_003.cpp,23aef45c5b2a3151
 0x00391F74,sub_00391F74,src/main/unsorted/sub_00391F74.cpp,bf06f7fbd451ae53
 0x00391FA8,sub_00391FA8,src/main/unsorted/sub_00391FA8.cpp,fafd80f9d757914f
@@ -20826,6 +20828,7 @@ code.bin:0x003B3D94,Unk_main_vtable_005DE8C4D0Ev,src/main/unsorted/DeletingDtors
 0x003B43EC,sub_003B43EC,src/main/unsorted/sub_003B43EC.cpp,831eee59a9dc84bb
 0x003B4B88,sub_003B4B88,src/main/unsorted/sub_003B4B88.cpp,0079725280b3ce68
 0x003B4F64,sub_003B4F64,src/main/unsorted/SwitchSteps.cpp,f431ea4a11be06ed
+0x003B5200,sub_003B5200,src/main/unsorted/sub_003B5200.cpp,67a15b8ab619dab9
 0x003B5754,sub_003B5754,src/main/generated/tiny_003.cpp,269cbfebff15b279
 0x003B575C,sub_003B575C,src/main/generated/tiny_003.cpp,6cbf0374b1560cee
 0x003B57D4,sub_003B57D4,src/main/unsorted/sub_003B57D4.cpp,1c4e3791a19c8667
@@ -21959,6 +21962,7 @@ code.bin:0x004222A0,sub_004222A0,src/main/unsorted/sub_004222A0.cpp,52eff5472e53
 0x00422598,sub_00422598,src/main/gflnet/P2pMisc.cpp,1ae8f5fc7d55c0ce
 0x004225D8,sub_004225D8,src/main/gflnet/P2pMisc.cpp,c00b50b7ecb3e1d0
 code.bin:0x0042288C,sub_0042288C,src/main/unsorted/sub_0042288C.cpp,cc8c6b36ec9832bb
+0x004228A8,sub_004228A8,src/main/unsorted/sub_004228A8.cpp,666cf0469b7d28da
 0x004229B8,sub_004229B8,src/main/gflnet/P2pMisc.cpp,de11d236ec8fbfc9
 0x00422A00,_ZN6gflnet3nex16NexMessageClientD0Ev,src/main/unsorted/sub_00422A00.cpp,24b1db08946408df
 0x00422A2C,_ZN6gflnet3nex16NexMessageClientD1Ev,src/main/unsorted/sub_00422A2C.cpp,f0dab9fc8e7b86e0
@@ -24386,6 +24390,7 @@ code.bin:0x004CCD90,sub_004CCD90,src/main/gfl/grp/g3d/H3dModel/sub_004CCD90.cpp,
 0x004CD878,sub_004CD878,src/main/unsorted/sub_004CD878.cpp,7c0446204ca0cb17
 0x004CD89C,sub_004CD89C,src/main/generated/tiny_005.cpp,73442f8c07674255
 0x004CD8CC,sub_004CD8CC,src/main/unsorted/sub_004CD8CC.cpp,129da44c4b94e8e8
+0x004CD8F0,sub_004CD8F0,src/main/unsorted/sub_004CD8F0.cpp,7d46c7df067bf3a4
 0x004CD914,sub_004CD914,src/main/unsorted/sub_004CD914.cpp,6caa475ca47392ef
 0x004CD978,sub_004CD978,src/main/unsorted/sub_004CD978.cpp,6643aeb7848d7b7c
 0x004CD9DC,sub_004CD9DC,src/main/unsorted/sub_004CD9DC.cpp,88d86ab35c583ca0
