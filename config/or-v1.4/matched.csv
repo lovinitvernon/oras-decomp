@@ -383,6 +383,7 @@ DllBattle:0x00017868,f_DllBattle_00017868,src/DllBattle/btl/main/f_DllBattle_000
 DllBattle:0x000179F0,f_DllBattle_000179F0,src/DllBattle/generated/tiny_000.cpp,bd901fe9d8721dd4
 DllBattle:0x00017AE0,f_DllBattle_00017AE0,src/DllBattle/btl/main/BattleSceneSteps.cpp,78e043271de042cb
 DllBattle:0x00017E1C,f_DllBattle_00017E1C,src/DllBattle/btl/main/f_DllBattle_00017E1C.cpp,f9ea9d9e0e31c0d5
+DllBattle:0x0001CE88,f_DllBattle_0001CE88,src/DllBattle/unsorted/f_DllBattle_0001CE88.cpp,99db2aecf52b801f
 DllBattle:0x0001D1B4,f_DllBattle_0001D1B4,src/DllBattle/unsorted/f_DllBattle_0001D1B4.cpp,9251ce6169a69bd1
 DllBattle:0x0001D880,f_DllBattle_0001D880,src/DllBattle/btl/flow/f_DllBattle_0001D880.cpp,74dbb6995afa2e6a
 DllBattle:0x0001D8D8,f_DllBattle_0001D8D8,src/DllBattle/btl/flow/TurnNotes.cpp,e048170aea50b491
@@ -735,6 +736,7 @@ DllBattle:0x00047DB4,f_DllBattle_00047DB4,src/DllBattle/generated/tiny_000.cpp,8
 DllBattle:0x000482B0,f_DllBattle_000482B0,src/DllBattle/btl/view/core/f_DllBattle_000482B0.cpp,34cdd066710564d4
 DllBattle:0x000482D0,f_DllBattle_000482D0,src/DllBattle/btl/view/core/f_DllBattle_000482D0.cpp,c1950129faa5bb1b
 DllBattle:0x000483C8,f_DllBattle_000483C8,src/DllBattle/unsorted/f_DllBattle_000483C8.cpp,7c43fe1195ee8d73
+DllBattle:0x000485F0,f_DllBattle_000485F0,src/DllBattle/unsorted/f_DllBattle_000485F0.cpp,44b3f616091825e3
 DllBattle:0x00049B50,f_DllBattle_00049B50,src/DllBattle/unsorted/f_DllBattle_00049B50.cpp,18aa7bcbb1b4ba85
 DllBattle:0x0004BE3C,_ZN3btl16BattleViewSystemD0Ev,src/DllBattle/btl/BattleViewSystem/f_DllBattle_0004BE3C.cpp,48e048bc7d84ca48
 DllBattle:0x0004BEC0,_ZN3btl16BattleViewSystemD1Ev,src/DllBattle/btl/BattleViewSystem/f_DllBattle_0004BEC0.cpp,28ed8271e24d1605
@@ -10190,6 +10192,7 @@ DllGift:0x00004504,f_DllGift_00004504,src/DllGift/generated/tiny_000.cpp,0dc000e
 DllGift:0x00004530,f_DllGift_00004530,src/DllGift/generated/tiny_000.cpp,8d7b73f91b1641cf
 DllGift:0x000046F8,f_DllGift_000046F8,src/DllGift/generated/tiny_000.cpp,5d52ac80b04eb5c4
 DllGift:0x0000470C,f_DllGift_0000470C,src/DllGift/generated/tiny_000.cpp,c60b719c24f80745
+DllGift:0x00004720,f_DllGift_00004720,src/DllGift/unsorted/f_DllGift_00004720.cpp,0c7eea72072af81e
 DllGift:0x00004D9C,f_DllGift_00004D9C,src/DllGift/unsorted/Twins.cpp,b6e1f2453ba79ba6
 DllGift:0x000052B0,f_DllGift_000052B0,src/DllGift/unsorted/SwitchForms.cpp,e4be209693269db5
 DllGift:0x00005658,f_DllGift_00005658,src/DllGift/unsorted/f_DllGift_00005658.cpp,bb6e8de07f60040e
@@ -11214,6 +11217,7 @@ DllLiveCup:0x00009E10,f_DllLiveCup_00009E10,src/DllLiveCup/generated/tiny_000.cp
 DllLiveCup:0x00009E84,_ZThn76_N6netapp8live_cup4proc12ProcMatching7Handle0Ev,src/DllLiveCup/unsorted/f_DllLiveCup_00009E84.cpp,93f4648dbf0044fb
 DllLiveCup:0x00009F0C,_ZThn76_N6netapp8live_cup4proc12ProcMatching7Handle2Ev,src/DllLiveCup/netapp/live_cup/proc/ProcMatching/ProcMatching_00009F0C.cpp,3d7edd2a17c6fbee
 DllLiveCup:0x00009F40,_ZThn76_N6netapp8live_cup4proc12ProcMatching7Handle1Ev,src/DllLiveCup/netapp/live_cup/proc/ProcMatching/ProcMatching_00009F40.cpp,8c5e70e590c5f26b
+DllLiveCup:0x00009F58,f_DllLiveCup_00009F58,src/DllLiveCup/unsorted/f_DllLiveCup_00009F58.cpp,c00c75ff4d301a26
 DllLiveCup:0x00009FB4,f_DllLiveCup_00009FB4,src/DllLiveCup/generated/tiny_000.cpp,e6154408abba710c
 DllLiveCup:0x0000A070,_ZThn76_N6netapp8live_cup4proc13ProcRockCheck7Handle3Ev,src/DllLiveCup/netapp/live_cup/proc/ProcRockCheck/ProcRockCheck_0000A070.cpp,0b9f853177633bf3
 DllLiveCup:0x0000A160,f_DllLiveCup_0000A160,src/DllLiveCup/generated/tiny_000.cpp,41d56832406ecf1b
@@ -14269,6 +14273,7 @@ DllTitle:0x0001C5B4,f_DllTitle_0001C5B4,src/DllTitle/unsorted/f_DllTitle_0001C5B
 DllTitle:0x0001C8BC,f_DllTitle_0001C8BC,src/DllTitle/unsorted/MoviePlayerSteps.cpp,c9ed744b51c81819
 DllTitle:0x0001C90C,f_DllTitle_0001C90C,src/DllTitle/generated/tiny_000.cpp,bc44c109be4c3574
 DllTitle:0x0001C924,f_DllTitle_0001C924,src/DllTitle/unsorted/f_DllTitle_0001C924.cpp,edbc7aa72efd5bc5
+DllTitle:0x0001CA44,f_DllTitle_0001CA44,src/DllTitle/unsorted/f_DllTitle_0001CA44.cpp,e88e09b83fffa4d5
 DllTitle:0x0001CB70,f_DllTitle_0001CB70,src/DllTitle/unsorted/f_DllTitle_0001CB70.cpp,b77cd953ed1ce0c6
 DllTitle:0x0001CD78,f_DllTitle_0001CD78,src/DllTitle/generated/tiny_000.cpp,cfefa65a5eac75f8
 DllTitle:0x0001CFA0,f_DllTitle_0001CFA0,src/DllTitle/unsorted/MoviePlayerSteps.cpp,f73d624cc7a6116f
@@ -18633,6 +18638,7 @@ code.bin:0x002A063C,Unk_main_vtable_005DA6E4D2Ev,src/main/unsorted/Structors.cpp
 0x002A091C,sub_002A091C,src/main/nn/nex/Core/sub_002A091C.cpp,0b56ec1e20fdc2b9
 0x002A0B08,sub_002A0B08,src/main/generated/tiny_001.cpp,780b7bc9ffd64804
 0x002A0B0C,2nn3nex4DataD1Ev,src/main/generated/dtors_000_part_004.cpp,63e6a44e87092b38
+0x002A0B10,sub_002A0B10,src/main/unsorted/sub_002A0B10.cpp,e9b7cf22b2eda764
 code.bin:0x002A0B30,sub_002A0B30,src/main/nn/nex/NetZ/sub_002A0B30.cpp,df8940bf89078ea6
 code.bin:0x002A0B38,sub_002A0B38,src/main/nn/nex/NetZ/sub_002A0B38.cpp,7dd4347f06663da3
 0x002A0D74,_ZN2nn3nex4qMapItPNS0_16Unk_ProtocolCallEED1Ev,src/main/nn/nex/ClientProtocolRequestBroker_maps.cpp,090a8ec044f3fe00
@@ -22806,6 +22812,7 @@ code.bin:0x0046281C,sub_0046281C,src/main/savedata/Misc/sub_0046281C.cpp,c7f3a4e
 0x00462C14,sub_00462C14,src/main/generated/tiny_004.cpp,b201581c5fc4b812
 code.bin:0x00462C74,sub_00462C74,src/main/savedata/Misc/sub_00462C74.cpp,3b84260906fa366b
 0x00462C7C,sub_00462C7C,src/main/generated/tiny_004.cpp,d5aea230cc4f19ca
+0x00462CA4,sub_00462CA4,src/main/unsorted/sub_00462CA4.cpp,8b8cab9faa7e1ae6
 0x00462CC0,sub_00462CC0,src/main/generated/tiny_004.cpp,6179b62e59c8a35b
 0x00462CDC,sub_00462CDC,src/main/generated/tiny_004.cpp,300d889c2cb1d115
 0x00462CE0,sub_00462CE0,src/main/generated/tiny_004.cpp,ae892007e4f98651
@@ -22962,6 +22969,7 @@ code.bin:0x00465464,Unk_main_vtable_005E0CF4D0Ev,src/main/unsorted/DeletingDtors
 0x0046546C,sub_0046546C,src/main/unsorted/sub_0046546C.cpp,65cf537e38fe0155
 0x004654BC,sub_004654BC,src/main/generated/tiny_004.cpp,a8c5b53d8a060ee8
 0x00465740,sub_00465740,src/main/unsorted/sub_00465740.cpp,74af625bcbab0849
+0x00465894,SodateyaIsEggExist,src/main/unsorted/sub_00465894.cpp,86158e2efff62e9c
 0x004658A8,sub_004658A8,src/main/unsorted/sub_004658A8.cpp,dfa7305b43b2b8bf
 code.bin:0x004658C0,sub_004658C0,src/main/savedata/Sodateya/sub_004658C0.cpp,fe134c254661088b
 0x00465AAC,sub_00465AAC,src/main/generated/tiny_004.cpp,eb73ddeb1b207fb4
@@ -24216,6 +24224,7 @@ code.bin:0x004C89B4,sub_004C89B4,src/main/unsorted/sub_004C89B4.cpp,47b39b9cc5cd
 0x004C8C24,sub_004C8C24,src/main/generated/tiny_005.cpp,c0f12983acb63b38
 0x004C8FC4,sub_004C8FC4,src/main/generated/tiny_006.cpp,a62c16c351011907
 code.bin:0x004C90BC,sub_004C90BC,src/main/unsorted/sub_004C90BC.cpp,9ea0b413d754490a
+0x004C90C4,sub_004C90C4,src/main/unsorted/sub_004C90C4.cpp,7c8a3a951799e700
 0x004C9138,sub_004C9138,src/main/generated/tiny_006.cpp,dc47d2c594d3671b
 0x004C91B8,sub_004C91B8,src/main/generated/tiny_005.cpp,68ccd7ae5325a91a
 0x004C92EC,sub_004C92EC,src/main/generated/tiny_005.cpp,0cf220104db1bf1e
@@ -25887,6 +25896,7 @@ code.bin:0x00535AC0,sub_00535AC0,src/main/nn/nex/PseudoGlobalVariable/sub_00535A
 0x00535B70,sub_00535B70,src/main/unsorted/sub_00535B70.cpp,ecb329f329b6844c
 code.bin:0x00535C10,sub_00535C10,src/main/nn/nex/PseudoGlobalVariable/sub_00535C10.cpp,7d099034eb6c3676
 code.bin:0x00535C18,sub_00535C18,src/main/nn/nex/PseudoGlobalVariable/sub_00535C18.cpp,e4a3d1d989cd920a
+0x00535C94,_ZN2nn3nex20PseudoGlobalVariableIPwED1Ev,src/main/unsorted/sub_00535C94.cpp,5f4eff73b33c0040
 0x00535CF0,sub_00535CF0,src/main/unsorted/sub_00535CF0.cpp,7f5384218b6331e7
 0x00535D00,sub_00535D00,src/main/nn/nex/PseudoGlobalVariable/sub_00535D00.cpp,b13857fd975a45d6
 0x00535D24,_ZN2nn3nex20PseudoGlobalVariableIbE17AllocateInstancesEv,src/main/nn/nex/PseudoGlobalVariable_bool.cpp,1ca8216e9bd2a3d8
@@ -25898,6 +25908,7 @@ code.bin:0x00535D88,sub_00535D88,src/main/nn/nex/PseudoGlobalVariable/sub_00535D
 0x00535E38,sub_00535E38,src/main/unsorted/sub_00535E38.cpp,2a11f8069cd924a7
 code.bin:0x00535ED0,sub_00535ED0,src/main/nn/nex/PseudoGlobalVariable/sub_00535ED0.cpp,143d19d64770df76
 code.bin:0x00535ED8,sub_00535ED8,src/main/nn/nex/PseudoGlobalVariable/sub_00535ED8.cpp,cd64e854b9cbbe7c
+0x00535F54,_ZN2nn3nex20PseudoGlobalVariableIhED1Ev,src/main/unsorted/sub_00535F54.cpp,99d6ce02595fcbd2
 0x00535FB0,sub_00535FB0,src/main/nn/nex/PseudoGlobalVariable/sub_00535FB0.cpp,517892850314581b
 0x00535FC0,sub_00535FC0,src/main/nn/nex/PseudoGlobalVariable/sub_00535FC0.cpp,2acae2a0f2a82bd5
 0x00535FE4,_ZN2nn3nex20PseudoGlobalVariableIjE17AllocateInstancesEv,src/main/nn/nex/PseudoGlobalVariable_u32.cpp,9ab579789e1110e3
