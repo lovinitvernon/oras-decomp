@@ -880,6 +880,7 @@ DllBattle:0x00053C60,f_DllBattle_00053C60,src/DllBattle/btl/app/shared/MenuTexts
 DllBattle:0x00053D30,f_DllBattle_00053D30,src/DllBattle/generated/tiny_000.cpp,76fc756f4981b32f
 DllBattle:0x00053D38,_ZN3btl3app18RotationWazaSelectD2Ev,src/DllBattle/btl/app/shared/AppViewEnds.cpp,ec95886aed1b894a
 DllBattle:0x00053EF8,f_DllBattle_00053EF8,src/DllBattle/btl/app/RotationWazaSelect/f_DllBattle_00053EF8.cpp,89e0a69ff07c410a
+DllBattle:0x00054018,f_DllBattle_00054018,src/DllBattle/unsorted/f_DllBattle_00054018.cpp,8d0088eff71d2559
 DllBattle:0x0005426C,f_DllBattle_0005426C,src/DllBattle/btl/app/shared/MenuMoves.cpp,a99d1c3e4a6a9a6e
 DllBattle:0x00054394,f_DllBattle_00054394,src/DllBattle/btl/app/shared/MenuMoves.cpp,1612bd594f14a672
 DllBattle:0x00054460,f_DllBattle_00054460,src/DllBattle/btl/app/shared/SwitchSteps.cpp,4dc7cebc278990fb
@@ -889,6 +890,7 @@ DllBattle:0x000548BC,f_DllBattle_000548BC,src/DllBattle/generated/tiny_000.cpp,9
 DllBattle:0x000548C4,_ZN3btl3app16TripleWazaSelectD2Ev,src/DllBattle/btl/app/shared/AppViewEnds.cpp,d3452c018d19132d
 DllBattle:0x000549A4,f_DllBattle_000549A4,src/DllBattle/btl/app/shared/BattlePanelMoves.cpp,1b49386669c54128
 DllBattle:0x00054A60,f_DllBattle_00054A60,src/DllBattle/btl/app/TripleWazaSelect/f_DllBattle_00054A60.cpp,f85fdf04753b25bc
+DllBattle:0x00054B80,f_DllBattle_00054B80,src/DllBattle/unsorted/f_DllBattle_00054B80.cpp,e739d5228b334707
 DllBattle:0x00054DD4,f_DllBattle_00054DD4,src/DllBattle/btl/app/shared/MenuMoves.cpp,d7532322e5600212
 DllBattle:0x00054EFC,f_DllBattle_00054EFC,src/DllBattle/btl/app/shared/MenuMoves.cpp,407d4773d460bb91
 DllBattle:0x00054FC8,f_DllBattle_00054FC8,src/DllBattle/btl/app/shared/SwitchSteps.cpp,a107731b8a66be7e
@@ -907,6 +909,7 @@ DllBattle:0x00056068,_ZN3btl3app16SingleWazaSelectD2Ev,src/DllBattle/btl/app/sha
 DllBattle:0x00056148,f_DllBattle_00056148,src/DllBattle/btl/pokemon/BattlePokemonReads.cpp,6b4e8f6be996345d
 DllBattle:0x0005619C,f_DllBattle_0005619C,src/DllBattle/btl/app/shared/BattlePanelMoves.cpp,776c4470db193734
 DllBattle:0x00056258,f_DllBattle_00056258,src/DllBattle/btl/pokemon/f_DllBattle_00056258.cpp,48ff01b34d28ac87
+DllBattle:0x00056268,f_DllBattle_00056268,src/DllBattle/unsorted/f_DllBattle_00056268.cpp,69e3ec6ecf474bc8
 DllBattle:0x000564BC,f_DllBattle_000564BC,src/DllBattle/btl/app/shared/MenuMoves.cpp,2df672afa4d60b6a
 DllBattle:0x000565E4,f_DllBattle_000565E4,src/DllBattle/btl/app/shared/BattlePanelPictures.cpp,a3992cededc8a5b4
 DllBattle:0x00056648,f_DllBattle_00056648,src/DllBattle/btl/app/shared/MenuMoves.cpp,9f4785780683b078
@@ -1170,6 +1173,7 @@ DllBattle:0x00078F30,f_DllBattle_00078F30,src/DllBattle/btl/view/core/BattleView
 DllBattle:0x00078FBC,f_DllBattle_00078FBC,src/DllBattle/btl/view/core/f_DllBattle_00078FBC.cpp,7a31a6cfdc3ed356
 DllBattle:0x00079690,f_DllBattle_00079690,src/DllBattle/btl/flow/f_DllBattle_00079690.cpp,3d068494e1c70fc0
 DllBattle:0x00079794,f_DllBattle_00079794,src/DllBattle/btl/pokemon/BattlePokemonReads.cpp,819c06923a96f537
+DllBattle:0x000797F8,f_DllBattle_000797F8,src/DllBattle/unsorted/f_DllBattle_000797F8.cpp,3216e0ffd088df55
 DllBattle:0x00079A5C,f_DllBattle_00079A5C,src/DllBattle/btl/pokemon/BattlePokemonReads.cpp,c2c71d30684cae92
 DllBattle:0x0007A148,f_DllBattle_0007A148,src/DllBattle/btl/view/core/BattleViewPages.cpp,05218af773f2dd9a
 DllBattle:0x0007A1C8,f_DllBattle_0007A1C8,src/DllBattle/btl/view/core/BattleViewPages.cpp,0eb9b58d35fef96e
@@ -3502,6 +3506,7 @@ DllBattle:0x000D2A98,f_DllBattle_000D2A98,src/DllBattle/btl/BattleViewSystem/f_D
 DllBattle:0x000D2AA0,f_DllBattle_000D2AA0,src/DllBattle/btl/BattleViewSystem/f_DllBattle_000D2AA0.cpp,45c52c86b140caa8
 DllBattle:0x000D2ABC,f_DllBattle_000D2ABC,src/DllBattle/btl/BattleViewSystem/f_DllBattle_000D2ABC.cpp,c07a6ca32b69c747
 DllBattle:0x000D2AC4,f_DllBattle_000D2AC4,src/DllBattle/btl/BattleViewSystem/f_DllBattle_000D2AC4.cpp,db71c8601abf4e20
+DllBattle:0x000D2AD8,f_DllBattle_000D2AD8,src/DllBattle/unsorted/f_DllBattle_000D2AD8.cpp,77fa1e6cf52f222a
 DllBattle:0x000D2AF8,f_DllBattle_000D2AF8,src/DllBattle/unsorted/RuleQuestions.cpp,252480574a8ca0a0
 DllBattle:0x000D2B4C,f_DllBattle_000D2B4C,src/DllBattle/btl/BattleViewSystem/Twins.cpp,9b9bdf2d67b51558
 DllBattle:0x000D2B60,f_DllBattle_000D2B60,src/DllBattle/btl/BattleViewSystem/f_DllBattle_000D2B60.cpp,9c4406a3c44967c6
@@ -11882,6 +11887,8 @@ DllPssConfig:0x0000040C,f_DllPssConfig_0000040C,src/DllPssConfig/generated/tiny_
 DllPssConfig:0x00000414,f_DllPssConfig_00000414,src/DllPssConfig/unsorted/f_DllPssConfig_00000414.cpp,5f036013e9905ceb
 DllPssConfig:0x00000620,f_DllPssConfig_00000620,src/DllPssConfig/generated/tiny_000.cpp,df28e67fca90ab06
 DllPssConfig:0x00000654,f_DllPssConfig_00000654,src/DllPssConfig/generated/tiny_000.cpp,6b335c02842b3a11
+DllPssConfig:0x00000834,f_DllPssConfig_00000834,src/DllPssConfig/unsorted/f_DllPssConfig_00000834.cpp,a836e0771bef930d
+DllPssConfig:0x00000A04,f_DllPssConfig_00000A04,src/DllPssConfig/unsorted/f_DllPssConfig_00000A04.cpp,4ca545be362acfeb
 DllPssConfig:0x00000A50,f_DllPssConfig_00000A50,src/DllPssConfig/generated/tiny_000.cpp,ebb65daf1e0312b9
 DllPssConfig:0x00000A88,f_DllPssConfig_00000A88,src/DllPssConfig/generated/twins_000.cpp,68ce728bf37a3873
 DllPssConfig:0x00000B0C,_ZN3app3pss10pss_config10MainSystemD0Ev,src/DllPssConfig/unsorted/f_DllPssConfig_00000B0C.cpp,00722fd570dd539f
@@ -16364,6 +16371,7 @@ code.bin:0x00179D50,sub_00179D50,src/main/unsorted/sub_00179D50.cpp,53d1d22541e0
 0x001815B0,sub_001815B0,src/main/unsorted/sub_001815B0.cpp,3ed66fbfff975b0e
 0x001815F0,sub_001815F0,src/main/unsorted/sub_001815F0.cpp,265216aaf2dc4502
 0x00181630,sub_00181630,src/main/unsorted/sub_00181630.cpp,366c8636abf766d7
+0x001819F4,sub_001819F4,src/main/unsorted/sub_001819F4.cpp,ae5d8059eb6fea18
 0x00181AC0,sub_00181AC0,src/main/generated/tiny_000.cpp,3ade585801203ddb
 0x00181AE4,sub_00181AE4,src/main/generated/tiny_000.cpp,9befd929d4763165
 0x00181D44,sub_00181D44,src/main/generated/tiny_000.cpp,c04e3707c339e8bc
@@ -21714,6 +21722,7 @@ code.bin:0x004107F0,sub_004107F0,src/main/unsorted/sub_004107F0.cpp,a1756e21e50d
 0x00417930,sub_00417930,src/main/generated/tiny_003.cpp,b1de4e4d0f65f052
 0x0041797C,sub_0041797C,src/main/unsorted/sub_0041797C.cpp,15650689b28c03a6
 0x004179A4,sub_004179A4,src/main/generated/tiny_003.cpp,ebc958ba3215cdbe
+0x004179BC,sub_004179BC,src/main/unsorted/sub_004179BC.cpp,7a8cab0f16ae3179
 0x004179D0,sub_004179D0,src/main/generated/tiny_003.cpp,713e82c2ca337c1c
 0x00417EE8,sub_00417EE8,src/main/generated/tiny_003.cpp,1721b821d1706b6c
 0x004190B4,_ZN5imgdb9MpEncoderD0Ev,src/main/unsorted/sub_004190B4.cpp,04019bf7a1d6340c
@@ -23821,6 +23830,7 @@ code.bin:0x004BEE14,sub_004BEE14,src/main/nw/snd/MemorySoundArchive/MemoryFileSt
 code.bin:0x004BEE1C,sub_004BEE1C,src/main/nw/snd/MemorySoundArchive/MemoryFileStream/sub_004BEE1C.cpp,4ac51329f4b7a19d
 code.bin:0x004BEE24,sub_004BEE24,src/main/nw/snd/MemorySoundArchive/MemoryFileStream/sub_004BEE24.cpp,420d287c3a275d04
 code.bin:0x004BEF60,sub_004BEF60,src/main/nw/snd/MemorySoundArchive/sub_004BEF60.cpp,79d518b346c00f04
+0x004BEF9C,sub_004BEF9C,src/main/unsorted/sub_004BEF9C.cpp,a7bc71d3b432e166
 code.bin:0x004BEFB4,sub_004BEFB4,src/main/nw/snd/internal/StreamSound/sub_004BEFB4.cpp,46c66c899f8aa3f3
 0x004BEFC0,sub_004BEFC0,src/main/generated/tiny_005.cpp,75c67b6c75312a03
 0x004BEFDC,sub_004BEFDC,src/main/generated/tiny_005.cpp,9e6ee6e8b3d0e4a9
@@ -24659,6 +24669,7 @@ code.bin:0x004E5200,sub_004E5200,src/main/unsorted/sub_004E5200.cpp,d4f2a328e764
 0x004E5EE8,sub_004E5EE8,src/main/generated/tiny_005.cpp,431107e953da153b
 0x004E5FAC,sub_004E5FAC,src/main/generated/tiny_005.cpp,e1a5d579d5309d46
 0x004E5FE0,sub_004E5FE0,src/main/generated/tiny_005.cpp,a21c503e27311340
+0x004E6030,sub_004E6030,src/main/unsorted/sub_004E6030.cpp,a204848af4e27098
 code.bin:0x004E60A8,sub_004E60A8,src/main/imgdb/SdArchiveMounter/sub_004E60A8.cpp,8bfc47efff7de401
 0x004E60B0,sub_004E60B0,src/main/generated/tiny_005.cpp,c199e09f4f02c705
 0x004E60C0,sub_004E60C0,src/main/generated/tiny_005.cpp,38a05c8365d1f866
