@@ -82,6 +82,7 @@ New to this? [drafting/README.md](drafting/README.md) is a short guide to matchi
 |---|---|---|
 | `name_lines.py` | Checks names proposed for `symbols.txt` and adds the proven ones | `scripts/name_lines.py check <file>` |
 | `tidy_src.py` | Says what is in `src/` twice or in the wrong folder | `scripts/tidy_src.py` |
+| `workspace_audit.py` | Checks source markers against all ledgers, duplicates and legacy Twins filename collisions without writing files | `scripts/workspace_audit.py` |
 | `report.py` | Records matches and writes the progress report | `scripts/report.py record` |
 | `status.py` | Writes `docs/status.md` | `scripts/status.py` |
 | `docs_budget.py` | Keeps the guides that AI agents load short | `scripts/docs_budget.py` |
