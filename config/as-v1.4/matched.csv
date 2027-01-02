@@ -14153,6 +14153,7 @@ DllTitle:0x0001C548,f_DllTitle_0001C548,src/DllTitle/generated/tiny_000.cpp,9c36
 DllTitle:0x0001C588,f_DllTitle_0001C588,src/DllTitle/unsorted/f_DllTitle_0001C588.cpp,ec838f8e6e99ed51
 DllTitle:0x0001C8BC,f_DllTitle_0001C8BC,src/DllTitle/unsorted/MoviePlayerSteps.cpp,d1951ff923ebda9b
 DllTitle:0x0001C90C,f_DllTitle_0001C90C,src/DllTitle/generated/tiny_000.cpp,d030af6fff0123ca
+DllTitle:0x0001C924,f_DllTitle_0001C924,src/DllTitle/unsorted/f_DllTitle_0001C924.cpp,5294b3d1c904dc8a
 DllTitle:0x0001CB70,f_DllTitle_0001CB70,src/DllTitle/unsorted/f_DllTitle_0001CB70.cpp,4cb748d370e44cef
 DllTitle:0x0001CD78,f_DllTitle_0001CD78,src/DllTitle/generated/tiny_000.cpp,aa987f6b176e918e
 DllTitle:0x0001CFA0,f_DllTitle_0001CFA0,src/DllTitle/unsorted/MoviePlayerSteps.cpp,438ceae8404b7c05
@@ -18679,6 +18680,7 @@ code.bin:0x002BA6EC,Unk_main_vtable_005DADCCD0Ev,src/main/unsorted/DeletingDtors
 0x002BA828,2nn3uds3CTR32NetworkDescriptionReaderInternalD1Ev,src/main/generated/dtors_000_part_010.cpp,d06b04df78d36ac4
 0x002BA858,sub_002BA858,src/main/generated/tiny_001.cpp,20ad78fce16e4118
 0x002BA85C,sub_002BA85C,src/main/generated/tiny_001.cpp,3994e0a1e2123f3d
+0x002BA914,sub_002BA914,src/main/unsorted/sub_002BA914.cpp,77125fccd83882bd
 0x002BAEE4,_ZNK2nn3pia5local10UdsMessage7ReadU16Ej,src/main/nn/pia/local/UdsNodeBase.cpp,2ffab404b3be6f3f
 0x002BAFF0,_ZN2nn3pia5local10UdsMessage10GetDataPtrEj,src/main/nn/pia/local/UdsNodeBase.cpp,52110521dc7bdbca
 0x002BB100,_ZN2nn3pia5local10UdsMessage7SetDataEPKvt,src/main/nn/pia/local/UdsNodeBase.cpp,b6a5e764617e86b6
@@ -20088,6 +20090,7 @@ code.bin:0x00376868,sub_00376868,src/main/gfl/grp/g3d/RenderSystem/ModelUserPara
 0x0037B0EC,_ZN3gfl3grp3g3d13UnitAnimationD1Ev,src/main/unsorted/sub_0037B0EC.cpp,17c5f8ed14088c93
 0x0037D684,Unk_main_vtable_005DDBC0D0Ev,src/main/gfl/grp/g3d/H3dEnvironment/Unk_main_vtable_005DDBC0.cpp,e46ae64d7d9ec32c
 0x0037D6A8,Unk_main_vtable_005DDBC0D1Ev,src/main/gfl/grp/g3d/H3dEnvironment/Unk_main_vtable_005DDBC0.cpp,3edef2755b23ac20
+0x0037D6CC,_ZN12Unk_0037D6CC1fEv,src/main/unsorted/sub_0037D6CC.cpp,32e27bb40be94b5b
 0x0037DC8C,sub_0037DC8C,src/main/unsorted/SwitchFunctions.cpp,40cb7239a73ed60b
 0x0037DCE8,sub_0037DCE8,src/main/gfl/grp/g3d/AnimationSlots.cpp,c9c7a6c75f91a9c4
 0x0037F2A8,_ZN3gfl3grp3g3d16AnimationManager3vf2Ev,src/main/unsorted/sub_0037F2A8.cpp,43fa023145891c78
@@ -20554,6 +20557,7 @@ code.bin:0x003B07AC,Unk_main_vtable_005DE7ECC2Ev,src/main/unsorted/Structors.cpp
 0x003B0830,sub_003B0830,src/main/unsorted/sub_003B0830.cpp,78d52a49a3bad655
 0x003B0948,sub_003B0948,src/main/generated/tiny_003.cpp,2438415edc001f8e
 0x003B0980,_ZN3pml8personal12PersonalDataD0Ev,src/main/unsorted/sub_003B0980.cpp,5c13836edc9a8b01
+0x003B09A8,_ZN3pml8personal12PersonalDataD1Ev,src/main/unsorted/sub_003B09A8.cpp,04fb22cdbcc64763
 0x003B0BA4,sub_003B0BA4,src/main/unsorted/sub_003B0BA4.cpp,d07e6cda4df42dd5
 0x003B0C20,sub_003B0C20,src/main/generated/tiny_003.cpp,1d30fa544a69be8d
 0x003B0C50,sub_003B0C50,src/main/generated/tiny_003.cpp,15a973620a23ce34
