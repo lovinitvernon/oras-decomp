@@ -31219,7 +31219,7 @@ DllBattleHouseConnect,000011FC,00001208,12,arm,-,,netapp::battle_house_connect::
 DllBattleHouseConnect,00001208,0000120C,4,arm,-,,netapp::battle_house_connect::BattleHouseConnect,-36:1,,game,00001208,same
 DllBattleHouseConnect,0000120C,000012C0,180,arm,-,,,,,game?,0000120C,same
 DllBattleHouseConnect,000012C0,0000136C,172,arm,-,,,,,game?,000012C0,same
-DllBattleMatch,00000180,0000018C,12,arm,-,,nn::nex::ResultRange,1,vf1,sdk,00000180,same
+DllBattleMatch,00000180,00000184,4,arm,-,,nn::nex::ResultRange,1,vf1,sdk,00000180,same
 DllBattleMatch,00000DA4,00000DA8,4,arm,-,,nn::nex::ResultRange,0,vf0,sdk,00000DA4,same
 DllBattleMatch,00000DA8,00000DAC,4,arm,-,,nn::nex::RankingOrderParam,1,vf1,sdk,00000DA8,same
 DllBattleMatch,00000DAC,00000DB0,4,arm,-,,nn::nex::RankingOrderParam,0,vf0,sdk,00000DAC,same
@@ -39412,7 +39412,7 @@ DllFieldDemo,000021CC,000021D4,8,arm,-,,,,,game?,000021CC,same
 DllFieldDemo,000021D4,000021DC,8,arm,-,,app::field_demo::Proc,6,vf6,game,000021D4,same
 DllFieldDemo,000021DC,00002208,44,arm,-,,,,,game?,000021DC,same
 DllFieldDemo,00002208,000022B4,172,arm,-,,,,,game?,00002208,same
-DllFieldEventContactEncount,00000180,000001E8,104,arm,-,,,,,game?,00000180,same
+DllFieldEventContactEncount,00000180,000001E0,96,arm,-,,,,,game?,00000180,same
 DllFieldEventContactEncount,000002E8,000002F0,8,arm,-,,field::EventContactEncount,2,vf2,game,000002E8,same
 DllFieldEventContactEncount,000002F0,00000318,40,arm,-,,field::EventContactEncount,5,vf5,game,000002F0,same
 DllFieldEventContactEncount,00000318,0000031C,4,arm,-,,field::EventContactEncount,3,vf3,game,00000318,same
@@ -43401,7 +43401,7 @@ DllPssMessageWindow,00001C04,00001C14,16,arm,-,,app::pss::pss_message_window::Gr
 DllPssMessageWindow,00001C14,00001C8C,120,arm,-,,app::pss::pss_message_window::GraphicWork,-116:2,,game,00001C14,same
 DllPssMessageWindow,00001C8C,00001D40,180,arm,-,,,,,game?,00001C8C,same
 DllPssMessageWindow,00001D40,00001DEC,172,arm,-,,,,,game?,00001D40,same
-DllPssPlaySelect,00000180,000001A8,40,arm,-,,app::pss::pss_play_select::MainSystem,2,vf2,game,00000180,same
+DllPssPlaySelect,00000180,000001A0,32,arm,-,,app::pss::pss_play_select::MainSystem,2,vf2,game,00000180,same
 DllPssPlaySelect,000002C8,000002D0,8,arm,-,,app::pss::pss_play_select::GraphicWork,-116:1,,game,000002C8,same
 DllPssPlaySelect,000002D0,000002D8,8,arm,-,,app::pss::pss_play_select::GraphicWork,-116:3,,game,000002D0,same
 DllPssPlaySelect,000002D8,000002DC,4,arm,-,,app::pss::pss_play_select::GraphicWork,-116:5,,game,000002D8,same
@@ -47727,7 +47727,7 @@ DllUSAreaWaterSurface,00000AB4,00000AD4,32,arm,-,,field::FieldUniqueSequenceArea
 DllUSAreaWaterSurface,00000AD4,00000AF0,28,arm,-,,field::FieldUniqueSequenceAreaWaterSurface,0,~FieldUniqueSequenceAreaWaterSurface,game,00000AD4,same
 DllUSAreaWaterSurface,00000AF0,00000B1C,44,arm,-,,,,,game?,00000AF0,same
 DllUSAreaWaterSurface,00000B1C,00000BC8,172,arm,-,,,,,game?,00000B1C,same
-DllUSBigFourDragon,00000180,0000018C,12,arm,-,,field::FieldUniqueSequenceBigFourDragon,1,vf1,game,00000180,same
+DllUSBigFourDragon,00000180,00000184,4,arm,-,,field::FieldUniqueSequenceBigFourDragon,1,vf1,game,00000180,same
 DllUSBigFourDragon,0000018C,00000190,4,arm,-,,field::FieldUniqueSequenceBigFourDragon,13,vf13,game,0000018C,same
 DllUSBigFourDragon,00000190,00000198,8,arm,-,,field::FieldUniqueSequenceBigFourDragon,11,vf11,game,00000190,same
 DllUSBigFourDragon,00000198,000001A0,8,arm,-,,field::FieldUniqueSequenceBigFourDragon,12,vf12,game,00000198,same

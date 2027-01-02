@@ -34451,6 +34451,7 @@ DllBattleHouseConnect,000012F8,000012F8,same
 DllBattleHouseConnect,00001304,00001304,same
 DllBattleHouseConnect,00001314,00001314,same
 DllBattleMatch,00000180,00000180,same
+DllBattleMatch,00000184,00000184,same
 DllBattleMatch,0000018C,0000018C,same
 DllBattleMatch,00000194,00000194,same
 DllBattleMatch,0000019C,0000019C,same
@@ -50845,6 +50846,7 @@ DllFieldDemo,00002240,00002240,same
 DllFieldDemo,0000224C,0000224C,same
 DllFieldDemo,0000225C,0000225C,same
 DllFieldEventContactEncount,00000180,00000180,same
+DllFieldEventContactEncount,000001E0,000001E0,same
 DllFieldEventContactEncount,000001E8,000001E8,same
 DllFieldEventContactEncount,000001F0,000001F0,same
 DllFieldEventContactEncount,000001F8,000001F8,same
@@ -61257,6 +61259,7 @@ DllPssMessageWindow,00001D78,00001D78,same
 DllPssMessageWindow,00001D84,00001D84,same
 DllPssMessageWindow,00001D94,00001D94,same
 DllPssPlaySelect,00000180,00000180,same
+DllPssPlaySelect,000001A0,000001A0,same
 DllPssPlaySelect,000001A8,000001A8,same
 DllPssPlaySelect,000001B0,000001B0,same
 DllPssPlaySelect,000001B8,000001B8,same
@@ -71854,6 +71857,7 @@ DllUSAreaWaterSurface,00000B54,00000B54,same
 DllUSAreaWaterSurface,00000B60,00000B60,same
 DllUSAreaWaterSurface,00000B70,00000B70,same
 DllUSBigFourDragon,00000180,00000180,same
+DllUSBigFourDragon,00000184,00000184,same
 DllUSBigFourDragon,0000018C,0000018C,same
 DllUSBigFourDragon,00000190,00000190,same
 DllUSBigFourDragon,00000198,00000198,same

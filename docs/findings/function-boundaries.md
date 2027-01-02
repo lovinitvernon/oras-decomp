@@ -347,8 +347,9 @@ Left out:
 - 9 that differ in Omega Ruby, and `DllBattle:0x000D13E4`, whose entry took the second function for a literal pool.
 - 12 after two independent checks. Not a start: `0x00579618` (a jump table's case). Not proven: `0x00300D44`,
   `0x00301134` (hand-written memory copies), `0x0010F258`, `0x004D2134`, `0x003E6550`, `0x0010238C`, `0x00170C0C`,
-  `DllField:0x00042514`. Import stubs, which need that kind: `DllUSBigFourDragon:0x00000184`,
-  `DllPssPlaySelect:0x000001A0`, `DllFieldEventContactEncount:0x000001E0`.
+  `DllField:0x00042514`. Import stubs, entered as that kind on 2 Jan 2027 (reported by BazzoniEdoardo):
+  `DllUSBigFourDragon:0x00000184`, `DllPssPlaySelect:0x000001A0`, `DllFieldEventContactEncount:0x000001E0` and a
+  fourth, `DllBattleMatch:0x00000184`. No other entry of a module holds one.
 
 One split showed that `DllBattle:0x000D0EF8` is the getter that `DllBattle:0x0005B8B0` calls; until then it was taken for
 one the linker had left out. `python tools/tailstarts.py --apply` would add the ones left out again: do not use it as it is.
