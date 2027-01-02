@@ -32,6 +32,17 @@ class CreditTests(unittest.TestCase):
         self.assertEqual(credits.model_name("Claude Opus 5.6 <x@y>"), "claude-opus-5-6")
         self.assertEqual(credits.model_name(None), "not recorded")
 
+    def test_the_model_line_or_the_older_co_author(self):
+        def run(args, **k):
+            class R:
+                returncode = 0
+                stdout = "false\n" if "rev-parse" in args else (
+                    "\x011 2027-01-02\x02me\x02\x02one\n\nModel: Claude Opus 5.6\n\x04\n+++ b/x\n+0x00100000,a\n"
+                    "\x012 2027-01-02\x02me\x02Claude Opus 5.5 <x@y>\x02two\n\x04\n+0x00100010,a\n"
+                    "\x013 2027-01-02\x02me\x02\x02three\n\x04\n+0x00100020,a\n")
+            return R
+        self.assertEqual([c[3] for c in credits.history(Path("."), run)], ["claude-opus-5-6", "claude-opus-5-5", credits.UNKNOWN])
+
     def test_a_shallow_clone_gives_none(self):
         class R:
             returncode, stdout = 0, "true\n"

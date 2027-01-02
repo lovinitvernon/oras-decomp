@@ -6,7 +6,8 @@ Most matches never pass the claim server: people and their agents commit them. S
 leaderboard, day chart and model table count from the ledger's history. A function belongs to the
 commit that first added its row to config/as-v1.4/matched.csv, if it is in the ledger today: to
 the commit's author (or whom a `Matched-by: <login>` line names), on its day, with the model its
-Co-Authored-By line names. A commit of the
+`Model: <name>` line names (before 2 January 2027: its Co-Authored-By line; GitHub lists such an
+author among the people). A commit of the
 claim server's integration names the contributor and the model of each function: those count.
 Needs the whole history (a shallow clone has none: then there are no credits, never wrong ones).
 """
@@ -23,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LEDGER = "config/as-v1.4/matched.csv"
 UNKNOWN = "not recorded"
 BY = re.compile(r"^Matched-by: *(\S.{0,60}?) *$", re.M | re.I)
+MODEL = re.compile(r"^Model: *(\S.{0,60}?) *$", re.M)
 SERVED = re.compile(r"^(\S+)  \d+ B  by (.+?)(?: \(([^()]*)\))?$", re.M)
 FROM_SERVER = "from the claim server"
 
@@ -58,7 +60,8 @@ def history(root, run=subprocess.run):
         head, _, patch = block.partition("\x04")
         when, author, models, message = head.split("\x02", 3)
         stamp, day = when.split(" ")
-        model = model_name(models.split("\x03")[0])
+        said = MODEL.search(message)
+        model = model_name(said.group(1) if said else models.split("\x03")[0])
         out.append((int(stamp), day, author, model, message,
                     [line[1:].split(",", 1)[0] for line in patch.splitlines() if line.startswith("+") and not line.startswith("+++")]))
     return out

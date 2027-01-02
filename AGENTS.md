@@ -155,6 +155,7 @@ Maintain one authoritative project history on `master` rather than indefinitely 
 
 4. **Validate incrementally.** Use `tools/match.py check` to verify newly written functions. Reuse existing check caches. Group related validated implementations into coherent commits. Do not repeatedly rebuild the entire project after each individual function.
 
+   A commit names no AI as co-author: GitHub would list it among the people. Write `Model: <name>` on a line of its own instead.
 5. **Validate at integration checkpoints.** Before integrating a matching batch, run the required honesty checks, progression recording and Alpha Sapphire/Omega Ruby validation when their original inputs are available. Require zero unexplained losses of previously recorded matches.
 
 6. **Keep unfinished work separate.** Preserve nonmatching implementations and compiler experiments in a suitable WIP branch or private local research location. Do not include them in authoritative matching progression.
