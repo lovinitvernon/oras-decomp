@@ -24,3 +24,6 @@ __pycache__/
 
 # Obsidian opens a folder as a vault and keeps its own settings in it
 .obsidian/
+
+# a match list on its way into place (scripts/report.py), left only by a run that was killed
+/config/*/matched.csv.tmp

@@ -33,7 +33,7 @@ import os
 import re
 import subprocess
 import sys
-import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,6 +42,7 @@ REPORT_VERSION = 2
 LINE = re.compile(r"^[ \t]*(?://|/\*)![ \t]*(\S+)(?:[ \t]+(?!\w+=)(\S+))?((?:[ \t]+\w+=\S+)*)", re.M)
 INCLUDE = re.compile(r'^\s*#\s*include\s*"([^"]+)"', re.M)
 LEDGER_FIELDS = ("where", "symbol", "source", "key")
+REPLACE_TRIES = 100  # a tenth of a second apart
 
 
 def read_project():
@@ -157,15 +158,29 @@ def markers():
 
 
 def write_ledger(ledger, rows):
-    """Keep the previous ledger visible until the complete CSV is closed."""
+    """Keep the previous ledger visible until the complete CSV is closed.
+
+    The new file is made beside the ledger, not in a temporary folder: on Windows it would keep
+    that folder's rights, which are its owner's alone. Windows also refuses the replacement while
+    another program has the ledger open (the claim server reads it), so that is tried for a while.
+    """
     ledger.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=ledger.parent) as tmp:
-        staged = Path(tmp) / ledger.name
+    staged = ledger.with_name(ledger.name + ".tmp")
+    try:
         with staged.open("w", encoding="utf-8", newline="") as f:
             writer = csv.writer(f, lineterminator="\n")
             writer.writerow(LEDGER_FIELDS)
             writer.writerows(rows)
-        os.replace(staged, ledger)
+        for left in range(REPLACE_TRIES - 1, -1, -1):
+            try:
+                os.replace(staged, ledger)
+                break
+            except PermissionError:
+                if not left:
+                    raise
+                time.sleep(0.1)
+    finally:
+        staged.unlink(missing_ok=True)
 
 
 def record(args):
