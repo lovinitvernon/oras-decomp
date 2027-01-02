@@ -529,6 +529,7 @@ DllBattle:0x0002F410,f_DllBattle_0002F410,src/DllBattle/btl/flow/f_DllBattle_000
 DllBattle:0x0002F658,f_DllBattle_0002F658,src/DllBattle/btl/flow/f_DllBattle_0002F658.cpp,ada3e52097ce9a83
 DllBattle:0x0002FC70,f_DllBattle_0002FC70,src/DllBattle/btl/flow/f_DllBattle_0002FC70.cpp,9feac0d36c7e9e65
 DllBattle:0x0002FC90,f_DllBattle_0002FC90,src/DllBattle/btl/flow/f_DllBattle_0002FC90.cpp,59c6a70461b127fa
+DllBattle:0x0002FCB0,f_DllBattle_0002FCB0,src/DllBattle/unsorted/f_DllBattle_0002FCB0.cpp,9004a7886822a1e4
 DllBattle:0x0002FD5C,f_DllBattle_0002FD5C,src/DllBattle/unsorted/BattleQueues.cpp,420930f3da5c9ba7
 DllBattle:0x000302C4,f_DllBattle_000302C4,src/DllBattle/btl/flow/f_DllBattle_000302C4.cpp,ae9ab9f8d82ceacd
 DllBattle:0x00030660,f_DllBattle_00030660,src/DllBattle/btl/flow/f_DllBattle_00030660.cpp,812bf4d5b2573e19
@@ -1695,6 +1696,7 @@ DllBattle:0x000A744C,f_DllBattle_000A744C,src/DllBattle/btl/calc/BattleShared.cp
 DllBattle:0x000A748C,f_DllBattle_000A748C,src/DllBattle/btl/calc/f_DllBattle_000A748C.cpp,f7b66a503941a514
 DllBattle:0x000A7498,f_DllBattle_000A7498,src/DllBattle/btl/calc/f_DllBattle_000A7498.cpp,1a1505efc2907aab
 DllBattle:0x000A7580,f_DllBattle_000A7580,src/DllBattle/btl/app/shared/SwitchSteps.cpp,4ec1fcf785ec929f
+DllBattle:0x000A869C,f_DllBattle_000A869C,src/DllBattle/unsorted/f_DllBattle_000A869C.cpp,1ecafe4fef34ca25
 DllBattle:0x000A95B0,f_DllBattle_000A95B0,src/DllBattle/unsorted/f_DllBattle_000A95B0.cpp,baa647b150cc2a84
 DllBattle:0x000A96B8,f_DllBattle_000A96B8,src/DllBattle/generated/tiny_000.cpp,72d5785b9fc20379
 DllBattle:0x000A96C0,f_DllBattle_000A96C0,src/DllBattle/unsorted/OpponentAbility.cpp,e61d886af45a7f05
