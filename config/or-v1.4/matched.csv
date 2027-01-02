@@ -300,6 +300,7 @@ DllBattle:0x0000F8C8,f_DllBattle_0000F8C8,src/DllBattle/btl/client/ClientLateCom
 DllBattle:0x0000F9AC,f_DllBattle_0000F9AC,src/DllBattle/generated/tiny_000.cpp,f4f8795edae2e5ce
 DllBattle:0x0000F9D0,f_DllBattle_0000F9D0,src/DllBattle/btl/client/f_DllBattle_0000F9D0.cpp,d193e9eb91742fa2
 DllBattle:0x0000F9EC,f_DllBattle_0000F9EC,src/DllBattle/unsorted/f_DllBattle_0000F9EC.cpp,33ea6a0d8b7eda7b
+DllBattle:0x0000F9F4,f_DllBattle_0000F9F4,src/DllBattle/unsorted/f_DllBattle_0000F9F4.cpp,1c89112e4a58cfba
 DllBattle:0x0000FC04,f_DllBattle_0000FC04,src/DllBattle/btl/client/ClientPokemonCommands4.cpp,7f04a6d957fb2c5c
 DllBattle:0x0000FDB4,f_DllBattle_0000FDB4,src/DllBattle/btl/client/ClientLateCommands.cpp,9456571c0b87d25d
 DllBattle:0x000102DC,f_DllBattle_000102DC,src/DllBattle/btl/BattleViewSystem/Twins.cpp,53e939975f9630f6
@@ -1053,6 +1054,7 @@ DllBattle:0x0006B568,f_DllBattle_0006B568,src/DllBattle/btl/events/shared/Battle
 DllBattle:0x0006B98C,f_DllBattle_0006B98C,src/DllBattle/generated/tiny_000.cpp,c6a766e643156e2c
 DllBattle:0x0006B990,f_DllBattle_0006B990,src/DllBattle/btl/flow/f_DllBattle_0006B990.cpp,902f480b117dbe85
 DllBattle:0x0006BA9C,f_DllBattle_0006BA9C,src/DllBattle/btl/flow/f_DllBattle_0006BA9C.cpp,9a5742420cab0604
+DllBattle:0x0006BD08,f_DllBattle_0006BD08,src/DllBattle/unsorted/f_DllBattle_0006BD08.cpp,a088969e769ff088
 DllBattle:0x0006C9AC,f_DllBattle_0006C9AC,src/DllBattle/btl/flow/BattleTurnSteps.cpp,6cbe089cb75edfaa
 DllBattle:0x0006D13C,f_DllBattle_0006D13C,src/DllBattle/btl/client/ClientQuestions.cpp,482d0cf097233620
 DllBattle:0x0006D410,f_DllBattle_0006D410,src/DllBattle/generated/tiny_000.cpp,50e98cf49db65a88
@@ -1418,6 +1420,7 @@ DllBattle:0x0008D960,f_DllBattle_0008D960,src/DllBattle/btl/view/commands/Comman
 DllBattle:0x0008DA54,f_DllBattle_0008DA54,src/DllBattle/btl/view/commands/CommandsBalls.cpp,ed8ca29529df21cb
 DllBattle:0x0008DCD8,f_DllBattle_0008DCD8,src/DllBattle/btl/view/commands/CommandsWays.cpp,69f6d1b4bb6c9665
 DllBattle:0x0008DDEC,f_DllBattle_0008DDEC,src/DllBattle/btl/view/commands/CommandsScene.cpp,84b29c7c2348270e
+DllBattle:0x0008DE18,f_DllBattle_0008DE18,src/DllBattle/unsorted/f_DllBattle_0008DE18.cpp,d08aedb4e2339419
 DllBattle:0x0008E350,_ZN9Unk_8E3509SetOffsetEP13Unk_View8E350,src/DllBattle/btl/view/commands/f_DllBattle_0008E350.cpp,d19b53ae22904877
 DllBattle:0x0008E3C8,f_DllBattle_0008E3C8,src/DllBattle/btl/view/commands/CommandsThings.cpp,24ad1bfe7f6a963e
 DllBattle:0x0008E5FC,f_DllBattle_0008E5FC,src/DllBattle/btl/view/commands/CommandsThings.cpp,82240ae997b8b762
