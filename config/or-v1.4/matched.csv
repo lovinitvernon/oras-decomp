@@ -1504,6 +1504,7 @@ DllBattle:0x000949B4,f_DllBattle_000949B4,src/DllBattle/btl/app/IWazaSelect/f_Dl
 DllBattle:0x000949C4,f_DllBattle_000949C4,src/DllBattle/btl/app/ActionSelect/f_DllBattle_000949C4.cpp,59b14122cc083ed0
 DllBattle:0x00094E28,f_DllBattle_00094E28,src/DllBattle/unsorted/f_DllBattle_00094E28.cpp,6b69555bc5c721ea
 DllBattle:0x00094E30,sub_00094E30,src/DllBattle/unsorted/f_DllBattle_00094E30.cpp,4b759bedd344c645
+DllBattle:0x00095138,f_DllBattle_00095138,src/DllBattle/unsorted/f_DllBattle_00095138.cpp,77dfd2b3659918b1
 DllBattle:0x00095438,f_DllBattle_00095438,src/DllBattle/generated/tiny_000.cpp,1a1293caf669a798
 DllBattle:0x0009544C,f_DllBattle_0009544C,src/DllBattle/btl/app/shared/MenuTargets.cpp,64721a2fc5613843
 DllBattle:0x000956B0,f_DllBattle_000956B0,src/DllBattle/unsorted/f_DllBattle_000956B0.cpp,b7d28674740bf3a3
@@ -20922,8 +20923,10 @@ code.bin:0x003BA368,Unk_main_vtable_005DEA20C2Ev,src/main/unsorted/Unk_main_vtab
 0x003BA8EC,sub_003BA8EC,src/main/unsorted/sub_003BA8EC.cpp,508b68c993186c93
 0x003BAAA8,sub_003BAAA8,src/main/unsorted/sub_003BAAA8.cpp,f25c5a7cb7a9f44a
 0x003BAB00,sub_003BAB00,src/main/unsorted/sub_003BAB00.cpp,0170547971d38d2c
+0x003BAB54,sub_003BAB54,src/main/unsorted/sub_003BAB54.cpp,674f1679d0051a10
 0x003BABA4,sub_003BABA4,src/main/unsorted/sub_003BABA4.cpp,7eee7c6926d7d8ee
 0x003BABF8,sub_003BABF8,src/main/unsorted/sub_003BABF8.cpp,2a2b9cef39353186
+0x003BAC4C,sub_003BAC4C,src/main/unsorted/sub_003BAC4C.cpp,6f8bbaa61fd1be10
 0x003BADB0,sub_003BADB0,src/main/generated/tiny_003.cpp,5210a070b4986087
 0x003BADB4,sub_003BADB4,src/main/generated/tiny_004.cpp,2faee69932907e70
 0x003BB1B0,_ZN4pead4HeapD0Ev,src/main/pead/Heap_dtor.cpp,b5b3f864589c3b85
@@ -25351,6 +25354,7 @@ code.bin:0x004F19A4,sub_004F19A4,src/main/imgdb/TwlNandArchiveMounter/sub_004F19
 0x004FA86C,sub_004FA86C,src/main/unsorted/sub_004FA86C.cpp,1f237c954f6b825a
 0x004FA8BC,sub_004FA8BC,src/main/unsorted/sub_004FA8BC.cpp,86f03e7638cf6e93
 0x004FA8E8,sub_004FA8E8,src/main/unsorted/sub_004FA8E8.cpp,fc8c3f56f4a6efa2
+0x004FA998,sub_004FA998,src/main/unsorted/sub_004FA998.cpp,859e00cdf395ac69
 0x004FAF98,sub_004FAF98,src/main/unsorted/sub_004FAF98.cpp,c682624f2ce1c07f
 0x004FAFAC,sub_004FAFAC,src/main/unsorted/sub_004FAFAC.cpp,a1b8ca516a89a4b3
 0x004FAFC0,sub_004FAFC0,src/main/unsorted/sub_004FAFC0.cpp,4e07c022a61abdba
@@ -25374,6 +25378,7 @@ code.bin:0x004F19A4,sub_004F19A4,src/main/imgdb/TwlNandArchiveMounter/sub_004F19
 0x004FEC9C,sub_004FEC9C,src/main/unsorted/sub_004FEC9C.cpp,c3084441ed50f484
 0x004FECFC,sub_004FECFC,src/main/generated/tiny_006.cpp,a81097f4e8758a9e
 0x004FED18,sub_004FED18,src/main/generated/tiny_006.cpp,8e1bfccba90f441e
+0x004FEF7C,sub_004FEF7C,src/main/unsorted/sub_004FEF7C.cpp,089ea96cfd9bc634
 0x004FF030,sub_004FF030,src/main/unsorted/sub_004FF030.cpp,b3b9630e9ed44df0
 0x004FF05C,sub_004FF05C,src/main/unsorted/sub_004FF05C.cpp,5cae0e92ea4f18a6
 0x004FF4EC,sub_004FF4EC,src/main/unsorted/sub_004FF4EC.cpp,4efcdd86b167c36a
