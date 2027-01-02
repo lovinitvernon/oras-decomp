@@ -14449,6 +14449,7 @@ DllTrainerCase:0x00003F98,f_DllTrainerCase_00003F98,src/DllTrainerCase/gfl/math/
 DllTrainerCase:0x00003FA0,f_DllTrainerCase_00003FA0,src/DllTrainerCase/gfl/math/TransVec/f_DllTrainerCase_00003FA0.cpp,35a6b15bf29a0b0e
 DllTrainerCase:0x00003FA8,f_DllTrainerCase_00003FA8,src/DllTrainerCase/gfl/math/TransBase/f_DllTrainerCase_00003FA8.cpp,d24f48c2d260d897
 DllTrainerCase:0x00003FB0,f_DllTrainerCase_00003FB0,src/DllTrainerCase/gfl/math/TransBase/f_DllTrainerCase_00003FB0.cpp,836a2f7ba23e7cc7
+DllTrainerCase:0x00003FB8,f_DllTrainerCase_00003FB8,src/DllTrainerCase/unsorted/f_DllTrainerCase_00003FB8.cpp,2b14114aabb5078b
 DllTrainingAppManager:0x000002C0,f_DllTrainingAppManager_000002C0,src/DllTrainingAppManager/app/sparring/SparringNet/SwitchFunctions.cpp,23c17e13786d49e8
 DllTrainingAppManager:0x000002C8,f_DllTrainingAppManager_000002C8,src/DllTrainingAppManager/unsorted/SwitchFunctionsLarge.cpp,bdac449e46ba7dfc
 DllTrainingAppManager:0x00000484,f_DllTrainingAppManager_00000484,src/DllTrainingAppManager/unsorted/SwitchFunctionsLarge.cpp,b170f56d83ea61a6
@@ -18587,6 +18588,7 @@ code.bin:0x002AF178,Unk_main_vtable_005DAC58D2Ev,src/main/unsorted/Structors.cpp
 0x002AF188,_ZN2nn3nex8TraceLogD0Ev,src/main/unsorted/sub_002AF188.cpp,b9730c51fea95460
 0x002AF204,_ZN2nn3nex8TraceLogD1Ev,src/main/nn/nex/TraceLog.cpp,22b4182d23ddf784
 0x002AF3EC,_ZN2nn3nex8URLProbeD0Ev,src/main/unsorted/sub_002AF3EC.cpp,bd1f0939ca33bda9
+0x002AF420,_ZN2nn3nex8URLProbeD1Ev,src/main/unsorted/sub_002AF420.cpp,738a39f29e8e7cb9
 0x002AF96C,sub_002AF96C,src/main/generated/tiny_001.cpp,77f0739be6460b22
 0x002AFB80,sub_002AFB80,src/main/generated/tiny_001.cpp,3a991bb006a7ddc4
 0x002B00A4,sub_002B00A4,src/main/nn/nex/Condition/sub_002B00A4.cpp,b5454d5c6602d8f9
