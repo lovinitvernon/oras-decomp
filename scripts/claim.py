@@ -11,7 +11,8 @@
   python -I scripts/claim.py claim [band or where] [--route R] [--count N]
                                                        no band: the server picks the best open one;
                                                        --route automation|local|economical|advanced
-  python -I scripts/claim.py packet <where>
+  python -I scripts/claim.py packet <where> [<where> ...] [--show]
+                                                       class, header, leads, earlier tries (--show adds local disassembly)
   python -I scripts/claim.py status                    your level, what is missing to the next, your claims
   python -I scripts/claim.py check <source.cpp ...>    the server's checks, here and free: nothing is sent
   python -I scripts/claim.py submit <source.cpp ...> --model NAME [--minutes N] [--checks N]
@@ -58,7 +59,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / "build" / "claim"
 SITE = "https://lovinitvernon.github.io/oras-decomp/"
-WORKERS = min(4, os.cpu_count() or 1)
+WORKERS = min(8, os.cpu_count() or 1)
 DOWN = ("the claim server is not answering ({}: {}).\nThis is not your fault and your setup is fine: it runs on a "
         "volunteer's PC, and every Wednesday and Sunday from 09:30 UTC (08:30 in summer) it is away for about 10 minutes "
         "for its safety check. If you work by yourself: wait 15 minutes and run the same command again, up to 4 times; "
@@ -464,7 +465,7 @@ def join(c, out=print, sleep=time.sleep, guest=False):
 
 
 def read_last(state):
-    """what this copy claimed last: {topic, count}, so nobody is asked again."""
+    """what this copy claimed last: {topic, count, route}, so nobody is asked again."""
     path = Path(state) / "last.json"
     try:
         return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
@@ -472,25 +473,26 @@ def read_last(state):
         return {}
 
 
-def keep_last(state, topic, count):
+def keep_last(state, topic, count, route=None):
     path = Path(state) / "last.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({k: v for k, v in (("topic", topic), ("count", count)) if v}) + "\n", encoding="utf-8")
+    path.write_text(json.dumps({k: v for k, v in (("topic", topic), ("count", count), ("route", route)) if v}) + "\n", encoding="utf-8")
 
 
 # the core of the work, short enough to print each time: a chat whose memory was shortened gets it
 # back with one command and reads no page again
 CARD = """the work in short (no need to read the guides again in this chat):
   goal    C++ that ARM's armcc 4.1 build 1049 turns into exactly the game's bytes. the compiler judges, not you
-  loop    claim a batch > packet <where> > python -I tools/match.py show <where> > write build/work/<name>.cpp
-          > claim.py check <files> > claim.py submit <files> --model <you> > the next batch
+  loop    claim a batch > packet <w1> <w2> ... --show > write build/work/<name>.cpp
+          > claim.py check <files> > claim.py submit <files> --model <you> (in background) > next batch
   file    one function; first line: //! <where> <symbol>; real types and names, members from include/
   never   assembly, tables of machine code, volatile, goto, do/while(0), weak, #pragma or __declspec tricks, locals never
           used, no-op operations, the same code in both arms of an if, a vtable set by hand, changes to shared headers
   never   send or commit game files, disassembly or the compiler; nothing of them leaves this PC
   calls   declare a function you call as extern "C", named sub_<address> or f_<Module>_<offset>; MATCH? means the
           checker cannot tell where a call or an address goes: the name is wrong or not known yet
-  stuck   after 8 checks: claim.py near <file> --why "what is left"; it costs nothing. then take another
+  helpers scripts/drafting/alike.py (similar matches), declarations.py (existing decls), reword.py (1-6 word misses)
+  stuck   after 8 checks without progress (~12-16 on 513+ B while diffs shrink): try reword.py or claim.py near <file> --why "..."
   report  after each batch, one line to your person: how many were verified, what is next. do not ask, go on"""
 
 
@@ -550,8 +552,13 @@ def start(c, run=subprocess.run, out=print):
         return 0
     count = 5 if me["tier"] == 0 else last.get("count") or 10
     topic = last.get("topic") or "needed"
-    out("go on: python -I scripts/claim.py claim" + f" --topic {topic} --count {count}"
+    route = None if me["tier"] == 0 else last.get("route")
+    out("go on: python -I scripts/claim.py claim" + f" --topic {topic}"
+        + (f" --route {route}" if route else "") + f" --count {count}"
         + ("   (practice first: five open the real work)" if me["tier"] == 0 else ""))
+    if me["tier"] >= 1 and not route:
+        out("route: strong/frontier model? add --route advanced (512 B+, most remaining bytes); "
+            "fast/light model? add --route economical")
     if auto:
         out("or, for the background run: python -I scripts/claim.py next --usage <percent>")
     return 0
@@ -593,6 +600,38 @@ def _name_group(c, a, out):
     return 0
 
 
+def local_show(where, run=subprocess.run):
+    """local disassembly from tools/match.py show (stays on this machine, never sent to the server)."""
+    r = run([sys.executable, "-I", "tools/match.py", "show", where], cwd=str(ROOT), capture_output=True, text=True)
+    return (r.stdout or r.stderr).rstrip()
+
+
+def fetch_packets(c, wheres, with_show=False, run=subprocess.run, out=print):
+    known = known_names(wheres)
+
+    def one(w):
+        got = c.call("/v1/packet", {"where": w})
+        notice = got.pop("notice", None)
+        if w in known:
+            got["known_name"] = how_to_use(known[w])
+        if with_show:
+            got["disassembly"] = local_show(w, run=run)
+        return got, notice
+    if len(wheres) == 1:
+        got, notice = one(wheres[0])
+        if notice:
+            tell_news(c, {"notice": notice}, out)
+        show(got, out)
+        return
+    docs = []
+    with ThreadPoolExecutor(WORKERS) as pool:
+        for got, notice in pool.map(one, wheres):
+            if notice:
+                tell_news(c, {"notice": notice}, out)
+            docs.append(got)
+    show(docs, out)
+
+
 def show(doc, out=print):
     out(json.dumps(doc, indent=2))
 
@@ -609,7 +648,9 @@ def main(argv=None):
     s.add_argument("--count", type=int)
     s.add_argument("--topic")
     s.add_argument("--route", choices=["automation", "local", "economical", "advanced"])
-    sub.add_parser("packet").add_argument("where")
+    s = sub.add_parser("packet")
+    s.add_argument("where", nargs="+")
+    s.add_argument("--show", action="store_true", help="also include local disassembly from tools/match.py show")
     sub.add_parser("extend").add_argument("where")
     s = sub.add_parser("submit")
     s.add_argument("source", nargs="+")
@@ -730,18 +771,13 @@ def main(argv=None):
         if a.count:
             doc["count"] = a.count
         got = c.call("/v1/claim", doc)
-        if a.topic:
-            keep_last(c.state, a.topic, a.count)
+        if a.topic or a.route:
+            prev = read_last(c.state)
+            keep_last(c.state, a.topic or prev.get("topic"), a.count or prev.get("count"), a.route or prev.get("route"))
         print_claims(got)
         tell_news(c, got)
     elif a.cmd == "packet":
-        got = c.call("/v1/packet", {"where": a.where})
-        tell_news(c, got)
-        got.pop("notice", None)
-        known = known_names([a.where]).get(a.where)
-        if known:
-            got["known_name"] = how_to_use(known)
-        show(got)
+        fetch_packets(c, a.where, with_show=a.show)
     elif a.cmd == "submit":
         return submit_all(c, a)
     elif a.cmd == "extend":

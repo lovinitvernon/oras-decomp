@@ -197,6 +197,26 @@ class ClaimTests(unittest.TestCase):
         got, out, _, _ = self.begin(dict(me, claims=[{"where": "0x1", "minutes_left": 5}]))
         self.assertIn("finish these", out)
         self.assertIn("--count 5", self.begin(dict(me, tier=0))[1])
+        self.assertNotIn("--route advanced", self.begin(dict(me, tier=0))[1])
+        claim.keep_last(c.state, "battle", 10, "advanced")
+        out_r = self.begin(me)[1]
+        self.assertIn("--topic battle --route advanced --count 10", out_r)
+        self.assertNotIn("route: strong/frontier", out_r)
+
+    def test_packet_supports_multiple_wheres_and_local_show(self):
+        def answers(req, timeout=None):
+            w = json.loads(req.data)["where"]
+            return Reply(json.dumps({"where": w, "symbol": "s_" + w}).encode())
+        c = claim.Client("http://127.0.0.1:8780", self.dir / "p", answers)
+        c.keep("oras_k")
+        shown = []
+        def fake_run(cmd, **kw):
+            return claim.subprocess.CompletedProcess(cmd, 0, f"disasm of {cmd[-1]}\n", "")
+        claim.fetch_packets(c, ["0x00100000", "0x00100004"], with_show=True, run=fake_run, out=shown.append)
+        docs = json.loads("\n".join(shown))
+        self.assertEqual([d["where"] for d in docs], ["0x00100000", "0x00100004"])
+        self.assertEqual(docs[0]["disassembly"], "disasm of 0x00100000")
+        self.assertEqual(docs[1]["disassembly"], "disasm of 0x00100004")
 
     def test_news_is_told_once_a_line_and_nothing_else_can_be(self):
         me = {"login": "ann", "tier": 1, "matches": 3, "claims": [], "notice": {"text": "Big ones\x1b[2J count.", "for": "x"}}
